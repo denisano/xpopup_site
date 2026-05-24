@@ -1,0 +1,77 @@
+<?php
+include_once "utils.php";
+
+$page = $_GET['page'] ?? 'home';
+$pagePath = "pages/$page.php";
+
+include $pagePath;
+
+?>
+<!doctype html>
+<html lang="ru">
+
+<head>
+	<title><?php print $pageTitle; ?></title>
+
+	<meta charset="utf-8">
+	<meta name="robots" content="noindex" />
+
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<!-- Bootstrap 4 CSS -->
+	<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+
+	<!-- Prism.js CSS -->
+	<link rel="stylesheet" href="vendor/prism/prism.css">
+
+
+	<!-- Xpopup CSS -->
+	<link rel="stylesheet" href="assets/xpopup/css/xpopup.css" />
+	<link rel="stylesheet" href="assets/xpopup/css/xpopup-skins.css" />
+
+	<!-- Examples CSS -->
+	<link rel="stylesheet" href="assets/css/common.css" />
+
+	<!-- jQuery -->
+	<script src="vendor/jquery/jquery.min.js"></script>
+	<script src="vendor/bootstrap/bootstrap.min.js"></script>
+	<script src="vendor/prism/prism.js"></script>
+
+	<!-- Xpopup JS -->
+	<script src="assets/xpopup/js/xpopup_utils.js"></script>
+	<script src="assets/xpopup/js/xpopup_storage.js"></script>
+	<script src="assets/xpopup/js/jquery.xpopup.js"></script>
+	<script src="assets/xpopup/js/xpopup_window_ctrl.js"></script>
+	<script src="assets/xpopup/js/xpopup_types.js"></script>
+	<script src="assets/xpopup/js/xpopup_autorun.js"></script>
+
+	<!-- Examples JS -->
+	<script src="assets/js/common.js"></script>
+
+	<script>
+		onReady(function() {
+			$('.b-xpopup-trigger').xpopup();
+			if (typeof Prism !== 'undefined') {
+				Prism.highlightAll();
+			}
+		});
+	</script>
+</head>
+
+<body>
+	<?php if (!empty($pageHeader)): ?>
+		<header>
+			<?php print $pageHeader; ?>
+		</header>
+	<?php endif; ?>
+	<main>
+		<?php print $pageBody; ?>
+	</main>
+	<?php if (!empty($pageFooter)): ?>
+		<footer>
+			<?php print $pageFooter; ?>
+		</footer>
+	<?php endif; ?>
+</body>
+
+</html>
