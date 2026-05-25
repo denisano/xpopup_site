@@ -32,9 +32,9 @@ ob_start();
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-1").click(function() {
 						$.xpopup.open({
-							type: 'inline',
+							type: 'ajax',
 							headerCaption: 'Окно 1: Выбор действия',
-							content: '#multi-content-1'
+							content: 'data/ajax-content-multiwin-1.php'
 						}, this);
 					});
 				});
