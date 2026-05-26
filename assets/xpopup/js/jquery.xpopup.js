@@ -1,8 +1,6 @@
 (function ($) {
     /**
      * Public static functions
-     *
-     * ОБНОВЛЕНИЕ: заменены устаревшие методы $.each, $.type и т.д. на нативные аналоги
      */
     const xpopupApi = ($.xpopup = new (class XpopupApi {
         /**
