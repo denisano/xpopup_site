@@ -923,46 +923,6 @@
       win.setWindowStatus("loading");
       $.xpopup.emit($.xpopup.EVENT_WINDOW_LOADING);
 
-      // ===================================================================
-      // minLoadingTimeout — эмуляция загрузки
-      // ===================================================================
-      // newWinData.opts.minLoadingTimeout = 0;
-      // if (newWinData.opts.minLoadingTimeout) {
-      //     newWinData._loadingStartedAt = Date.now();
-      //     newWinData._loadingDeferred = true;
-
-      //     // Обычное поведение без задержки
-      //     if (newWinData.opts.html) {
-      //         $.xpopup.callDelayed(
-      //             'renderContent',
-      //             () => win.renderContent(),
-      //             newWinData.opts.minLoadingTimeout,
-      //         );
-      //     } else {
-      //         const plugin = $.xpopup.pluginGetContentTypePlugin(newWinData.opts.type);
-      //         plugin.fetchAndBuildContent(
-      //             // function (winData) {
-      //             //     $.xpopup.callDelayed(
-      //             //         'renderContent',
-      //             //         () => win.renderContent(),
-      //             //         newWinData.opts.minLoadingTimeout,
-      //             //     );
-      //             // },
-      //                                     function (winData) {
-      //                 win.renderContent();
-      //             },
-
-      //             function (winData, errMsg) {
-      //                 win.setWindowStatus('error', errMsg);
-      //                 $.xpopup.callDelayed(
-      //                     'renderContent',
-      //                     () => win.renderContent(),
-      //                     newWinData.opts.minLoadingTimeout,
-      //                 );
-      //             },
-      //         );
-      //     }
-      // } else {
       // Обычное поведение без задержки
       if (newWinData.opts.html) {
         win.renderContent();
@@ -982,7 +942,6 @@
           },
         );
       }
-      // }
     }
 
     /**
@@ -993,6 +952,7 @@
     renderContent() {
       const win = this;
       const st = this.getStorage();
+      const oldWinData = st.getBoxWindow();
       const newWinData = st.getBoxNewWindow();
 
       if (DEBUG)
@@ -1007,51 +967,17 @@
         return;
       }
 
-      // ===================================================================
-      // minLoadingTimeout — отложенный рендер
-      // Если контент загрузился быстрее минимального времени (например, AJAX-ответ
-      // пришёл раньше), откладываем фактический рендер до истечения таймаута.
-      // В это время пользователь видит лоадер или placeholder.
-      // ===================================================================
-      if (newWinData._loadingDeferred && newWinData._loadingStartedAt) {
-        const elapsed = Date.now() - newWinData._loadingStartedAt;
-        const remaining = newWinData.opts.minLoadingTimeout - elapsed;
-
-        if (remaining > 0) {
-          // Контент готов, но нужно подождать ещё remaining мс
-          // Кэшируем winData (он может измениться) и откладываем рендер
-          const cachedWinDataId = newWinData.id;
-          setTimeout(function () {
-            const st = win.getStorage();
-            const deferredWinData = st.getBoxWindow(cachedWinDataId);
-            if (deferredWinData) {
-              // Сбрасываем флаг, чтобы избежать повторной задержки
-              delete deferredWinData._loadingDeferred;
-              delete deferredWinData._loadingStartedAt;
-
-              // Вызываем рендер для этого окна
-              win._performRender(deferredWinData);
-            }
-          }, remaining);
-          return;
-        } else {
-          // Таймаут уже истёк — сбрасываем флаг и рендерим сразу
-          delete newWinData._loadingDeferred;
-          delete newWinData._loadingStartedAt;
-        }
-      }
-
       // Обычный рендер
-      win._performRender(newWinData);
+      win._performRender(newWinData, oldWinData);
     }
 
     /**
      * Выполняет фактический рендер контента (вставка в DOM, обновление шапки, подвала и т.д.).
-     * Выделен в отдельный метод, чтобы можно было вызывать отложенно (для minLoadingTimeout).
+     * Выделен в отдельный метод для удобства восприятия и отладки
      *
      * @param {object} winData - данные окна для рендера
      */
-    _performRender(winData) {
+    _performRender(winData, oldWinData) {
       const win = this;
       const st = this.getStorage();
       const el = st.getElements();
@@ -1090,7 +1016,7 @@
       st.setCurWindow(winData.id);
 
       // Вставка контента
-      win.setContent(winData.opts.html, winData.opts.type);
+      win.setContent(winData, oldWinData);
       win._updateBoxSize();
       // контент добавлен в dom-модель, можно запускать анимацию его отображения (если анимация требуется)
       const boxAnimPromise = win._updateBoxAnimation("box-open");
@@ -1141,14 +1067,17 @@
      * - обновление кнопок действий изображения (share, download)
      * - работу с History API
      *
-     * @param {string|jQuery} newContent - новый HTML-контент для отображения
-     * @param {string} type - тип контента ('inline', 'ajax', 'image', 'iframe')
+     * @param {winData}
+     * @param {oldWinData}
      */
-    setContent(newContent, type) {
+    setContent(winData, oldWinData) {
       const win = this;
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      //   const winData = st.getBoxWindow();
       const el = st.getElements();
+
+      const newContent = winData.opts.html;
+      const type = winData.opts.type;
 
       if (DEBUG)
         console.debug(
@@ -1175,10 +1104,19 @@
       }
 
       // ===================================================================
-      // Удаление старого контента
+      // Удаление старого контента - уже не требуется - удалить
       // ===================================================================
+    //   debugger;
       if (el.$content) {
-        el.$content.hide().remove();
+        //Грубый багфикс для inline-элементов!
+        if (el.inlineContentAlreadyDeleted) {
+            //этот флаг выставляется в inline. 
+            //он нужен для того, чтобы указать, что элемент el.$content нельзя удалять с помощью el.$content.hide().remove();
+            //поскольку inline элемент всегда просто возвращается туда, откуда он был временно извлечён для показа в popup
+          delete el.inlineContentAlreadyDeleted;
+        } else {
+          el.$content.hide().remove();
+        }
       }
 
       // Сбрасываем кэш размеров при смене контента
