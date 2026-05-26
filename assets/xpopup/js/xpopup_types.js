@@ -3,6 +3,30 @@
   const xpopupUtils = $.xpopup.getUtils();
 
   /**
+   * Вызывает коллбэк callback после получения данных окна winData.
+   * Если для окна установлена задержка в отображении winData.opts.minLoadingTimeout, то вызов колбека будет произведён с учётом этой задержки
+   *
+   * @param {object} winData данные окна
+   * @param {CallableFunction} callback коллбэк, который необходимо выполнить
+   */
+  function _callFetchAndBuildCallback(winData, callback) {
+    // winData.opts.minLoadingTimeout = 0;
+    const delay = winData.opts.minLoadingTimeout;
+    const delayedActionId = "fetchAndBuildContent_" + winData.id; // -> "fetchAndBuildContent_image-lite-n19-ck215-cv103"
+    if (delay) {
+      $.xpopup.callDelayed(
+        delayedActionId,
+        function () {
+          callback();
+        },
+        delay,
+      );
+    } else {
+      callback();
+    }
+  }
+
+  /**
    * AJAX content source plugin
    */
   class XpopupAjaxContent {
@@ -58,11 +82,9 @@
     }
 
     fetchAndBuildContent(successCallback, errorCallback) {
-      // const plugin = this;
-      const st = this.getStorage();
+      const plugin = this;
+      const st = plugin.getStorage();
       const winData = st.getBoxNewWindow();
-
-      // plugin.getWindowCtrl().setWindowStatus('loading');
 
       //Сформируем объект с POST-параметрами, если они были переданы в виде аттрибута data-post="param1=value1&param2=value2"
       let reqData = xpopupUtils.extractDataPostParams(winData.triggerEl);
@@ -104,8 +126,9 @@
             winData.ajaxResponseOptions = temp.response;
           }
 
-          // plugin.getWindowCtrl().renderContent();
-          successCallback(winData);
+          _callFetchAndBuildCallback(winData, function () {
+            successCallback(winData);
+          });
         },
         error: function (jqXHR, textStatus, errorThrown) {
           // ОБНОВЛЕНИЕ: улучшенная обработка ошибок с более информативным сообщением
@@ -127,8 +150,9 @@
           );
 
           // Устанавливаем статус ошибки и передаем сообщение
-          // plugin.getWindowCtrl().setWindowStatus('error', errMsg);
-          errorCallback(winData, errMsg);
+          _callFetchAndBuildCallback(winData, function () {
+            errorCallback(winData, errMsg);
+          });
         },
       };
 
@@ -155,41 +179,8 @@
       this.detachedElementsData = {}; // объект для хранения данных о временно удалённых элементах, ключ - уникальный идентификатор окна, значение - объект с данными элемента
     }
 
-    // _putInlineElementsBack(winData, elements) {
-    //   // const st = this.getStorage();
-    //   // const winData = st.getBoxWindow();
-    //   // const el = st.getElements();
-    //   console.debug("_putInlineElementsBack called", winData, elements);
-
-    //   const detachedElementData = this.detachedElementsData[winData.id];
-
-    //   // Проверяем, что есть что возвращать
-    //   if (
-    //     !winData ||
-    //     !detachedElementData ||
-    //     !detachedElementData.$detachedElement
-    //   ) {
-    //     return;
-    //   }
-
-    //   const $_el = detachedElementData.$detachedElement.detach();
-    //   if (detachedElementData.detachedElementVisibility === false) {
-    //     $_el.hide();
-    //   }
-    //   if (detachedElementData.$detachedElementParent != null) {
-    //     detachedElementData.$detachedElementParent.append($_el);
-    //     detachedElementData.$detachedElement = null;
-    //     detachedElementData.$detachedElementParent = null;
-    //   } else {
-    //     $(winData.triggerEl).after($_el);
-    //     detachedElementData.$detachedElement = null;
-    //   }
-
-    //   elements.$content = null;
-    // }
-
     _putDetachedElementsBack(elements) {
-
+      debugger
       Object.keys(this.detachedElementsData).forEach((winId) => {
         const detachedElementData = this.detachedElementsData[winId];
 
@@ -205,21 +196,22 @@
         }
         if (detachedElementData.$detachedElementParent != null) {
           detachedElementData.$detachedElementParent.append($_el);
-          detachedElementData.$detachedElement = null;
-          detachedElementData.$detachedElementParent = null;
         } else {
           $(winData.triggerEl).after($_el);
-          detachedElementData.$detachedElement = null;
         }
 
         delete this.detachedElementsData[winId];
       });
+      // elements.$content = null;
 
-    //   elements.$content = null;
+      //Грубый багфикс для inline-элементов! этот флаг используется в setContent()!
+      //Этот флаг нужен для того, чтобы указать, что элемент el.$content нельзя удалять с помощью el.$content.hide().remove();
+      //поскольку inline элемент всегда просто возвращается туда, откуда он был временно извлечён для показа в popup
+      elements.inlineContentAlreadyDeleted=true;
     }
 
     /**
-     * Handler of event 'window_dispose_before'
+     * Handler of event 'box_close_after'
      */
     onBoxCloseAfter() {
       const st = this.getStorage();
@@ -228,145 +220,87 @@
 
       // После закрытия бокса обязательно вернём все detached элементы обратно
       this._putDetachedElementsBack(el);
-    }    
+    }
 
     fetchAndBuildContent(successCallback, errorCallback) {
+      const plugin = this;
+      const st = this.getStorage();
+      const winData = st.getBoxNewWindow();
+
+      console.debug("XpopupInlineContent.fetchAndBuildContent called", winData);
+
+      // winData.opts.minLoadingTimeout = 0;
+      if (winData.opts.minLoadingTimeout) {
+        $.xpopup.callDelayed(
+          "XpopupInlineContent._fetchAndBuildContent",
+          function () {
+            plugin._fetchAndBuildContent(successCallback, errorCallback);
+          },
+          winData.opts.minLoadingTimeout,
+        );
+      } else {
+        plugin._fetchAndBuildContent(successCallback, errorCallback);
+      }
+    }
+
+    _fetchAndBuildContent(successCallback, errorCallback) {
       const plugin = this;
       const st = this.getStorage();
       const curWinData = st.getBoxWindow();
       const winData = st.getBoxNewWindow();
       const elements = st.getElements();
-      console.debug("XpopupInlineContent.fetchAndBuildContent called", winData);
-      // this._putInlineElementsBack();
 
-      if (!winData.opts.content && winData.triggerEl) {
-        // winData.opts.content = winData.triggerEl.getAttribute('href');
-      }
-      if (!winData.opts.headerCaption && winData.triggerEl) {
-        winData.opts.headerCaption = winData.triggerEl.getAttribute("title");
-      }
+      //В этом месте мы как бы делаем запрос на получение данных и ждём результат (хотя для inline ожидение не требуется)
 
+      //Вернём все detached элементы перед началом отрисовки нового контента
+      plugin._putDetachedElementsBack(elements);
+
+      //Данные получены, начинаем их обработку для последующей отрисовки результата
+      let $el;
       if (winData.opts.content) {
-        //Если указан winData.opts.content, значит ищем соответствующий ему элемент
-        // const $el = $(winData.opts.content).first(); //winData.opts.content - это css-selector
-
-        $.xpopup.callDelayed(
-          "renderContent",
-          () => {
-            console.debug(
-              "XpopupInlineContent.fetchAndBuildContent - delayed callback called",
-              { ...curWinData },
-            );
-            // plugin._putInlineElementsBack(curWinData, elements);
-            plugin._putDetachedElementsBack(elements);
-        const $el = $(winData.opts.content).first(); //winData.opts.content - это css-selector
-
-            debugger;
-            if ($el.length) {
-              //Если нашли - показываем
-              winData.opts.html = $el;
-              // If target element has parent - we replace it with placeholder and put it back after popup is closed
-              const parent = $el[0].parentNode;
-              if (parent && parent.tagName) {
-                const detachedElementData = {};
-                //Сохраним необходимые данные для возврата восстановления исходного состояния элемента после закрытия popup-окна
-                detachedElementData.detachedElementVisibility =
-                  $el.is(":visible");
-                detachedElementData.$detachedElementParent = $(parent);
-                detachedElementData.$detachedElement = $el.detach();
-                this.detachedElementsData[winData.id] = detachedElementData;
-
-                if (detachedElementData.detachedElementVisibility === false) {
-                  //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
-                  $el.show();
-                }
-                console.debug(
-                  "XpopupInlineContent.fetchAndBuildContent - element detached and stored for later restoration",
-                  winData,
-                );
-              }
-
-              successCallback(winData);
-              st.updateWindow(winData);
-            } else {
-              //Элемент не найден - показываем ошибку
-              const errMsg = winData.opts.tNotFound;
-              winData.opts.html =
-                '<div class="b-xpopup-error">' +
-                winData.opts.tNotFound +
-                "</div>";
-              errorCallback(winData, errMsg);
-            }
-          },
-          winData.opts.minLoadingTimeout,
-        );
-
-        // if ($el.length) {
-        //     //Если нашли - показываем
-        //     winData.opts.html = $el;
-        //     // If target element has parent - we replace it with placeholder and put it back after popup is closed
-        //     const parent = $el[0].parentNode;
-        //     if (parent && parent.tagName) {
-        //         //Сохраним необходимые данные для возврата восстановления исходного состояния элемента после закрытия popup-окна
-        //         winData.detachedElementVisibility = $el.is(':visible');
-        //         winData.$detachedElementParent = $(parent);
-        //         winData.$detachedElement = $el.detach();
-        //         if (winData.detachedElementVisibility === false) {
-        //             //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
-        //             $el.show();
-        //         }
-        //     }
-
-        //     successCallback(winData);
-        // } else {
-        //     //Элемент не найден - показываем ошибку
-        //     const errMsg = winData.opts.tNotFound;
-        //     winData.opts.html =
-        //         '<div class="b-xpopup-error">' + winData.opts.tNotFound + '</div>';
-        //     errorCallback(winData, errMsg);
-        // }
+        $el = $(winData.opts.content).first(); //winData.opts.content - это css-selector
       } else {
         //Если winData.opts.content пустой, значит попробуем получить контент из следующего за winData.triggerEl div-элемента.
         //Внимание: важно, чтобы это был именно следующий элемент и он был скрыт с помощью style='display:none;'
-        const $el = $(winData.triggerEl.nextElementSibling);
-        if ($el.length && $el.is(":visible") == false) {
-          winData.opts.html = $el;
-
-          //Сохраним необходимые данные для возврата восстановления исходного состояния элемента после закрытия popup-окна
-          const detachedElementData = {};
-
-          detachedElementData.detachedElementVisibility = false;
-          detachedElementData.$detachedElement = $el.detach();
-
-          this.detachedElementsData[winData.id] = detachedElementData;
-
-          $el.show();
-
-          // plugin.getWindowCtrl().renderContent();
-          successCallback(winData);
+        const $nextTriggerSibling = $(winData.triggerEl.nextElementSibling);
+        if ($nextTriggerSibling.is(":visible")) {
+          $el = $nextTriggerSibling;
         }
       }
-    }
 
-    // renderContent() {
-    //     // const st = this.getStorage();
-    //     // const winData = st.getBoxWindow();
-    //     // if (winData.opts.html) {
-    //     //   const $el = $(winData.opts.html);
-    //     //   // If target element has parent - we replace it with placeholder and put it back after popup is closed
-    //     //   const parent = $el[0].parentNode;
-    //     //   if (parent && parent.tagName) {
-    //     //     winData.$detachedElement = $el.detach();
-    //     //     winData.$detachedElementParent = $(parent);
-    //     //     winData.detachedElementVisibility = $el.is(':visible');
-    //     //     if (winData.detachedElementVisibility === false) {
-    //     //       //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
-    //     //       $el.show();
-    //     //     }
-    //     //   }
-    //     //   this.getWindowCtrl().setContent($el,'inline');
-    //     // }
-    // }
+      if ($el.length) {
+        //Если нашли - показываем
+        winData.opts.html = $el;
+        // If target element has parent - we replace it with placeholder and put it back after popup is closed
+        const parent = $el[0].parentNode;
+        if (parent && parent.tagName) {
+          const detachedElementData = {};
+          //Сохраним необходимые данные для возврата восстановления исходного состояния элемента после закрытия popup-окна
+          detachedElementData.detachedElementVisibility = $el.is(":visible");
+          detachedElementData.$detachedElementParent = $(parent);
+          detachedElementData.$detachedElement = $el.detach();
+          this.detachedElementsData[winData.id] = detachedElementData;
+
+          if (detachedElementData.detachedElementVisibility === false) {
+            //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
+            $el.show();
+          }
+          console.debug(
+            "XpopupInlineContent.fetchAndBuildContent - element detached and stored for later restoration",
+            winData,
+          );
+        }
+
+        successCallback(winData);
+        st.updateWindow(winData);
+      } else {
+        //Элемент не найден - показываем ошибку
+        const errMsg = winData.opts.tNotFound;
+        winData.opts.html =
+          '<div class="b-xpopup-error">' + winData.opts.tNotFound + "</div>";
+        errorCallback(winData, errMsg);
+      }
+    }
   }
   $.xpopup.registerPlugin("content_type.inline", new XpopupInlineContent());
 
@@ -603,9 +537,6 @@
       const st = this.getStorage();
       const winData = st.getBoxNewWindow();
 
-      // setWindowStatus('loading') уже вызван в общем fetchContent()
-      // plugin.getWindowCtrl().setWindowStatus('loading'); // убрано — дубликат
-
       const imgSrc = winData.opts.content;
       const img = document.createElement("img");
 
@@ -665,9 +596,9 @@
           $template.find(".b-xpopup-action").xpopup();
           winData.opts.html = $template;
 
-          //Just apply new content. Do not rebuild window options.
-          // plugin.getWindowCtrl().renderContent();
-          successCallback(winData);
+          _callFetchAndBuildCallback(winData, function () {
+            successCallback(winData);
+          });
         } else {
           // if image complete check fails 100 times (20 sec), we assume that there was an error.
           const errMsg = xpopupUtils.renderTemplate(winData.opts.tError, {
@@ -676,7 +607,6 @@
 
           console.warn("XPopup Image Error:", errMsg);
 
-          // plugin.getWindowCtrl().setWindowStatus('error', errMsg);
           //Just apply new content. Do not rebuild window options.
           tmplData.text = errMsg;
           const content = xpopupUtils.renderTemplate(
@@ -686,8 +616,9 @@
 
           winData.opts.html = content;
 
-          // plugin.getWindowCtrl().renderContent();
-          errorCallback(winData, errMsg);
+          _callFetchAndBuildCallback(winData, function () {
+            errorCallback(winData, errMsg);
+          });
         }
       };
 
@@ -704,25 +635,6 @@
         winData.$img.attr("src", imgSrc);
       }
     }
-
-    // renderContent() {
-    //     if (DEBUG) console.debug('XpopupImageContent.renderContent called');
-
-    //     const plugin = this;
-    //     const st = this.getStorage();
-    //     const winData = st.getBoxWindow();
-
-    //     plugin.getWindowCtrl().setWindowStatus('ready');
-
-    //     if (winData.$img) {
-    //         winData.$img.remove();
-    //         winData.$img = null;
-    //     }
-
-    //     // не очищаем кеш галереи при рендере,
-    //     // чтобы при переключении изображения использовать предзагруженные данные.
-    //     // Кеш будет очищен при закрытии окна.
-    // }
   }
   $.xpopup.registerPlugin("content_type.image", new XpopupImageContent());
 
@@ -779,18 +691,15 @@
     /**
      * Handler of event 'window_loading'
      */
-    onWindowLoading() {
-      const plugin = this;
-
-      plugin.getWindowCtrl().setWindowStatus("loading");
-    }
+    // onWindowLoading() {
+    //   this.getWindowCtrl().setWindowStatus("loading");
+    // }
 
     fetchAndBuildContent(successCallback, errorCallback) {
-      // const plugin = this;
-      const st = this.getStorage();
+      const plugin = this;
+      const st = plugin.getStorage();
       const winData = st.getBoxNewWindow();
 
-      // plugin.getWindowCtrl().setWindowStatus('loading');
 
       if (!winData.opts.content && winData.triggerEl) {
         winData.opts.content = winData.triggerEl.getAttribute("href");
@@ -807,18 +716,10 @@
 
       winData.opts.html = $template;
 
-      // plugin.getWindowCtrl().setWindowStatus('updating');
-      //Just apply new content. Do not rebuild result window options
-      // plugin.getWindowCtrl().renderContent();
-      successCallback(winData);
+      _callFetchAndBuildCallback(winData, function () {
+        successCallback(winData);
+      });
     }
-
-    // renderContent() {
-    //     const plugin = this;
-
-    //     // plugin.getWindowCtrl().setContent(winData.opts.html,'iframe');
-    //     plugin.getWindowCtrl().setWindowStatus('ready');
-    // }
   }
 
   $.xpopup.registerPlugin("content_type.iframe", new XpopupIframeContent());
