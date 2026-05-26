@@ -187,7 +187,7 @@
           "_removeBoxElements:" + winData.boxId + "/ " + winData.id,
         );
 
-      // ОБНОВЛЕНИЕ: очищаем ResizeObserver перед удалением элементов
+      // очищаем ResizeObserver перед удалением элементов
       if (el._resizeObserver) {
         el._resizeObserver.disconnect();
         el._resizeObserver = null;
@@ -327,7 +327,7 @@
       );
 
       //Поддержка swipe для режима гелереи
-      // ОБНОВЛЕНИЕ: нативные touch-события вместо jQuery-плагина свайпов
+      // нативные touch-события вместо jQuery-плагина свайпов
       if (winData.opts.type == "image") {
         let pointerStartX = 0;
         let pointerStartY = 0;
@@ -389,7 +389,7 @@
         });
       } // нативные touch-события
 
-      // ОБНОВЛЕНИЕ: zoom по двойному клику на изображении
+      // zoom по двойному клику на изображении
       if (winData.opts.type == "image") {
         el.$container.on(
           "click" + $.xpopup.EVENT_NS,
@@ -410,13 +410,13 @@
       /// Content container event listeners
       const divElem = el.$contentContainer.get(0);
 
-      // ОБНОВЛЕНИЕ: сохраняем ссылку на ResizeObserver для последующей очистки при закрытии
+      // сохраняем ссылку на ResizeObserver для последующей очистки при закрытии
       if (el._resizeObserver) {
         el._resizeObserver.disconnect();
       }
 
       el._resizeObserver = new ResizeObserver((entries) => {
-        // ОБНОВЛЕНИЕ: проверяем, изменился ли реально размер
+        // проверяем, изменился ли реально размер
         const newWidth = el.$contentContainer.outerWidth();
         const newHeight = el.$contentContainer.outerHeight();
 
@@ -478,7 +478,7 @@
         ...data.passedOptions,
         ...data.triggerOptions,
       };
-      // ОБНОВЛЕНИЕ: замена $.type на typeof
+      // замена $.type на typeof
       if (!data.initial.content && typeof data.opts.content === "string") {
         data.initial.content = data.opts.content;
       }
@@ -492,7 +492,7 @@
         let nArgs = 0;
         let nValuesChars = 0;
         let nKeysChars = 0;
-        // ОБНОВЛЕНИЕ: замена $.each на Object.keys().forEach()
+        // замена $.each на Object.keys().forEach()
         Object.keys(data.initial).forEach(function (key) {
           nArgs++;
           nKeysChars += key.toString().length;
@@ -561,7 +561,7 @@
         // const $items = $('.b-xpopup-gallery_id_' + galleryId);
         const galleryItemsCount = $items.size();
         //Признаком, что данный элемент уже был настроен как часть галереи, является наличие класса b-xpopup-gallery__item
-        // ОБНОВЛЕНИЕ: замена $.each на нативный each (jQuery object)
+        // замена $.each на нативный each (jQuery object)
         $items.each(function (index) {
           $(this)
             .addClass("b-xpopup-gallery_id_" + galleryId)
@@ -577,7 +577,7 @@
         data.galleryItemsCount = galleryItemsCount;
         data.galleryItemIndex = $items.index($triggerEl);
 
-        // ОБНОВЛЕНИЕ: пробрасываем опцию galleryLoop в данные окна
+        // пробрасываем опцию galleryLoop в данные окна
         data.galleryLoop =
           data.opts.galleryLoop !== undefined ? data.opts.galleryLoop : true;
       }
@@ -682,7 +682,7 @@
       }
       o.headerIcon = hi || oldHi;
 
-      // ОБНОВЛЕНИЕ: замена $.type на typeof
+      // замена $.type на typeof
       //Данные для действий в шапке
       if (
         typeof o.headerActions !== "undefined" &&
@@ -716,10 +716,10 @@
       //Примеры:
       //skin: 'default.default_white.default_white_big'
       //skin: ['default','default_white','default_big']
-      // ОБНОВЛЕНИЕ: замена $.isArray на Array.isArray
+      // замена $.isArray на Array.isArray
       const skins = Array.isArray(o.skin) ? o.skin : o.skin.split(".");
       o.skinClasses = "";
-      // ОБНОВЛЕНИЕ: замена $.each на нативный forEach
+      // замена $.each на нативный forEach
       skins.forEach(function (skin, index) {
         o.skinClasses += " b-xpopup_skin_" + skin + " ";
       });
@@ -734,12 +734,12 @@
         //  Примеры:
         //    skinMod: 'no-borders.centered'
         //    skinMod: ['no-borders','centered']
-        // ОБНОВЛЕНИЕ: замена $.isArray на Array.isArray
+        // замена $.isArray на Array.isArray
         const skinMods = Array.isArray(o.skinMod)
           ? o.skinMod
           : o.skinMod.split(".");
         o.skinModClasses = "";
-        // ОБНОВЛЕНИЕ: замена $.each на нативный forEach
+        // замена $.each на нативный forEach
         skinMods.forEach(function (skinMod, index) {
           o.skinModClasses += " b-xpopup_skinmod_" + skinMod + " ";
         });
@@ -1391,7 +1391,7 @@
     }
 
     /**
-     * ОБНОВЛЕНИЕ: добавлен параметр errorMessage для передачи текста ошибки
+     * добавлен параметр errorMessage для передачи текста ошибки
      */
     setWindowStatus(newStatus, errorMessage) {
       const boxData = this.getStorage().getBox();
@@ -1411,7 +1411,7 @@
       const oldStatus = boxData.windowStatus;
       boxData.windowStatus = newStatus;
 
-      // ОБНОВЛЕНИЕ: сохраняем сообщение об ошибке в данных бокса для возможного использования
+      // сохраняем сообщение об ошибке в данных бокса для возможного использования
       if (newStatus === "error" && errorMessage) {
         boxData.errorMessage = errorMessage;
       } else if (newStatus !== "error") {
@@ -1480,22 +1480,6 @@
         return false;
       }
 
-      // ===================================================================
-      // Восстановление элемента-заглушки (loaderPlaceholder)
-      // Если при открытии использовался placeholder, его исходный элемент
-      // был скрыт через .hide(). При закрытии нужно показать его снова.
-      // ===================================================================
-      // if (winData._placeholderUsed && winData.opts.loaderPlaceholder) {
-      //     const $sourcePlaceholder = $(winData.opts.loaderPlaceholder);
-      //     if ($sourcePlaceholder.length && $sourcePlaceholder.is(':hidden')) {
-      //         $sourcePlaceholder.show();
-      //     }
-      //     winData._placeholderUsed = false;
-      // }
-
-      // Запускаем анимации и получаем промисы
-      // debugger
-
       const boxAnimPromise = win._updateBoxAnimation("box-close");
 
       const bgAnimPromise = win._updateBgAnimation("box-close");
@@ -1562,16 +1546,7 @@
       // Функция финального закрытия (удаление DOM, очистка событий)
       // ===================================================================
       const finishClosing = function () {
-        // Дополнительная страховка восстановления элемента-заглушки
-        // на случай, если _close был вызван без предварительного восстановления
-        // if (winData._placeholderUsed && winData.opts.loaderPlaceholder) {
-        //     const $sourcePlaceholder = $(winData.opts.loaderPlaceholder);
-        //     if ($sourcePlaceholder.length && $sourcePlaceholder.is(':hidden')) {
-        //         $sourcePlaceholder.show();
-        //     }
-        //     winData._placeholderUsed = false;
-        // }
-        // debugger
+
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_BEFORE);
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_AFTER);
 
@@ -1626,7 +1601,7 @@
     // Check to close popup or not
     // "target" is an element that was clicked
     //
-    // ОБНОВЛЕНИЕ: оптимизация - замена $target.parents('body').size() != 0 на document.body.contains(target)
+    // оптимизация - замена $target.parents('body').size() != 0 на document.body.contains(target)
     _checkIfClose(target) {
       const $target = $(target);
 
@@ -1740,8 +1715,6 @@
         winData.opts.type === "image"
           ? el.$container.find(".b-xpopup-image__anim-layer")
           : el.$container;
-      // const $target =
-      //          el.$container;
 
       if (!$target.length) return null;
 
@@ -2224,7 +2197,7 @@
       } else if (winData.opts[type + "ArrowTrigger"]) {
         $arrowTrigger = $(winData.opts[type + "ArrowTrigger"]);
       }
-      // ОБНОВЛЕНИЕ: поддержка карусели (galleryLoop) для галереи
+      // поддержка карусели (galleryLoop) для галереи
       else if (type == "left") {
         const galleryItemsCount = winData.galleryItemsCount;
         const currentIndex = winData.galleryItemIndex;
@@ -2739,19 +2712,13 @@
       }
 
       const $boxClone = el.$box.clone().css({
-        // psosition:'absolute',
         visibility: "hidden",
-        // display:'inline-flex',
-        // float:'left',
-        // width:'fit-content',
-        // height:'fit-content',
-        // border:'1px solid red'
       });
       const $container = $boxClone.find(".b-xpopup__content-container");
       const $sizeEl = $container.find(".b-xpopup-size").first();
 
       //Применим новые размеры к окну, если они были заданы
-      // ОБНОВЛЕНИЕ: замена $.isEmptyObject на проверку количества ключей
+      // замена $.isEmptyObject на проверку количества ключей
       if (Object.keys(css).length > 0) {
         $container.css(css);
       }
@@ -2866,7 +2833,7 @@
   /**
    * Формирует объект настроек, переданных для текущего окна в виде дата-аттрибутов.
    *
-   * ОБНОВЛЕНИЕ: замена $.type на typeof
+   * замена $.type на typeof
    *
    * @param  {[type]} el      [description]
    *   Содержит элемент, в котором нужно поискать дата-аттрибуты для окна
@@ -2874,13 +2841,13 @@
    *   Объект настроек, переданных в виде дата-аттрибутов el
    */
   function _extractDataOptions(el, elType) {
-    // ОБНОВЛЕНИЕ: замена $.type на typeof
+    // замена $.type на typeof
     if (typeof el !== "object" || el === null) {
       return null;
     }
     const $el = $(el);
     const data = $el.data();
-    // ОБНОВЛЕНИЕ: замена $.isEmptyObject на проверку количества ключей
+    // замена $.isEmptyObject на проверку количества ключей
     if (Object.keys(data).length === 0) {
       return null;
     }
@@ -2907,13 +2874,13 @@
    * //resData -> {width:600, height:'800', animation: true, headerCaption:'Это пример'}
    * ```
    *
-   * ОБНОВЛЕНИЕ: замена $.isEmptyObject на проверку количества ключей
+   * замена $.isEmptyObject на проверку количества ключей
    *
    * @param  {[object]} dataObject
    * @return {[object]}
    */
   function _extractPluginDataOptions(dataObject, prefixToDelete) {
-    // ОБНОВЛЕНИЕ: замена $.isEmptyObject на проверку количества ключей
+    // замена $.isEmptyObject на проверку количества ключей
     if (Object.keys(dataObject).length === 0) {
       return {};
     }
@@ -2948,7 +2915,7 @@
    * Парсит числовое значение ширины элемента из value.
    * Если value имеет вид <число>%, то высчитывает значение относительно ширины окна.
    *
-   * ОБНОВЛЕНИЕ: замена $.isNumeric на проверку typeof + isNaN
+   * замена $.isNumeric на проверку typeof + isNaN
    */
   function _parseWidth(value, winWidth) {
     if (typeof value === "undefined") return value;
@@ -2964,7 +2931,7 @@
    * Парсит числовое значение высотоы элемента из value.
    * Если value имеет вид <число>%, то высчитывает значение относительно высоты окна.
    *
-   * ОБНОВЛЕНИЕ: замена $.isNumeric на проверку typeof + isNaN
+   * замена $.isNumeric на проверку typeof + isNaN
    */
   function _parseHeight(value, winHeight) {
     if (typeof value === "undefined") return value;
