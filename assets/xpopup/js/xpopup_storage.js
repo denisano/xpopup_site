@@ -76,13 +76,13 @@ class XpopupStorage {
 
     deleteBox() {
         if ($.xpopup.DEBUG) console.debug('XpopupStorage.deleteBox called');
-debugger
+
         const boxIndex = this.findBoxIndex(this.activeBoxId);
         if (boxIndex != -1) {
             const box = this._boxes[boxIndex];
             this._boxes.splice(boxIndex, 1);
 
-            box.elements.$box_and_bg.remove();
+            box.elements.$boxAndBg.remove();
             delete this._boxes[boxIndex];
 
             if (this._boxes.length > 0) {

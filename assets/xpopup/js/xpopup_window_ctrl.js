@@ -29,7 +29,7 @@
         ._getEl("b-xpopup b-xpopup__box b-xpopup__box_box-id_" + winData.boxId)
         .attr("tabindex", -1);
 
-      el.$box_and_bg = el.$box.add(el.$bg);
+      el.$boxAndBg = el.$box.add(el.$bg);
       el.$container = win._getEl("b-xpopup__content-container", el.$box);
       el.$headerContainer = win._getEl(
         "b-xpopup__header-container",
@@ -153,7 +153,7 @@
       // ===================================================================
       el.$boxContainer = $(winData.opts.prependTo || "body");
       el.$boxHtmlContainer = $("html");
-      el.$box_and_bg.prependTo(el.$boxContainer);
+      el.$boxAndBg.prependTo(el.$boxContainer);
 
       // ===================================================================
       // Z-INDEX
@@ -187,6 +187,11 @@
           "_removeBoxElements:" + winData.boxId + "/ " + winData.id,
         );
 
+      const plugin = $.xpopup.pluginGetContentTypePlugin(winData.opts.type);
+      plugin.disposeContent(winData, el);
+      st.deleteBox();
+      st.clearElements();
+
       // очищаем ResizeObserver перед удалением элементов
       if (el._resizeObserver) {
         el._resizeObserver.disconnect();
@@ -194,7 +199,7 @@
       }
 
       //Удалим и очистим элементы и события
-      el.$box_and_bg.remove();
+      // el.$boxAndBg.remove();
       st.clearElements();
       $document.add($window).off($.xpopup.EVENT_NS);
     }
@@ -255,7 +260,7 @@
       });
 
       /// Box event listeners
-      el.$box_and_bg.on("mousedown" + $.xpopup.EVENT_NS, function (e) {
+      el.$boxAndBg.on("mousedown" + $.xpopup.EVENT_NS, function (e) {
         //Сохраним на время ссылку на элемент, по которому кликнули.
         //Этот элемент потребуется в обработчике события click. Больше он нигде не нужен.
         if (e.which == 1) {
@@ -263,7 +268,7 @@
           win._lastMousedownTarget = e.target;
         }
       });
-      el.$box_and_bg.on("click" + $.xpopup.EVENT_NS, function (e) {
+      el.$boxAndBg.on("click" + $.xpopup.EVENT_NS, function (e) {
         //Закроем список действий, если клик был сделан не по иконке действий
         if (!$(e.target).closest(".b-xpopup__header-actions-toggler").length) {
           el.$box.find(".b-xpopup__header-actions-items:visible").hide();
@@ -1076,7 +1081,7 @@
      */
     setContent(winData, oldWinData) {
       const win = this;
-      const st = this.getStorage();
+      const st = win.getStorage();
       const el = st.getElements();
 
       const newContent = winData.opts.html;
@@ -1110,11 +1115,12 @@
       // Удаление старого контента перед вставкой нового
       // ===================================================================
       if (el.$content) {
-        if(DEBUG) console.debug(
-          "setContent before call plugin.disposeContent()",
-          oldWinData,
-          winData,
-        );
+        if (DEBUG)
+          console.debug(
+            "setContent before call plugin.disposeContent()",
+            oldWinData,
+            winData,
+          );
         if (oldWinData && oldWinData.id != winData.id) {
           const plugin = $.xpopup.pluginGetContentTypePlugin(
             oldWinData.opts.type,
@@ -1278,7 +1284,7 @@
           "b-xpopup_name",
         ],
         winData.opts.mainClass,
-        el.$box_and_bg,
+        el.$boxAndBg,
       );
 
       // ===================================================================
@@ -1295,11 +1301,11 @@
       }
 
       if (winData.opts.closeOnBgClick) {
-        el.$box_and_bg
+        el.$boxAndBg
           .removeClass("b-xpopup-option_close_off")
           .addClass("b-xpopup-option_close_on");
       } else {
-        el.$box_and_bg
+        el.$boxAndBg
           .removeClass("b-xpopup-option_close_on")
           .addClass("b-xpopup-option_close_off");
       }
@@ -1308,15 +1314,15 @@
       // Кнопка "Назад"
       // ===================================================================
       if (winData.parentId) {
-        el.$box_and_bg.addClass("b-xpopup_has-parent-id");
+        el.$boxAndBg.addClass("b-xpopup_has-parent-id");
         if (winData.opts.backBtn) {
-          el.$box_and_bg.addClass("b-xpopup_has-back");
+          el.$boxAndBg.addClass("b-xpopup_has-back");
         } else {
-          el.$box_and_bg.removeClass("b-xpopup_has-back");
+          el.$boxAndBg.removeClass("b-xpopup_has-back");
         }
       } else {
-        el.$box_and_bg.removeClass("b-xpopup_has-parent-id");
-        el.$box_and_bg.removeClass("b-xpopup_has-back");
+        el.$boxAndBg.removeClass("b-xpopup_has-parent-id");
+        el.$boxAndBg.removeClass("b-xpopup_has-back");
       }
 
       // ===================================================================
@@ -1416,7 +1422,7 @@
           el.$box,
           "b-xpopup_status",
           " b-xpopup_status_" + boxData.windowStatus,
-          el.$box_and_bg,
+          el.$boxAndBg,
         );
       }
 
@@ -1474,7 +1480,6 @@
       }
 
       const boxAnimPromise = win._updateBoxAnimation("box-close");
-
       const bgAnimPromise = win._updateBgAnimation("box-close");
 
       // Меняем статус только если есть хотя бы одна анимация
@@ -1490,9 +1495,6 @@
           visibility: "hidden",
         });
       }
-      // if (el.$box) {
-      //     el.$box.css('visibility', 'hidden');
-      // }
 
       $.xpopup.emit($.xpopup.EVENT_BOX_CLOSING);
 
@@ -1545,7 +1547,6 @@
         boxCtrl.setBoxStatus("closed");
         $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_AFTER);
         $.xpopup.emit($.xpopup.EVENT_BOX_CLOSED);
-        st.deleteBox();
 
         if (closePopup) {
           $boxContainer
@@ -1559,6 +1560,8 @@
           );
           $document.add($window).off($.xpopup.EVENT_NS);
           $.xpopup.emit($.xpopup.EVENT_POPUP_CLOSED);
+
+          win._removeBoxElements(winData);
         }
       };
 
@@ -1631,7 +1634,7 @@
       // } else {
       //   return false;
       // }
-       return false;
+      return false;
     }
 
     _hasScrollBar(winHeight) {
