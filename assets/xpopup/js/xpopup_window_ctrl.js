@@ -1132,11 +1132,6 @@
       // ===================================================================
       // Перестроение шапки (header)
       // ===================================================================
-      if (el.$header) {
-        el.$header.remove();
-        el.$header = null;
-      }
-
       const hasHeader = win._buildHeader(el.$headerContainer);
 
       if (hasHeader) {
@@ -1150,11 +1145,6 @@
       // ===================================================================
       // Перестроение подвала (footer)
       // ===================================================================
-      if (el.$footer) {
-        el.$footer.remove();
-        el.$footer = null;
-      }
-
       const hasFooter = win._buildFooter(el.$footerContainer);
 
       if (hasFooter) {
