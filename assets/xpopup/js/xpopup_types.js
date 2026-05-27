@@ -81,6 +81,12 @@
       delete winData._req;
     }
 
+    disposeContent(activeWinData, elements) {
+      if (DEBUG)
+        console.debug("XpopupAjaxContent.disposeContent()", activeWinData);
+      elements.$content.hide().remove();
+    }
+
     fetchAndBuildContent(successCallback, errorCallback) {
       const plugin = this;
       const st = plugin.getStorage();
@@ -180,10 +186,10 @@
     }
 
     _putDetachedElementsBack(elements) {
-      debugger
+      debugger;
       Object.keys(this.detachedElementsData).forEach((winId) => {
         const detachedElementData = this.detachedElementsData[winId];
-
+        debugger;
         console.debug(
           "_putDetachedElementsBack forEach() called",
           winId,
@@ -202,12 +208,6 @@
 
         delete this.detachedElementsData[winId];
       });
-      // elements.$content = null;
-
-      //Грубый багфикс для inline-элементов! этот флаг используется в setContent()!
-      //Этот флаг нужен для того, чтобы указать, что элемент el.$content нельзя удалять с помощью el.$content.hide().remove();
-      //поскольку inline элемент всегда просто возвращается туда, откуда он был временно извлечён для показа в popup
-      elements.inlineContentAlreadyDeleted=true;
     }
 
     /**
@@ -215,11 +215,17 @@
      */
     onBoxCloseAfter() {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       // После закрытия бокса обязательно вернём все detached элементы обратно
       this._putDetachedElementsBack(el);
+    }
+
+    disposeContent(activeWinData, elements) {
+      if (DEBUG)
+        console.debug("XpopupInlineContent.disposeContent()", activeWinData);
+      this._putDetachedElementsBack(elements);
     }
 
     fetchAndBuildContent(successCallback, errorCallback) {
@@ -246,14 +252,13 @@
     _fetchAndBuildContent(successCallback, errorCallback) {
       const plugin = this;
       const st = this.getStorage();
-      const curWinData = st.getBoxWindow();
       const winData = st.getBoxNewWindow();
       const elements = st.getElements();
 
       //В этом месте мы как бы делаем запрос на получение данных и ждём результат (хотя для inline ожидение не требуется)
 
       //Вернём все detached элементы перед началом отрисовки нового контента
-      plugin._putDetachedElementsBack(elements);
+      // plugin._putDetachedElementsBack(elements);
 
       //Данные получены, начинаем их обработку для последующей отрисовки результата
       let $el;
@@ -271,15 +276,16 @@
       if ($el.length) {
         //Если нашли - показываем
         winData.opts.html = $el;
+
         // If target element has parent - we replace it with placeholder and put it back after popup is closed
         const parent = $el[0].parentNode;
+        const detachedElementData = {};
         if (parent && parent.tagName) {
-          const detachedElementData = {};
           //Сохраним необходимые данные для возврата восстановления исходного состояния элемента после закрытия popup-окна
           detachedElementData.detachedElementVisibility = $el.is(":visible");
           detachedElementData.$detachedElementParent = $(parent);
           detachedElementData.$detachedElement = $el.detach();
-          this.detachedElementsData[winData.id] = detachedElementData;
+          // this.detachedElementsData[winData.id] = detachedElementData;
 
           if (detachedElementData.detachedElementVisibility === false) {
             //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
@@ -293,6 +299,10 @@
 
         successCallback(winData);
         st.updateWindow(winData);
+
+        if (detachedElementData.$detachedElement) {
+          this.detachedElementsData[winData.id] = detachedElementData;
+        }
       } else {
         //Элемент не найден - показываем ошибку
         const errMsg = winData.opts.tNotFound;
@@ -361,7 +371,7 @@
      */
     onWindowDisposeBefore() {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const newWinData = st.getBoxNewWindow();
 
       // Отменяем загрузку текущего изображения
@@ -385,6 +395,12 @@
       }
     }
 
+    disposeContent(activeWinData, elements) {
+      if (DEBUG)
+        console.debug("XpopupImageContent.disposeContent()", activeWinData);
+      elements.$content.hide().remove();
+    }
+
     /**
      * Handler of event 'window_ready'
      */
@@ -393,7 +409,7 @@
 
       // const plugin = this;
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
 
       // plugin.getWindowCtrl().setWindowStatus('ready');
 
@@ -556,12 +572,12 @@
 
       ///event handlers
       // image load complete handler
-      const onLoadHandler = function () {
+      const onLoadHandler = function (winData) {
         if (DEBUG) console.debug("XpopupImageContent.onLoadHandler called");
 
         //Получаем winData как st.getBoxNewWindow(). Если брать winData из замыкания, то
         //изменения (winData.opts.html = $template) в таком winData не будут сохраняться!!!
-        const winData = st.getBoxNewWindow(); //???
+        // const winData = st.getBoxNewWindow(); //???
         const success =
           winData.$img && winData.$img[0].complete && winData.$img[0].width > 0;
 
@@ -627,8 +643,12 @@
       const loadedFromCache = this._tryLoadFromCache(winData, imgSrc, img);
 
       winData.$img
-        .on("load.xpopup_loader", onLoadHandler) //В случае успеха сработает 'load' event
-        .on("error.xpopup_loader", onLoadHandler); //В случае ошибки сработает 'error' event
+        .on("load.xpopup_loader", function () {
+          onLoadHandler(winData);
+        }) //В случае успеха сработает 'load' event
+        .on("error.xpopup_loader", function () {
+          onLoadHandler(winData);
+        }); //В случае ошибки сработает 'error' event
 
       // Если изображение не из кеша — запускаем загрузку установкой src
       if (!loadedFromCache) {
@@ -662,7 +682,7 @@
 
     _fixIframeBugs(isShowing) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
 
       const template = $(winData.opts.markup);
       const el = template.find("iframe");
@@ -695,11 +715,16 @@
     //   this.getWindowCtrl().setWindowStatus("loading");
     // }
 
+    disposeContent(activeWinData, elements) {
+      if (DEBUG)
+        console.debug("XpopupIframeContent.disposeContent()", activeWinData);
+      elements.$content.hide().remove();
+    }
+
     fetchAndBuildContent(successCallback, errorCallback) {
       const plugin = this;
       const st = plugin.getStorage();
       const winData = st.getBoxNewWindow();
-
 
       if (!winData.opts.content && winData.triggerEl) {
         winData.opts.content = winData.triggerEl.getAttribute("href");
@@ -745,7 +770,7 @@
     onWindowReady() {
       const plugin = this;
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       //fotorama integration

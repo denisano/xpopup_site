@@ -1,3 +1,6 @@
+<?php 
+sleep(3);
+?>
 <div class="real-product">
     <div class="real-product-image">
         🎧
