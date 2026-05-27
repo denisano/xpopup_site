@@ -737,13 +737,6 @@
       this._fixIframeBugs(); // iframe if removed
     }
 
-    /**
-     * Handler of event 'window_loading'
-     */
-    // onWindowLoading() {
-    //   this.getWindowCtrl().setWindowStatus("loading");
-    // }
-
     disposeContent(activeWinData, elements) {
       if (DEBUG)
         console.debug("XpopupIframeContent.disposeContent()", activeWinData);
