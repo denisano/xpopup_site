@@ -207,7 +207,7 @@
       $window.on("resize" + $.xpopup.EVENT_NS, function (e) {
         //после ресайза обязательно сбрасываем кэш размеров
         const st = $.xpopup.getStorage();
-        const winData = st.getBoxWindow();
+        const winData = st.getCurrentWindow();
         if (winData) {
           delete winData._cachedContentSize;
         }
@@ -216,7 +216,7 @@
       /// Document event listeners
       $document.on("keyup" + $.xpopup.EVENT_NS, function (e) {
         const st = $.xpopup.getStorage();
-        const curWinData = st.getBoxWindow();
+        const curWinData = st.getCurrentWindow();
         const curEl = st.getElements();
 
         // console.log('keyup ' + winData.id)
@@ -288,7 +288,7 @@
         const st = $.xpopup.getStorage();
         const el = st.getElements();
         const boxData = st.getBox();
-        const winData = st.getBoxWindow();
+        const winData = st.getCurrentWindow();
 
         //Если не включен режим залипающего хидера или если содержимое окна ещё не ready, то выходим
         if (boxData.windowStatus != "ready" || !winData.opts.headerSticked) {
@@ -353,7 +353,7 @@
             return;
           }
 
-          const curWinData = st.getBoxWindow();
+          const curWinData = st.getCurrentWindow();
           if (curWinData.opts.type != "image") {
             return;
           }
@@ -576,6 +576,10 @@
         data.galleryId = galleryId;
         data.galleryItemsCount = galleryItemsCount;
         data.galleryItemIndex = $items.index($triggerEl);
+
+        //добавим в id окна данные по галерее
+        data.id += "-g_" + data.galleryId;
+        data.id += "-gi_" + data.galleryItemIndex;
 
         // пробрасываем опцию galleryLoop в данные окна
         data.galleryLoop =
@@ -952,7 +956,7 @@
     renderContent() {
       const win = this;
       const st = this.getStorage();
-      const oldWinData = st.getBoxWindow();
+      const oldWinData = st.getCurrentWindow();
       const newWinData = st.getBoxNewWindow();
 
       if (DEBUG)
@@ -1073,7 +1077,6 @@
     setContent(winData, oldWinData) {
       const win = this;
       const st = this.getStorage();
-      //   const winData = st.getBoxWindow();
       const el = st.getElements();
 
       const newContent = winData.opts.html;
@@ -1104,24 +1107,24 @@
       }
 
       // ===================================================================
-      // Удаление старого контента - уже не требуется - удалить
+      // Удаление старого контента перед вставкой нового
       // ===================================================================
-    //   debugger;
       if (el.$content) {
-        //Грубый багфикс для inline-элементов!
-        if (el.inlineContentAlreadyDeleted) {
-            //этот флаг выставляется в inline. 
-            //он нужен для того, чтобы указать, что элемент el.$content нельзя удалять с помощью el.$content.hide().remove();
-            //поскольку inline элемент всегда просто возвращается туда, откуда он был временно извлечён для показа в popup
-          delete el.inlineContentAlreadyDeleted;
-        } else {
-          el.$content.hide().remove();
+        if(DEBUG) console.debug(
+          "setContent before call plugin.disposeContent()",
+          oldWinData,
+          winData,
+        );
+        if (oldWinData && oldWinData.id != winData.id) {
+          const plugin = $.xpopup.pluginGetContentTypePlugin(
+            oldWinData.opts.type,
+          );
+          plugin.disposeContent(oldWinData, el);
+          // Сбрасываем кэш размеров при смене контента
+          delete oldWinData._cachedContentSize;
+          delete oldWinData._isFixedSize;
         }
       }
-
-      // Сбрасываем кэш размеров при смене контента
-      delete winData._cachedContentSize;
-      delete winData._isFixedSize;
 
       // Устанавливаем новый контент
       el.$content = $(newContent);
@@ -1436,7 +1439,7 @@
 
     closeOnEsc(event) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
 
       if (winData.isFullScreen) {
         //Если мы фуллскрин режиме (например, при просмотре галереи через плагин fotorama),
@@ -1450,7 +1453,7 @@
      * Closes the popup
      */
     close() {
-      if (DEBUG) console.debug("close called, stack:", new Error().stack);
+      //   if (DEBUG) console.debug("close called, stack:", new Error().stack);
 
       const win = this;
 
@@ -1471,7 +1474,7 @@
 
       const win = this;
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const boxCtrl = this.getBoxCtrl();
       const el = st.getElements();
       const closePopup = st.countUsableBoxes() <= 1;
@@ -1546,7 +1549,6 @@
       // Функция финального закрытия (удаление DOM, очистка событий)
       // ===================================================================
       const finishClosing = function () {
-
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_BEFORE);
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_AFTER);
 
@@ -1634,11 +1636,12 @@
         return false;
       }
 
-      if (document.body.contains(target)) {
-        return true;
-      } else {
-        return false;
-      }
+      // if (document.body.contains(target)) {
+      //   return true;
+      // } else {
+      //   return false;
+      // }
+       return false;
     }
 
     _hasScrollBar(winHeight) {
@@ -1698,7 +1701,7 @@
      */
     _updateBoxAnimation(animationType) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
       // debugger;
       if (!winData || !winData.opts.boxAnimation) {
@@ -1808,7 +1811,7 @@
      */
     _updateBgAnimation(animationType) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       if (!winData || !el.$bg) {
@@ -1855,7 +1858,7 @@
 
     _buildHeader($headerContainer, calcMode) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
       const type = winData.opts.type;
 
@@ -2084,7 +2087,7 @@
 
     _buildFooter(appendTo) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       if (winData.opts.footerActions && !winData.opts.footerHide) {
@@ -2181,7 +2184,7 @@
 
     _updateArrow(type) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       let $arrow = null;
@@ -2346,7 +2349,7 @@
     _updateContainerSizes() {
       const win = this;
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       if (!el.$container || !winData) {

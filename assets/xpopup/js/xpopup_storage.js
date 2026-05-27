@@ -76,7 +76,7 @@ class XpopupStorage {
 
     deleteBox() {
         if ($.xpopup.DEBUG) console.debug('XpopupStorage.deleteBox called');
-
+debugger
         const boxIndex = this.findBoxIndex(this.activeBoxId);
         if (boxIndex != -1) {
             const box = this._boxes[boxIndex];
@@ -170,6 +170,15 @@ class XpopupStorage {
         const win = this.findBoxWindows({ id: id }, boxId)[0];
         return win;
     }
+
+
+    getCurrentWindow() {
+        const boxData = this.getBox();
+        const id = boxData.curWindowId;
+        const win = this.findBoxWindows({ id: id }, boxData.id)[0];
+        return win;
+    }
+
 
     findBoxWindows(filters, boxId) {
         filters = filters || {};

@@ -8,6 +8,7 @@ ob_start();
     .dialog-skeleton {
         padding: 0;
         background: #fff;
+        width: 600px;
     }
 
     .dialog-header-skeleton {
@@ -708,12 +709,22 @@ $.xpopup.open({
         // Пример 1: Диалог
         $(".b-xpopup-trigger-dialog").click(function() {
             $.xpopup.open({
+                headerCaption: 'Алексей Иванов',
+                headerSubcaption: 'Был(а) 5 мин назад',
+                content: '#dialog-skeleton',
+                width: 480,
+                minHeight: 400,
+                skin: 'default',
+                skinMod: 'no-border'
+            });
+            $.xpopup.open({
                 type: 'ajax',
                 content: 'data/ajax-dialog-content.php',
-                placeholder: '#dialog-skeleton',
+                // loaderPlaceholder: '#dialog-skeleton',
                 headerCaption: 'Алексей Иванов',
                 headerSubcaption: 'Был(а) 5 мин назад',
                 replaceAnimation: true,
+                // minLoadingTimeout: 1800,
                 width: 480,
                 minHeight: 500,
                 skin: 'default',
