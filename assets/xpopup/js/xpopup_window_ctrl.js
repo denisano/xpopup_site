@@ -527,7 +527,6 @@
       const $triggerEl = data.triggerEl ? $(data.triggerEl) : null;
 
       let galleryId = data.opts.galleryId;
-      // if (!galleryId && $triggerEl) {
       if ($triggerEl) {
         //Если galleryId, не передан (в опциях или data-аттрибутах), то попытаемся его определить
         const rel = $triggerEl.attr("rel");
@@ -538,10 +537,8 @@
             .replace("]", "")
             .replace(/\s|_/g, "-")
             .replace("[", "-");
-          // $("[rel='" + rel + "']").addClass('b-xpopup-gallery b-xpopup-gallery_id_' + galleryId);
           $("[rel='" + rel + "']:not(.b-xpopup-gallery)")
             .addClass("b-xpopup-gallery")
-            // .addClass('b-xpopup-gallery_id_'+galleryId)
             .data("xpopup-gallery-id", galleryId);
         } else if ($triggerEl.hasClass("b-xpopup-gallery")) {
           //Получить из чего-то подобного ' b-xpopup b-xtip b-xpopup-gallery b-xpopup-gallery_id_ggg-aaa eee'
@@ -611,11 +608,6 @@
       //Получим результирующие опции для отображения окна
       winData.opts = this._buildWindowResultOptions(winData, true);
 
-      //boxId мог быть изменен. учтем это
-      // if(winData.opts.boxId && winData.boxId!=winData.opts.boxId){
-      //   winData.boxId=winData.opts.boxId;
-      // }
-
       return winData;
     }
 
@@ -648,19 +640,6 @@
       } else {
         o = windowData.opts;
       }
-
-      // if (o.animation == true) {
-      //     if (xpopupUtils.isPhone() || !o.animationDelay) {
-      //         //Отключим все эффекты в моб. версии
-      //         o.animation = false;
-      //     }
-      // }
-      // if (o.animation && o.animationClose && !o.animationDelay) {
-      //     o.animationDelay = 1000;
-      // }
-      // if ((!o.animation || !o.animationClose) && o.animationDelay) {
-      //     o.animationDelay = 0;
-      // }
 
       //modal
       if (o.modal) {

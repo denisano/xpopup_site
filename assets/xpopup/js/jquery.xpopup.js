@@ -378,7 +378,7 @@
         st.setBoxNewWindow(winData.id);
         //Если текущего окна нет, то установим в качестве id текущего окна - id нового.
         //Это означает, что бокс только открывается.
-        if (!st.getBoxWindow()) {
+        if (!st.getCurrentWindow()) {
           st.setCurWindow(winData.id);
         }
 

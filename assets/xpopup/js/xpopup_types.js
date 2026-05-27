@@ -39,7 +39,7 @@
 
     _destroyAjaxRequest() {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
 
       if (winData._req) {
         winData._req.abort();
@@ -76,7 +76,7 @@
      */
     onWindowReady() {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
 
       delete winData._req;
     }
