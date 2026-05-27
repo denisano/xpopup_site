@@ -84,7 +84,17 @@
     disposeContent(activeWinData, elements) {
       if (DEBUG)
         console.debug("XpopupAjaxContent.disposeContent()", activeWinData);
+
       elements.$content.hide().remove();
+      elements.$content = null;
+      if (elements.$header) {
+        elements.$header.remove();
+        elements.$header = null;
+      }
+      if (elements.$footer) {
+        elements.$footer.remove();
+        elements.$footer = null;
+      }
     }
 
     fetchAndBuildContent(successCallback, errorCallback) {
@@ -226,6 +236,15 @@
       if (DEBUG)
         console.debug("XpopupInlineContent.disposeContent()", activeWinData);
       this._putDetachedElementsBack(elements);
+
+      if (elements.$header) {
+        elements.$header.remove();
+        elements.$header = null;
+      }
+      if (elements.$footer) {
+        elements.$footer.remove();
+        elements.$footer = null;
+      }
     }
 
     fetchAndBuildContent(successCallback, errorCallback) {
@@ -398,7 +417,17 @@
     disposeContent(activeWinData, elements) {
       if (DEBUG)
         console.debug("XpopupImageContent.disposeContent()", activeWinData);
+      
       elements.$content.hide().remove();
+      elements.$content = null;
+      if (elements.$header) {
+        elements.$header.remove();
+        elements.$header = null;
+      }
+      if (elements.$footer) {
+        elements.$footer.remove();
+        elements.$footer = null;
+      }      
     }
 
     /**
@@ -718,7 +747,17 @@
     disposeContent(activeWinData, elements) {
       if (DEBUG)
         console.debug("XpopupIframeContent.disposeContent()", activeWinData);
+
       elements.$content.hide().remove();
+      elements.$content = null;
+      if (elements.$header) {
+        elements.$header.remove();
+        elements.$header = null;
+      }
+      if (elements.$footer) {
+        elements.$footer.remove();
+        elements.$footer = null;
+      }
     }
 
     fetchAndBuildContent(successCallback, errorCallback) {
