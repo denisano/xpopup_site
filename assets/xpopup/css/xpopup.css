@@ -790,6 +790,7 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     max-width: 100vw;
     max-height: 100vh;
     cursor: zoom-in;
+    transition: transform .3s ease;
 }
 
 /* Заголовок изображения (внизу) */
@@ -966,7 +967,8 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 
 /* Изображение — без ограничений, минимальная высота для маленьких картинок */
 .b-xpopup-option_zoomed_true .b-xpopup-image__img {
-    min-height: 100vh;
+    height: 100vh;
+    transform: scale(1.1);
     max-width: none;
     max-height: none;
     cursor: zoom-out;
