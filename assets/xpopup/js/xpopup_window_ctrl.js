@@ -1232,7 +1232,7 @@
           const iconTitle = xpopupApi.t("Label__Download", null, winData);
           actionsHtml +=
             '<a href="' +
-            downloadUrl +
+            xpopupApi.escapeHtml(downloadUrl) +
             '" target="_blank" download class="b-xpopup__image-action b-xpopup__image-action_download b-xpopup-option_close_off" title="' +
             iconTitle +
             '"></a>';
