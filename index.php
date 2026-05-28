@@ -58,7 +58,8 @@ include $pagePath;
 				$.xpopup.setGlobalSettings({
 					'common': {
 						'debug': true,
-						'lang': 'en'
+						'lang': 'en',
+						'darkMode': true,
 					}
 				});
 			}

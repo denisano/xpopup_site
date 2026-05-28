@@ -233,7 +233,7 @@
     disposeContent(activeWinData, elements) {
       if (xpopupApi.isDebug())
         console.debug("XpopupInlineContent.disposeContent()", activeWinData);
-      
+
       this._putDetachedElementsBack(elements);
 
       if (elements.$header) {
@@ -536,7 +536,7 @@
         }, 500);
       }
 
-      if (preloadedCount > 0 && DEBUG) {
+      if (preloadedCount > 0 && xpopupApi.isDebug()) {
         console.debug(
           "XPopup Gallery: preloaded",
           preloadedCount,
@@ -607,7 +607,7 @@
           winData.$img && winData.$img[0].complete && winData.$img[0].width > 0;
 
         // убираем debugger из продакшн-кода, оставляем только в разработке
-        if (DEBUG && !success) {
+        if (xpopupApi.isDebug() && !success) {
           console.debug(
             "XPopup Image: load check failed for",
             imgSrc,

@@ -244,7 +244,7 @@
 
           case "@":
             // Escaped only (safe for HTML)
-            processedArgs[key] = this._escapeHtml(String(value));
+            processedArgs[key] = this.escapeHtml(String(value));
             break;
 
           case "%":
@@ -252,7 +252,7 @@
             if (key[0] != "%") key = "%" + key;
             // Escaped and wrapped in <em> for emphasis
             processedArgs[key] =
-              "<em>" + this._escapeHtml(String(value)) + "</em>";
+              "<em>" + this.escapeHtml(String(value)) + "</em>";
             break;
         }
       });
@@ -281,7 +281,9 @@
      * @param {string} text
      * @returns {string}
      */
-    _escapeHtml(text) {
+    escapeHtml(text) {
+      if (text == null) return "";
+
       const map = {
         "&": "&amp;",
         "<": "&lt;",
