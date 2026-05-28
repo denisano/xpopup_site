@@ -534,7 +534,7 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     --xpopup__close_outside_left: auto;
 }
 .b-xpopup__close_type_screen .b-xpopup-ico {
-    font-size: 20px;
+    font-size: 24px;
 }
 .b-xpopup__close_type_screen .b-xpopup-ico_close {
     background-color: #fff; /* всегда белый */
@@ -862,23 +862,27 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 
 /* Стрелки навигации (влево/вправо) */
 .b-xpopup__arrow {
-    position: fixed;
-    top: 0;
-    width: 70px;
-    height: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    display: flex;
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
     text-indent: -9000px;
     cursor: pointer;
     opacity: 0.4;
     z-index: 1050;
-    transition:
-        opacity 0.3s ease,
-        background-color 0.3s ease;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
 }
 .b-xpopup__arrow_left {
-    left: 0;
+    left: 8px;
 }
 .b-xpopup__arrow_right {
-    right: 0;
+    right: 8px;
 }
 .b-xpopup__arrow:hover {
     opacity: 1;
@@ -892,11 +896,9 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 }
 
 .b-xpopup__arrow-icon {
-    position: absolute;
-    top: 50%;
-    margin-top: -37px;
-    width: 20px;
-    height: 34px;
+    display: inline-block;
+    width: 25px;
+    height: 30px;
     text-indent: -9000px;
 }
 .b-xpopup__arrow_left .b-xpopup__arrow-icon {
@@ -1119,4 +1121,36 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M8 8a2 2 0 114 0c0 2-2 3-2 3v1' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='10' cy='14' r='0.5' fill='white'/%3E%3C/svg%3E");
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M8 8a2 2 0 114 0c0 2-2 3-2 3v1' stroke='white' stroke-width='2' fill='none'/%3E%3Ccircle cx='10' cy='14' r='0.5' fill='white'/%3E%3C/svg%3E");
     background-color: var(--xpopup__ico_question_color, currentColor);
+}
+
+/* ============================================================
+   ИКОНКИ ГАЛЕРЕИ (стрелки влево/вправо)
+   ============================================================ */
+
+/* Стрелка влево (контур) */
+.b-xpopup-ico_arrow-left {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12 4L6 10L12 16' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12 4L6 10L12 16' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-color: var(--xpopup__ico_arrow_left_color, currentColor);
+}
+
+/* Стрелка вправо (контур) */
+.b-xpopup-ico_arrow-right {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 4L14 10L8 16' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 4L14 10L8 16' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-color: var(--xpopup__ico_arrow_right_color, currentColor);
+}
+
+/* Стрелка влево (закрашенная) - опционально */
+.b-xpopup-ico_arrow-left-filled {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M13 3L5 10L13 17V3Z' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M13 3L5 10L13 17V3Z' fill='white'/%3E%3C/svg%3E");
+    background-color: var(--xpopup__ico_arrow_left_color, currentColor);
+}
+
+/* Стрелка вправо (закрашенная) - опционально */
+.b-xpopup-ico_arrow-right-filled {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3L15 10L7 17V3Z' fill='white'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 3L15 10L7 17V3Z' fill='white'/%3E%3C/svg%3E");
+    background-color: var(--xpopup__ico_arrow_right_color, currentColor);
 }

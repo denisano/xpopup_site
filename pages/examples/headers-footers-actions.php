@@ -27,7 +27,7 @@ ob_start();
 					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-1" data-xpopup-type="ajax"
 						data-xpopup-header-caption="Гладиатор"
 						data-xpopup-header-subcaption="Материал из Википедии"
-						data-xpopup-header-icon-class="fas fa-chess-queen" href="data/ajax-content-2.php">Показать с
+						data-xpopup-header-icon-class="fa fa-user-circle-o" href="data/ajax-content-2.php">Показать с
 						заголовком</a>
 				</div>
 			</div>
@@ -43,7 +43,7 @@ ob_start();
    data-xpopup-type="ajax" 
    data-xpopup-header-caption="Гладиатор"
    data-xpopup-header-subcaption="Материал из Википедии"
-   data-xpopup-header-icon-class="fas fa-chess-queen"
+   data-xpopup-header-icon-class="fa fa-user-circle-o"
    href="ajax-content-2.html" >Показать с заголовком</a>
 					`);
 					printCodeSnippet('javascript', 'Активация триггера', `

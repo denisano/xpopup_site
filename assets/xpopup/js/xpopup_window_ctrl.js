@@ -2,7 +2,8 @@
   /**
    * Private module vars
    */
-  const DEBUG = $.xpopup.DEBUG;
+  const xpopupApi = $.xpopup;
+  const DEBUG = xpopupApi.defaults.debug;
   const xpopupUtils = $.xpopup.getUtils();
   const $window = $(window);
   const $document = $(document);
@@ -1428,8 +1429,6 @@
      * Closes the popup
      */
     close() {
-      //   if (DEBUG) console.debug("close called, stack:", new Error().stack);
-
       const win = this;
 
       $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_BEFORE);
@@ -2232,10 +2231,20 @@
           "b-xpopup__arrow b-xpopup__arrow_" +
           type +
           "  b-xpopup-option_close_off";
+        const iconClass =
+          type === "left"
+            ? "b-xpopup-ico_arrow-left"
+            : "b-xpopup-ico_arrow-right";
         $arrow = $(
           "<span class='" +
             arrowClasses +
-            "' ><span class='b-xpopup__arrow-icon'></span></span>",
+            "' >" +
+            "<span class='b-xpopup__arrow-icon'>" +
+            "<span class='b-xpopup-ico " +
+            iconClass +
+            "'></span>" +
+            "</span>" +
+            "</span>",
         );
         const arrowTitle = $arrowTrigger ? $arrowTrigger.attr("title") : null;
         if (arrowTitle) {
