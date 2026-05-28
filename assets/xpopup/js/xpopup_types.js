@@ -618,12 +618,13 @@
           );
         }
 
+        const imgSrcEscaped = xpopupApi.escapeHtml(imgSrc);
         const tmplData = {
-          src: imgSrc,
-          href: imgSrc,
-          title: title || "",
+          src: imgSrcEscaped,
+          href: imgSrcEscaped,
+          title: title ? xpopupApi.escapeHtml(title) : "",
           text: "",
-          displayTitle: displayTitle,
+          displayTitle: displayTitle ? xpopupApi.escapeHtml(displayTitle) : "",
         };
 
         if (success) {
@@ -763,7 +764,7 @@
         winData.opts.headerCaption = winData.triggerEl.getAttribute("title");
       }
 
-      const embedSrc = winData.opts.content;
+      const embedSrc = xpopupApi.escapeHtml(winData.opts.content);
 
       const $template = $(
         xpopupUtils.renderTemplate(winData.opts.markup, { src: embedSrc }),

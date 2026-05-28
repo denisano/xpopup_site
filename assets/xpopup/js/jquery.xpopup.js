@@ -483,8 +483,6 @@
           options,
           "triggerEl:",
           triggerEl,
-          "stack:",
-          new Error().stack,
         );
 
       let winData;
