@@ -3,8 +3,7 @@
    * Private module vars
    */
   const xpopupApi = $.xpopup;
-  const DEBUG = xpopupApi.defaults.debug;
-  const xpopupUtils = $.xpopup.getUtils();
+  const xpopupUtils = xpopupApi.getUtils();
   const $window = $(window);
   const $document = $(document);
   let _cachedScrollbarSize = null; //для кэширования размеров scrollbar
@@ -175,7 +174,7 @@
       // ===================================================================
       win._bindEventListeners(winData);
 
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug("_buildBoxElements:" + winData.boxId + "/ " + winData.id);
     } //_buildBoxElements
 
@@ -183,7 +182,7 @@
       const st = $.xpopup.getStorage();
       const el = st.getElements();
 
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug(
           "_removeBoxElements:" + winData.boxId + "/ " + winData.id,
         );
@@ -963,7 +962,7 @@
       const oldWinData = st.getCurrentWindow();
       const newWinData = st.getBoxNewWindow();
 
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug(
           "renderContent, boxData.status:",
           st.getBox().status,
@@ -1045,7 +1044,7 @@
 
       // Первое открытие бокса
       if (boxData.status != "opened") {
-        if (DEBUG)
+        if (xpopupApi.isDebug())
           console.debug("_performRender: boxData.status =", boxData.status);
 
         this.getBoxCtrl().setBoxStatus("opened");
@@ -1086,7 +1085,7 @@
       const newContent = winData.opts.html;
       const type = winData.opts.type;
 
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug(
           "setContent called, $box in DOM:",
           el.$box && document.body.contains(el.$box[0]),
@@ -1114,7 +1113,7 @@
       // Удаление старого контента перед вставкой нового
       // ===================================================================
       if (el.$content) {
-        if (DEBUG)
+        if (xpopupApi.isDebug())
           console.debug(
             "setContent before call plugin.disposeContent()",
             oldWinData,
@@ -1198,8 +1197,11 @@
         }
 
         if (showShare) {
+          const iconTitle = xpopupApi.t("Label__Share", null, winData);
           actionsHtml +=
-            '<a href="javascript:void(0);" class="b-xpopup__image-action b-xpopup__image-action_share b-xpopup-option_close_off" title="Поделиться"></a>';
+            '<a href="javascript:void(0);" class="b-xpopup__image-action b-xpopup__image-action_share b-xpopup-option_close_off" title="' +
+            iconTitle +
+            '"></a>';
         }
 
         const downloadAction = winData.opts.imageDownloadAction || "auto";
@@ -1216,10 +1218,13 @@
         }
 
         if (showDownload && downloadUrl) {
+          const iconTitle = xpopupApi.t("Label__Download", null, winData);
           actionsHtml +=
             '<a href="' +
             downloadUrl +
-            '" target="_blank" download class="b-xpopup__image-action b-xpopup__image-action_download b-xpopup-option_close_off" title="Скачать"></a>';
+            '" target="_blank" download class="b-xpopup__image-action b-xpopup__image-action_download b-xpopup-option_close_off" title="' +
+            iconTitle +
+            '"></a>';
         }
 
         el.$imageActions.html(actionsHtml);
@@ -1395,7 +1400,7 @@
       const boxData = this.getStorage().getBox();
       const el = this.getStorage().getElements();
 
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug(
           "setWindowStatus():",
           "newStatus: " + newStatus,
@@ -1463,7 +1468,7 @@
      * бокс удаляется немедленно.
      */
     _close() {
-      if (DEBUG) console.debug("XpopupWidowCtrl._close called");
+      if (xpopupApi.isDebug()) console.debug("XpopupWidowCtrl._close called");
 
       const win = this;
       const st = this.getStorage();
@@ -1626,11 +1631,6 @@
         return false;
       }
 
-      // if (document.body.contains(target)) {
-      //   return true;
-      // } else {
-      //   return false;
-      // }
       return false;
     }
 
@@ -1911,8 +1911,12 @@
             headerClasses += " b-xpopup__header_has-icon";
           }
           if (winData.opts.backBtn && winData.parentId) {
+            const iconTitle = xpopupApi.t("Label__Back", null, winData);
+
             headerBack =
-              "<span title='Назад' class='b-xpopup__back b-xpopup-action b-xpopup-action_type_back'><span class='b-xpopup-ico b-xpopup-ico_back'></span></span>";
+              "<span title='" +
+              iconTitle +
+              "' class='b-xpopup__back b-xpopup-action b-xpopup-action_type_back'><span class='b-xpopup-ico b-xpopup-ico_back'></span></span>";
             headerClasses += " b-xpopup__header_has-back";
           }
 
@@ -1921,9 +1925,13 @@
             !winData.opts.headerActionsHide &&
             winData.opts.headerActions
           ) {
+            const iconTitle = xpopupApi.t("Label__Actions", null, winData);
+
             headerActions = "<div class='b-xpopup__header-actions'>";
             headerActions +=
-              "<div class='b-xpopup__header-actions-toggler' role='button'><span class='b-xpopup-ico b-xpopup-ico_actions'></span><span class='b-xpopup__header-actions-toggler-text'>Действия</span></div>";
+              "<div class='b-xpopup__header-actions-toggler' role='button'><span class='b-xpopup-ico b-xpopup-ico_actions'></span><span class='b-xpopup__header-actions-toggler-text'>" +
+              iconTitle +
+              "</span></div>";
             headerActions += "<ul class='b-xpopup__header-actions-items'>";
 
             winData.opts.headerActions.forEach(function (action, index) {
@@ -2128,7 +2136,9 @@
                 item.href = "javascript:void(0);";
                 $action.addClass("b-xpopup-action b-xpopup-action_type_close");
                 if (!item.text) {
-                  item.text = "Закрыть";
+                  const iconTitle = xpopupApi.t("Label__Close", null, winData);
+
+                  item.text = iconTitle;
                 }
                 if (!item.classes) {
                   $action.addClass("btn btn-default");

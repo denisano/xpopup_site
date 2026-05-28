@@ -71,6 +71,7 @@ ob_start();
 									<option value="default">Default (базовый светлый скин)</option>
 									<option value="default-dark">Default dark (базовый тёмный скин)</option>
 									<option value="ya">Yandex (Yandex)</option>
+									<option value="gos">GosUslugi (GosUslugi)</option>
 									<option value="ios">iOS (iOS)</option>
 									<option value="material3">Material3 (Material3)</option>
 									<option value="vk">VK (ВКонтакте)</option>

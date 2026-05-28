@@ -38,8 +38,10 @@
 
       this.defaults = {
         debug: false, // установить true для отладки
+        lang: "ru", // Язык интерфейса: 'ru', 'en'
         skin: "default",
         skinMod: "",
+        darkMode: false, // Автоматически переключает скин на тёмную версию
         extraClass: "", //позволяет добавить любые доп.классы
         preloader: true,
 
@@ -139,9 +141,155 @@
         //  data-xpopup-events-commands = "{box_closed: [{'command':'FlashMessage', 'text':'Перезагрузка...'}, {'command':'reload'}] }"
         eventsCommands: null,
 
-        tClose: "Close",
-        tError: "Не удалось загрузить: %url%",
+        i18n: {
+          ru: {
+            Label__Close: "Закрыть",
+            Label__Actions: "Действия",
+            Label__Back: "Назад",
+            Label__Download: "Скачать",
+            Label__Share: "Поделиться",
+            Label__Previous: "Предыдущий",
+            Label__Next: "Следующий",
+            Msg__Failed_to_load_Xurl: "Не удалось загрузить: %url",
+            Msg__Content_not_found: "Контент не найден",
+            Msg__The_image_Xurl_is_not_available:
+              "Изображение %url не доступно",
+            Msg__The_content_could_not_be_loaded:
+              "Контент не может быть загружен",
+            Msg__Error: "Ошибка",
+            Msg__Incorrect_data_to_open_the_window:
+              "Некорректные данные для открытия окна",
+          },
+          en: {
+            Label__Close: "Close",
+            Label__Actions: "Actions",
+            Label__Back: "Back",
+            Label__Download: "Download",
+            Label__Share: "Share",
+            Label__Previous: "Prev",
+            Label__Next: "Next",
+            Msg__Failed_to_load_Xurl: "Failed to load: %url",
+            Msg__Content_not_found: "Content not found",
+            Msg__The_image_Xurl_is_not_available:
+              "The image %url is not available",
+            Msg__The_content_could_not_be_loaded:
+              "The content could not be loaded",
+            Msg__Error: "Error",
+            Msg__Incorrect_data_to_open_the_window:
+              "Incorrect data to open the window",
+          },
+        },
       };
+    }
+
+    /**
+     * Translate strings to the current language.
+     *
+     * Supports three styles of placeholders:
+     * - !variable: inserted as-is (raw HTML)
+     * - @variable: escaped (safe for HTML)
+     * - %variable: escaped and wrapped in <em> for emphasis
+     *
+     * Примеры:
+     *
+     * ```javascript
+     *  const errMsg = xpopupApi.t(
+     *       "Msg__The_image_Xurl_is_not_available",
+     *       { url: winData.opts.content },
+     *       winData,
+     *     );
+     *  const labelShare = xpopupApi.t(
+     *       "Label__Share",
+     *       null,
+     *       winData,
+     *     );
+     *  const labelDownload = xpopupApi.t(
+     *       "Label__Download",
+     *     );
+     * ```
+     *
+     * @param {key} key
+     *   The key of string to translate.
+     * @param {object} [args={}]
+     *   An associative object of replacements.
+     * @param {object} [winData=null]
+     *   An associative object with winData.
+     * @returns {string}
+     *   The translated string.
+     */
+    t(key, args = null, winData = null) {
+      const winDataOpts = winData.opts || this.defaults;
+      const langcode = winDataOpts.lang || "ru";
+
+      // Get the dictionary for the language, fallback to Russian
+      const dict = winDataOpts.i18n[langcode] || winDataOpts.i18n["ru"] || {};
+
+      // Translate the key of string if a translation exists
+      let translated = dict[key] !== undefined ? dict[key] : key;
+
+      // If no args, return as-is
+      if (!args || Object.keys(args).length === 0) {
+        return translated;
+      }
+
+      // Process arguments
+      const processedArgs = {};
+      Object.keys(args).forEach((key) => {
+        const value = args[key];
+        switch (key[0]) {
+          case "!":
+            // Pass-through (raw)
+            processedArgs[key] = value;
+            break;
+
+          case "@":
+            // Escaped only (safe for HTML)
+            processedArgs[key] = this._escapeHtml(String(value));
+            break;
+
+          case "%":
+          default:
+            if (key[0] != "%") key = "%" + key;
+            // Escaped and wrapped in <em> for emphasis
+            processedArgs[key] =
+              "<em>" + this._escapeHtml(String(value)) + "</em>";
+            break;
+        }
+      });
+
+      // Replace placeholders
+      let result = translated;
+      Object.keys(processedArgs).forEach((key) => {
+        // Escape special regex characters in the key
+        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        result = result.replace(
+          new RegExp(escapedKey, "g"),
+          processedArgs[key],
+        );
+      });
+
+      return result;
+    }
+
+    isDebug() {
+      return this.defaults.debug == true;
+    }
+
+    /**
+     * Escape HTML special characters.
+     *
+     * @param {string} text
+     * @returns {string}
+     */
+    _escapeHtml(text) {
+      const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      };
+      return String(text).replace(/[&<>"']/g, (m) => map[m]);
     }
 
     /// PLugin system ///
@@ -318,9 +466,9 @@
       this.open({ id: winData.parentId });
 
       // 2. Затем удаляем текущее окно из стека
-    //   st.removeWindowFromBox(winData.id);
-    //   const plugin = $.xpopup.pluginGetContentTypePlugin(winData.opts.type);
-    //   plugin.disposeContent(winData, el);
+      //   st.removeWindowFromBox(winData.id);
+      //   const plugin = $.xpopup.pluginGetContentTypePlugin(winData.opts.type);
+      //   plugin.disposeContent(winData, el);
     }
 
     open(options, triggerEl) {
@@ -389,7 +537,12 @@
           xpopupApi.emit(xpopupApi.EVENT_BOX_OPEN_BEFORE);
         }
       } else {
-        throw new SyntaxError("Недостаточно данных для открытия Popup-окна.");
+        const msg = xpopupApi.t(
+          "Msg__Incorrect_data_to_open_the_window",
+          null,
+          winData,
+        );
+        throw new SyntaxError(msg);
       }
     }
 
@@ -541,21 +694,21 @@
       }
 
       // Если режим WebView в браузере webkit.
-    //   if (xpopupApi.getUtils().isWebViewMode()) {
-    //     // Уведомляем натив о событиях popup.
-    //     // Для ios.
-    //     if (window.webkit) {
-    //       window.webkit.messageHandlers.xpopup.postMessage({
-    //         event: eventName,
-    //       });
-    //     } // Для Android приложений.
-    //     else {
-    //     //   if (!XSyst._.isEmpty(window.xpopup)) {
-    //       if (!utils.isEmpty(window.xpopup)) {
-    //         window.xpopup.postMessage('{"event":"' + eventName + '"}');
-    //       }
-    //     }
-    //   }
+      //   if (xpopupApi.getUtils().isWebViewMode()) {
+      //     // Уведомляем натив о событиях popup.
+      //     // Для ios.
+      //     if (window.webkit) {
+      //       window.webkit.messageHandlers.xpopup.postMessage({
+      //         event: eventName,
+      //       });
+      //     } // Для Android приложений.
+      //     else {
+      //     //   if (!XSyst._.isEmpty(window.xpopup)) {
+      //       if (!utils.isEmpty(window.xpopup)) {
+      //         window.xpopup.postMessage('{"event":"' + eventName + '"}');
+      //       }
+      //     }
+      //   }
     }
   })()); ///xpopupApi end
 

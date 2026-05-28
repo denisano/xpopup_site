@@ -322,6 +322,45 @@ $.xpopup.open({
 			</div>
 		</div>
 
+
+		<!-- Скин: gos -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">GosUslugi (GosUslugi) <a class="anchor-link" href="#skin-gos">#</a></h3>
+				<p class="card-text">
+					Стиль GosUslugi.ru попапов: белый фон, тонкая тень, минималистичная шапка, кнопка закрытия — тонкий крестик
+					акцентный синий (#2567b3).
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skin-gos">Показать</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".b-xpopup-trigger-skin-gos").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'gos',
+							headerCaption: 'ГосУслуги скин',
+							headerSubcaption: 'Стиль ГосУслуги',
+							content: '#skins-content'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'gos', `
+$.xpopup.open({
+    skin: 'gos',
+    headerCaption: 'ГосУслуги скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>		
+
 	</div><!-- /.cards -->
 
 	<!-- ============================================================ -->
@@ -625,6 +664,14 @@ $.xpopup.open({
 					<td>Заметная</td>
 					<td>20px</td>
 					<td>Стиль Яндекс, акцент #fc3f1d</td>
+				</tr>
+				<tr>
+					<td><code>gos</code></td>
+					<td>Белая (#fff), чёрный текст</td>
+					<td>48px</td>
+					<td>Тонкая</td>
+					<td>24px</td>
+					<td>Стиль ГосУслуги, акцент #2567b3</td>
 				</tr>
 			</tbody>
 		</table>
