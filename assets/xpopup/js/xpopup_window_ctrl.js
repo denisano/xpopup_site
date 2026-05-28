@@ -71,10 +71,13 @@
         if (winData.opts.loaderPlaceholder) {
           const $placeholderSource = $(winData.opts.loaderPlaceholder);
           if ($placeholderSource.length) {
-            loaderHTML =
-              '<div class="b-xpopup-loader-placeholder">' +
-              $placeholderSource.html() +
-              "</div>";
+            // Безопасно: клонируем DOM-элементы вместо вставки HTML-строки
+            loaderHTML = '<div class="b-xpopup-loader-placeholder"></div>';
+            var $loaderPlaceholder = $(loaderHTML);
+            $loaderPlaceholder.append(
+              $placeholderSource.children().clone(true),
+            );
+            loaderHTML = $loaderPlaceholder[0].outerHTML;
             $placeholderSource.hide();
             winData._placeholderUsed = true;
           } else {
@@ -723,7 +726,15 @@
       //Примеры:
       //skin: 'default.default_white.default_white_big'
       //skin: ['default','default_white','default_big']
-      // замена $.isArray на Array.isArray
+
+      // АВТОМАТИЧЕСКОЕ ПЕРЕКЛЮЧЕНИЕ НА ТЁМНУЮ ВЕРСИЮ СКИНА
+      if (o.darkMode === true || o.darkMode === "true") {
+        // Проверяем, не задан ли уже тёмный скин явно
+        if (o.skin.indexOf("-dark") === -1) {
+          o.skin = o.skin + "-dark";
+        }
+      }
+
       const skins = Array.isArray(o.skin) ? o.skin : o.skin.split(".");
       o.skinClasses = "";
       // замена $.each на нативный forEach
