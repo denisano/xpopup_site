@@ -529,6 +529,7 @@
     }
 
     emit(eventName, data) {
+      const utils = this.getUtils();
       const hook = eventName.replace(/^xpopup_/, "");
 
       this.pluginInvokeAll(hook, data);
@@ -540,20 +541,21 @@
       }
 
       // Если режим WebView в браузере webkit.
-      if (xpopupApi.getUtils().isWebViewMode()) {
-        // Уведомляем натив о событиях popup.
-        // Для ios.
-        if (window.webkit) {
-          window.webkit.messageHandlers.xpopup.postMessage({
-            event: eventName,
-          });
-        } // Для Android приложений.
-        else {
-          if (!XSyst._.isEmpty(window.xpopup)) {
-            window.xpopup.postMessage('{"event":"' + eventName + '"}');
-          }
-        }
-      }
+    //   if (xpopupApi.getUtils().isWebViewMode()) {
+    //     // Уведомляем натив о событиях popup.
+    //     // Для ios.
+    //     if (window.webkit) {
+    //       window.webkit.messageHandlers.xpopup.postMessage({
+    //         event: eventName,
+    //       });
+    //     } // Для Android приложений.
+    //     else {
+    //     //   if (!XSyst._.isEmpty(window.xpopup)) {
+    //       if (!utils.isEmpty(window.xpopup)) {
+    //         window.xpopup.postMessage('{"event":"' + eventName + '"}');
+    //       }
+    //     }
+    //   }
     }
   })()); ///xpopupApi end
 

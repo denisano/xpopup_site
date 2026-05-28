@@ -79,7 +79,7 @@
     }
 
     deleteBox() {
-      if ($.xpopup.DEBUG) console.debug("XpopupStorage.deleteBox called");
+      if (DEBUG) console.debug("XpopupStorage.deleteBox called");
 
       const boxIndex = this.findBoxIndex(this.activeBoxId);
       if (boxIndex != -1) {
@@ -108,7 +108,6 @@
 
     findBoxIndex(id) {
       let matchedIndex = -1;
-      // ОБНОВЛЕНИЕ: замена $.each на нативный forEach с досрочным выходом через some
       this._boxes.some(function (item, index) {
         if (item.id == id) {
           matchedIndex = index;
@@ -131,7 +130,6 @@
      */
     countUsableBoxes(excludeBoxId) {
       let n = 0;
-      // ОБНОВЛЕНИЕ: замена $.each на нативный перебор массива
       const boxes = this._boxes;
       for (let i = 0; i < boxes.length; i++) {
         const box = boxes[i];
@@ -158,7 +156,6 @@
       const box = this.getBox(boxId);
       let matchedIndex = -1;
 
-      // ОБНОВЛЕНИЕ: замена $.each на нативный some для возможности досрочного выхода
       box.windows.some(function (item, index) {
         if (item.id == id) {
           matchedIndex = index;
@@ -200,7 +197,6 @@
       }
 
       const matched = [];
-      // ОБНОВЛЕНИЕ: замена $.each на нативный forEach
       box.windows.forEach(function (item, index) {
         if (filters.opened) {
           return;

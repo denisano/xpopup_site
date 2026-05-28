@@ -210,15 +210,34 @@
       const el = st.getElements();
       const win = $.xpopup.getWindowCtrl();
 
+      // $window.on("resize" + $.xpopup.EVENT_NS, function (e) {
+      //   //после ресайза обязательно сбрасываем кэш размеров
+      //   const st = $.xpopup.getStorage();
+      //   const winData = st.getCurrentWindow();
+      //   if (winData) {
+      //     delete winData._cachedContentSize;
+      //   }
+      //   win._updateBoxSize();
+      // });
+      let resizeTimer;
       $window.on("resize" + $.xpopup.EVENT_NS, function (e) {
-        //после ресайза обязательно сбрасываем кэш размеров
+        // Сбрасываем кэш размеров
         const st = $.xpopup.getStorage();
         const winData = st.getCurrentWindow();
         if (winData) {
           delete winData._cachedContentSize;
         }
-        win._updateBoxSize();
+
+        // Используем requestAnimationFrame для плавности
+        if (resizeTimer) {
+          cancelAnimationFrame(resizeTimer);
+        }
+        resizeTimer = requestAnimationFrame(function () {
+          win._updateBoxSize();
+          resizeTimer = null;
+        });
       });
+
       /// Document event listeners
       $document.on("keyup" + $.xpopup.EVENT_NS, function (e) {
         const st = $.xpopup.getStorage();
@@ -498,7 +517,6 @@
         let nArgs = 0;
         let nValuesChars = 0;
         let nKeysChars = 0;
-        // замена $.each на Object.keys().forEach()
         Object.keys(data.initial).forEach(function (key) {
           nArgs++;
           nKeysChars += key.toString().length;
@@ -566,10 +584,11 @@
         //Признаком, что данный элемент уже был настроен как часть галереи, является наличие класса b-xpopup-gallery__item
         // замена $.each на нативный each (jQuery object)
         $items.each(function (index) {
-          $(this)
+          const $item = $(this);
+          $item
             .addClass("b-xpopup-gallery_id_" + galleryId)
             .addClass("b-xpopup-gallery__item b-xpopup-gallery__item-" + index);
-          $(this).data({
+          $item.data({
             galleryId: galleryId,
             galleryItemIndex: index,
             galleryItemsCount: galleryItemsCount,
@@ -2848,13 +2867,11 @@
    * При этом из названий свойств результирующего объекта удаляется префикс.
    * Также свойства со стоковыми значениями 'true', 'false' преобразуются в соотв. значение Boolean.
    *
-   * ПРИМЕЧАНИЕ: копия XSyst._._extractPluginDataOptions()
-   *
    * Пример:
    *
    * ```javascript
    * const origData = {xpopupWidth:600,xpopupHeight:'800', xpopupHeaderCaption:'Это пример', xpopupAnimation:'true', someOtherProp:'test',};
-   * const resData = XSyst._.extractPluginDataOptions = function(origData, 'xpopup');
+   * const resData = _extractPluginDataOptions = function(origData, 'xpopup');
    * //resData -> {width:600, height:'800', animation: true, headerCaption:'Это пример'}
    * ```
    *
