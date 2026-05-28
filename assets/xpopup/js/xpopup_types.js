@@ -1,6 +1,5 @@
 (function ($) {
   const xpopupApi = $.xpopup;
-  const DEBUG = xpopupApi.defaults.debug;
   const xpopupUtils = $.xpopup.getUtils();
 
   /**
@@ -34,7 +33,7 @@
     constructor() {
       this.defaults = {
         closeOnContentClick: false,
-        tError: '<a href="%url%">The content</a> could not be loaded.',
+        // tError: '<a href="%url%">The content</a> could not be loaded.',
       };
     }
 
@@ -83,7 +82,7 @@
     }
 
     disposeContent(activeWinData, elements) {
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug("XpopupAjaxContent.disposeContent()", activeWinData);
 
       elements.$content.hide().remove();
@@ -148,10 +147,10 @@
           });
         },
         error: function (jqXHR, textStatus, errorThrown) {
-          // ОБНОВЛЕНИЕ: улучшенная обработка ошибок с более информативным сообщением
-          const errMsg = winData.opts.tError.replace(
-            "%url%",
-            winData.opts.content,
+          const errMsg = xpopupApi.t(
+            "Msg__Failed_to_load_Xurl",
+            { "%url": winData.opts.content },
+            winData,
           );
 
           // Логируем подробности ошибки для отладки
@@ -190,7 +189,7 @@
     constructor() {
       this.defaults = {
         closeOnContentClick: false,
-        tNotFound: "Content not found",
+        // tNotFound: "Content not found",
       };
 
       this.detachedElementsData = {}; // объект для хранения данных о временно удалённых элементах, ключ - уникальный идентификатор окна, значение - объект с данными элемента
@@ -199,7 +198,7 @@
     _putDetachedElementsBack(elements) {
       Object.keys(this.detachedElementsData).forEach((winId) => {
         const detachedElementData = this.detachedElementsData[winId];
-          console.debug(
+        console.debug(
           "_putDetachedElementsBack forEach() called",
           winId,
           detachedElementData,
@@ -232,8 +231,9 @@
     }
 
     disposeContent(activeWinData, elements) {
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug("XpopupInlineContent.disposeContent()", activeWinData);
+      
       this._putDetachedElementsBack(elements);
 
       if (elements.$header) {
@@ -323,9 +323,9 @@
         }
       } else {
         //Элемент не найден - показываем ошибку
-        const errMsg = winData.opts.tNotFound;
-        winData.opts.html =
-          '<div class="b-xpopup-error">' + winData.opts.tNotFound + "</div>";
+        const errMsg = xpopupApi.t("Msg__Content_not_found", null, winData);
+
+        winData.opts.html = '<div class="b-xpopup-error">' + errMsg + "</div>";
         errorCallback(winData, errMsg);
       }
     }
@@ -361,8 +361,8 @@
         sizeMode: "screen",
         closeOnBgClick: true,
         // closeBtnType: 'outside',
-        tError: '<a href="{url}">The image {url}</a> could not be loaded.',
-        tNotFound: "Image %url is not available",
+        // tError: '<a href="{url}">The image {url}</a> could not be loaded.',
+        // tNotFound: "Image %url is not available",
       };
     }
 
@@ -409,7 +409,7 @@
     }
 
     disposeContent(activeWinData, elements) {
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug("XpopupImageContent.disposeContent()", activeWinData);
 
       elements.$content.hide().remove();
@@ -428,7 +428,8 @@
      * Handler of event 'window_ready'
      */
     onWindowReady() {
-      if (DEBUG) console.debug("XpopupImageContent.onWindowReady called");
+      if (xpopupApi.isDebug())
+        console.debug("XpopupImageContent.onWindowReady called");
 
       // const plugin = this;
       const st = this.getStorage();
@@ -596,7 +597,8 @@
       ///event handlers
       // image load complete handler
       const onLoadHandler = function (winData) {
-        if (DEBUG) console.debug("XpopupImageContent.onLoadHandler called");
+        if (xpopupApi.isDebug())
+          console.debug("XpopupImageContent.onLoadHandler called");
 
         //Получаем winData как st.getBoxNewWindow(). Если брать winData из замыкания, то
         //изменения (winData.opts.html = $template) в таком winData не будут сохраняться!!!
@@ -640,9 +642,11 @@
           });
         } else {
           // if image complete check fails 100 times (20 sec), we assume that there was an error.
-          const errMsg = xpopupUtils.renderTemplate(winData.opts.tError, {
-            url: winData.opts.content,
-          });
+          const errMsg = xpopupApi.t(
+            "Msg__The_image_Xurl_is_not_available",
+            { url: winData.opts.content },
+            winData,
+          );
 
           console.warn("XPopup Image Error:", errMsg);
 
@@ -732,7 +736,7 @@
     }
 
     disposeContent(activeWinData, elements) {
-      if (DEBUG)
+      if (xpopupApi.isDebug())
         console.debug("XpopupIframeContent.disposeContent()", activeWinData);
 
       elements.$content.hide().remove();

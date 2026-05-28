@@ -57,7 +57,8 @@ include $pagePath;
 				
 				$.xpopup.setGlobalSettings({
 					'common': {
-						'DEBUG': true
+						'debug': true,
+						'lang': 'en'
 					}
 				});
 			}

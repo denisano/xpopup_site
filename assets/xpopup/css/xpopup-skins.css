@@ -1242,6 +1242,180 @@
 }
 
 /* ============================================================
+   9. SKIN: GOS
+      В стилистике Госуслуг (gosuslugi.ru).
+      Минимализм, синий акцент, плоские формы, тонкая тень.
+   ============================================================ */
+.b-xpopup_skin_gos {
+  /* Общие */
+  --xpopup_border-radius: 4px;
+  --xpopup_background: #fff;
+  --xpopup_box-shadow:
+    0 1px 8px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --xpopup_padding_base: 24px;
+
+  /* Бокс */
+  --xpopup__box_padding: 10px;
+
+  /* Шапка */
+  --xpopup__header_height: 52px;
+  --xpopup__header_background: #fff;
+  --xpopup__header_color: #1a1a1a;
+  --xpopup__header_border-bottom: 1px solid #e8edf2;
+  --xpopup__header_font-size: 16px;
+  --xpopup__header_font-weight: 500;
+
+  /* Контент */
+  --xpopup__content_padding: var(--xpopup_padding_base);
+  --xpopup__content_color: #1a1a1a;
+
+  /* Подвал */
+  --xpopup__footer_background: #f5f7fa;
+  --xpopup__footer_border-top: 1px solid #e8edf2;
+  --xpopup__footer_color: #1a1a1a;
+
+  /* Кнопка закрытия */
+  --xpopup__close_type_inside: #5c6f82;
+
+  /* Иконки */
+  --xpopup__ico_close_color: #5c6f82;
+  --xpopup__ico_close_color_outside: #fff;
+  --xpopup__ico_back_color: #2567b3;
+  --xpopup__ico_actions_color: #5c6f82;
+  --xpopup__ico_question_color: #5c6f82;
+  --xpopup__ico_arrow_left_color: #5c6f82;
+  --xpopup__ico_arrow_right_color: #5c6f82;
+}
+
+.b-xpopup_skin_gos.b-xpopup__box {
+  padding-top: var(--xpopup__box_padding);
+  padding-bottom: var(--xpopup__box_padding);
+}
+
+.b-xpopup_skin_gos .b-xpopup__content-container {
+  position: relative;
+  text-align: left;
+  min-width: 200px;
+  border-radius: var(--xpopup_border-radius);
+  box-shadow: var(--xpopup_box-shadow);
+  overflow: hidden;
+}
+
+.b-xpopup_skin_gos .b-xpopup__content {
+  background: var(--xpopup_background);
+  padding: var(--xpopup__content_padding);
+  color: var(--xpopup__content_color);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Скругления */
+.b-xpopup_skin_gos.b-xpopup_has-header_true .b-xpopup__content {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+.b-xpopup_skin_gos.b-xpopup_has-footer_true .b-xpopup__content {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.b-xpopup_skin_gos .b-xpopup__footer-container {
+  border-radius: 0;
+}
+.b-xpopup_skin_gos.b-xpopup_has-footer_true .b-xpopup__footer-container {
+  border-bottom-left-radius: var(--xpopup_border-radius);
+  border-bottom-right-radius: var(--xpopup_border-radius);
+  overflow: hidden;
+}
+.b-xpopup_skin_gos .b-xpopup__header {
+  border-radius: 0;
+}
+.b-xpopup_skin_gos.b-xpopup_has-header_true .b-xpopup__header {
+  border-top-left-radius: var(--xpopup_border-radius);
+  border-top-right-radius: var(--xpopup_border-radius);
+}
+
+/* Шапка */
+.b-xpopup_skin_gos .b-xpopup__header {
+  background: var(--xpopup__header_background);
+  border-bottom: var(--xpopup__header_border-bottom);
+  color: var(--xpopup__header_color);
+  font-weight: var(--xpopup__header_font-weight);
+  font-size: var(--xpopup__header_font-size);
+  padding: 0 calc(var(--xpopup_padding_base, 24px) + 30px) 0
+    var(--xpopup_padding_base, 24px);
+  height: var(--xpopup__header_height);
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
+}
+.b-xpopup_skin_gos .b-xpopup__header a {
+  color: var(--xpopup__header_color);
+  text-decoration: none;
+}
+.b-xpopup_skin_gos .b-xpopup__header a:hover {
+  color: #2567b3;
+  text-decoration: underline;
+}
+.b-xpopup_skin_gos .b-xpopup__header-caption {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.b-xpopup_skin_gos .b-xpopup__header-subcaption {
+  font-size: 0.75em;
+  font-weight: normal;
+  color: #5c6f82;
+}
+.b-xpopup_skin_gos .b-xpopup__header-icon {
+  font-size: 28px;
+  width: 32px;
+  margin-right: 12px;
+  overflow: hidden;
+  border-radius: 3px;
+  display: inline-flex;
+}
+
+/* Подвал */
+.b-xpopup_skin_gos .b-xpopup__footer {
+  padding: var(--xpopup_padding_base);
+  background: var(--xpopup__footer_background);
+  color: var(--xpopup__footer_color);
+  font-size: 14px;
+}
+.b-xpopup_skin_gos.b-xpopup_has-footer_true .b-xpopup__content {
+  border-bottom: var(--xpopup__footer_border-top);
+}
+
+.b-xpopup_skin_gos .b-xpopup__close_type_inside {
+  color: var(--xpopup__close_type_inside);
+}
+
+.b-xpopup_skin_gos .b-xpopup-error {
+  border-radius: var(--xpopup_border-radius);
+  font-size: 14px;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  color: #a8071a;
+}
+.b-xpopup_skin_gos .b-xpopup-error a {
+  color: #a8071a;
+  font-weight: 500;
+}
+.b-xpopup_skin_gos .b-xpopup-error a:hover {
+  color: #5c0011;
+}
+
+@media (max-width: 767px) {
+  .b-xpopup_skin_gos {
+    --xpopup__box_padding: 0px;
+    --xpopup_border-radius: 0px;
+  }
+}
+
+/* ============================================================
    9. МОДИФИКАТОРЫ СКИНОВ (skinmod)
       Применяются совместно с любым скином.
       Пример: data-xpopup-skin-mod='no-border.header-center'
