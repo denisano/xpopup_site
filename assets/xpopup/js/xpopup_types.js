@@ -1,5 +1,6 @@
 (function ($) {
-  const DEBUG = $.xpopup.DEBUG;
+  const xpopupApi = $.xpopup;
+  const DEBUG = xpopupApi.defaults.debug;
   const xpopupUtils = $.xpopup.getUtils();
 
   /**
@@ -196,11 +197,9 @@
     }
 
     _putDetachedElementsBack(elements) {
-      debugger;
       Object.keys(this.detachedElementsData).forEach((winId) => {
         const detachedElementData = this.detachedElementsData[winId];
-        debugger;
-        console.debug(
+          console.debug(
           "_putDetachedElementsBack forEach() called",
           winId,
           detachedElementData,
@@ -417,7 +416,7 @@
     disposeContent(activeWinData, elements) {
       if (DEBUG)
         console.debug("XpopupImageContent.disposeContent()", activeWinData);
-      
+
       elements.$content.hide().remove();
       elements.$content = null;
       if (elements.$header) {
@@ -427,7 +426,7 @@
       if (elements.$footer) {
         elements.$footer.remove();
         elements.$footer = null;
-      }      
+      }
     }
 
     /**

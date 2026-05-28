@@ -7,7 +7,6 @@
      * Public constants
      */
     constructor() {
-      this.DEBUG = true; // установить true для отладки
       this.EVENT_NS = ".xpopup";
       // EVENT_BOX_ANIMATION_BEFORE : 'xpopup_box_animation_before',  //Перед тем как бокс откроется (первый раз)
       // EVENT_BOX_ANIMATION_AFTER : 'xpopup_box_animation_after',  //Перед тем как бокс откроется (первый раз)
@@ -38,7 +37,7 @@
       this.CLASS_READY = "b-xpopup_status_ready";
 
       this.defaults = {
-        // type: 'ajax',
+        debug: false, // установить true для отладки
         skin: "default",
         skinMod: "",
         extraClass: "", //позволяет добавить любые доп.классы
@@ -308,7 +307,7 @@
      */
     back(options, triggerEl) {
       const st = this.getStorage();
-      const winData = st.getBoxWindow();
+      const winData = st.getCurrentWindow();
       const el = st.getElements();
 
       if (!winData || !winData.parentId) {
@@ -328,7 +327,7 @@
       const st = this.getStorage();
       const winCtrl = this.getWindowCtrl();
 
-      if (this.DEBUG)
+      if (this.defaults.debug)
         console.debug(
           "open called, options:",
           options,
@@ -531,7 +530,6 @@
 
     emit(eventName, data) {
       const hook = eventName.replace(/^xpopup_/, "");
-      // console.log('XPOPUP.DEBUG.emit',hook,eventName,data);
 
       this.pluginInvokeAll(hook, data);
 

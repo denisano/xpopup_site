@@ -23,6 +23,7 @@ include $pagePath;
 
 	<!-- Prism.js CSS -->
 	<link rel="stylesheet" href="vendor/prism/prism.css">
+	<link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css">
 
 
 	<!-- Xpopup CSS -->
@@ -38,9 +39,9 @@ include $pagePath;
 	<script src="vendor/prism/prism.js"></script>
 
 	<!-- Xpopup JS -->
+	<script src="assets/xpopup/js/jquery.xpopup.js"></script>
 	<script src="assets/xpopup/js/xpopup_utils.js"></script>
 	<script src="assets/xpopup/js/xpopup_storage.js"></script>
-	<script src="assets/xpopup/js/jquery.xpopup.js"></script>
 	<script src="assets/xpopup/js/xpopup_window_ctrl.js"></script>
 	<script src="assets/xpopup/js/xpopup_types.js"></script>
 	<script src="assets/xpopup/js/xpopup_autorun.js"></script>
@@ -53,6 +54,12 @@ include $pagePath;
 			$('.b-xpopup-trigger').xpopup();
 			if (typeof Prism !== 'undefined') {
 				Prism.highlightAll();
+				
+				$.xpopup.setGlobalSettings({
+					'common': {
+						'DEBUG': true
+					}
+				});
 			}
 		});
 	</script>
