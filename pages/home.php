@@ -101,7 +101,7 @@ ob_start();
         
         <div class="col-md-4">
             <div class="quick-examples">
-                <h2>🎬 Быстрые примеры</h2>
+                <h4>🎬 Быстрые примеры</h4>
                 <p class="text-muted" style="font-size: 13px;">Нажмите на любой пример — окно откроется сразу</p>
                 
                 <!-- Пример 1: Простой inline -->

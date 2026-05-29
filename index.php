@@ -2,6 +2,7 @@
 include_once "utils.php";
 
 $page = $_GET['page'] ?? 'home';
+$page = str_replace(['.', '..', '~', '*'], '', $page);
 $pagePath = "pages/$page.php";
 
 include $pagePath;
@@ -54,7 +55,7 @@ include $pagePath;
 			$('.b-xpopup-trigger').xpopup();
 			if (typeof Prism !== 'undefined') {
 				Prism.highlightAll();
-				
+
 				$.xpopup.setGlobalSettings({
 					'common': {
 						'debug': true,
@@ -78,18 +79,18 @@ include $pagePath;
 		</header>
 	<?php endif; ?>
 	<main class="container-fluid">
-    <div class="row">
-        <!-- Боковая навигация -->
-        <div class="col-lg-3 col-xl-2 d-none d-lg-block">
-            <?php include_once 'includes/sidebar-nav.php'; ?>
-        </div>
-        
-        <!-- Основной контент -->
-        <div class="col-lg-9 col-xl-10">
-            <?php print $pageBody; ?>
-        </div>
-    </div>
-</main>
+		<div class="row">
+			<!-- Боковая навигация -->
+			<div class="col-lg-3 col-xl-2 d-none d-lg-block">
+				<?php include_once 'includes/sidebar-nav.php'; ?>
+			</div>
+
+			<!-- Основной контент -->
+			<div class="col-lg-9 col-xl-10">
+				<?php print $pageBody; ?>
+			</div>
+		</div>
+	</main>
 	<?php if (!empty($pageFooter)): ?>
 		<footer>
 			<?php print $pageFooter; ?>
