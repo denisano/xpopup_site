@@ -18,61 +18,63 @@
                     <span class="xpopup-logo">XPOPUP</span>
                 </a>
                 <p class="xpopup-tagline">лёгкие всплывающие окна</p>
-                <span class="xpopup-version">v3.3.19</span>
+                <span class="xpopup-version"><?php print getVersion(); ?></span>
             </div>
 
             <!-- Разделы навигации -->
-            <div class="xpopup-sidebar-section">
-                <div class="xpopup-sidebar-title">📦 Типы контента</div>
-                <ul>
-                    <li><a href="<?= pageUrl('examples/inline-content') ?>" class="<?= strpos($page, 'inline-content') !== false ? 'active' : '' ?>">Inline, формы</a></li>
-                    <li><a href="<?= pageUrl('examples/ajax') ?>" class="<?= strpos($page, 'ajax') !== false && strpos($page, 'ajax-advanced') === false && strpos($page, 'ajax-placeholder') === false ? 'active' : '' ?>">AJAX (базовый)</a></li>
-                    <li><a href="<?= pageUrl('examples/ajax-advanced') ?>" class="<?= strpos($page, 'ajax-advanced') !== false ? 'active' : '' ?>">AJAX (продвинутый)</a></li>
-                    <li><a href="<?= pageUrl('examples/ajax-placeholder') ?>" class="<?= strpos($page, 'ajax-placeholder') !== false ? 'active' : '' ?>">AJAX со скелетоном</a></li>
-                    <li><a href="<?= pageUrl('examples/iframe') ?>" class="<?= strpos($page, 'iframe') !== false ? 'active' : '' ?>">Iframe</a></li>
-                    <li><a href="<?= pageUrl('examples/media') ?>" class="<?= strpos($page, 'media') !== false ? 'active' : '' ?>">Фото и галереи</a></li>
-                    <li><a href="<?= pageUrl('examples/image-gallery-advanced') ?>" class="<?= strpos($page, 'image-gallery-advanced') !== false ? 'active' : '' ?>">Галерея: Zoom, Свайпы</a></li>
-                    <li><a href="<?= pageUrl('examples/left-right') ?>" class="<?= strpos($page, 'left-right') !== false ? 'active' : '' ?>">Left-Right навигация</a></li>
-                </ul>
-            </div>
+            <div class="xpopup-sidebar-main">
+                <div class="xpopup-sidebar-section">
+                    <div class="xpopup-sidebar-title">📦 Типы контента</div>
+                    <ul>
+                        <li><a href="<?= pageUrl('examples/inline-content') ?>" class="<?= strpos($page, 'inline-content') !== false ? 'active' : '' ?>">Inline, формы</a></li>
+                        <li><a href="<?= pageUrl('examples/ajax') ?>" class="<?= strpos($page, 'ajax') !== false && strpos($page, 'ajax-advanced') === false && strpos($page, 'ajax-placeholder') === false ? 'active' : '' ?>">AJAX (базовый)</a></li>
+                        <li><a href="<?= pageUrl('examples/ajax-advanced') ?>" class="<?= strpos($page, 'ajax-advanced') !== false ? 'active' : '' ?>">AJAX (продвинутый)</a></li>
+                        <li><a href="<?= pageUrl('examples/ajax-placeholder') ?>" class="<?= strpos($page, 'ajax-placeholder') !== false ? 'active' : '' ?>">AJAX со скелетоном</a></li>
+                        <li><a href="<?= pageUrl('examples/iframe') ?>" class="<?= strpos($page, 'iframe') !== false ? 'active' : '' ?>">Iframe</a></li>
+                        <li><a href="<?= pageUrl('examples/media') ?>" class="<?= strpos($page, 'media') !== false ? 'active' : '' ?>">Фото и галереи</a></li>
+                        <li><a href="<?= pageUrl('examples/image-gallery-advanced') ?>" class="<?= strpos($page, 'image-gallery-advanced') !== false ? 'active' : '' ?>">Галерея: Zoom, Свайпы</a></li>
+                        <li><a href="<?= pageUrl('examples/left-right') ?>" class="<?= strpos($page, 'left-right') !== false ? 'active' : '' ?>">Left-Right навигация</a></li>
+                    </ul>
+                </div>
 
-            <div class="xpopup-sidebar-section">
-                <div class="xpopup-sidebar-title">🎨 Интерфейс</div>
-                <ul>
-                    <li><a href="<?= pageUrl('examples/headers-footers-actions') ?>" class="<?= strpos($page, 'headers-footers-actions') !== false ? 'active' : '' ?>">Шапки, подвалы, действия</a></li>
-                    <li><a href="<?= pageUrl('examples/icons') ?>" class="<?= strpos($page, 'icons') !== false ? 'active' : '' ?>">Система иконок</a></li>
-                    <li><a href="<?= pageUrl('examples/close-button') ?>" class="<?= strpos($page, 'close-button') !== false ? 'active' : '' ?>">Кнопка закрытия</a></li>
-                </ul>
-            </div>
+                <div class="xpopup-sidebar-section">
+                    <div class="xpopup-sidebar-title">🎨 Интерфейс</div>
+                    <ul>
+                        <li><a href="<?= pageUrl('examples/headers-footers-actions') ?>" class="<?= strpos($page, 'headers-footers-actions') !== false ? 'active' : '' ?>">Шапки, подвалы, действия</a></li>
+                        <li><a href="<?= pageUrl('examples/icons') ?>" class="<?= strpos($page, 'icons') !== false ? 'active' : '' ?>">Система иконок</a></li>
+                        <li><a href="<?= pageUrl('examples/close-button') ?>" class="<?= strpos($page, 'close-button') !== false ? 'active' : '' ?>">Кнопка закрытия</a></li>
+                    </ul>
+                </div>
 
-            <div class="xpopup-sidebar-section">
-                <div class="xpopup-sidebar-title">⚙️ Поведение</div>
-                <ul>
-                    <li><a href="<?= pageUrl('examples/animations') ?>" class="<?= strpos($page, 'animations') !== false ? 'active' : '' ?>">Анимации</a></li>
-                    <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= strpos($page, 'skins') !== false ? 'active' : '' ?>">Скины</a></li>
-                    <li><a href="<?= pageUrl('examples/loading') ?>" class="<?= strpos($page, 'loading') !== false ? 'active' : '' ?>">Индикаторы загрузки</a></li>
-                    <li><a href="<?= pageUrl('examples/multiple-windows') ?>" class="<?= strpos($page, 'multiple-windows') !== false ? 'active' : '' ?>">Несколько окон</a></li>
-                    <li><a href="<?= pageUrl('examples/forms-modal-chains') ?>" class="<?= strpos($page, 'forms-modal-chains') !== false ? 'active' : '' ?>">Формы и модальные цепочки</a></li>
-                </ul>
-            </div>
+                <div class="xpopup-sidebar-section">
+                    <div class="xpopup-sidebar-title">⚙️ Поведение</div>
+                    <ul>
+                        <li><a href="<?= pageUrl('examples/animations') ?>" class="<?= strpos($page, 'animations') !== false ? 'active' : '' ?>">Анимации</a></li>
+                        <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= strpos($page, 'skins') !== false ? 'active' : '' ?>">Скины</a></li>
+                        <li><a href="<?= pageUrl('examples/loading') ?>" class="<?= strpos($page, 'loading') !== false ? 'active' : '' ?>">Индикаторы загрузки</a></li>
+                        <li><a href="<?= pageUrl('examples/multiple-windows') ?>" class="<?= strpos($page, 'multiple-windows') !== false ? 'active' : '' ?>">Несколько окон</a></li>
+                        <li><a href="<?= pageUrl('examples/forms-modal-chains') ?>" class="<?= strpos($page, 'forms-modal-chains') !== false ? 'active' : '' ?>">Формы и модальные цепочки</a></li>
+                    </ul>
+                </div>
 
-            <div class="xpopup-sidebar-section">
-                <div class="xpopup-sidebar-title">🚀 Дополнительно</div>
-                <ul>
-                    <li><a href="<?= pageUrl('examples/options') ?>" class="<?= strpos($page, 'options') !== false ? 'active' : '' ?>">Конструктор опций</a></li>
-                    <li><a href="<?= pageUrl('examples/customization') ?>" class="<?= strpos($page, 'customization') !== false ? 'active' : '' ?>">Кастомизация</a></li>
-                    <li><a href="<?= pageUrl('examples/responsive') ?>" class="<?= strpos($page, 'responsive') !== false ? 'active' : '' ?>">Адаптивный режим</a></li>
-                    <li><a href="<?= pageUrl('examples/history-api') ?>" class="<?= strpos($page, 'history-api') !== false ? 'active' : '' ?>">History API</a></li>
-                    <li><a href="<?= pageUrl('examples/data-container') ?>" class="<?= strpos($page, 'data-container') !== false ? 'active' : '' ?>">Управление из контента</a></li>
-                </ul>
-            </div>
+                <div class="xpopup-sidebar-section">
+                    <div class="xpopup-sidebar-title">🚀 Дополнительно</div>
+                    <ul>
+                        <li><a href="<?= pageUrl('examples/options') ?>" class="<?= strpos($page, 'options') !== false ? 'active' : '' ?>">Конструктор опций</a></li>
+                        <li><a href="<?= pageUrl('examples/customization') ?>" class="<?= strpos($page, 'customization') !== false ? 'active' : '' ?>">Кастомизация</a></li>
+                        <li><a href="<?= pageUrl('examples/responsive') ?>" class="<?= strpos($page, 'responsive') !== false ? 'active' : '' ?>">Адаптивный режим</a></li>
+                        <li><a href="<?= pageUrl('examples/history-api') ?>" class="<?= strpos($page, 'history-api') !== false ? 'active' : '' ?>">History API</a></li>
+                        <li><a href="<?= pageUrl('examples/data-container') ?>" class="<?= strpos($page, 'data-container') !== false ? 'active' : '' ?>">Управление из контента</a></li>
+                    </ul>
+                </div>
 
-            <div class="xpopup-sidebar-section">
-                <div class="xpopup-sidebar-title">🔌 API и события</div>
-                <ul>
-                    <li><a href="<?= pageUrl('examples/api') ?>" class="<?= strpos($page, 'api') !== false && strpos($page, 'api') === 0 ? 'active' : '' ?>">API справочник</a></li>
-                    <li><a href="<?= pageUrl('examples/events') ?>" class="<?= strpos($page, 'events') !== false ? 'active' : '' ?>">События</a></li>
-                </ul>
+                <div class="xpopup-sidebar-section">
+                    <div class="xpopup-sidebar-title">🔌 API и события</div>
+                    <ul>
+                        <li><a href="<?= pageUrl('examples/api') ?>" class="<?= strpos($page, 'api') !== false && strpos($page, 'api') === 0 ? 'active' : '' ?>">API справочник</a></li>
+                        <li><a href="<?= pageUrl('examples/events') ?>" class="<?= strpos($page, 'events') !== false ? 'active' : '' ?>">События</a></li>
+                    </ul>
+                </div>
             </div>
 
         </div>
@@ -160,14 +162,18 @@
 
     /* ===== СОДЕРЖИМОЕ САЙДБАРА ===== */
     .xpopup-sidebar-content {
-        position: sticky;
-        top: 20px;
-        max-height: calc(100vh - 40px);
-        overflow-y: auto;
+        position: fixed;
+        top: 100px;
+        /* max-height: calc(100vh - 40px); */
         background: #fafafa;
         border-radius: 8px;
         padding: 0;
+    }
+
+    .xpopup-sidebar-main {
+        overflow-y: auto;
         scrollbar-width: thin;
+        max-height: calc(100vh - 150px - 135px);
     }
 
     .xpopup-sidebar-content::-webkit-scrollbar {

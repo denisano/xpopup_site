@@ -68,7 +68,7 @@ include $pagePath;
 	</script>
 </head>
 
-<body>
+<body style="padding-top: 0;">
 
 	<?php include_once "includes/top-settings-pane.php"; ?>
 

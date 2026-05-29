@@ -1,5 +1,5 @@
 <?php 
-sleep(3);
+sleep(2);
 ?>
 <div class="real-product">
     <div class="real-product-image">

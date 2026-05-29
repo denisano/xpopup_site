@@ -250,6 +250,7 @@
       const plugin = this;
       const st = this.getStorage();
       const winData = st.getBoxNewWindow();
+      const elements = st.getElements();
 
       console.debug("XpopupInlineContent.fetchAndBuildContent called", winData);
 
@@ -258,20 +259,17 @@
         $.xpopup.callDelayed(
           "XpopupInlineContent._fetchAndBuildContent",
           function () {
-            plugin._fetchAndBuildContent(successCallback, errorCallback);
+            plugin._fetchAndBuildContent(winData, st, elements, successCallback, errorCallback);
           },
           winData.opts.minLoadingTimeout,
         );
       } else {
-        plugin._fetchAndBuildContent(successCallback, errorCallback);
+        plugin._fetchAndBuildContent(winData, st, elements, successCallback, errorCallback);
       }
     }
 
-    _fetchAndBuildContent(successCallback, errorCallback) {
+    _fetchAndBuildContent(winData, st, elements, successCallback, errorCallback) {
       const plugin = this;
-      const st = this.getStorage();
-      const winData = st.getBoxNewWindow();
-      const elements = st.getElements();
 
       //В этом месте мы как бы делаем запрос на получение данных и ждём результат (хотя для inline ожидение не требуется)
 
@@ -303,7 +301,6 @@
           detachedElementData.detachedElementVisibility = $el.is(":visible");
           detachedElementData.$detachedElementParent = $(parent);
           detachedElementData.$detachedElement = $el.detach();
-          // this.detachedElementsData[winData.id] = detachedElementData;
 
           if (detachedElementData.detachedElementVisibility === false) {
             //Если элемент скрыт (display:none), то необходимо сделать его видимым перед вставкой в popup-окно
@@ -431,11 +428,9 @@
       if (xpopupApi.isDebug())
         console.debug("XpopupImageContent.onWindowReady called");
 
-      // const plugin = this;
-      const st = this.getStorage();
+      const plugin = this;
+      const st = plugin.getStorage();
       const winData = st.getCurrentWindow();
-
-      // plugin.getWindowCtrl().setWindowStatus('ready');
 
       if (winData.$img) {
         winData.$img.remove();
@@ -695,7 +690,6 @@
         skin: "lite",
         skinMod: "no-border",
         width: "100%",
-        // maxWidth: '992px',
         maxHeight: "100%",
         minHeight: "80%",
         sizeMode: "strict",
