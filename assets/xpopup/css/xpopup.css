@@ -870,15 +870,19 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     border-radius: 50%;
     width: 64px;
     height: 64px;
-    text-indent: -9000px;
     cursor: pointer;
     opacity: 0.4;
+        background-color: rgba(0, 0, 0, 0.1);
     z-index: 1050;
     transition: opacity 0.3s ease, background-color 0.3s ease;
     align-items: center;
     justify-content: center;
     align-content: center;
 }
+.b-xpopup__arrow .b-xpopup-ico {
+    font-size: 2rem;
+}
+
 .b-xpopup__arrow_left {
     left: 8px;
 }
@@ -892,33 +896,10 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 .b-xpopup__arrow:active {
     transition: none;
 }
-.b-xpopup__arrow.b-xpopup__arrow_active {
+/* .b-xpopup__arrow.b-xpopup__arrow_active {
     opacity: 1 !important;
-}
+} */
 
-.b-xpopup__arrow-icon {
-    display: inline-block;
-    width: 25px;
-    height: 30px;
-    text-indent: -9000px;
-}
-.b-xpopup__arrow_left .b-xpopup__arrow-icon {
-    background: url(images/arrows.png) left -22px no-repeat;
-    left: 20px;
-}
-.b-xpopup__arrow_right .b-xpopup__arrow-icon {
-    background: url(images/arrows.png) right -54px no-repeat;
-    right: 20px;
-}
-
-@media screen and (max-width: 767px) {
-    .b-xpopup__arrow_left {
-        left: 0;
-    }
-    .b-xpopup__arrow_right {
-        right: 0;
-    }
-}
 
 /* Touch-свайпы в галерее */
 .b-xpopup_type_image .b-xpopup__content-container {
