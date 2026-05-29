@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / События";
 ob_start();
 ?>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>События XPopup</h1>
     <p class="lead">
         XPopup предоставляет богатую систему событий, которые позволяют отслеживать

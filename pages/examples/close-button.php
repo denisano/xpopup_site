@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Кнопка закрытия";
 ob_start();
 ?>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>Кнопка закрытия — режимы позиционирования</h1>
     <p class="lead">
         XPopup предоставляет гибкую систему позиционирования кнопки закрытия.

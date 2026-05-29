@@ -72,9 +72,6 @@ ob_start();
     }
 </style>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>Индикаторы загрузки (Loading)</h1>
     <p class="lead">
         XPopup предоставляет несколько встроенных типов индикаторов загрузки и позволяет

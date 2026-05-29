@@ -4,10 +4,6 @@ $pageTitle = "XPopup / Примеры / Анимации";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
-
 	<h1>Анимации открытия и закрытия</h1>
 	<p class="lead">
 		XPopup поддерживает анимацию бокса (окна) и фона (подложки) при открытии и закрытии.

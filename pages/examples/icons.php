@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Система иконок";
 ob_start();
 ?>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>Система иконок</h1>
     <p class="lead">
         XPopup использует встроенную систему иконок на основе CSS <code>mask-image</code>.

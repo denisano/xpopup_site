@@ -4,10 +4,7 @@ $pageTitle = "XPopup / Примеры / OPTIONS";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
-	<h1>интерактивный конструктор popup-окна</h1>
+	<h1>Интерактивный конструктор popup-окна</h1>
 	<p class="lead">
 		В этом разделе вы можете поэкспериментировать с различными опциями отображения Xpopup-окна.
 	</p>
@@ -194,7 +191,7 @@ ob_start();
 
 					</fieldset>
 					<a class="btn btn-xs btn-primary b-xpopup-trigger-2" data-xpopup-type="ajax"
-						href="ajax-content-1.html">Показать xpopup-окно</a>
+						href="data/ajax-content-1.php">Показать xpopup-окно</a>
 				</div>
 
 			</div>

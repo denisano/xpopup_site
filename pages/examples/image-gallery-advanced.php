@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Галерея: Zoom, Share, Свайп�
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Продвинутая галерея — Zoom, Share, Download, Свайпы</h1>
 	<p class="lead">
 		Эти примеры демонстрируют расширенные возможности XPopup для просмотра изображений: зум по

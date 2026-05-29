@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / AJAX";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Отображение контента, загруженного с помощью AJAX</h1>
 	<p class="lead">
 		Примеры в этом разделе демонстрируют, как показать в xpopup-окне контент, загруженный с помощью AJAX/AHAH.

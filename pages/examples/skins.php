@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Скины";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Скины и модификаторы</h1>
 	<p class="lead">
 		XPopup поставляется с набором готовых скинов и модификаторов, которые можно комбинировать

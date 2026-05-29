@@ -111,13 +111,11 @@
 
         canBeParent: true, //если false, то окно не может быть родителем для других окон (и все окна, открытые из этого окна никак не будут с ним сяязаны и не будут иметь parentId)
         backBtn: false,
-        // backBtnAction: '',
 
         footerActions: null,
         footerActionsHide: null,
 
         sizeMode: "auto", //'auto', 'strict', 'screen'
-        // maxSize: null, // null, '', 'screen', Если 'screen', то размеры окна не могут быть больше размеров экрана (viewport). Это значение также будет установлено автоматически, если maxHeight==='100%' и maxWidth==='100%'. Добавляет в box класс b-xpopup_fullscreen_true
         responsive: false, //Применяется только, когда sizeMode=='auto' и используется смартфон. Действие: устанавливает min-height окна в winHeight, после этого вычисляет и устанавливает min-height контента.
         height: null,
         minHeight: null,

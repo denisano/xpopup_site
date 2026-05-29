@@ -58,8 +58,8 @@ include $pagePath;
 				$.xpopup.setGlobalSettings({
 					'common': {
 						'debug': true,
-						'lang': 'en',
-						'darkMode': true,
+						// 'lang': 'en',
+						// 'darkMode': true,
 					}
 				});
 			}
@@ -68,14 +68,28 @@ include $pagePath;
 </head>
 
 <body>
+
+	<?php include_once "includes/top-settings-pane.php"; ?>
+
+	<br />
 	<?php if (!empty($pageHeader)): ?>
 		<header>
 			<?php print $pageHeader; ?>
 		</header>
 	<?php endif; ?>
-	<main>
-		<?php print $pageBody; ?>
-	</main>
+	<main class="container-fluid">
+    <div class="row">
+        <!-- Боковая навигация -->
+        <div class="col-lg-3 col-xl-2 d-none d-lg-block">
+            <?php include_once 'includes/sidebar-nav.php'; ?>
+        </div>
+        
+        <!-- Основной контент -->
+        <div class="col-lg-9 col-xl-10">
+            <?php print $pageBody; ?>
+        </div>
+    </div>
+</main>
 	<?php if (!empty($pageFooter)): ?>
 		<footer>
 			<?php print $pageFooter; ?>
