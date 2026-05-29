@@ -43,6 +43,9 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     z-index: 999999;
 } */
 
+
+
+
 /* ============================================================
    2. ПОДЛОЖКА (ФОН)
       Фон всегда существует, видимость управляется через opacity
@@ -105,7 +108,9 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
     z-index: 1041;
     visibility: hidden;
 }
-
+/* .b-xpopup__box.b-xpopup_status_loading {
+    opacity: .95 !important;
+} */
 .b-xpopup__box.b-xpopup_fullheight_true {
     --xpopup_border-radius: 0px !important;
 }
@@ -290,8 +295,6 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 .b-xpopup-loader-spinner_default {
     width: 64px;
     height: 64px;
-    margin-top: -32px;
-    margin-left: -32px;
     background: url(images/loader-out.svg) center center no-repeat;
     background-size: contain;
 }
@@ -324,7 +327,6 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
         transform: translate(-50%, -50%) rotate(360deg);
     }
 }
-
 /* ============================================================
    4.4. LINE — бегущая полоса
    ============================================================ */
