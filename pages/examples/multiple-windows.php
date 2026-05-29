@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Несколько окон и кноп�
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Несколько окон, кнопка «Назад» и цепочки окон</h1>
 	<p class="lead">
 		XPopup поддерживает открытие нескольких окон в одном боксе. Можно создавать цепочки

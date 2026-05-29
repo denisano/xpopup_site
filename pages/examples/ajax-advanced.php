@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / AJAX — Продвинутый";
 ob_start();
 ?>
 	<div class="container">
-		<?php print buildContentHeader(); ?>
-		<?php print buildContentBreadcrumb(); ?>
-
         <h1>AJAX — продвинутые возможности</h1>
         <p class="lead">
             В этом разделе демонстрируются продвинутые возможности загрузки контента через AJAX:

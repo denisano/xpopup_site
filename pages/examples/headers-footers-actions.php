@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Шапки, подвалы и дейст
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Шапки, подвалы, действия и навигация</h1>
 	<p class="lead">
 		Примеры демонстрируют, как настроить заголовок, подвал, кнопки действий, иконку и кнопку «Назад» в

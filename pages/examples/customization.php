@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Кастомизация";
 ob_start();
 ?>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>Кастомизация — продвинутые настройки</h1>
     <p class="lead">
         В этом разделе демонстрируются продвинутые возможности кастомизации XPopup:

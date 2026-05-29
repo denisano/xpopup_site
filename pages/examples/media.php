@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Фото и видео, галереи";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Фото и видео, галереи</h1>
 	<p class="lead">
 		Примеры в этом разделе демонстрируют, как показать в xpopup-окне фото и видео конент

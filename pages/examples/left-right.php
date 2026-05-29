@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Навигация Left-Right";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Left-Right навигация между popup-окнами</h1>
 	<p class="lead">
 		Примеры в этом разделе демонстрируют, как настроить left-right навигацию между popup-окнами (разные типы окон, а не только фотогалереи)

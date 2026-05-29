@@ -317,9 +317,6 @@ ob_start();
     }
 </style>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>AJAX с Placeholder'ом (скелетон-загрузка)</h1>
 
     <div class="alert alert-info">

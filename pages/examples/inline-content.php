@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Inlines, Forms";
 ob_start();
 ?>
 <div class="container">
-	<?php print buildContentHeader(); ?>
-	<?php print buildContentBreadcrumb(); ?>
-
 	<h1>Отображение Inline-контента</h1>
 	<p class="lead">
 		Примеры в этом разделе демонстрируют, как показать в xpopup-окне контент, который уже содержится на

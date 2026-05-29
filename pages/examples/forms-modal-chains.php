@@ -4,9 +4,6 @@ $pageTitle = "XPopup / Примеры / Формы, Модальные окна 
 ob_start();
 ?>
 <div class="container">
-    <?php print buildContentHeader(); ?>
-    <?php print buildContentBreadcrumb(); ?>
-
     <h1>Формы, Модальные цепочки и History API</h1>
     <p class="lead">
         Здесь показано, как отображать формы в XPopup, использовать флаг <code>modal: true</code> и создавать

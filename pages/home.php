@@ -1,572 +1,664 @@
 <?php
-$pageTitle = "Xpopup — The lightbox library for displaying any content";
+$pageTitle = "Xpopup — лёгкие всплывающие окна для любого контента";
 
 ob_start();
 ?>
 <div class="container">
 
-	<h1 class="header"><?php print buildLink("", "XPOPUP"); ?> &mdash; the lightbox library.</h1>
+    <!-- ============================================================ -->
+    <!-- ШАПКА СТРАНИЦЫ -->
+    <!-- ============================================================ -->
+    
+    <div class="xpopup-hero">
+        <h1 class="header" style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; border-bottom: none; margin-bottom: 15px;">
+            <?php print buildLink("", "XPOPUP"); ?> — лёгкие всплывающие окна для любого контента
+            <span style="font-size: 0.35em; font-weight: normal; color: #6c757d; background: #f8f9fa; padding: 4px 10px; border-radius: 20px;">v3.3.19</span>
+        </h1>
+        <p class="lead" style="font-size: 1.2rem; margin-bottom: 20px;">
+            Изображения, видео, формы, AJAX, iframe — всё, что нужно, в удобном модальном окне
+        </p>
+        
+        <!-- Краткое описание документации -->
+        <div class="alert alert-info" style="border-left: 4px solid #667eea;">
+            <strong>📚 Полная документация и примеры</strong><br>
+            На этом сайте вы найдёте подробное описание всех возможностей XPopup, 
+            живые примеры с кодом, API справочник и руководства по кастомизации. 
+            Используйте меню справа для навигации по разделам.
+        </div>
+    </div>
 
-	<p class="lead">
-		<strong>XPOPUP</strong> &mdash; это JavaScript-библиотека лайтбоксов для показа любого контента сайта
-		в лёгких всплывающих окнах: изображения, видео, формы, AJAX-контент, inline-контент, iframe и&nbsp;др.
-	</p>
+    <!-- ============================================================ -->
+    <!-- БЫСТРЫЕ ПРИМЕРЫ (вместо старых ссылок справа) -->
+    <!-- ============================================================ -->
+    
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Особенности</h2>
 
-	<div class="row">
-		<div class="col-md-8">
-			<h2>Особенности</h2>
-			<ul>
-				<li>Быстрый, лёгкий, простой в использовании</li>
-				<li>Полностью конфигурируется через <code>data-</code> атрибуты элемента-триггера</li>
-				<li>Полностью конфигурируется через <code>data-</code> атрибуты содержимого окна</li>
-				<li>Поддержка History API и уникальных URL для любого popup-окна</li>
-				<li>Поддержка скинов с возможностью наследования</li>
-				<li>Плагинная архитектура для расширения</li>
-				<li>Настройка заголовка, иконки, подвала</li>
-				<li>Адаптивный дизайн</li>
-				<li>Навигация по стеку открытых окон, кнопка «Назад»</li>
-				<li>Поддержка типов: inline, iframe, image, ajax, gallery</li>
-				<li>Автоопределение типа контента по URL</li>
-				<li>Автоматический подбор оптимальных размеров и координат окна</li>
-				<li>CSS-анимации открытия/закрытия (fade, slide, zoom)</li>
-				<li>Раздельная анимация окна и фона</li>
-				<li>API для программного управления</li>
-				<li>Два режима загрузчика: спиннер на весь экран и оверлей</li>
-				<li>Кэширование окон</li>
-				<li>Галерея изображений со счётчиком, стрелками, свайпами, предзагрузкой</li>
-			</ul>
-		</div>
+            <!-- Группа 1: Основное -->
+            <h4 style="margin-top: 20px;">🚀 Основные возможности</h4>
+            <ul>
+                <li>⚡ Быстрый, лёгкий (~25 KB gzip), простой в использовании</li>
+                <li>📦 Не требует внешних зависимостей (кроме jQuery)</li>
+                <li>🔄 Поддержка всех типов контента: inline, iframe, image, ajax, gallery</li>
+                <li>🎯 Автоопределение типа контента по URL</li>
+            </ul>
 
-		<div class="col-md-4">
-			<h2>Примеры</h2>
+            <!-- Группа 2: Настройка -->
+            <h4 style="margin-top: 15px;">🎛️ Гибкая настройка</h4>
+            <ul>
+                <li>🏷️ Полная конфигурация через <code>data-</code> атрибуты элемента-триггера</li>
+                <li>📄 Управление через <code>data-</code> атрибуты внутри контента (<code>.b-xpopup-data-container</code>)</li>
+                <li>🎨 16 готовых скинов (8 светлых + 8 тёмных): default, vk, ios, material3, ya, gos, strong, lite</li>
+                <li>🔧 Модификаторы скинов: <code>no-border</code>, <code>header-center</code>, <code>header-bold</code> и другие</li>
+                <li>🌍 Интернационализация (i18n): русский, английский, немецкий, французский</li>
+                <li>🌙 Тёмный режим (Dark Mode): ручной, автоматический или по системным настройкам</li>
+            </ul>
 
-			<h5>Типы контента</h5>
-			<ul>
-				<li><?php print buildLink("examples/inline-content", "Inline, формы"); ?></li>
-				<li><?php print buildLink("examples/ajax", "AJAX (базовый)"); ?></li>
-				<li><?php print buildLink("examples/ajax-advanced", "AJAX (продвинутый)"); ?></li>
-				<li><?php print buildLink("examples/ajax-placeholder", "AJAX со скелетоном (placeholder)"); ?></li>
-				<li><?php print buildLink("examples/iframe", "Iframe"); ?></li>
-				<li><?php print buildLink("examples/media", "Фото и галереи"); ?></li>
-				<li><?php print buildLink("examples/image-gallery-advanced", "Галерея: Zoom, Свайпы"); ?></li>
-				<li><?php print buildLink("examples/left-right", "Left-Right навигация"); ?></li>
-			</ul>
+            <!-- Группа 3: Внешний вид и анимации -->
+            <h4 style="margin-top: 15px;">✨ Внешний вид и анимации</h4>
+            <ul>
+                <li>📐 Автоматический подбор оптимальных размеров и позиции окна</li>
+                <li>🎭 CSS-анимации открытия/закрытия: fade, slide, zoom</li>
+                <li>🎬 Раздельная анимация окна и фона</li>
+                <li>📱 Адаптивный дизайн (responsive режим для мобильных устройств)</li>
+                <li>🖼️ Настройка заголовка, иконки, подвала с кнопками</li>
+            </ul>
 
-			<h5>Интерфейс</h5>
-			<ul>
-				<li><?php print buildLink("examples/headers-footers-actions", "Шапки, подвалы, действия"); ?></li>
-				<li><?php print buildLink("examples/icons", "Система иконок"); ?></li>
-				<li><?php print buildLink("examples/close-button", "Кнопка закрытия"); ?></li>
-			</ul>
+            <!-- Группа 4: Галерея и изображения -->
+            <h4 style="margin-top: 15px;">🖼️ Галерея и изображения</h4>
+            <ul>
+                <li>🔢 Галерея со счётчиком, стрелками и свайпами</li>
+                <li>📦 Предзагрузка соседних изображений (5 вперёд, 2 назад)</li>
+                <li>💾 Кэширование загруженных изображений</li>
+                <li>↔️ Навигация между окнами разных типов (Left-Right)</li>
+            </ul>
 
-			<h5>Поведение</h5>
-			<ul>
-				<li><?php print buildLink("examples/animations", "Анимации"); ?></li>
-				<li><?php print buildLink("examples/skins", "Скины"); ?></li>
-				<li><?php print buildLink("examples/loading", "Индикаторы загрузки (Loading)"); ?></li>
-				<li><?php print buildLink("examples/multiple-windows", "Несколько окон"); ?></li>
-				<li><?php print buildLink("examples/forms-modal-chains", "Формы и модальные цепочки"); ?></li>
-			</ul>
+            <!-- Группа 5: API и события -->
+            <h4 style="margin-top: 15px;">🔌 API и расширение</h4>
+            <ul>
+                <li>💻 Полноценный API для программного управления (<code>$.xpopup.open()</code>, <code>$.xpopup.close()</code>)</li>
+                <li>📡 Система событий жизненного цикла (открытие, закрытие, загрузка контента)</li>
+                <li>🔌 Плагинная архитектура для расширения функциональности</li>
+                <li>🔄 Поддержка History API и уникальных URL для каждого окна</li>
+                <li>📜 Навигация по стеку открытых окон, кнопка «Назад»</li>
+            </ul>
 
-			<h5>Продвинутые возможности</h5>
-			<ul>
-				<li><?php print buildLink("examples/options", "Конструктор опций"); ?></li>
-				<li><?php print buildLink("examples/customization", "Кастомизация"); ?></li>
-				<li><?php print buildLink("examples/responsive", "Адаптивный режим"); ?></li>
-				<li><?php print buildLink("examples/history-api", "History API"); ?></li>
-				<li><?php print buildLink("examples/data-container", "Управление из контента"); ?></li>
-			</ul>
+            <!-- Группа 6: Дополнительно -->
+            <h4 style="margin-top: 15px;">⚙️ Дополнительные возможности</h4>
+            <ul>
+                <li>⏳ Два режима загрузчика: спиннер (на весь экран) и оверлей (внутри окна)</li>
+                <li>🎭 Placeholder (skeleton screen) для имитации мгновенной загрузки</li>
+                <li>🔒 Модальный режим (запрет закрытия по клику на фон)</li>
+                <li>⌨️ Управление с клавиатуры (Escape для закрытия, стрелки для галереи)</li>
+                <li>📥 Скачивание изображений и кнопка "Поделиться" (Web Share API)</li>
+            </ul>
+        </div>
 
-			<h5>API и события</h5>
-			<ul>
-				<li><?php print buildLink("examples/api", "API справочник"); ?></li>
-				<li><?php print buildLink("examples/events", "События"); ?></li>
-			</ul>
-		</div>
-	</div>
+        <!-- ============================================================ -->
+        <!-- ПРАВАЯ КОЛОНКА: БЫСТРЫЕ ПРИМЕРЫ -->
+        <!-- ============================================================ -->
+        
+        <div class="col-md-4">
+            <div class="quick-examples">
+                <h2>🎬 Быстрые примеры</h2>
+                <p class="text-muted" style="font-size: 13px;">Нажмите на любой пример — окно откроется сразу</p>
+                
+                <!-- Пример 1: Простой inline -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'inline', headerCaption:'Простой inline', content:'#quick-inline-content' })">
+                        📄 Простой inline
+                    </button>
+                    <span class="quick-example-desc">Текстовый контент со страницы</span>
+                </div>
+                
+                <!-- Пример 2: Изображение -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'image', content:'assets/images/example1/1.jpg', headerCaption:'Пример изображения' })">
+                        🖼️ Просмотр изображения
+                    </button>
+                    <span class="quick-example-desc">С затемнением фона и кнопкой закрытия</span>
+                </div>
+                
+                <!-- Пример 3: AJAX -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'ajax', content:'data/ajax-content-1.php', headerCaption:'AJAX-контент' })">
+                        🔄 AJAX-загрузка
+                    </button>
+                    <span class="quick-example-desc">Контент подгружается с сервера</span>
+                </div>
+                
+                <!-- Пример 4: Форма -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'inline', headerCaption:'Форма обратной связи', content:'#quick-form-content', width:450 })">
+                        📝 Форма входа
+                    </button>
+                    <span class="quick-example-desc">С полями ввода и кнопкой отправки</span>
+                </div>
+                
+                <!-- Пример 5: YouTube видео -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'iframe', content:'https://www.youtube.com/embed/DMoloSUjDkk', headerCaption:'Видео YouTube', width:800, height:450 })">
+                        🎥 YouTube видео
+                    </button>
+                    <span class="quick-example-desc">Встраивание видео через iframe</span>
+                </div>
+                
+                <!-- Пример 6: Галерея -->
+                <div class="quick-example-item">
+                    <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="openQuickGallery()">
+                        🖼️ Галерея изображений
+                    </button>
+                    <span class="quick-example-desc">Несколько фото с навигацией</span>
+                </div>
+                
+                <hr class="my-3">
+                <div class="text-center">
+                    <a href="<?= pageUrl('examples/inline-content') ?>" class="btn btn-link btn-sm">📖 Все примеры →</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-	<!-- ============================================================ -->
-	<h2>Как использовать</h2>
-	<!-- ============================================================ -->
+    <!-- ============================================================ -->
+    <!-- КАК ИСПОЛЬЗОВАТЬ: ОСНОВНЫЕ РАЗДЕЛЫ С ПРИМЕРАМИ -->
+    <!-- ============================================================ -->
+    
+    <hr class="my-4">
 
-	<h3>Общие замечания</h3>
-	<ul>
-		<li>
-			<p>API для программного управления:</p>
-			<script>
-				printCodeSnippet('javascript', 'Открыть окно', `$.xpopup.open({ type: 'ajax', content: '/url' })`);
-				printCodeSnippet('javascript', 'Через jQuery', `$('.xpopup-link').xpopup({ skin: 'vk' })`);
-				printCodeSnippet('javascript', 'Закрыть окно', `$.xpopup.close()`);
-			</script>
-		</li>
-		<li>
-			Элемент с классами <code>b-xpopup-action b-xpopup-action_type_open</code> открывает xpopup-окно.
-			<script>
-				printCodeSnippet('html', 'Пример', `<a href="https://youtube.com/video-id" class="b-xpopup-action b-xpopup-action_type_open">Show Video</a>`);
-			</script>
-		</li>
-		<li>
-			Чтобы открыть бокс с содержимым, которое уже на странице, используйте
-			<code>data-xpopup-content</code>.
-			<script>
-				printCodeSnippet('html', 'Пример', `<a href="#" class="b-xpopup-action b-xpopup-action_type_open" data-xpopup-content=".b-contacts-form">Contacts</a>`);
-			</script>
-		</li>
-		<li>
-			Элемент с классами <code>b-xpopup-action b-xpopup-action_type_close</code> закрывает xpopup-окно.
-			<script>
-				printCodeSnippet('html', 'Пример', `<a href="#" class="b-xpopup-action b-xpopup-action_type_close">Close</a>`);
-			</script>
-		</li>
-		<li>
-			Если внутри загружаемого контента есть <code>.b-xpopup-data-container</code>, его <code>data-</code>
-			атрибуты
-			будут использованы как настройки окна.
-			<script>
-				printCodeSnippet('html', 'Пример', `<div class="b-xpopup-data-container"
-data-xpopup-skin="default"
-data-xpopup-width="50%"
-data-xpopup-header-caption="Заголовок"
-data-xpopup-modal="true">
-<!-- контент -->
-</div>`);
-			</script>
-		</li>
-	</ul>
+    <h2>🚀 Быстрый старт</h2>
+    <p class="lead" style="font-size: 1rem;">Попробуйте прямо сейчас — кликайте на кнопки внутри инструкций</p>
 
-	<!-- ============================================================ -->
-	<h3>Основные опции</h3>
-	<!-- ============================================================ -->
-	<div class="table-responsive">
-		<table class="table table-striped table-bordered table-hover">
-			<thead class="thead-light">
-				<tr>
-					<th>Опция</th>
-					<th>По умолчанию</th>
-					<th>Описание</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td><strong>type</strong></td>
-					<td><code>'auto'</code></td>
-					<td>Тип контента: <code>inline</code>, <code>ajax</code>, <code>image</code>,
-						<code>iframe</code>
-					</td>
-				</tr>
-				<tr>
-					<td><strong>content</strong></td>
-					<td>—</td>
-					<td>URL, CSS-селектор или HTML-строка</td>
-				</tr>
+    <!-- Раздел 1: Настройка размера окна -->
+    <div class="doc-section">
+        <h3>📐 Настройка размера окна</h3>
+        <p>Размеры задаются через опции <code>width</code> и <code>height</code>. Можно использовать пиксели, проценты или auto.</p>
+        
+        <div class="doc-demo">
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Маленькое окно', content:'#quick-inline-content', width:300 })">300px</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Большое окно', content:'#quick-inline-content', width:'80%', height:'80%' })">80% × 80%</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Авторазмер', content:'#quick-inline-content', width:'auto' })">Авто</button>
+            <a href="<?= pageUrl('examples/customization') ?>" class="btn btn-sm btn-link">Подробнее →</a>
+        </div>
+        
+        <script>
+            printCodeSnippet('javascript', 'Примеры задания размеров', `
+// Фиксированный размер
+$.xpopup.open({ width: 400, height: 300, ... });
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Внешний вид</strong></td>
-				</tr>
-				<tr>
-					<td>skin</td>
-					<td><code>'default'</code></td>
-					<td>Скин: <code>default</code>, <code>vk</code>, <code>strong</code>, <code>lite</code></td>
-				</tr>
-				<tr>
-					<td>skinMod</td>
-					<td><code>''</code></td>
-					<td>Модификаторы через точку: <code>no-border.header-center</code></td>
-				</tr>
-				<tr>
-					<td>width</td>
-					<td>—</td>
-					<td>Ширина: <code>'800'</code>, <code>'80%'</code>, <code>'50em'</code></td>
-				</tr>
-				<tr>
-					<td>maxWidth</td>
-					<td>—</td>
-					<td>Максимальная ширина</td>
-				</tr>
-				<tr>
-					<td>minWidth</td>
-					<td>—</td>
-					<td>Минимальная ширина</td>
-				</tr>
-				<tr>
-					<td>height</td>
-					<td>—</td>
-					<td>Высота: <code>'600'</code>, <code>'80%'</code></td>
-				</tr>
-				<tr>
-					<td>maxHeight</td>
-					<td>—</td>
-					<td>Максимальная высота</td>
-				</tr>
-				<tr>
-					<td>minHeight</td>
-					<td>—</td>
-					<td>Минимальная высота</td>
-				</tr>
-				<tr>
-					<td>sizeMode</td>
-					<td><code>'auto'</code></td>
-					<td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code></td>
-				</tr>
-				<tr>
-					<td>maxSize</td>
-					<td><code>null</code></td>
-					<td>Ограничение максимального размера: <code>'screen'</code> — окно не может быть больше
-						viewport'а. Автоматически включается, если <code>maxHeight='100%'</code> и
-						<code>maxWidth='100%'</code>.
-					</td>
-				</tr>
-				<tr>
-					<td>responsive</td>
-					<td><code>false</code></td>
-					<td>Адаптивный режим для смартфонов</td>
-				</tr>
+// Относительный размер
+$.xpopup.open({ width: '80%', height: '80%', ... });
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Шапка</strong></td>
-				</tr>
-				<tr>
-					<td>headerCaption</td>
-					<td><code>null</code></td>
-					<td>Заголовок окна</td>
-				</tr>
-				<tr>
-					<td>headerSubcaption</td>
-					<td><code>null</code></td>
-					<td>Подзаголовок</td>
-				</tr>
-				<tr>
-					<td>headerHide</td>
-					<td><code>false</code></td>
-					<td>Скрыть шапку</td>
-				</tr>
-				<tr>
-					<td>headerSticked</td>
-					<td><code>false</code></td>
-					<td>Залипающая шапка при скролле</td>
-				</tr>
-				<tr>
-					<td>headerIconClass</td>
-					<td><code>null</code></td>
-					<td>CSS-класс иконки (Font Awesome)</td>
-				</tr>
-				<tr>
-					<td>headerIconUrl</td>
-					<td><code>null</code></td>
-					<td>URL изображения иконки</td>
-				</tr>
-				<tr>
-					<td>headerIconLink</td>
-					<td><code>null</code></td>
-					<td>Ссылка с иконки</td>
-				</tr>
-				<tr>
-					<td>headerActions</td>
-					<td><code>null</code></td>
-					<td>Массив действий в меню шапки</td>
-				</tr>
-				<tr>
-					<td>headerActionsHide</td>
-					<td><code>false</code></td>
-					<td>Скрыть меню действий</td>
-				</tr>
-				<tr>
-					<td>headerActionsSelector</td>
-					<td><code>null</code></td>
-					<td>CSS-селектор для поиска действий в контенте</td>
-				</tr>
+// Авторазмер (по содержимому)
+$.xpopup.open({ width: 'auto', ... });
+            `);
+        </script>
+    </div>
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Поведение</strong></td>
-				</tr>
-				<tr>
-					<td>closeBtnType</td>
-					<td><code>'auto'</code></td>
-					<td>Режим кнопки закрытия: <code>auto</code>, <code>inside</code>, <code>outside</code>,
-						<code>screen</code>, <code>none</code>. <code>outside</code> адаптивно меняет позицию в
-						зависимости от доступного места.
-					</td>
-				</tr>
-				<tr>
-					<td>closeOnContentClick</td>
-					<td><code>false</code></td>
-					<td>Закрывать по клику на контент</td>
-				</tr>
-				<tr>
-					<td>closeOnBgClick</td>
-					<td><code>true</code></td>
-					<td>Закрывать по клику на фон</td>
-				</tr>
-				<tr>
-					<td>closeOnEsc</td>
-					<td><code>true</code></td>
-					<td>Закрывать по клавише Escape</td>
-				</tr>
-				<tr>
-					<td>modal</td>
-					<td><code>false</code></td>
-					<td>Модальный режим (нельзя закрыть кликом на фон или Escape)</td>
-				</tr>
-				<tr>
-					<td>bodyScrollable</td>
-					<td><code>false</code></td>
-					<td>Разрешить скролл страницы при открытом окне</td>
-				</tr>
-				<tr>
-					<td>preloader</td>
-					<td><code>true</code></td>
-					<td>Показывать индикатор загрузки</td>
-				</tr>
-				<tr>
-					<td>backBtn</td>
-					<td><code>false</code></td>
-					<td>Показывать кнопку «Назад»</td>
-				</tr>
-				<tr>
-					<td>canBeParent</td>
-					<td><code>true</code></td>
-					<td>Может быть родительским окном для дочерних</td>
-				</tr>
+    <!-- Раздел 2: Анимации -->
+    <div class="doc-section">
+        <h3>🎭 Анимации открытия и закрытия</h3>
+        <p>XPopup поддерживает плавные CSS-анимации: fade, slide, zoom. Анимации окна и фона настраиваются отдельно.</p>
+        
+        <div class="doc-demo">
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Fade', boxAnimation:true, boxAnimationOpen:'fade-in', boxAnimationClose:'fade-out', content:'#quick-inline-content' })">Fade</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Slide', boxAnimation:true, boxAnimationOpen:'slide-down', boxAnimationClose:'slide-up', content:'#quick-inline-content' })">Slide</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Zoom', boxAnimation:true, boxAnimationOpen:'zoom-in', boxAnimationClose:'zoom-out', content:'#quick-inline-content' })">Zoom</button>
+            <a href="<?= pageUrl('examples/animations') ?>" class="btn btn-sm btn-link">Подробнее →</a>
+        </div>
+        
+        <script>
+            printCodeSnippet('javascript', 'Настройка анимаций', `
+$.xpopup.open({
+    boxAnimation: true,
+    boxAnimationOpen: 'zoom-in',
+    boxAnimationClose: 'zoom-out',
+    bgAnimation: true,
+    ...
+});
+            `);
+        </script>
+    </div>
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Анимация</strong></td>
-				</tr>
-				<tr>
-					<td>boxAnimation</td>
-					<td><code>false</code></td>
-					<td>Анимация открытия/закрытия окна</td>
-				</tr>
-				<tr>
-					<td>boxAnimationOpen</td>
-					<td><code>'zoom-in'</code></td>
-					<td>Эффект открытия: <code>fade-in</code>, <code>slide-down</code>, <code>zoom-in</code>,
-						<code>zoom-out</code>
-					</td>
-				</tr>
-				<tr>
-					<td>boxAnimationClose</td>
-					<td><code>'zoom-out'</code></td>
-					<td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code>
-					</td>
-				</tr>
-				<tr>
-					<td>bgAnimation</td>
-					<td><code>true</code></td>
-					<td>Анимация фона (плавное затемнение)</td>
-				</tr>
+    <!-- Раздел 3: Скины и тёмный режим -->
+    <div class="doc-section">
+        <h3>🎨 Скины и тёмный режим</h3>
+        <p>16 встроенных скинов (8 светлых + 8 тёмных). Тёмный режим можно включить вручную или доверить системным настройкам.</p>
+        
+        <div class="doc-demo">
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Default skin', skin:'default', content:'#quick-inline-content' })">Default</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'VK skin', skin:'vk', content:'#quick-inline-content' })">VK</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'iOS skin', skin:'ios', content:'#quick-inline-content' })">iOS</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Dark mode', darkMode:true, content:'#quick-inline-content' })">🌙 Dark</button>
+            <a href="<?= pageUrl('examples/skins') ?>" class="btn btn-sm btn-link">Все скины →</a>
+        </div>
+        
+        <script>
+            printCodeSnippet('javascript', 'Смена скина и тёмного режима', `
+// Указать конкретный скин
+$.xpopup.open({ skin: 'vk', ... });
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Галерея</strong></td>
-				</tr>
-				<tr>
-					<td>galleryLoop</td>
-					<td><code>true</code></td>
-					<td>Зациклить галерею (последнее → первое)</td>
-				</tr>
-				<tr>
-					<td>imageShareAction</td>
-					<td><code>'auto'</code></td>
-					<td>Кнопка «Поделиться»: <code>auto</code>, <code>always</code>, <code>none</code></td>
-				</tr>
-				<tr>
-					<td>imageDownloadAction</td>
-					<td><code>'auto'</code></td>
-					<td>Кнопка «Скачать»: <code>auto</code>, <code>always</code>, <code>none</code>. Использует
-						атрибут <code>download</code> для скачивания.</td>
-				</tr>
+// Включить тёмный режим
+$.xpopup.open({ darkMode: true, ... });
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>History API</strong></td>
-				</tr>
-				<tr>
-					<td>changeUrl</td>
-					<td><code>false</code></td>
-					<td>Менять URL при открытии окна</td>
-				</tr>
-				<tr>
-					<td>changeUrlHistory</td>
-					<td><code>false</code></td>
-					<td>Сохранять изменения URL в истории браузера</td>
-				</tr>
+// Автоматически по системе
+$.xpopup.setGlobalSettings({ common: { darkMode: 'auto' } });
+            `);
+        </script>
+    </div>
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Подвал</strong></td>
-				</tr>
-				<tr>
-					<td>footerActions</td>
-					<td><code>null</code></td>
-					<td>Массив действий в подвале окна. Поддерживает <code>xtype: 'close'</code> для кнопки
-						закрытия.</td>
-				</tr>
-				<tr>
-					<td>footerActionsHide</td>
-					<td><code>null</code></td>
-					<td>Скрыть подвал</td>
-				</tr>
+    <!-- Раздел 4: Кнопка закрытия -->
+    <div class="doc-section">
+        <h3>❌ Кнопка закрытия</h3>
+        <p>Три режима позиционирования: внутри окна, снаружи (адаптивно) или зафиксированная на экране.</p>
+        
+        <div class="doc-demo">
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Inside', closeBtnType:'inside', content:'#quick-inline-content' })">Inside</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', closeBtnType:'outside', width:300, content:'#quick-inline-content' })">Outside</button>
+            <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Screen', closeBtnType:'screen', sizeMode:'screen', content:'#quick-inline-content' })">Screen</button>
+            <a href="<?= pageUrl('examples/close-button') ?>" class="btn btn-sm btn-link">Подробнее →</a>
+        </div>
+        
+        <script>
+            printCodeSnippet('javascript', 'Режимы кнопки закрытия', `
+$.xpopup.open({ closeBtnType: 'inside' ... });  // внутри окна
+$.xpopup.open({ closeBtnType: 'outside' ... }); // снаружи (адаптивно)
+$.xpopup.open({ closeBtnType: 'screen' ... });  // фиксированная на экране
+$.xpopup.open({ closeBtnType: 'none' ... });    // без кнопки
+            `);
+        </script>
+    </div>
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>События</strong></td>
-				</tr>
-				<tr>
-					<td>eventsCommands</td>
-					<td><code>null</code></td>
-					<td>Команды, выполняемые при событиях окна</td>
-				</tr>
+    <!-- Раздел 5: Кнопка Назад и цепочки окон -->
+    <div class="doc-section">
+        <h3>🔙 Кнопка «Назад» и цепочки окон</h3>
+        <p>Открывайте несколько окон в одном боксе и возвращайтесь назад с помощью кнопки в шапке.</p>
+        
+        <div class="doc-demo">
+            <button class="btn btn-sm btn-secondary" onclick="openFirstWindow()">Открыть цепочку окон</button>
+            <a href="<?= pageUrl('examples/multiple-windows') ?>" class="btn btn-sm btn-link">Подробнее →</a>
+        </div>
+        
+        <script>
+            printCodeSnippet('javascript', 'Кнопка «Назад»', `
+$.xpopup.open({
+    type: 'inline',
+    headerCaption: 'Окно 1',
+    content: '#content1'
+});
 
-				<tr>
-					<td colspan="3" class="table-info"><strong>Прочее</strong></td>
-				</tr>
-				<tr>
-					<td>prependTo</td>
-					<td><code>'body'</code></td>
-					<td>CSS-селектор, куда вставлять попап</td>
-				</tr>
-				<tr>
-					<td>tClose</td>
-					<td><code>'Close'</code></td>
-					<td>Текст кнопки закрытия</td>
-				</tr>
-				<tr>
-					<td>tError</td>
-					<td><code>'Не удалось загрузить: %url%'</code></td>
-					<td>Шаблон сообщения об ошибке</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
+// В контенте открываем второе окно с кнопкой «Назад»
+$.xpopup.open({
+    type: 'inline',
+    headerCaption: 'Окно 2',
+    backBtn: true,
+    content: '#content2'
+});
+            `);
+            
+            function openFirstWindow() {
+                $.xpopup.open({
+                    type: 'inline',
+                    headerCaption: 'Шаг 1: Главное окно',
+                    content: '<div style="padding:20px"><p>Нажмите кнопку, чтобы открыть второе окно</p><button class="btn btn-primary" onclick="openSecondWindow()">Открыть окно 2</button></div>'
+                });
+            }
+            
+            function openSecondWindow() {
+                $.xpopup.open({
+                    type: 'inline',
+                    headerCaption: 'Шаг 2: Второе окно',
+                    backBtn: true,
+                    content: '<div style="padding:20px"><p>Вы во втором окне. Нажмите «Назад» в шапке для возврата.</p></div>'
+                });
+            }
+        </script>
+    </div>
 
-	<p>Любые опции можно передать через <code>data-xpopup-*</code> атрибуты на элементе-триггере или внутри
-		контента через <code>.b-xpopup-data-container</code>.</p>
+    <!-- ============================================================ -->
+    <!-- ДАЛЬНЕЙШАЯ ДОКУМЕНТАЦИЯ -->
+    <!-- ============================================================ -->
+    
+    <hr class="my-4">
 
-	<!-- ============================================================ -->
-	<h3>Настройка размера окна</h3>
-	<!-- ============================================================ -->
-	<ol>
-		<li>Если размеры не заданы — xpopup вычислит их автоматически.</li>
-		<li>Размеры можно задать явно: <code>width</code>, <code>height</code>, <code>maxWidth</code>,
-			<code>maxHeight</code>, <code>minWidth</code>, <code>minHeight</code>.
-		</li>
-		<li>Чтобы помочь xpopup с автовычислением, добавьте класс <code>b-xpopup-size</code> на оборачивающий
-			элемент контента с заданными CSS-размерами.</li>
-	</ol>
+    <h2>📖 Полная документация</h2>
+    
+    <div class="row doc-links">
+        <div class="col-md-4">
+            <h5>🔧 Основные опции</h5>
+            <ul>
+                <li><a href="#options-table">Таблица всех опций</a> (ниже на странице)</li>
+                <li><a href="<?= pageUrl('examples/options') ?>">Конструктор опций</a> — интерактивная настройка</li>
+                <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h5>🎯 API и события</h5>
+            <ul>
+                <li><a href="<?= pageUrl('examples/api') ?>">API справочник</a></li>
+                <li><a href="<?= pageUrl('examples/events') ?>">События жизненного цикла</a></li>
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h5>📦 Примеры использования</h5>
+            <ul>
+                <li><a href="<?= pageUrl('examples/inline-content') ?>">Inline и формы</a></li>
+                <li><a href="<?= pageUrl('examples/ajax') ?>">AJAX-загрузка</a></li>
+                <li><a href="<?= pageUrl('examples/media') ?>">Фото и галереи</a></li>
+            </ul>
+        </div>
+    </div>
 
-	<!-- ============================================================ -->
-	<h3>Поддержка History API</h3>
-	<!-- ============================================================ -->
-	<p>При <code>changeUrl: true</code> каждый popup получает уникальный URL вида:</p>
-	<p><code>#xpopup=type:ajax,content:/url,skin:vk</code></p>
-	<p>При <code>changeUrlHistory: true</code> изменения сохраняются в истории браузера — работают кнопки
-		«Вперёд»/«Назад».</p>
-	<p>Формат хэша: <code>#xpopup=опция1:значение1,опция2:значение2</code></p>
+    <!-- ============================================================ -->
+    <!-- ОСНОВНЫЕ ОПЦИИ (ТАБЛИЦА) -->
+    <!-- ============================================================ -->
+    
+    <h3 id="options-table">📋 Основные опции XPopup</h3>
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Опция</th>
+                    <th>По умолчанию</th>
+                    <th>Описание</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>type</strong></td>
+                    <td><code>'auto'</code></td>
+                    <td>Тип контента: <code>inline</code>, <code>ajax</code>, <code>image</code>, <code>iframe</code></td>
+                </tr>
+                <tr>
+                    <td><strong>content</strong></td>
+                    <td>—</span></td>
+                    <td>URL, CSS-селектор или HTML-строка</span></td>
+                </tr>
 
-	<!-- ============================================================ -->
-	<h3>Настройка анимации</h3>
-	<!-- ============================================================ -->
-	<p>Анимация бокса и фона настраиваются раздельно:</p>
-	<ul>
-		<li><code>boxAnimation: true</code> — включить анимацию окна</li>
-		<li><code>boxAnimationOpen: 'zoom-in'</code> — эффект открытия</li>
-		<li><code>boxAnimationClose: 'zoom-out'</code> — эффект закрытия</li>
-		<li><code>bgAnimation: true</code> — плавное затемнение фона</li>
-	</ul>
-	<p>Доступные эффекты: <code>fade-in/out</code>, <code>slide-down/up</code>, <code>zoom-in/out</code>.</p>
-	<p>Для создания своих эффектов используйте CSS-классы <code>.b-xpopup_box-animation_open-{name}</code> и
-		<code>.b-xpopup_box-animation_close-{name}</code> с соответствующими <code>@keyframes</code>.
-	</p>
+                <tr>
+                    <td colspan="3" class="table-info"><strong>Внешний вид</strong></td>
+                </tr>
+                <tr>
+                    <td>skin</span></td>
+                    <td><code>'default'</code></td>
+                    <td>Скин: <code>default</code>, <code>vk</code>, <code>ios</code>, <code>material3</code>, <code>ya</code>, <code>gos</code>, <code>strong</code>, <code>lite</code> + тёмные версии</span></td>
+                </tr>
+                <tr>
+                    <td>skinMod</span></td>
+                    <td><code>''</code></span></td>
+                    <td>Модификаторы через точку: <code>no-border.header-center</code></span></td>
+                </tr>
+                <tr>
+                    <td>width</span></td>
+                    <td>—</span></td>
+                    <td>Ширина: <code>'800'</code>, <code>'80%'</code>, <code>'50em'</code></span></td>
+                </tr>
+                <tr>
+                    <td>height</span></td>
+                    <td>—</span></td>
+                    <td>Высота: <code>'600'</code>, <code>'80%'</code></span></td>
+                </tr>
+                <tr>
+                    <td>sizeMode</span></td>
+                    <td><code>'auto'</code></span></td>
+                    <td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code></span></td>
+                </tr>
+                <tr>
+                    <td>responsive</span></td>
+                    <td><code>false</code></span></td>
+                    <td>Адаптивный режим для смартфонов</span></td>
+                </tr>
 
-	<!-- ============================================================ -->
-	<h3>Система иконок</h3>
-	<!-- ============================================================ -->
-	<p>XPopup использует встроенную систему иконок на основе CSS <code>mask-image</code>. Все иконки
-		не зависят от внешних шрифтов и автоматически наследуют цвет через CSS-переменные.</p>
+                <tr>
+                    <td colspan="3" class="table-info"><strong>Шапка и подвал</strong></td>
+                </tr>
+                <tr>
+                    <td>headerCaption</span></td>
+                    <td><code>null</code></span></td>
+                    <td>Заголовок окна</span></td>
+                </tr>
+                <tr>
+                    <td>headerSubcaption</span></td>
+                    <td><code>null</code></span></td>
+                    <td>Подзаголовок</span></td>
+                </tr>
+                <tr>
+                    <td>footerActions</span></td>
+                    <td><code>null</code></span></td>
+                    <td>Массив действий в подвале окна</span></td>
+                </tr>
 
-	<p><strong>Встроенные классы иконок:</strong></p>
-	<ul>
-		<li><code>.b-xpopup-ico_close</code> — крестик закрытия</li>
-		<li><code>.b-xpopup-ico_back</code> — стрелка «Назад»</li>
-		<li><code>.b-xpopup-ico_actions</code> — три точки (меню действий)</li>
-		<li><code>.b-xpopup-ico_question</code> — знак вопроса (подсказка)</li>
-	</ul>
+                <tr>
+                    <td colspan="3" class="table-info"><strong>Поведение</strong></td>
+                </tr>
+                <tr>
+                    <td>closeBtnType</span></td>
+                    <td><code>'auto'</code></span></td>
+                    <td>Режим кнопки закрытия: <code>auto</code>, <code>inside</code>, <code>outside</code>, <code>screen</code>, <code>none</code></span></td>
+                </tr>
+                <tr>
+                    <td>closeOnBgClick</span></td>
+                    <td><code>true</code></span></td>
+                    <td>Закрывать по клику на фон</span></td>
+                </tr>
+                <tr>
+                    <td>modal</span></td>
+                    <td><code>false</code></span></td>
+                    <td>Модальный режим (нельзя закрыть кликом на фон или Escape)</span></span></td>
+                </tr>
+                <tr>
+                    <td>bodyScrollable</span></td>
+                    <td><code>false</code></span></td>
+                    <td>Разрешить скролл страницы при открытом окне</span></td>
+                </tr>
+                <tr>
+                    <td>backBtn</span></td>
+                    <td><code>false</code></span></td>
+                    <td>Показывать кнопку «Назад»</span></td>
+                </tr>
 
-	<p><strong>CSS-переменные для управления цветом иконок:</strong></p>
-	<ul>
-		<li><code>--xpopup__ico_close_color</code> — цвет крестика закрытия (inside)</li>
-		<li><code>--xpopup__ico_close_color_outside</code> — цвет крестика закрытия (outside)</li>
-		<li><code>--xpopup__ico_back_color</code> — цвет стрелки «Назад»</li>
-		<li><code>--xpopup__ico_actions_color</code> — цвет иконки меню действий</li>
-		<li><code>--xpopup__ico_question_color</code> — цвет иконки подсказки</li>
-	</ul>
-	<p>Каждый скин переопределяет эти переменные. Вы можете изменить цвет иконок, переопределив переменные в
-		своём CSS.</p>
-	<script>
-		printCodeSnippet('css', 'Пример переопределения цвета иконок', `
-.b-xpopup_skin_default {
---xpopup__ico_close_color: #ff0000;
---xpopup__ico_back_color: #00ff00;
-}
-	`);
-	</script>
+                <tr>
+                    <td colspan="3" class="table-info"><strong>Анимация</strong></td>
+                </tr>
+                <tr>
+                    <td>boxAnimation</span></span></td>
+                    <td><code>false</code></span></td>
+                    <td>Анимация открытия/закрытия окна</span></td>
+                </tr>
+                <tr>
+                    <td>boxAnimationOpen</span></span></td>
+                    <td><code>'zoom-in'</code></span></td>
+                    <td>Эффект открытия: <code>fade-in</code>, <code>slide-down</code>, <code>zoom-in</code></span></td>
+                </tr>
+                <tr>
+                    <td>boxAnimationClose</span></span></td>
+                    <td><code>'zoom-out'</code></span></td>
+                    <td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code></span></span></td>
+                </tr>
+                <tr>
+                    <td>bgAnimation</span></span></td>
+                    <td><code>true</code></span></td>
+                    <td>Анимация фона (плавное затемнение)</span></span></td>
+                </tr>
 
-	<!-- ============================================================ -->
-	<h3>Как добавить меню «Действия» в шапку</h3>
-	<!-- ============================================================ -->
-	<p>Передайте массив действий через <code>headerActions</code>:</p>
-	<script>
-		printCodeSnippet('javascript', 'Пример', `$.xpopup.open({
-headerActions: [
-{ url: '/share', title: 'Поделиться', iconClass: 'b-xpopup-ico b-xpopup-ico_share' },
-{ type: 'separator' },
-{ url: '/report', title: 'Пожаловаться', classes: 'ctools-use-modal' }
-]
-})`);
-	</script>
-	<p>Или укажите селектор для поиска действий в контенте:
-		<code>data-xpopup-actions-selector=".actions a"</code>.
-	</p>
+                <tr>
+                    <td colspan="3" class="table-info"><strong>i18n и Dark Mode</strong></td>
+                </tr>
+                <tr>
+                    <td>lang</span></td>
+                    <td><code>'ru'</code></span></td>
+                    <td>Язык интерфейса: <code>ru</code>, <code>en</code>, <code>de</code>, <code>fr</code></span></td>
+                </tr>
+                <tr>
+                    <td>darkMode</span></td>
+                    <td><code>false</code></span></td>
+                    <td>Тёмный режим: <code>true</code>, <code>false</code>, <code>'auto'</code></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-	<!-- ============================================================ -->
-	<h3>Как сделать залипающую шапку</h3>
-	<!-- ============================================================ -->
-	<p>Установите <code>headerSticked: true</code> — шапка будет прилипать к верху при скролле.</p>
+    <p class="text-muted">Любые опции можно передать через <code>data-xpopup-*</code> атрибуты на элементе-триггере или внутри контента через <code>.b-xpopup-data-container</code>.</p>
 
-	<!-- ============================================================ -->
-	<h3>Как добавить подвал с действиями</h3>
-	<!-- ============================================================ -->
-	<script>
-		printCodeSnippet('javascript', 'Пример', `$.xpopup.open({
-footerActions: [
-{ xtype: 'close', text: 'Закрыть', classes: 'btn btn-default' },
-{ text: 'На сайт', href: '/', classes: 'btn btn-primary' }
-]
-})`);
-	</script>
-
-	<!-- ============================================================ -->
-	<h3>API</h3>
-	<!-- ============================================================ -->
-	<script>
-		printCodeSnippet('javascript', 'Открыть', `$.xpopup.open({ type: 'image', content: '/photo.jpg' })`);
-		printCodeSnippet('javascript', 'Закрыть', `$.xpopup.close()`);
-		printCodeSnippet('javascript', 'Закрыть текущее окно', `$.xpopup.close('win')`);
-		printCodeSnippet('javascript', 'Закрыть текущий бокс', `$.xpopup.close('box')`);
-		printCodeSnippet('javascript', 'Проверить, открыто ли', `$.xpopup.isOpen()`);
-		printCodeSnippet('javascript', 'Глобальные настройки', `$.xpopup.setGlobalSettings({ common: { skin: 'lite' } })`);
-		printCodeSnippet('javascript', 'jQuery-плагин', `$('.my-links').xpopup({ skin: 'default' })`);
-		printCodeSnippet('javascript', 'Сокращение для фото', `$('.photos').xbox()`);
-	</script>
-
-	<!-- ============================================================ -->
-	<h2>Авторы</h2>
-	<ul>
-		<li>Разработка: <a href="mailto:denis.anokhin@xlogicsoft.ru">Денис Анохин</a> и <a
-				href="mailto:maxim.anokhin@xlogicsoft.ru">Максим Анохин</a></li>
-		<li><a href="http://www.xlogicsoft.ru" target="_blank">XLogicSoft</a></li>
-	</ul>
-
-	<h2>Лицензия</h2>
-	<p>XPopup — открытое ПО под лицензией <a href="http://opensource.org/licenses/MIT" target="_blank">MIT</a>.
-	</p>
+    <!-- ============================================================ -->
+    <!-- АВТОРЫ И ЛИЦЕНЗИЯ -->
+    <!-- ============================================================ -->
+    
+    <hr class="my-4">
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h2>👨‍💻 Авторы</h2>
+            <ul>
+                <li>Разработка: <a href="mailto:denis.anokhin@xlogicsoft.ru">Денис Анохин</a> и <a href="mailto:maxim.anokhin@xlogicsoft.ru">Максим Анохин</a></li>
+                <li><a href="http://www.xlogicsoft.ru" target="_blank">XLogicSoft</a></li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h2>📄 Лицензия</h2>
+            <p>XPopup — открытое ПО под лицензией <a href="http://opensource.org/licenses/MIT" target="_blank">MIT</a>.</p>
+        </div>
+    </div>
 
 </div>
+
+<!-- Скрытый контент для быстрых примеров -->
+<div id="quick-inline-content" style="display:none;">
+    <div style="padding: 20px;">
+        <h4>Пример контента</h4>
+        <p>Этот контент взят со страницы и показан во всплывающем окне.</p>
+        <p>Вы можете размещать здесь любую информацию: текст, изображения, формы.</p>
+        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.close('win')">Закрыть</button>
+    </div>
+</div>
+
+<div id="quick-form-content" style="display:none;">
+    <div style="padding: 20px;">
+        <form onsubmit="alert('Форма отправлена!'); $.xpopup.close(); return false;">
+            <div class="form-group">
+                <label>Имя</label>
+                <input type="text" class="form-control" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label>Сообщение</label>
+                <textarea class="form-control" rows="3" placeholder="Ваше сообщение"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+            <button type="button" class="btn btn-secondary" onclick="$.xpopup.close('win')">Отмена</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Функция для открытия галереи
+function openQuickGallery() {
+    $.xpopup.open({
+        type: 'image',
+        content: 'assets/images/example1/1.jpg',
+        gallery: [
+            { src: 'assets/images/example1/1.jpg', title: 'Цветок 1' },
+            { src: 'assets/images/example1/2.jpg', title: 'Цветок 2' },
+            { src: 'assets/images/example1/3.jpg', title: 'Цветок 3' }
+        ]
+    });
+}
+</script>
+
+<style>
+/* Стили для главной страницы */
+.xpopup-hero {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Быстрые примеры */
+.quick-examples {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.quick-example-item {
+    margin-bottom: 15px;
+}
+
+.quick-example-btn {
+    width: 140px;
+    margin-right: 10px;
+}
+
+.quick-example-desc {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* Секции документации */
+.doc-section {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    transition: box-shadow 0.2s ease;
+}
+
+.doc-section:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.doc-section h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+}
+
+.doc-demo {
+    margin: 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.doc-links ul {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.doc-links li {
+    margin-bottom: 5px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .quick-example-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    
+    .quick-example-desc {
+        display: block;
+        margin-top: 5px;
+    }
+    
+    .doc-demo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .doc-demo .btn {
+        width: 100%;
+    }
+}
+</style>
+
 <?php
 $pageBody = ob_get_clean();
