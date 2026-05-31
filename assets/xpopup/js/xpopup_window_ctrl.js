@@ -733,6 +733,9 @@
         if (o.skin.indexOf("-dark") === -1) {
           o.skin = o.skin + "-dark";
         }
+        o.mainClass = " b-xpopup_dark-mode_true";
+      } else {
+        o.mainClass = " b-xpopup_dark-mode_false";
       }
 
       const skins = Array.isArray(o.skin) ? o.skin : o.skin.split(".");
@@ -1305,12 +1308,16 @@
       // ===================================================================
       // Классы опций закрытия
       // ===================================================================
+      const $realContent =
+        winData.opts.type === "image"
+          ? el.$container.find(".b-xpopup-image__anim-layer") //для изображений
+          : el.$container;
       if (winData.opts.closeOnContentClick) {
-        el.$container
+        $realContent
           .removeClass("b-xpopup-option_close_off")
           .addClass("b-xpopup-option_close_on");
       } else {
-        el.$container
+        $realContent
           .removeClass("b-xpopup-option_close_on")
           .addClass("b-xpopup-option_close_off");
       }
@@ -2359,11 +2366,13 @@
         // ВАЖНО: для типа image стрелки вставляются в $box,
         // чтобы не анимироваться вместе с контентом при смене кадров.
         // Для остальных типов — как раньше, в $container.
-        if (winData.opts.type === "image") {
-          el.$box.append(el[$type + "Arrow"]);
-        } else if (el.$container) {
-          el.$container.append(el[$type + "Arrow"]);
-        }
+        // if (winData.opts.type === "image") {
+        //   el.$box.append(el[$type + "Arrow"]);
+        // } else if (el.$container) {
+        //   el.$container.append(el[$type + "Arrow"]);
+        // }
+        //теперь так:
+        el.$box.append(el[$type + "Arrow"]);
       }
     }
 

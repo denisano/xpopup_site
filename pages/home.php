@@ -12,7 +12,7 @@ ob_start();
     <div class="xpopup-hero">
         <h1 class="header" style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; border-bottom: none; margin-bottom: 15px;">
             <?php print buildLink("", "XPOPUP"); ?> — лёгкие всплывающие окна для любого контента
-            <span style="font-size: 0.35em; font-weight: normal; color: #6c757d; background: #f8f9fa; padding: 4px 10px; border-radius: 20px;">v3.3.19</span>
+            
         </h1>
         <p class="lead" style="font-size: 1.2rem; margin-bottom: 20px;">
             Изображения, видео, формы, AJAX, iframe — всё, что нужно, в удобном модальном окне

@@ -40,6 +40,7 @@
                 <div class="xpopup-sidebar-section">
                     <div class="xpopup-sidebar-title">🎨 Интерфейс</div>
                     <ul>
+                        <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= strpos($page, 'skins') !== false ? 'active' : '' ?>">Скины</a></li>
                         <li><a href="<?= pageUrl('examples/headers-footers-actions') ?>" class="<?= strpos($page, 'headers-footers-actions') !== false ? 'active' : '' ?>">Шапки, подвалы, действия</a></li>
                         <li><a href="<?= pageUrl('examples/icons') ?>" class="<?= strpos($page, 'icons') !== false ? 'active' : '' ?>">Система иконок</a></li>
                         <li><a href="<?= pageUrl('examples/close-button') ?>" class="<?= strpos($page, 'close-button') !== false ? 'active' : '' ?>">Кнопка закрытия</a></li>
@@ -50,7 +51,6 @@
                     <div class="xpopup-sidebar-title">⚙️ Поведение</div>
                     <ul>
                         <li><a href="<?= pageUrl('examples/animations') ?>" class="<?= strpos($page, 'animations') !== false ? 'active' : '' ?>">Анимации</a></li>
-                        <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= strpos($page, 'skins') !== false ? 'active' : '' ?>">Скины</a></li>
                         <li><a href="<?= pageUrl('examples/loading') ?>" class="<?= strpos($page, 'loading') !== false ? 'active' : '' ?>">Индикаторы загрузки</a></li>
                         <li><a href="<?= pageUrl('examples/multiple-windows') ?>" class="<?= strpos($page, 'multiple-windows') !== false ? 'active' : '' ?>">Несколько окон</a></li>
                         <li><a href="<?= pageUrl('examples/forms-modal-chains') ?>" class="<?= strpos($page, 'forms-modal-chains') !== false ? 'active' : '' ?>">Формы и модальные цепочки</a></li>
@@ -163,8 +163,7 @@
     /* ===== СОДЕРЖИМОЕ САЙДБАРА ===== */
     .xpopup-sidebar-content {
         position: fixed;
-        top: 100px;
-        /* max-height: calc(100vh - 40px); */
+        top: 20px;
         background: #fafafa;
         border-radius: 8px;
         padding: 0;
@@ -173,7 +172,7 @@
     .xpopup-sidebar-main {
         overflow-y: auto;
         scrollbar-width: thin;
-        max-height: calc(100vh - 150px - 135px);
+        max-height: calc(100vh - 100px - 135px);
     }
 
     .xpopup-sidebar-content::-webkit-scrollbar {
