@@ -127,7 +127,6 @@ ob_start();
 						data-xpopup-type="iframe"
 						data-xpopup-width="100%"
 						data-xpopup-height="100%"
-						data-xpopup-skin="lite"
 						href="https://www.youtube.com/embed/DMoloSUjDkk">Показать xpopup-окно (width=100%)</a>
 				</div>
 			</div>
