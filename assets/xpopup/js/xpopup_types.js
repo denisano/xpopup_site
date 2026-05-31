@@ -687,9 +687,9 @@
   class XpopupIframeContent {
     constructor() {
       this.defaults = {
-        skin: "lite",
+        // skin: "lite",
         skinMod: "no-border",
-        width: "100%",
+        maxWidth: "98%",
         maxHeight: "100%",
         minHeight: "80%",
         sizeMode: "strict",
