@@ -193,7 +193,7 @@
       const plugin = $.xpopup.pluginGetContentTypePlugin(winData.opts.type);
       plugin.disposeContent(winData, el);
       st.deleteBox();
-      st.clearElements();
+      // st.clearElements();
 
       // очищаем ResizeObserver перед удалением элементов
       if (el._resizeObserver) {
@@ -203,7 +203,7 @@
 
       //Удалим и очистим элементы и события
       // el.$boxAndBg.remove();
-      st.clearElements();
+      // st.clearElements();
       $document.add($window).off($.xpopup.EVENT_NS);
     }
 
@@ -1094,7 +1094,7 @@
     setContent(winData, oldWinData) {
       const win = this;
       const st = win.getStorage();
-      const el = st.getElements();
+      const el = st.getElements(winData);
 
       const newContent = winData.opts.html;
       const type = winData.opts.type;
@@ -1518,9 +1518,9 @@
 
       $.xpopup.emit($.xpopup.EVENT_BOX_CLOSING);
 
-      st.setBoxNewWindow(null);
+      // st.setBoxNewWindow(null);
 
-      win.setWindowStatus("closed");
+      // win.setWindowStatus("closed");
 
       // ===================================================================
       // HISTORY API
@@ -1580,9 +1580,9 @@
           );
           $document.add($window).off($.xpopup.EVENT_NS);
           $.xpopup.emit($.xpopup.EVENT_POPUP_CLOSED);
-
-          win._removeBoxElements(winData);
         }
+        win._removeBoxElements(winData);
+        win.setWindowStatus("closed");
       };
 
       // ===================================================================

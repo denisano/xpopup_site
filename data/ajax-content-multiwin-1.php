@@ -3,7 +3,8 @@
     <button class="btn btn-primary" onclick="$.xpopup.open({
         type:'inline',
         headerCaption:'Окно 2: Детали',
-        backBtn:true,
+        backBtn:false,
+        boxId: 2,
         content:'#multi-content-2'
     }, this)">Показать детали</button>
 </div>
