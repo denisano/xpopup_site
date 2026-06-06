@@ -406,7 +406,7 @@
 .b-xpopup_skin_vk {
 
   /* --- Переменные --- */
-  --xpopup_border-radius: 8px;
+  --xpopup_border-radius: 12px;
   --xpopup_background: #f7f7f7;
   --xpopup_box-shadow: 0px 2px 20px rgba(0, 0, 0, 0.5);
   --xpopup_padding_base: 20px;
