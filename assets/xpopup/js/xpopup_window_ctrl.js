@@ -114,7 +114,7 @@
       // Анимация окна
       const $animationTarget =
         winData.opts.type === "image"
-          ? null // ещё нет img, добавим в setContent
+          ? null // ещё нет img, добавим в _setContent
           : el.$container;
 
       if ($animationTarget) {
@@ -268,7 +268,7 @@
 
         // Close on ESC key
         if (e.keyCode === 27 && curWinData && curWinData.opts.closeOnEsc) {
-          win.closeOnEsc(e);
+          win._closeOnEsc(e);
           //запрет
           e.stopImmediatePropagation();
           return false;
@@ -408,7 +408,7 @@
           // Вертикальный свайп — закрытие
           if (absDeltaY > absDeltaX * swipeRatioThreshold) {
             if (curWinData.opts.closeOnEsc && absDeltaY > swipeThreshold) {
-              win.closeOnEsc(e);
+              win._closeOnEsc(e);
               e.stopImmediatePropagation();
               return;
             }
@@ -964,7 +964,7 @@
 
       // Обычное поведение без задержки
       if (newWinData.opts.html) {
-        win.renderContent();
+        win._renderContent();
       } else {
         const plugin = $.xpopup.pluginGetContentTypePlugin(
           newWinData.opts.type,
@@ -972,12 +972,12 @@
         plugin.fetchAndBuildContent(
           function (winData, beforeRenderCallback) {
             if (beforeRenderCallback) beforeRenderCallback(winData);
-            win.renderContent();
+            win._renderContent();
           },
           function (winData, errMsg, beforeRenderCallback) {
             if (beforeRenderCallback) beforeRenderCallback(winData);
             win.setWindowStatus("error", errMsg);
-            win.renderContent();
+            win._renderContent();
           },
         );
       }
@@ -988,7 +988,7 @@
      *
      * @return {[type]}                   [description]
      */
-    renderContent() {
+    _renderContent() {
       const win = this;
       const st = this.getStorage();
       const oldWinData = st.getCurrentWindow();
@@ -996,7 +996,7 @@
 
       if (xpopupApi.isDebug())
         console.debug(
-          "renderContent, boxData.status:",
+          "_renderContent, boxData.status:",
           st.getBox().status,
           "newWinData.id:",
           st.getBoxNewWindow()?.id,
@@ -1050,7 +1050,7 @@
       st.setCurWindow(winData.id);
 
       // Вставка контента
-      win.setContent(winData, oldWinData);
+      win._setContent(winData, oldWinData);
       win._updateBoxSize();
 
       // Показываем бокс — контент готов к отображению
@@ -1063,13 +1063,14 @@
       //Если есть анимация открытия бокса, то расчёт позиции outsize closeBtn только после завершения анимации и уточнения размеров окна
       if (
         boxAnimPromise &&
-        (winData.opts.closeBtnType == "outside" ||
-          (winData.opts.closeBtnType == "auto" && !winData.opts.headerHide))
+        // (winData.opts.closeBtnType == "outside" ||
+        //   (winData.opts.closeBtnType == "auto" && !winData.opts.headerHide))
+        (winData.opts.closeBtnType == "outside")
       ) {
-        el.$closeBtn.css({ visibility: "hidden" }); //необходимо скрыть иконку пока анимация окна не завершится
+        el.$closeBtn.css({ opacity: "0" }); //необходимо скрыть иконку пока анимация окна не завершится
         boxAnimPromise.then(() => {
           win._updateBoxSize();
-          el.$closeBtn.css({ visibility: "visible" }); //анимация окна завершена, размеры определены, теперь иконку можно показывать
+          el.$closeBtn.css({ opacity: "1" }); //анимация окна завершена, размеры определены, теперь иконку можно показывать
         });
       } else {
         win._updateBoxSize();
@@ -1110,7 +1111,7 @@
      * @param {winData}
      * @param {oldWinData}
      */
-    setContent(winData, oldWinData) {
+    _setContent(winData, oldWinData) {
       const win = this;
       const st = win.getStorage();
       const el = st.getElements(winData);
@@ -1120,7 +1121,7 @@
 
       if (xpopupApi.isDebug())
         console.debug(
-          "setContent called, $box in DOM:",
+          "_setContent() called, $box in DOM:",
           el.$box && document.body.contains(el.$box[0]),
         );
 
@@ -1148,7 +1149,7 @@
       if (el.$content) {
         if (xpopupApi.isDebug())
           console.debug(
-            "setContent before call plugin.disposeContent()",
+            "_setContent before call plugin.disposeContent()",
             oldWinData,
             winData,
           );
@@ -1474,7 +1475,7 @@
       return true;
     }
 
-    closeOnEsc(event) {
+    _closeOnEsc(event) {
       const st = this.getStorage();
       const winData = st.getCurrentWindow();
 
@@ -1487,25 +1488,13 @@
     }
 
     /**
-     * Closes the popup
-     */
-    close() {
-      const win = this;
-
-      $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_BEFORE);
-      win._close();
-    }
-
-    /**
-     * Helper for close() function.
-     *
      * Использует событие animationend для точной синхронизации
      * завершения CSS-анимации и удаления бокса из DOM.
      * Если анимация отключена (boxAnimation: false или boxAnimationClose: 'none'),
      * бокс удаляется немедленно.
      */
-    _close() {
-      if (xpopupApi.isDebug()) console.debug("XpopupWidowCtrl._close called");
+    close() {
+      if (xpopupApi.isDebug()) console.debug("XpopupWidowCtrl.close called");
 
       const win = this;
       const st = this.getStorage();
@@ -1517,6 +1506,8 @@
       if (!winData) {
         return false;
       }
+
+      $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_BEFORE); 
 
       const boxAnimPromise = win._updateBoxAnimation("box-close");
       const bgAnimPromise = win._updateBgAnimation("box-close");
@@ -1579,7 +1570,7 @@
       // ===================================================================
       // Функция финального закрытия (удаление DOM, очистка событий)
       // ===================================================================
-      const finishClosing = function () {
+      const _finishClosingCallback = function () {
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_BEFORE);
         $.xpopup.emit($.xpopup.EVENT_WINDOW_DISPOSE_AFTER);
 
@@ -1615,15 +1606,15 @@
         // Ждём завершения всех анимаций
         Promise.all(promises)
           .then(function () {
-            finishClosing();
+            _finishClosingCallback();
           })
           .catch(function () {
             // При ошибке в анимации — закрываем в любом случае
-            finishClosing();
+            _finishClosingCallback();
           });
       } else {
         // Нет анимаций — закрываем мгновенно
-        finishClosing();
+        _finishClosingCallback();
       }
     }
 
