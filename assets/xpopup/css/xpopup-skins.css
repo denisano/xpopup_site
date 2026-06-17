@@ -262,12 +262,12 @@
 }
 
 /* --- Адаптивность --- */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_default {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -305,8 +305,8 @@
   --xpopup__ico_back_color: #000;
   --xpopup__ico_actions_color: #000;
   --xpopup__ico_question_color: #000;
-  --xpopup__ico_arrow_left_color: #000;
-  --xpopup__ico_arrow_right_color: #000;
+  /* --xpopup__ico_arrow_left_color: #000;
+  --xpopup__ico_arrow_right_color: #000; */
 }
 
 /* Бокс */
@@ -434,8 +434,8 @@
   --xpopup__ico_back_color: #fff;
   --xpopup__ico_actions_color: #fff;
   --xpopup__ico_question_color: #fff;
-  --xpopup__ico_arrow_left_color: #fff;
-  --xpopup__ico_arrow_right_color: #fff;
+  /* --xpopup__ico_arrow_left_color: #fff;
+  --xpopup__ico_arrow_right_color: #fff; */
 }
 
 /* Бокс */
@@ -539,11 +539,11 @@
 }
 
 /* Адаптивность */
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .b-xpopup_skin_vk .b-xpopup__content {
     padding: 0;
   }
-}
+} */
 
 
 /* ============================================================
@@ -713,8 +713,8 @@
   --xpopup__ico_back_color: #007aff;
   --xpopup__ico_actions_color: #8e8e93;
   --xpopup__ico_question_color: #8e8e93;
-  --xpopup__ico_arrow_left_color: #8e8e93;
-  --xpopup__ico_arrow_right_color: #8e8e93;
+  /* --xpopup__ico_arrow_left_color: #8e8e93;
+  --xpopup__ico_arrow_right_color: #8e8e93; */
 }
 
 /* Бокс */
@@ -822,12 +822,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_ios {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -866,8 +866,8 @@
   --xpopup__ico_back_color: #6750a4;
   --xpopup__ico_actions_color: #49454f;
   --xpopup__ico_question_color: #49454f;
-  --xpopup__ico_arrow_left_color: #49454f;
-  --xpopup__ico_arrow_right_color: #49454f;
+  /* --xpopup__ico_arrow_left_color: #49454f;
+  --xpopup__ico_arrow_right_color: #49454f; */
 }
 
 /* Бокс */
@@ -972,12 +972,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_material3 {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -1016,8 +1016,8 @@
   --xpopup__ico_back_color: #999;
   --xpopup__ico_actions_color: #999;
   --xpopup__ico_question_color: #999;
-  --xpopup__ico_arrow_left_color: #999;
-  --xpopup__ico_arrow_right_color: #999;
+  /* --xpopup__ico_arrow_left_color: #999;
+  --xpopup__ico_arrow_right_color: #999; */
 }
 
 /* Бокс */
@@ -1125,12 +1125,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_ya {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -1297,12 +1297,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_gos {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -1355,7 +1355,7 @@
   --xpopup__ico_actions_color: #e0e0e0;
   --xpopup__ico_question_color: #e0e0e0;
   --xpopup__ico_arrow_left_color: #e0e0e0;
-  --xpopup__ico_arrow_right_color: #e0e0e0;
+  --xpopup__ico_arrow_right_color: #e0e0e0; 
 }
 
 /* Бокс */
@@ -1465,12 +1465,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_default-dark {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -1509,7 +1509,7 @@
   --xpopup__ico_actions_color: #e0e0e0;
   --xpopup__ico_question_color: #e0e0e0;
   --xpopup__ico_arrow_left_color: #e0e0e0;
-  --xpopup__ico_arrow_right_color: #e0e0e0;
+  --xpopup__ico_arrow_right_color: #e0e0e0; 
 }
 
 /* Бокс */
@@ -1610,7 +1610,7 @@
   --xpopup__box_padding: 10px;
 
   --xpopup__header_height: 56px;
-  --xpopup__header_background: #3a5f8a;
+  --xpopup__header_background: #263f5c;
   --xpopup__header_color: #e0e0e0;
   --xpopup__header_border-bottom: none;
   --xpopup__header_font-size: 16px;
@@ -1631,7 +1631,7 @@
   --xpopup__ico_actions_color: #e0e0e0;
   --xpopup__ico_question_color: #e0e0e0;
   --xpopup__ico_arrow_left_color: #e0e0e0;
-  --xpopup__ico_arrow_right_color: #e0e0e0;
+  --xpopup__ico_arrow_right_color: #e0e0e0; 
 }
 
 /* Бокс */
@@ -1729,11 +1729,11 @@
 }
 
 /* Адаптивность */
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .b-xpopup_skin_vk-dark .b-xpopup__content {
     padding: 0;
   }
-}
+} */
 
 
 /* ============================================================
@@ -1904,7 +1904,7 @@
   --xpopup__ico_actions_color: #8e8e93;
   --xpopup__ico_question_color: #8e8e93;
   --xpopup__ico_arrow_left_color: #8e8e93;
-  --xpopup__ico_arrow_right_color: #8e8e93;
+  --xpopup__ico_arrow_right_color: #8e8e93; 
 }
 
 /* Бокс */
@@ -2012,12 +2012,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_ios-dark {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -2056,7 +2056,7 @@
   --xpopup__ico_actions_color: #cac4d0;
   --xpopup__ico_question_color: #cac4d0;
   --xpopup__ico_arrow_left_color: #cac4d0;
-  --xpopup__ico_arrow_right_color: #cac4d0;
+  --xpopup__ico_arrow_right_color: #cac4d0; 
 }
 
 /* Бокс */
@@ -2161,12 +2161,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_material3-dark {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -2205,7 +2205,7 @@
   --xpopup__ico_actions_color: #999;
   --xpopup__ico_question_color: #999;
   --xpopup__ico_arrow_left_color: #999;
-  --xpopup__ico_arrow_right_color: #999;
+  --xpopup__ico_arrow_right_color: #999; 
 }
 
 /* Бокс */
@@ -2310,12 +2310,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_ya-dark {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
@@ -2354,7 +2354,7 @@
   --xpopup__ico_actions_color: #8b95a5;
   --xpopup__ico_question_color: #8b95a5;
   --xpopup__ico_arrow_left_color: #8b95a5;
-  --xpopup__ico_arrow_right_color: #8b95a5;
+  --xpopup__ico_arrow_right_color: #8b95a5; 
 }
 
 /* Бокс */
@@ -2478,12 +2478,12 @@
 }
 
 /* Адаптивность */
-@media (max-width: 767px) {
+/* @media (max-width: 767px) {
   .b-xpopup_skin_gos-dark {
     --xpopup__box_padding: 0px;
     --xpopup_border-radius: 0px;
   }
-}
+} */
 
 
 /* ============================================================
