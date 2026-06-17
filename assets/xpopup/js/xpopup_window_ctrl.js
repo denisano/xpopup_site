@@ -2570,9 +2570,32 @@
       } else if (winData.opts.sizeMode == "screen") {
         // Если установлен режим responsive и используется смартфон,
         // то установим мин высоту окна в winHeight.
-        if (winData.opts.responsive && xpopupUtils.isPhone()) {
+        // if (winData.opts.responsive && xpopupUtils.isPhone()) {
+        //   el.$box.addClass("b-xpopup_responsive");
+        //   css.minHeight = winHeight;
+        // } else {
+        //   el.$box.removeClass("b-xpopup_responsive");
+        // }
+
+        // Если установлен режим responsive и используется смартфон,
+        // то установим мин высоту окна в winHeight.
+        if (
+          winData.opts.responsive &&
+          xpopupUtils.isPhone() &&
+          maxH > winHeight * 0.87
+        ) {
           el.$box.addClass("b-xpopup_responsive");
           css.minHeight = winHeight;
+          el.$container.css(css);
+
+          let contentHeight = winHeight;
+          if (el.$header) {
+            contentHeight -= el.$header.outerHeight();
+          }
+          if (el.$footer) {
+            contentHeight -= el.$footer.outerHeight();
+          }
+          el.$contentContainer.css("min-height", contentHeight);
         } else {
           el.$box.removeClass("b-xpopup_responsive");
         }
