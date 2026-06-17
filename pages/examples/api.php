@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / API";
 
 ob_start();
 ?>
-<div class="container">
+<div>
     <h1>API — программное управление</h1>
     <p class="lead">
         XPopup предоставляет богатый API для программного управления попапами.

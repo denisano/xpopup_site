@@ -71,7 +71,7 @@ ob_start();
         }
     }
 </style>
-<div class="container">
+<div>
     <h1>Индикаторы загрузки (Loading)</h1>
     <p class="lead">
         XPopup предоставляет несколько встроенных типов индикаторов загрузки и позволяет

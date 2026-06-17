@@ -316,7 +316,7 @@ ob_start();
         gap: 12px;
     }
 </style>
-<div class="container">
+<div>
     <h1>AJAX с Placeholder'ом (скелетон-загрузка)</h1>
 
     <div class="alert alert-info">

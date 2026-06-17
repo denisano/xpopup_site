@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / Адаптивный режим";
 
 ob_start();
 ?>
-<div class="container">
+<div>
     <h1>Адаптивный режим (Responsive)</h1>
     <p class="lead">
         XPopup поддерживает адаптивный режим для мобильных устройств. При ширине экрана

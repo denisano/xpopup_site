@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / .b-xpopup-data-container";
 
 ob_start();
 ?>
-<div class="container">
+<div>
     <h1>.b-xpopup-data-container — настройки попапа из контента</h1>
     <p class="lead">
         <code>.b-xpopup-data-container</code> — это специальный CSS-класс, который позволяет
