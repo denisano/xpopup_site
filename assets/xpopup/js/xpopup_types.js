@@ -717,7 +717,8 @@
         maxWidth: "98%",
         maxHeight: "100%",
         minHeight: "80%",
-        sizeMode: "strict",
+        closeBtnType: 'auto',
+        // sizeMode: "strict",
 
         markup: `
           <iframe src="{src}" class="b-xpopup__size-holder" frameborder="0" allowfullscreen></iframe>

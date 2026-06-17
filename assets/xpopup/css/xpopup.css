@@ -516,10 +516,9 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
   box-shadow: none;
   text-decoration: none;
   padding: 0;
-  transition:
-    opacity 0.3s ease,
-    background-color 0.3s ease,
-    transform 0.2s ease;
+}
+.b-xpopup_status_closing .b-xpopup__close.b-xpopup__close_type_outside {
+  display: none !important;
 }
 .b-xpopup__close:hover,
 .b-xpopup__close:focus {

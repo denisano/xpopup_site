@@ -170,7 +170,7 @@
           });
         }
       }
-      
+
       el.$boxContainer.css({
         overflow: "hidden",
       });
@@ -1513,6 +1513,7 @@
 
       // Меняем статус только если есть хотя бы одна анимация
       if (boxAnimPromise || bgAnimPromise) {
+        win.setWindowStatus("closing");
         boxCtrl.setBoxStatus("closing");
       }
 
@@ -1792,16 +1793,16 @@
       // Настройки длительности для каждого эффекта
       const timingMap = {
         "fade-in": { duration: 300, easing: "ease", fill: "both" },
-        "fade-out": { duration: 300, easing: "ease", fill: "both" },
         "slide-down": { duration: 250, easing: "ease", fill: "both" },
-        "slide-up": { duration: 250, easing: "ease", fill: "both" },
         "zoom-in": {
-          duration: 250,
+          duration: 220,
           easing: "cubic-bezier(.25, .46, .45, .94)",
           fill: "both",
         },
+        "fade-out": { duration: 200, easing: "ease", fill: "both" },
+        "slide-up": { duration: 200, easing: "ease", fill: "both" },
         "zoom-out": {
-          duration: 250,
+          duration: 200,
           easing: "cubic-bezier(.55, .055, .675, .19)",
           fill: "both",
         },
@@ -2450,14 +2451,14 @@
       // 3) Если sizeMode == 'auto' — вычисляем оптимальные размеры (с кэшированием)
       // ===================================================================
       if (winData.opts.sizeMode == "auto") {
-        // Если установлен режим responsive и используется смартфон,
-        // то установим мин высоту окна в winHeight.
-        if (winData.opts.responsive && xpopupUtils.isPhone()) {
-          el.$box.addClass("b-xpopup_responsive");
-          css.minHeight = winHeight;
-        } else {
-          el.$box.removeClass("b-xpopup_responsive");
-        }
+        // // Если установлен режим responsive и используется смартфон,
+        // // то установим мин высоту окна в winHeight.
+        // if (winData.opts.responsive && xpopupUtils.isPhone()) {
+        //   el.$box.addClass("b-xpopup_responsive");
+        //   css.minHeight = winHeight;
+        // } else {
+        //   el.$box.removeClass("b-xpopup_responsive");
+        // }
 
         if (css.maxWidth && css.maxWidth > winWidth) {
           css.maxWidth = winWidth;
@@ -2527,6 +2528,28 @@
           el.$container.css({ top: top });
         }
 
+        // Если установлен режим responsive и используется смартфон,
+        // то установим мин высоту окна в winHeight.
+        if (
+          winData.opts.responsive &&
+          xpopupUtils.isPhone() &&
+          maxH > winHeight * 0.87
+        ) {
+          el.$box.addClass("b-xpopup_responsive");
+          css.minHeight = winHeight;
+          el.$container.css(css);
+
+          let contentHeight = winHeight;
+          if (el.$header) {
+            contentHeight -= el.$header.outerHeight();
+          }
+          if (el.$footer) {
+            contentHeight -= el.$footer.outerHeight();
+          }
+          el.$contentContainer.css("min-height", contentHeight);
+        } else {
+          el.$box.removeClass("b-xpopup_responsive");
+        }
         // Responsive-режим на смартфоне
         // if (winData.opts.responsive && xpopupUtils.isPhone()) {
         //   let contentHeight = winHeight;
