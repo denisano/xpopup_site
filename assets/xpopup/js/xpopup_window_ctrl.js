@@ -160,21 +160,20 @@
 
       // Компенсация ширины скроллбара при блокировке body
       // Применяем отступ только если скроллбар реально виден
-      const hasScrollbar =
-        document.documentElement.scrollHeight > window.innerHeight;
-      const scrollbarWidth = win._getScrollbarSize();
+      const hasScrollbar = xpopupUtils.isScrollbarOverlay();
 
-      if (hasScrollbar && scrollbarWidth > 0) {
-        el.$boxContainer.css({
-          marginRight: scrollbarWidth + "px",
-          overflow: "hidden",
-        });
-      } else {
-        // Нет скроллбара — просто скрываем, без компенсации
-        el.$boxContainer.css({
-          overflow: "hidden",
-        });
+      if (hasScrollbar) {
+        const scrollbarWidth = win._getScrollbarSize();
+        if (scrollbarWidth > 0) {
+          el.$boxContainer.css({
+            marginRight: scrollbarWidth + "px",
+          });
+        }
       }
+      
+      el.$boxContainer.css({
+        overflow: "hidden",
+      });
 
       // ===================================================================
       // Z-INDEX
@@ -1065,7 +1064,7 @@
         boxAnimPromise &&
         // (winData.opts.closeBtnType == "outside" ||
         //   (winData.opts.closeBtnType == "auto" && !winData.opts.headerHide))
-        (winData.opts.closeBtnType == "outside")
+        winData.opts.closeBtnType == "outside"
       ) {
         el.$closeBtn.css({ opacity: "0" }); //необходимо скрыть иконку пока анимация окна не завершится
         boxAnimPromise.then(() => {
@@ -1507,7 +1506,7 @@
         return false;
       }
 
-      $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_BEFORE); 
+      $.xpopup.emit($.xpopup.EVENT_BOX_CLOSE_BEFORE);
 
       const boxAnimPromise = win._updateBoxAnimation("box-close");
       const bgAnimPromise = win._updateBgAnimation("box-close");
@@ -2529,23 +2528,32 @@
         }
 
         // Responsive-режим на смартфоне
+        // if (winData.opts.responsive && xpopupUtils.isPhone()) {
+        //   let contentHeight = winHeight;
+
+        //   if (el.$header) {
+        //     contentHeight -= el.$header.outerHeight();
+        //   }
+
+        //   if (el.$footer) {
+        //     contentHeight -= el.$footer.outerHeight();
+        //   }
+
+        //   el.$contentContainer.css("min-height", contentHeight);
+        //   el.$box.addClass("b-xpopup_responsive");
+        // } else {
+        //   el.$box.removeClass("b-xpopup_responsive");
+        // }
+      } else if (winData.opts.sizeMode == "screen") {
+        // Если установлен режим responsive и используется смартфон,
+        // то установим мин высоту окна в winHeight.
         if (winData.opts.responsive && xpopupUtils.isPhone()) {
-          let contentHeight = winHeight;
-
-          if (el.$header) {
-            contentHeight -= el.$header.outerHeight();
-          }
-
-          if (el.$footer) {
-            contentHeight -= el.$footer.outerHeight();
-          }
-
-          el.$contentContainer.css("min-height", contentHeight);
           el.$box.addClass("b-xpopup_responsive");
+          css.minHeight = winHeight;
         } else {
           el.$box.removeClass("b-xpopup_responsive");
         }
-      } else if (winData.opts.sizeMode == "screen") {
+
         // Режим "на весь экран" — размеры фиксированы
         css.height = css.minHeight = css.maxHeight = winHeight;
         css.width = css.minWidth = css.maxWidth = winWidth;

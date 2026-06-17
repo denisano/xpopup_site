@@ -116,7 +116,7 @@
         footerActionsHide: null,
 
         sizeMode: "auto", //'auto', 'strict', 'screen'
-        responsive: false, //Применяется только, когда sizeMode=='auto' и используется смартфон. Действие: устанавливает min-height окна в winHeight, после этого вычисляет и устанавливает min-height контента.
+        responsive: true, //Применяется только, когда sizeMode=='auto' или 'screen' и используется смартфон. Действие: устанавливает min-height окна в winHeight, после этого вычисляет и устанавливает min-height контента.
         height: null,
         minHeight: null,
         maxHeight: null,
