@@ -717,7 +717,7 @@
         maxWidth: "98%",
         maxHeight: "100%",
         minHeight: "80%",
-        closeBtnType: 'auto',
+        closeBtnType: 'inside',
         // sizeMode: "strict",
 
         markup: `
