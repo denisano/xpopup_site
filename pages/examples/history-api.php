@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / History API";
 
 ob_start();
 ?>
-<div class="container">
+<div>
     <h1>History API — уникальные URL для попапов</h1>
     <p class="lead">
         XPopup поддерживает History API: каждый попап может иметь уникальный URL.

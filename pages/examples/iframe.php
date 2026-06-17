@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / IFrames, YouTube";
 
 ob_start();
 ?>
-<div class="container">
+<div>
 	<h1>Отображение IFrames</h1>
 	<p class="lead">
 		Примеры в этом разделе демонстрируют, как показать в xpopup-окне IFrame.

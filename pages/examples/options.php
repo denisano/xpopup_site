@@ -3,7 +3,7 @@ $pageTitle = "XPopup / Примеры / OPTIONS";
 
 ob_start();
 ?>
-<div class="container">
+<div>
 	<h1>Интерактивный конструктор popup-окна</h1>
 	<p class="lead">
 		В этом разделе вы можете поэкспериментировать с различными опциями отображения Xpopup-окна.

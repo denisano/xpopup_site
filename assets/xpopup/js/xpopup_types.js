@@ -380,7 +380,7 @@
         markup: this.markup,
         sizeMode: "screen",
         closeOnBgClick: true,
-        // closeBtnType: 'outside',
+        closeBtnType: 'inside',
         // tError: '<a href="{url}">The image {url}</a> could not be loaded.',
         // tNotFound: "Image %url is not available",
       };

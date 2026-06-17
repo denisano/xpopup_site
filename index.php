@@ -81,7 +81,7 @@ include $pagePath;
 	<main class="container-fluid">
 		<div class="row">
 			<!-- Боковая навигация -->
-			<div class="col-lg-3 col-xl-2 d-none d-lg-block">
+			<div class="col-lg-3 col-xl-2 d-lg-block">
 				<?php include_once 'includes/sidebar-nav.php'; ?>
 			</div>
 

@@ -7,7 +7,7 @@
 ?>
 
 <div class="xpopup-sidebar">
-    <button class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle">☰ Меню</button>
+    <button class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle">Меню</button>
 
     <div class="xpopup-sidebar-content" id="xpopup-sidebar-content">
         <div class="xpopup-sidebar-inner">
@@ -144,7 +144,8 @@
         display: none;
         width: 100%;
         padding: 12px 15px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #007bff;
+        opacity: .7;
         border: none;
         border-radius: 8px;
         font-size: 16px;
@@ -156,7 +157,7 @@
     }
 
     .xpopup-sidebar-toggle:hover {
-        opacity: 0.9;
+        opacity: 1;
         transform: translateY(-1px);
     }
 
