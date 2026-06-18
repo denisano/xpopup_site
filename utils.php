@@ -26,7 +26,7 @@ function buildLink(string $page, string $text): string
 
 function getVersion(): string 
 {
-    return  "v3.4.11";
+    return  "v3.5.3";
 }
 
 function buildContentHeader(bool $isHome = false): string
