@@ -16,6 +16,50 @@
    12. Clearfix, sticky-панель, ожидание CSS
    ============================================================ */
 
+.b-xpopup {
+  /* --- Переменные --- */
+  /* Общие */
+  --xpopup_border-radius: 16px;
+  --xpopup_background: #fff;
+  --xpopup_box-shadow: 0px 2px 20px -5px rgba(0, 0, 0, 0.5);
+  --xpopup_padding_base: 20px;
+
+  --xpopup__bg_background: #000000aa;
+  --xpopup__bg_blur: 6px;
+
+  /* Бокс */
+  --xpopup__box_padding: 10px;
+
+  /* Шапка */
+  --xpopup__header_height: 56px;
+  --xpopup__header_background: #fafafa;
+  --xpopup__header_color: #000;
+  --xpopup__header_border-bottom: 1px solid transparent;
+  --xpopup__header_font-size: 18px;
+  --xpopup__header_font-weight: normal;
+
+  /* Контент */
+  --xpopup__content_padding: var(--xpopup_padding_base);
+  --xpopup__content_color: #212529;
+
+  /* Подвал */
+  --xpopup__footer_background: #fafafa;
+  --xpopup__footer_border-top: 1px solid #eee;
+  --xpopup__footer_color: #212529;
+
+  /* Кнопка закрытия */
+  --xpopup__close_type_inside: #000;
+
+  /* Иконки */
+  --xpopup__ico_close_color: var(--xpopup__header_color);
+  --xpopup__ico_close_color_outside: #fff;
+  --xpopup__ico_back_color: var(--xpopup__header_color);
+  --xpopup__ico_actions_color: var(--xpopup__header_color);
+  --xpopup__ico_question_color: var(--xpopup__header_color);
+  --xpopup__ico_arrow_left_color: var(--xpopup__header_color);
+  --xpopup__ico_arrow_right_color: var(--xpopup__header_color);
+}
+
 /* ============================================================
    1. БЛОКИРОВКА ПРОКРУТКИ BODY/HTML
    ============================================================ */
@@ -46,11 +90,16 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #00000075;
+  background: var(--xpopup__bg_background, #00000075);
+
   z-index: 1040;
 }
+.b-xpopup__bg.b-xpopup__bg--blur_true {
+  backdrop-filter: blur(var(--xpopup__bg_blur, 6px));
+  -webkit-backdrop-filter: blur(var(--xpopup__bg_blur, 6px));
+}
 
-.b-xpopup__bg-inner {
+/* .b-xpopup__bg-inner {
   position: absolute;
   top: 0;
   left: 0;
@@ -63,7 +112,7 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 
 .b-xpopup__bg.b-xpopup_type_image .b-xpopup__bg-inner {
   background: rgba(0, 0, 0, 0.95);
-}
+} */
 
 /* ============================================================
    3. БОКС И КОНТЕЙНЕРЫ
@@ -939,7 +988,10 @@ html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
 /* Стрелки навигации (влево/вправо) */
 .b-xpopup__arrow {
   position: fixed;
-  top: var(--xpopup__header_height, 60); /* чтобы не перекрывать иконку "Закрыть" */
+  top: var(
+    --xpopup__header_height,
+    60
+  ); /* чтобы не перекрывать иконку "Закрыть" */
   bottom: var(--xpopup__header_height, 60);
   display: flex;
   /* border-radius: 50%; */

@@ -1,10 +1,10 @@
 <?php
-$pageTitle = "XPopup / Примеры / Анимации";
+$pageTitle = "XPopup / Примеры / Анимации, размытие фона";
 
 ob_start();
 ?>
 <div>
-	<h1>Анимации открытия и закрытия</h1>
+	<h1>Анимации открытия и закрытия, размытие фона</h1>
 	<p class="lead">
 		XPopup поддерживает анимацию бокса (окна) и фона (подложки) при открытии и закрытии.
 		Анимации настраиваются раздельно, можно комбинировать эффекты или отключать их полностью.
@@ -21,8 +21,10 @@ ob_start();
 					По умолчанию включено (<code>true</code>).
 				</p>
 				<div>
-					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-1a">С анимацией фона (true)</button>
-					<button class="btn btn-xs btn-secondary b-xpopup-trigger-anim-1b">Без анимации фона (false)</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-1a">С анимацией фона, с размытием фона</button>
+					<button class="btn btn-xs btn-secondary b-xpopup-trigger-anim-1b">Без анимации фона, с размытием фона</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-1c">С анимацией фона, без размытия фона</button>
+					<button class="btn btn-xs btn-secondary b-xpopup-trigger-anim-1d">Без анимации фона, без размытия фона</button>
 				</div>
 				<div class="alert alert-info mt-2">
 					<strong>Сравните:</strong> первая кнопка — плавное затемнение, вторая — мгновенное появление фона.
@@ -33,39 +35,79 @@ ob_start();
 					$(".b-xpopup-trigger-anim-1a").click(function() {
 						$.xpopup.open({
 							type: 'inline',
-							headerCaption: 'С анимацией фона',
+							headerCaption: 'С анимацией фона, с разытием фона',
 							bgAnimation: true,
+							bgBlur: true,
 							content: '#anim-content-1'
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-1b").click(function() {
 						$.xpopup.open({
 							type: 'inline',
-							headerCaption: 'Без анимации фона',
+							headerCaption: 'Без анимации фона, с размытием фона',
 							bgAnimation: false,
+							bgBlur: true,
 							content: '#anim-content-1'
 						}, this);
 					});
+					$(".b-xpopup-trigger-anim-1c").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							headerCaption: 'С анимацией фона, без разытия фона',
+							bgAnimation: true,
+							bgBlur: false,
+							content: '#anim-content-1'
+						}, this);
+					});
+					$(".b-xpopup-trigger-anim-1d").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							headerCaption: 'Без анимации фона, без размытия фона',
+							bgAnimation: false,
+							bgBlur: false,
+							content: '#anim-content-1'
+						}, this);
+					});					
 				});
 			</script>
 			<div class="card-code">
 				<script>
-					printCodeSnippet('javascript', 'Анимация фона включена', `
+					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона включено', `
 $.xpopup.open({
     type: 'inline',
-    headerCaption: 'С анимацией фона',
+    headerCaption: 'С анимацией фона, с размытием фона',
     bgAnimation: true,
+	bgBlur: true,
     content: '#anim-content-1'
 });
 					`);
-					printCodeSnippet('javascript', 'Анимация фона отключена', `
+					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона включено', `
 $.xpopup.open({
     type: 'inline',
-    headerCaption: 'Без анимации фона',
+    headerCaption: 'Без анимации фона, с размытием фона',
     bgAnimation: false,
+	bgBlur: true,
     content: '#anim-content-1'
 });
 					`);
+					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона включено', `
+$.xpopup.open({
+    type: 'inline',
+    headerCaption: 'С анимацией фона, с размытием фона',
+    bgAnimation: true,
+    bgBlur: false,
+    content: '#anim-content-1'
+});
+					`);
+					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона отключено', `
+$.xpopup.open({
+    type: 'inline',
+    headerCaption: 'Без анимации фона, без размытия фона',
+    bgAnimation: false,
+    bgBlur: false,
+    content: '#anim-content-1'
+});
+					`);					
 				</script>
 			</div>
 		</div>

@@ -481,6 +481,11 @@ $.xpopup.open({
                     <td><code>true</code></span></td>
                     <td>Анимация фона (плавное затемнение)</span></span></td>
                 </tr>
+                <tr>
+                    <td>bgBlur</span></span></td>
+                    <td><code>false</code></span></td>
+                    <td>Размытие фона</span></span></td>
+                </tr>
 
                 <tr>
                     <td colspan="3" class="table-info"><strong>i18n и Dark Mode</strong></td>
