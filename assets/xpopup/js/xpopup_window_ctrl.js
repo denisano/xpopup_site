@@ -12,6 +12,7 @@
    * Public functions
    */
   class XpopupWindowCtrl {
+
     _buildBoxElements(winData) {
       const win = this;
       const st = this.getStorage();
@@ -120,16 +121,22 @@
       if ($animationTarget) {
         $animationTarget.addClass(
           winData.opts.boxAnimation == false
-            ? "b-xpopup--box-animation_false"
-            : "b-xpopup--box-animation_true",
+            ? "b-xpopup__box--animation_false"
+            : "b-xpopup__box--animation_true",
         );
       }
 
       // Анимация фона
       el.$bg.addClass(
         winData.opts.bgAnimation == false
-          ? "b-xpopup--bg-animation_false"
-          : "b-xpopup--bg-animation_true",
+          ? "b-xpopup__bg--animation_false"
+          : "b-xpopup__bg--animation_true",
+      );
+      // Размытие фона
+      el.$bg.addClass(
+        winData.opts.bgBlur == true
+          ? "b-xpopup__bg--blur_true"
+          : "b-xpopup__bg--blur_false",
       );
 
       // ===================================================================
@@ -1418,21 +1425,29 @@
       if ($boxAnimTarget.length) {
         $boxAnimTarget
           .removeClass(
-            "b-xpopup--box-animation_false b-xpopup--box-animation_true",
+            "b-xpopup__box--animation_false b-xpopup__box--animation_true",
           )
           .addClass(
             winData.opts.boxAnimation == false
-              ? "b-xpopup--box-animation_false"
-              : "b-xpopup--box-animation_true",
+              ? "b-xpopup__box--animation_false"
+              : "b-xpopup__box--animation_true",
           );
       }
 
       el.$bg
-        .removeClass("b-xpopup--bg-animation_false b-xpopup--bg-animation_true")
+        .removeClass("b-xpopup__bg--animation_false b-xpopup__bg--animation_true")
         .addClass(
           winData.opts.bgAnimation == false
-            ? "b-xpopup--bg-animation_false"
-            : "b-xpopup--bg-animation_true",
+            ? "b-xpopup__bg--animation_false"
+            : "b-xpopup__bg--animation_true",
+        );
+
+      el.$bg
+        .removeClass("b-xpopup__bg--blur_false b-xpopup__bg--blur_true")
+        .addClass(
+          winData.opts.bgBlur == false
+            ? "b-xpopup__bg--blur_false"
+            : "b-xpopup__bg--blur_true",
         );
 
       $.xpopup.emit($.xpopup.EVENT_WINDOW_CHANGE_AFTER);
@@ -1890,7 +1905,7 @@
         }
         // С анимацией
         const animation = el.$bg[0].animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 600,
+          duration: 300,
           easing: "ease",
           fill: "both",
         });
@@ -1905,7 +1920,7 @@
         }
         // С анимацией
         const animation = el.$bg[0].animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 500,
+          duration: 200,
           easing: "ease",
           fill: "both",
         });

@@ -52,6 +52,13 @@ ob_start();
 									<option value="false">false</option>
 								</select>
 							</div>
+							<div class="col form-group">
+								<label>BG Blur</label>
+								<select id="example2_bgBlur" class="form-control">
+									<option value="true">true</option>
+									<option value="false">false</option>
+								</select>
+							</div>
 						</div>
 
 						<div class="form-row">
@@ -221,6 +228,7 @@ ob_start();
 
 						// Анимация фона
 						bgAnimation: 'boolean',
+						bgBlur: 'boolean',
 
 						closeOnContentClick: 'boolean',
 						closeOnBgClick: 'boolean',

@@ -84,12 +84,13 @@
 
         // Анимация бокса (контент + обёртка)
         boxAnimation: true,
-        boxAnimationOpen: "zoom-in",
-        boxAnimationClose: "zoom-out",
+        boxAnimationOpen: "fade-in",
+        boxAnimationClose: "fade-out",
 
         // Анимация фона (подложка)
         // true — плавный fade, false — мгновенно
         bgAnimation: true,
+        bgBlur: false, // Размывать фон при открытии 
 
         closeOnContentClick: false,
         closeOnBgClick: true,
