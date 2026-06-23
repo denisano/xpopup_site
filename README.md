@@ -77,7 +77,7 @@ PHP 7.4+
 
 [XPopup — плагин](https://github.com/denisano/xpopup) 
 
-📄 Лицензия
+## 📄 Лицензия
 
 MIT License.
 
