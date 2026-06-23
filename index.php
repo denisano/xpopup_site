@@ -28,8 +28,8 @@ include $pagePath;
 
 
 	<!-- Xpopup CSS -->
-	<link rel="stylesheet" href="assets/xpopup/css/xpopup.css" />
-	<link rel="stylesheet" href="assets/xpopup/css/xpopup-skins.css" />
+	<link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css" />
+	<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css" />
 
 	<!-- Examples CSS -->
 	<link rel="stylesheet" href="assets/css/common.css" />
@@ -40,12 +40,12 @@ include $pagePath;
 	<script src="vendor/prism/prism.js"></script>
 
 	<!-- Xpopup JS -->
-	<script src="assets/xpopup/js/jquery.xpopup.js"></script>
-	<script src="assets/xpopup/js/xpopup_utils.js"></script>
-	<script src="assets/xpopup/js/xpopup_storage.js"></script>
-	<script src="assets/xpopup/js/xpopup_window_ctrl.js"></script>
-	<script src="assets/xpopup/js/xpopup_types.js"></script>
-	<script src="assets/xpopup/js/xpopup_autorun.js"></script>
+	<script src="assets/xpopup/src/js/jquery.xpopup.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_utils.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_storage.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_types.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_autorun.js"></script>
 
 	<!-- Examples JS -->
 	<script src="assets/js/common.js"></script>
