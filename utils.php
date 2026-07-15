@@ -1,5 +1,34 @@
 <?php
 
+/**
+ * Выводит отформатированный блок с кодом с поддержкой подсветки Prism.js.
+ *
+ * @param string $lang  Язык кода: 'html', 'javascript', 'bash', 'css', 'php', 'text'
+ * @param string $label Заголовок блока (опционально, HTML не экранируется)
+ * @param string $code  Сам код (экранируется)
+ */
+function printCodeSnippet($lang, $label, $code) {
+    $langMap = [
+        'html'       => 'language-html',
+        'javascript' => 'language-javascript',
+        'js'         => 'language-javascript',
+        'bash'       => 'language-bash',
+        'sh'         => 'language-bash',
+        'css'        => 'language-css',
+        'php'        => 'language-php',
+        'text'       => 'language-none',
+    ];
+    
+    $langClass = isset($langMap[$lang]) ? $langMap[$lang] : 'language-none';
+    $labelHtml = $label ? "<label>".htmlspecialchars($label)."</label>\n" : "";
+    $codeEscaped = htmlspecialchars(trim($code), ENT_QUOTES, 'UTF-8');
+    
+    echo <<<HTML
+    <pre class="code">{$labelHtml}<code class="{$langClass}">{$codeEscaped}</code></pre>
+    HTML;
+}
+
+
 function dataContentUrl(string $relPath): string
 {
     return "data/$relPath";
