@@ -255,6 +255,7 @@ ob_start();
 						imageShareAction: 'string',
 						imageDownloadAction: 'string',
 						imageZoomScale: 'integer', // кратность зума: 2, 3; false/<=1 — отключить
+						imageZoomTrigger: 'string', // 'click' | 'dblclick' | 'none'
 						imageZoomAction: 'string', // 'auto' | 'none'
 
 						sizeMode: 'string', //'auto', 'strict', 'screen'

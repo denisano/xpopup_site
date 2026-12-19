@@ -456,6 +456,11 @@ $.xpopup.open({
                     <td colspan="3" class="table-info"><strong>Изображения и галерея</strong></td>
                 </tr>
                 <tr>
+                    <td>imageZoomTrigger</td>
+                    <td><code>'click'</code></td>
+                    <td>Режим зума: <code>'click'</code> — одиночный клик/тап, <code>'dblclick'</code> — двойной, <code>'none'</code> — зум отключён, кнопка-лупа скрыта</td>
+                </tr>
+                <tr>
                     <td>imageZoomScale</td>
                     <td><code>2</code></td>
                     <td>Кратность зума изображения: <code>2</code> (200%), <code>3</code> (300%); <code>false</code> или <code>&lt;= 1</code> — зум отключён</td>
@@ -463,7 +468,7 @@ $.xpopup.open({
                 <tr>
                     <td>imageZoomAction</td>
                     <td><code>'auto'</code></td>
-                    <td>Кнопка-лупа в панели действий: <code>'auto'</code> — показывать, <code>'none'</code> — скрыть</td>
+                    <td>Кнопка-лупа в панели действий: <code>'auto'</code> — показывать, <code>'none'</code> — скрыть кнопку (зум жестами остаётся)</td>
                 </tr>
 
                 <tr>
