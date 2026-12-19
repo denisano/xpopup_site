@@ -130,7 +130,8 @@ $.xpopup.open({
                     а в прилипшем — убираются, чтобы шапка визуально сливалась с верхней границей окна.
                 </p>
                 <p class="card-text">
-                    <strong>Попробуйте:</strong> откройте попап и прокрутите контент вниз — шапка останется на месте.
+                    <strong>Попробуйте:</strong> откройте попап и прокрутите окно вниз — шапка останется на месте,
+                    а её верхние скругления исчезнут.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-3">Залипающая шапка</button>
@@ -142,10 +143,10 @@ $.xpopup.open({
                         $.xpopup.open({
                             type: 'inline',
                             headerCaption: 'Залипающая шапка',
-                            headerSubcaption: 'Прокрутите вниз',
+                            headerSubcaption: 'Прокрутите окно вниз',
                             headerSticked: true,
-                            height: 300,
-                            content: '#custom-content-3'
+                            width: 600,
+                            content: '#custom-content-sticky-long'
                         }, this);
                     });
                 });
@@ -156,16 +157,188 @@ $.xpopup.open({
 $.xpopup.open({
     type: 'inline',
     headerCaption: 'Залипающая шапка',
+    headerSubcaption: 'Прокрутите окно вниз',
     headerSticked: true,
-    height: 300,
-    content: '#custom-content-3'
+    width: 600,
+    content: '#custom-content-sticky-long'
 });
                     `);
                     printCodeSnippet('html', 'data-атрибут', `
-<a data-xpopup-type="inline"
+<a data-xpopup-open
+   data-xpopup-type="inline"
    data-xpopup-header-caption="Залипающая шапка"
    data-xpopup-header-sticked="true"
    href="#my-content">Открыть</a>
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 3a: headerSticked + скин и футер -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Залипающая шапка + скин и футер <a class="anchor-link" href="#example-sticky-skin-footer">#</a></h3>
+                <p class="card-text">
+                    В скине <code>material3</code> у шапки заметные скругления (<code>16px</code>).
+                    Пока окно не прокручено, они видны; при прилипании шапки к верху — исчезают.
+                    Футер с кнопками остаётся внизу окна и доступен после прокрутки до конца.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> прокрутите окно вниз и обратите внимание на скругления шапки
+                    и на кнопки в футере.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-sticky-skin-footer">Скин material3 + футер</button>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $(".b-xpopup-trigger-sticky-skin-footer").click(function() {
+                        $.xpopup.open({
+                            type: 'inline',
+                            skin: 'material3',
+                            headerCaption: 'Настройки уведомлений',
+                            headerSubcaption: 'Шапка залипает, футер остаётся внизу',
+                            headerSticked: true,
+                            width: 600,
+                            footerActions: [
+                                {
+                                    xtype: 'close',
+                                    text: 'Отмена',
+                                    classes: 'btn btn-secondary',
+                                    position: 'right'
+                                },
+                                {
+                                    xtype: 'close',
+                                    text: 'Понятно',
+                                    classes: 'btn btn-primary',
+                                    position: 'right'
+                                }
+                            ],
+                            content: '#custom-content-sticky-long'
+                        }, this);
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'headerSticked + skin + footerActions', `
+$.xpopup.open({
+    type: 'inline',
+    skin: 'material3',
+    headerCaption: 'Настройки уведомлений',
+    headerSubcaption: 'Шапка залипает, футер остаётся внизу',
+    headerSticked: true,
+    width: 600,
+    footerActions: [
+        { xtype: 'close', text: 'Отмена', classes: 'btn btn-secondary', position: 'right' },
+        { xtype: 'close', text: 'Понятно', classes: 'btn btn-primary', position: 'right' }
+    ],
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 3b: headerSticked + меню действий в шапке -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Залипающая шапка + меню действий <a class="anchor-link" href="#example-sticky-actions">#</a></h3>
+                <p class="card-text">
+                    Меню действий в шапке (<code>headerActions</code>) остаётся доступным и в прилипшем
+                    состоянии. У скина <code>vk</code> скругления равны <code>12px</code> — до прилипания
+                    они видны, после — верхние углы становятся прямыми.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> прокрутите окно вниз и откройте меню действий в шапке.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-sticky-actions">VK скин + действия</button>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $(".b-xpopup-trigger-sticky-actions").click(function() {
+                        $.xpopup.open({
+                            type: 'inline',
+                            skin: 'vk',
+                            headerCaption: 'Список документов',
+                            headerSubcaption: 'Действия доступны при прокрутке',
+                            headerSticked: true,
+                            width: 600,
+                            headerActions: [{
+                                    url: 'javascript:void(0);',
+                                    title: 'Справка',
+                                    iconClass: 'b-xpopup-ico b-xpopup-ico_question'
+                                },
+                                {
+                                    type: 'separator'
+                                },
+                                {
+                                    url: 'javascript:void(0);',
+                                    title: 'Второе действие'
+                                }
+                            ],
+                            content: '#custom-content-sticky-long'
+                        }, this);
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'headerSticked + headerActions', `
+$.xpopup.open({
+    type: 'inline',
+    skin: 'vk',
+    headerCaption: 'Список документов',
+    headerSubcaption: 'Действия доступны при прокрутке',
+    headerSticked: true,
+    width: 600,
+    headerActions: [
+        { url: 'javascript:void(0);', title: 'Справка', iconClass: 'b-xpopup-ico b-xpopup-ico_question' },
+        { type: 'separator' },
+        { url: 'javascript:void(0);', title: 'Второе действие' }
+    ],
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 3c: headerSticked через data-атрибуты -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Залипающая шапка через data-атрибуты <a class="anchor-link" href="#example-sticky-data">#</a></h3>
+                <p class="card-text">
+                    Опцию можно задать прямо в HTML: <code>data-xpopup-header-sticked="true"</code>.
+                    Ссылка открывает длинное inline-окно со скином <code>ya</code>; шапка ведёт себя так же,
+                    как при открытии через JavaScript.
+                </p>
+                <div>
+                    <a class="btn btn-xs btn-primary"
+                       href="#custom-content-sticky-long"
+                       data-xpopup-open
+                       data-xpopup-type="inline"
+                       data-xpopup-skin="ya"
+                       data-xpopup-width="600"
+                       data-xpopup-header-caption="Инструкция"
+                       data-xpopup-header-subcaption="Открыто через data-атрибуты"
+                       data-xpopup-header-sticked="true">Открыть по data-атрибутам</a>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'data-атрибуты', `
+<a href="#custom-content-sticky-long"
+   data-xpopup-open
+   data-xpopup-type="inline"
+   data-xpopup-skin="ya"
+   data-xpopup-width="600"
+   data-xpopup-header-caption="Инструкция"
+   data-xpopup-header-subcaption="Открыто через data-атрибуты"
+   data-xpopup-header-sticked="true">Открыть по data-атрибутам</a>
                     `);
                 </script>
             </div>
@@ -399,6 +572,46 @@ $.xpopup.open({
             <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
             <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
             <p>Deserunt mollit anim id est laborum.</p>
+        </div>
+    </div>
+
+    <!-- Длинный контент для примеров с залипающей шапкой -->
+    <div id="custom-content-sticky-long" style="display:none;">
+        <div style="padding:10px 10px 24px;">
+            <h5 style="margin-top:0;">Введение</h5>
+            <p><strong>Прокрутите окно вниз — шапка останется на месте, а её верхние скругления исчезнут только в прилипшем состоянии.</strong></p>
+            <p>Пока окно находится в самом начале прокрутки, шапка выглядит как обычная часть окна: её верхние углы скруглены в соответствии с выбранным скином. Как только шапка доходит до верхней границы окна, она «прилипает» и верхние скругления убираются, чтобы не было визуального разрыва.</p>
+            <p>Этот пример использует длинный inline-контент без фиксированной высоты: окно само становится выше экрана, а прокручивается весь бокс попапа.</p>
+
+            <h5>Как это работает</h5>
+            <p>При включённой опции <code>headerSticked: true</code> контейнер шапки получает класс <code>b-xpopup-stick-top</code> и позиционируется как <code>sticky</code> с учётом верхнего отступа бокса.</p>
+            <p>При прокрутке обработчик отслеживает положение окна и добавляет класс <code>b-xpopup_has-sticked</code> на бокс. Этот класс убирает верхние скругления у контейнера, шапки и её обёртки.</p>
+            <p>Когда вы прокручиваете окно обратно к началу, класс снимается, и скругления возвращаются к значениям текущего скина.</p>
+
+            <h5>Когда это полезно</h5>
+            <p>Залипающая шапка удобна для длинных инструкций, списков документов, форм с большим количеством полей и настроек, которые не помещаются на один экран.</p>
+            <p>Пользователь всегда видит заголовок и может быстро закрыть окно или воспользоваться действиями из меню шапки, не прокручивая страницу наверх.</p>
+            <p>При этом контент остаётся читаемым: шапка не перекрывает его навсегда, а занимает только свою высоту.</p>
+
+            <h5>Советы по оформлению</h5>
+            <p>Если у скина большие скругления, эффект исчезновения скруглений при прилипании особенно заметен. Попробуйте открыть этот же контент в скинах <code>ios</code>, <code>material3</code> или <code>vk</code>.</p>
+            <p>Не задавайте слишком маленькую фиксированную высоту окна, если контента много: в этом случае часть содержимого может не поместиться. Лучше позволить окну расти естественно или задать высоту больше экрана.</p>
+            <p>Для мобильных устройств комбинируйте <code>headerSticked: true</code> с <code>responsive: true</code> — шапка останется доступной, а окно займёт доступную высоту.</p>
+
+            <h5>Доступность</h5>
+            <p>Залипающая шапка не мешает управлению с клавиатуры: кнопка закрытия и действия в шапке остаются в DOM и доступны в любой момент прокрутки.</p>
+            <p>Если в шапке есть меню действий, оно также остаётся кликабельным в прилипшем состоянии.</p>
+            <p>При закрытии окна все временные классы и таймеры очищаются, поэтому повторное открытие снова начинается с обычного состояния шапки.</p>
+
+            <h5>Проверка</h5>
+            <p>Обратите внимание на верхние углы шапки в начале прокрутки: они должны быть скруглены так же, как у контейнера окна.</p>
+            <p>После прокрутки вниз на несколько десятков пикселей верхние углы шапки и контейнера должны стать прямыми, а шапка — остаться у верхнего края экрана.</p>
+            <p>Вернитесь в начало прокрутки — скругления должны восстановиться.</p>
+
+            <h5>Заключение</h5>
+            <p>Такой приём делает длинные попапы удобнее и визуально аккуратнее: шапка всегда под рукой, а переход в прилипшее состояние выглядит завершённым.</p>
+            <p>Используйте этот пример как основу для собственных длинных окон и адаптируйте контент под свои задачи.</p>
+            <p style="margin-bottom:0;">Конец документа.</p>
         </div>
     </div>
 
