@@ -546,15 +546,16 @@ git submodule add https://github.com/denisano/xpopup.git assets/xpopup
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <!-- XPopup: стили -->
-<link rel="stylesheet" href="assets/xpopup/css/xpopup.css">
-<link rel="stylesheet" href="assets/xpopup/css/xpopup-skins.css">
+<link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css">
+<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css">
 
 <!-- XPopup: скрипты (порядок важен!) -->
-<script src="assets/xpopup/js/xpopup_utils.js"></script>
-<script src="assets/xpopup/js/xpopup_storage.js"></script>
-<script src="assets/xpopup/js/jquery.xpopup.js"></script>
-<script src="assets/xpopup/js/xpopup_types.js"></script>
-<script src="assets/xpopup/js/xpopup_window_ctrl.js"></script>
+<script src="assets/xpopup/src/js/jquery.xpopup.js"></script>
+<script src="assets/xpopup/src/js/xpopup_utils.js"></script>
+<script src="assets/xpopup/src/js/xpopup_storage.js"></script>
+<script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
+<script src="assets/xpopup/src/js/xpopup_types.js"></script>
+<script src="assets/xpopup/src/js/xpopup_autorun.js"></script>
 HTML;
         ?>
 
@@ -562,8 +563,8 @@ HTML;
 
         <div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
             <strong>⚠️ Порядок скриптов важен!</strong><br>
-            <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> должны быть подключены до <code>jquery.xpopup.js</code>.
-            <code>xpopup_types.js</code> и <code>xpopup_window_ctrl.js</code> — после.
+            <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>$.xpopup</code>.<br>
+            <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.
         </div>
 
         <h4 style="margin-top: 25px;">3. Используйте</h4>
