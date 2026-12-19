@@ -18,11 +18,12 @@ ob_start();
 				<h3 class="card-title">Zoom, «Поделиться» и «Скачать» <a class="anchor-link"
 						href="#example-1">#</a></h3>
 				<p class="card-text">
-					При просмотре изображений в галерее доступны: зум двойным кликом, кнопка «Поделиться»
-					(share) и кнопка «Скачать» (download).
+					При просмотре изображений в галерее доступны: зум двойным кликом/тапом и кнопкой-лупой,
+					панорамирование увеличенного изображения, кнопка «Поделиться» (share) и кнопка «Скачать» (download).
 					<br>
 					<small>Кнопка «Скачать» появляется благодаря атрибуту
-						<code>data-xpopup-download-url</code>.</small>
+						<code>data-xpopup-download-url</code>. В примере кратность зума задана опцией
+						<code>imageZoomScale: 3</code>.</small>
 				</p>
 				<p>
 					<!-- Группируем в галерею xbox-gallery -->
@@ -37,8 +38,12 @@ ob_start();
 				</p>
 				<p>
 				<div class="alert alert-info">
-					<strong>Подсказка:</strong> Сделайте двойной клик по изображению, чтобы увеличить его
-					(zoom). Повторный двойной клик или клавиша Esc вернут обычный масштаб.
+					<strong>Подсказка:</strong> Двойной клик (или двойной тап) по изображению, а также кнопка-лупа
+					увеличивают изображение в 3 раза. Увеличенное изображение можно перетаскивать мышью или пальцем,
+					а при движении курсора оно плавно следует за ним. Колесо мыши (или жест pinch на
+					трекпаде/экране) плавно меняет масштаб. Повторный двойной клик, кнопка-лупа или Esc
+					возвращают обычный масштаб.
+					<br>
 					Кнопка «Поделиться» использует Web Share API, если оно доступно в вашем браузере.
 					Кнопка «Скачать» использует атрибут <code>download</code>.
 				</div>
@@ -47,7 +52,9 @@ ob_start();
 
 			<script>
 				$(document).ready(function() {
-					$(".b-xpopup-trigger-gallery-1").xpopup();
+					$(".b-xpopup-trigger-gallery-1").xpopup({
+						imageZoomScale: 3 // кратность зума; по умолчанию 2, false — отключить
+					});
 				});
 			</script>
 
@@ -65,7 +72,10 @@ ob_start();
 					`);
 					printCodeSnippet('javascript', 'Активация', `
 $(document).ready(function () {
-	$(".b-xpopup-trigger-gallery-1").xpopup();
+	$(".b-xpopup-trigger-gallery-1").xpopup({
+		imageZoomScale: 3 // кратность зума; по умолчанию 2, false — отключить
+		// imageZoomAction: 'none' // скрыть кнопку-лупу в панели действий
+	});
 });
 					`);
 				</script>

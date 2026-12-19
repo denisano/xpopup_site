@@ -250,10 +250,12 @@ ob_start();
 						footerActionsHide: 'boolean',
 						backBtn: 'boolean',
 
-						// Галерея
+						// Галерея и изображения
 						galleryLoop: 'boolean',
 						imageShareAction: 'string',
 						imageDownloadAction: 'string',
+						imageZoomScale: 'integer', // кратность зума: 2, 3; false/<=1 — отключить
+						imageZoomAction: 'string', // 'auto' | 'none'
 
 						sizeMode: 'string', //'auto', 'strict', 'screen'
 						height: 'string',
