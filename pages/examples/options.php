@@ -258,7 +258,7 @@ ob_start();
 						imageZoomTrigger: 'string', // 'click' | 'dblclick' | 'none'
 						imageZoomAction: 'string', // 'auto' | 'none'
 
-						sizeMode: 'string', //'auto', 'strict', 'screen'
+						sizeMode: 'string', //'auto', 'strict', 'screen' (на весь экран без отступов и скруглений)
 						height: 'string',
 						minHeight: 'string',
 						maxHeight: 'string',

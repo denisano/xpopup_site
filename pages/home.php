@@ -396,7 +396,7 @@ $.xpopup.open({
                 <tr>
                     <td>sizeMode</span></td>
                     <td><code>'auto'</code></span></td>
-                    <td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code></span></td>
+                    <td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code> — на весь экран без отступов и скруглений</span></td>
                 </tr>
                 <tr>
                     <td>responsive</span></td>

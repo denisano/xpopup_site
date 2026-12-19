@@ -200,7 +200,8 @@ $.xpopup.open({
                 <h3 class="card-title">screen — фиксированная в углу экрана <a class="anchor-link" href="#mode-screen">#</a></h3>
                 <p class="card-text">
                     Кнопка фиксирована в правом верхнем углу экрана. Идеально для полноэкранных
-                    окон и просмотра изображений.
+                    окон и просмотра изображений. Режим <code>sizeMode: 'screen'</code> заполняет
+                    весь экран: без скруглений и без отступов сверху и снизу.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-close-screen">screen (sizeMode='screen')</button>
