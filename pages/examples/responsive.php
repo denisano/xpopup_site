@@ -236,11 +236,11 @@ $.xpopup.open({
                     Свайпы и жесты листания работают как на десктопе, так и на тач-устройствах.
                 </p>
                 <p>
-                    <a class="b-xpopup-trigger-resp-5" href="images/example1/1.jpg" title="Изображение 1">
-                        <img src="images/example1/1_thumb.jpg" alt="image 1" />
+                    <a class="b-xpopup-trigger-resp-5" href="assets/images/example1/1.jpg" title="Изображение 1">
+                        <img src="assets/images/example1/1_thumb.jpg" alt="image 1" />
                     </a>
-                    <a class="b-xpopup-trigger-resp-5" href="images/example1/2.jpg" title="Изображение 2">
-                        <img src="images/example1/2_thumb.jpg" alt="image 2" />
+                    <a class="b-xpopup-trigger-resp-5" href="assets/images/example1/2.jpg" title="Изображение 2">
+                        <img src="assets/images/example1/2_thumb.jpg" alt="image 2" />
                     </a>
                 </p>
             </div>

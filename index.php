@@ -2,10 +2,30 @@
 include_once "utils.php";
 
 $page = $_GET['page'] ?? 'home';
-$page = str_replace(['.', '..', '~', '*'], '', $page);
+
+// Разрешаем только "безопасные" имена страниц: буквы, цифры, дефис,
+// подчёркивание и "/" (вложенность вида examples/ajax).
+// Точки отбрасываются полностью — это исключает выход за пределы pages/.
+$page = preg_replace('/[^a-z0-9_\-\/]/i', '', (string) $page);
+$page = trim($page, '/');
+
 $pagePath = "pages/$page.php";
 
-include $pagePath;
+// Неизвестная/несуществующая страница — показываем главную,
+// вместо warning от include и пустого вывода.
+if ($page === '' || !is_file($pagePath)) {
+    $page = 'home';
+    $pagePath = 'pages/home.php';
+}
+
+require $pagePath;
+
+// Страницы обязаны задавать $pageTitle и $pageBody, но подстрахуемся,
+// чтобы не получить warning на незаданных переменных.
+$pageTitle ??= 'XPopup';
+$pageBody ??= '';
+$pageHeader ??= '';
+$pageFooter ??= '';
 
 ?>
 <!doctype html>

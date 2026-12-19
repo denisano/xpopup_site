@@ -23,7 +23,7 @@ ob_start();
 					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/2.jpg" title="Image title 2"><img src="assets/images/example1/2_thumb.jpg" alt="image 2" /></a>
 					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/3.jpg" title="Image title 3"><img src="assets/images/example1/3_thumb.jpg" alt="image 3" /></a>
 					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/4.jpg" title="Image title 4"><img src="assets/images/example1/4_thumb.jpg" alt="image 4" /></a>
-					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.jpg" alt="image 5" /></a>
+					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.png" alt="image 5" /></a>
 					<a class="b-xpopup-trigger-photos1" href="assets/images/example1/6.jpg" title="Image title 6"><img src="assets/images/example1/6_thumb.jpg" alt="image 6" /></a>
 				</p>
 			</div>
@@ -41,7 +41,7 @@ ob_start();
 						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/2.jpg" title="Image title 2"><img src="assets/images/example1/2_thumb.jpg" alt="image 2" /></a>
 						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/3.jpg" title="Image title 3"><img src="assets/images/example1/3_thumb.jpg" alt="image 3" /></a>
 						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/4.jpg" title="Image title 4"><img src="assets/images/example1/4_thumb.jpg" alt="image 4" /></a>
-						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.jpg" alt="image 5" /></a>
+						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.png" alt="image 5" /></a>
 						<a class="b-xpopup-trigger-photos1" href="assets/images/example1/6.jpg" title="Image title 6"><img src="assets/images/example1/6_thumb.jpg" alt="image 6" /></a>
 					`);
 
@@ -68,7 +68,7 @@ ob_start();
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/2.jpg" title="Image title 2"><img src="assets/images/example1/2_thumb.jpg" alt="image 2" /></a>
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/3.jpg" title="Image title 3"><img src="assets/images/example1/3_thumb.jpg" alt="image 3" /></a>
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/4.jpg" title="Image title 4"><img src="assets/images/example1/4_thumb.jpg" alt="image 4" /></a>
-					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.jpg" alt="image 5" /></a>
+					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.png" alt="image 5" /></a>
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/6.jpg" title="Image title 6"><img src="assets/images/example1/6_thumb.jpg" alt="image 6" /></a>
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/7.jpg" title="Image title 7"><img src="assets/images/example1/7_thumb.jpg" alt="image 7" /></a>
 					<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/a1.gif" title="Image title 8"><img src="assets/images/example1/a1_thumb.gif" alt="image 8" /></a>
@@ -90,7 +90,7 @@ ob_start();
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/2.jpg" title="Image title 2"><img src="assets/images/example1/2_thumb.jpg" alt="image 2" /></a>
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/3.jpg" title="Image title 3"><img src="assets/images/example1/3_thumb.jpg" alt="image 3" /></a>
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/4.jpg" title="Image title 4"><img src="assets/images/example1/4_thumb.jpg" alt="image 4" /></a>
-						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.jpg" alt="image 5" /></a>
+						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/5.jpg" title="Пример показа изображения, для которого указан некорректный адрес"><img src="assets/images/example1/5_thumb.png" alt="image 5" /></a>
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/6.jpg" title="Image title 6"><img src="assets/images/example1/6_thumb.jpg" alt="image 6" /></a>
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/7.jpg" title="Image title 7"><img src="assets/images/example1/7_thumb.jpg" alt="image 7" /></a>
 						<a rel="xbox[2]" class="b-xpopup-trigger-photos2" href="assets/images/example1/a1.gif" title="Image title 8"><img src="assets/images/example1/a1_thumb.gif" alt="image 8" /></a>

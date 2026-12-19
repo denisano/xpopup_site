@@ -243,8 +243,8 @@ $.xpopup.open({
                     Кнопка отображается в углу экрана на полупрозрачном фоне.
                 </p>
                 <p>
-                    <a class="b-xpopup-trigger-close-image" href="images/example1/1.jpg" title="Изображение">
-                        <img src="images/example1/1_thumb.jpg" alt="image 1" />
+                    <a class="b-xpopup-trigger-close-image" href="assets/images/example1/1.jpg" title="Изображение">
+                        <img src="assets/images/example1/1_thumb.jpg" alt="image 1" />
                     </a>
                 </p>
             </div>
