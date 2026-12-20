@@ -400,8 +400,8 @@ $.xpopup.open({
                 </tr>
                 <tr>
                     <td>responsive</span></td>
-                    <td><code>false</code></span></td>
-                    <td>Адаптивный режим для смартфонов</span></td>
+                    <td><code>true</code></span></td>
+                    <td>Адаптивный режим для смартфонов (по умолчанию включён)</span></td>
                 </tr>
 
                 <tr>

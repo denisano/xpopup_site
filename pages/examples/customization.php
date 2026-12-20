@@ -349,12 +349,17 @@ $.xpopup.open({
             <div class="card-body">
                 <h3 class="card-title">responsive — адаптивный режим <a class="anchor-link" href="#example-4">#</a></h3>
                 <p class="card-text">
-                    Опция <code>responsive: true</code> включает адаптивный режим для смартфонов
-                    (ширина экрана &lt; 480px). В этом режиме окно занимает всю высоту экрана,
-                    убираются скругления, контент подстраивается под доступное пространство.
+                    Опция <code>responsive: true</code> включает адаптивный режим на смартфонах:
+                    при ширине экрана &lt; 480px и мобильном браузере (mobile UA, touch или coarse pointer —
+                    например, в эмуляции устройства). Опция включена по умолчанию; укажите
+                    <code>responsive: false</code>, чтобы её отключить. В этом режиме окно занимает
+                    всю ширину и высоту экрана, убираются отступы и скругления, а контент
+                    растягивается на доступную высоту за вычетом шапки и футера.
                 </p>
                 <p class="card-text">
-                    <strong>Попробуйте:</strong> откройте в инструментах разработчика режим эмуляции смартфона.
+                    <strong>Попробуйте:</strong> откройте в инструментах разработчика режим эмуляции смартфона
+                    с шириной экрана меньше 480px. На обычном десктопе и в <code>sizeMode: 'strict'</code>
+                    окно останется обычным.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-4">Адаптивный режим</button>
@@ -366,7 +371,7 @@ $.xpopup.open({
                         $.xpopup.open({
                             type: 'inline',
                             headerCaption: 'Адаптивный режим',
-                            headerSubcaption: 'Работает на экранах < 480px',
+                            headerSubcaption: 'Работает на смартфонах < 480px',
                             responsive: true,
                             content: '#custom-content-4'
                         }, this);
@@ -379,7 +384,189 @@ $.xpopup.open({
 $.xpopup.open({
     type: 'inline',
     headerCaption: 'Адаптивный режим',
-    responsive: true,      // включить адаптивность
+    responsive: true,      // включить адаптивность (по умолчанию уже true)
+    content: '#custom-content-4'
+});
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 4a: responsive + headerSticked + скин -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Адаптивность + залипающая шапка <a class="anchor-link" href="#example-responsive-sticky">#</a></h3>
+                <p class="card-text">
+                    Длинное окно со скином <code>ios</code>, адаптивным режимом и залипающей шапкой.
+                    На десктопе окно остаётся обычным, со скруглениями и отступами. На смартфоне
+                    оно разворачивается на весь экран без скруглений, а шапка остаётся у верхнего края
+                    при прокрутке длинного контента.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> на смартфоне прокрутите окно вниз — шапка прилипнет к верху,
+                    а окно останется прокручиваемым на всю доступную высоту.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-sticky">Длинный контент</button>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $(".b-xpopup-trigger-responsive-sticky").click(function() {
+                        $.xpopup.open({
+                            type: 'inline',
+                            skin: 'ios',
+                            headerCaption: 'Инструкция',
+                            headerSubcaption: 'Шапка залипает при прокрутке',
+                            responsive: true,
+                            headerSticked: true,
+                            width: 600,
+                            content: '#custom-content-sticky-long'
+                        }, this);
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + headerSticked', `
+$.xpopup.open({
+    type: 'inline',
+    skin: 'ios',
+    headerCaption: 'Инструкция',
+    headerSubcaption: 'Шапка залипает при прокрутке',
+    responsive: true,
+    headerSticked: true,
+    width: 600,
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 4b: responsive + форма + footerActions -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Адаптивная форма с футером <a class="anchor-link" href="#example-responsive-form">#</a></h3>
+                <p class="card-text">
+                    Форма обратной связи в скине <code>material3</code> с кнопками в футере.
+                    На смартфоне окно занимает весь экран, контент растягивается на доступную высоту,
+                    а кнопки футера остаются внизу экрана. На десктопе — обычное компактное окно.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте форму в эмуляции смартфона — поля не прижаты к кнопкам,
+                    а футер аккуратно закреплён в нижней части экрана.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-form">Открыть форму</button>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $(".b-xpopup-trigger-responsive-form").click(function() {
+                        $.xpopup.open({
+                            type: 'inline',
+                            skin: 'material3',
+                            headerCaption: 'Обратная связь',
+                            headerSubcaption: 'Адаптивная форма',
+                            responsive: true,
+                            width: 460,
+                            footerActions: [{
+                                    xtype: 'close',
+                                    text: 'Отмена',
+                                    classes: 'btn btn-secondary',
+                                    position: 'right'
+                                },
+                                {
+                                    xtype: 'close',
+                                    text: 'Отправить',
+                                    classes: 'btn btn-primary',
+                                    position: 'right'
+                                }
+                            ],
+                            content: '#custom-content-responsive-form'
+                        }, this);
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + форма + footerActions', `
+$.xpopup.open({
+    type: 'inline',
+    skin: 'material3',
+    headerCaption: 'Обратная связь',
+    headerSubcaption: 'Адаптивная форма',
+    responsive: true,
+    width: 460,
+    footerActions: [
+        { xtype: 'close', text: 'Отмена', classes: 'btn btn-secondary', position: 'right' },
+        { xtype: 'close', text: 'Отправить', classes: 'btn btn-primary', position: 'right' }
+    ],
+    content: '#custom-content-responsive-form'
+});
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Пример 4c: responsive + меню действий в шапке -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Адаптивное окно с меню действий <a class="anchor-link" href="#example-responsive-actions">#</a></h3>
+                <p class="card-text">
+                    Скин <code>vk</code> и меню действий в шапке в адаптивном режиме.
+                    На смартфоне окно разворачивается на весь экран, шапка сохраняет синий фон,
+                    а меню действий остаётся доступным и корректно позиционируется.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте меню действий в шапке на смартфоне.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-actions">Меню действий</button>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $(".b-xpopup-trigger-responsive-actions").click(function() {
+                        $.xpopup.open({
+                            type: 'inline',
+                            skin: 'vk',
+                            headerCaption: 'Настройки',
+                            headerSubcaption: 'Действия в шапке',
+                            responsive: true,
+                            headerActions: [{
+                                    url: 'javascript:void(0);',
+                                    title: 'Справка',
+                                    iconClass: 'b-xpopup-ico b-xpopup-ico_question'
+                                },
+                                {
+                                    type: 'separator'
+                                },
+                                {
+                                    url: 'javascript:void(0);',
+                                    title: 'Обновить'
+                                }
+                            ],
+                            content: '#custom-content-4'
+                        }, this);
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + headerActions', `
+$.xpopup.open({
+    type: 'inline',
+    skin: 'vk',
+    headerCaption: 'Настройки',
+    headerSubcaption: 'Действия в шапке',
+    responsive: true,
+    headerActions: [
+        { url: 'javascript:void(0);', title: 'Справка', iconClass: 'b-xpopup-ico b-xpopup-ico_question' },
+        { type: 'separator' },
+        { url: 'javascript:void(0);', title: 'Обновить' }
+    ],
     content: '#custom-content-4'
 });
                     `);
@@ -535,8 +722,8 @@ $.xpopup.open({
                 <tr>
                     <td><code>responsive</code></td>
                     <td>boolean</td>
-                    <td><code>false</code></td>
-                    <td>Адаптивный режим для экранов &lt; 480px</td>
+                    <td><code>true</code></td>
+                    <td>Адаптивный режим для смартфонов (ширина &lt; 480px + мобильный браузер/эмуляция). По умолчанию включён</td>
                 </tr>
                 <tr>
                     <td><code>maxSize</code></td>
@@ -618,9 +805,26 @@ $.xpopup.open({
     <div id="custom-content-4" style="display:none;">
         <div style="padding:10px;">
             <p>Этот попап использует адаптивный режим.</p>
-            <p>На экранах шире 480px он отображается как обычное окно.</p>
-            <p>На узких экранах (&lt; 480px) окно занимает всю высоту.</p>
+            <p>На смартфонах (ширина экрана &lt; 480px и мобильный браузер/эмуляция) окно занимает всю ширину и высоту экрана: отступы и скругления убираются, а контент растягивается на доступную высоту.</p>
+            <p>На десктопе и в обычном окне без эмуляции смартфона попап остаётся компактным окном со скруглениями.</p>
         </div>
+    </div>
+
+    <div id="custom-content-responsive-form" style="display:none;">
+        <form onsubmit="return false;">
+            <div class="form-group">
+                <label for="resp-form-name">Имя</label>
+                <input type="text" class="form-control" id="resp-form-name" placeholder="Как к вам обращаться">
+            </div>
+            <div class="form-group">
+                <label for="resp-form-email">Email</label>
+                <input type="email" class="form-control" id="resp-form-email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label for="resp-form-message">Сообщение</label>
+                <textarea class="form-control" id="resp-form-message" rows="3" placeholder="Текст сообщения"></textarea>
+            </div>
+        </form>
     </div>
 
     <div id="custom-content-5" style="display:none;">
