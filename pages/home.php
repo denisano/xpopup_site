@@ -490,6 +490,11 @@ $.xpopup.open({
                     <td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code></span></span></td>
                 </tr>
                 <tr>
+                    <td>resizeAnimation</span></span></td>
+                    <td><code>true</code></span></span></td>
+                    <td>Плавная анимация изменения размеров открытого окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад»</span></span></td>
+                </tr>
+                <tr>
                     <td>bgAnimation</span></span></td>
                     <td><code>true</code></span></td>
                     <td>Анимация фона (плавное затемнение)</span></span></td>

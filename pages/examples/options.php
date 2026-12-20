@@ -46,6 +46,13 @@ ob_start();
 								</select>
 							</div>
 							<div class="col form-group">
+								<label>Resize Animation</label>
+								<select id="example2_resizeAnimation" class="form-control">
+									<option value="true">true</option>
+									<option value="false">false</option>
+								</select>
+							</div>
+							<div class="col form-group">
 								<label>BG Animation</label>
 								<select id="example2_bgAnimation" class="form-control">
 									<option value="true">true</option>
@@ -225,6 +232,7 @@ ob_start();
 						boxAnimation: 'boolean',
 						boxAnimationOpen: 'string',
 						boxAnimationClose: 'string',
+						resizeAnimation: 'boolean',
 
 						// Анимация фона
 						bgAnimation: 'boolean',

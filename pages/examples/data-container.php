@@ -450,6 +450,11 @@ ob_start();
                     <td><code>"fade-out"</code></td>
                 </tr>
                 <tr>
+                    <td><code>resizeAnimation</code></td>
+                    <td><code>data-xpopup-resize-animation</code></td>
+                    <td><code>"true"</code></td>
+                </tr>
+                <tr>
                     <td><code>bgAnimation</code></td>
                     <td><code>data-xpopup-bg-animation</code></td>
                     <td><code>"true"</code></td>
