@@ -4,22 +4,24 @@
  * Боковая навигация для документации XPopup
  * Подключается на всех страницах
  */
+$isHome = $page === 'home' || empty($page);
 ?>
 
 <div class="xpopup-sidebar">
     <button class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle">Меню</button>
 
     <div class="xpopup-sidebar-content" id="xpopup-sidebar-content">
-        <div class="xpopup-sidebar-inner">
+        <div class="xpopup-sidebar-inner" <?php print $isHome ? 'style="margin-top: 290px;"' : ''; ?>>
 
             <!-- Логотип и версия -->
-            <div class="xpopup-sidebar-logo">
-                <a href="<?= pageUrl('home') ?>" class="xpopup-logo-link">
-                    <span class="xpopup-logo">XPOPUP</span>
-                </a>
-                <p class="xpopup-tagline">лёгкие всплывающие окна</p>
-                <span class="xpopup-version"><?php print getVersion(); ?></span>
-            </div>
+            <?php if (!$isHome): ?>
+                <div class="xpopup-sidebar-logo">
+                    <a href="<?= pageUrl('home') ?>" class="xpopup-logo-link">
+                        <div class="xpopup-hero__lodgo"><img src="logo.svg" width="200" /></div>
+                    </a>
+                    <span class="xpopup-version"><?php print getVersion(); ?></span>
+                </div>
+            <?php endif; ?>
 
             <!-- Разделы навигации -->
             <div class="xpopup-sidebar-main">
@@ -89,7 +91,7 @@
 
     /* ===== ЛОГОТИП ===== */
     .xpopup-sidebar-logo {
-        padding: 20px 15px 15px 15px;
+        padding: 0 15px 15px 15px;
         margin-bottom: 10px;
         border-bottom: 1px solid #e9ecef;
         text-align: center;
@@ -162,17 +164,15 @@
 
     /* ===== СОДЕРЖИМОЕ САЙДБАРА ===== */
     .xpopup-sidebar-content {
-        position: fixed;
-        top: 20px;
-        background: #fafafa;
-        border-radius: 8px;
-        padding: 0;
+        /* top: 20px; */
+        /* border-radius: 8px; */
+        /* padding: 0; */
     }
 
     .xpopup-sidebar-main {
         overflow-y: auto;
         scrollbar-width: thin;
-        max-height: calc(100vh - 100px - 135px);
+        /* max-height: calc(100vh - 100px - 135px); */
     }
 
     .xpopup-sidebar-content::-webkit-scrollbar {
@@ -194,7 +194,7 @@
     }
 
     .xpopup-sidebar-inner {
-        padding: 5px 0 20px 0;
+        padding: 0 0 20px 0;
     }
 
     /* ===== РАЗДЕЛЫ ===== */
@@ -300,8 +300,8 @@
 
     @media (min-width: 992px) {
         .xpopup-sidebar {
-            position: sticky;
-            top: 20px;
+            /* position: sticky; */
+            /* top: 20px; */
         }
     }
 </style>
