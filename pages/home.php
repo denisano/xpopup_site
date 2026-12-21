@@ -52,8 +52,9 @@ ob_start();
             <h4 style="margin-top: 15px;">✨ Внешний вид и анимации</h4>
             <ul>
                 <li>📐 Автоматический подбор оптимальных размеров и позиции окна</li>
-                <li>🎭 CSS-анимации открытия/закрытия: fade, slide, zoom</li>
-                <li>🎬 Раздельная анимация окна и фона</li>
+                <li>🎬 Web Animations API: плавные анимации открытия/закрытия (fade, slide, zoom)</li>
+                <li>📏 Плавное изменение размеров окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад» (<code>resizeAnimation</code>)</li>
+                <li>🎭 Раздельная анимация окна и фона</li>
                 <li>📱 Адаптивный дизайн (responsive режим для мобильных устройств)</li>
                 <li>🖼️ Настройка заголовка, иконки, подвала с кнопками</li>
             </ul>
@@ -476,17 +477,17 @@ $.xpopup.open({
                 </tr>
                 <tr>
                     <td>boxAnimation</span></span></td>
-                    <td><code>false</code></span></td>
+                    <td><code>true</code></span></td>
                     <td>Анимация открытия/закрытия окна</span></td>
                 </tr>
                 <tr>
                     <td>boxAnimationOpen</span></span></td>
-                    <td><code>'zoom-in'</code></span></td>
+                    <td><code>'fade-in'</code></span></td>
                     <td>Эффект открытия: <code>fade-in</code>, <code>slide-down</code>, <code>zoom-in</code></span></td>
                 </tr>
                 <tr>
                     <td>boxAnimationClose</span></span></td>
-                    <td><code>'zoom-out'</code></span></td>
+                    <td><code>'fade-out'</code></span></td>
                     <td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code></span></span></td>
                 </tr>
                 <tr>

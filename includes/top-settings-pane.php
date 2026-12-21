@@ -182,6 +182,15 @@
                     <option value="none">None (без анимации)</option>
                 </select>
             </div>
+
+            <!-- Анимация изменения размеров окна -->
+            <div class="xpopup-setting-row">
+                <label for="xpopup-global-resizeAnimation">📏 Resize Anim:</label>
+                <select id="xpopup-global-resizeAnimation" class="xpopup-setting-select">
+                    <option value="true">Включена</option>
+                    <option value="false">Выключена</option>
+                </select>
+            </div>
         </div>
 
         <!-- Разделитель -->
@@ -405,7 +414,8 @@
             bgBlur: 'false',
             boxAnimation: 'true',
             boxAnimationOpen: 'zoom-in',
-            boxAnimationClose: 'zoom-out'
+            boxAnimationClose: 'zoom-out',
+            resizeAnimation: 'true'
         };
 
         // ============================================================
@@ -515,6 +525,11 @@
                 globalConfig.common.boxAnimationClose = settings.boxAnimationClose;
             }
 
+            // Анимация изменения размеров открытого окна
+            if (settings.resizeAnimation !== undefined) {
+                globalConfig.common.resizeAnimation = settings.resizeAnimation === 'true';
+            }
+
             // Применяем глобальные настройки
             if ($.xpopup && $.xpopup.setGlobalSettings) {
                 $.xpopup.setGlobalSettings(globalConfig);
@@ -554,6 +569,7 @@
             $('#xpopup-global-boxAnimation').val(settings.boxAnimation);
             $('#xpopup-global-boxAnimationOpen').val(settings.boxAnimationOpen || 'zoom-in');
             $('#xpopup-global-boxAnimationClose').val(settings.boxAnimationClose || 'zoom-out');
+            $('#xpopup-global-resizeAnimation').val(settings.resizeAnimation || 'true');
         }
 
         /**
@@ -572,7 +588,8 @@
                 bgAnimation: $('#xpopup-global-bgAnimation').val(),
                 boxAnimation: $('#xpopup-global-boxAnimation').val(),
                 boxAnimationOpen: $('#xpopup-global-boxAnimationOpen').val(),
-                boxAnimationClose: $('#xpopup-global-boxAnimationClose').val()
+                boxAnimationClose: $('#xpopup-global-boxAnimationClose').val(),
+                resizeAnimation: $('#xpopup-global-resizeAnimation').val()
             };
         }
 
@@ -651,7 +668,7 @@
             // ========================================================
 
             // Слушаем изменения всех select'ов (делегирование)
-            $(document).on('change', '#xpopup-global-lang, #xpopup-global-darkMode, #xpopup-global-skin, #xpopup-global-loader, #xpopup-global-minLoadingTimeout, #xpopup-global-bodyScrollable, #xpopup-global-bgBlur, #xpopup-global-bgAnimation, #xpopup-global-boxAnimation, #xpopup-global-boxAnimationOpen, #xpopup-global-boxAnimationClose', function() {
+            $(document).on('change', '#xpopup-global-lang, #xpopup-global-darkMode, #xpopup-global-skin, #xpopup-global-loader, #xpopup-global-minLoadingTimeout, #xpopup-global-bodyScrollable, #xpopup-global-bgBlur, #xpopup-global-bgAnimation, #xpopup-global-boxAnimation, #xpopup-global-boxAnimationOpen, #xpopup-global-boxAnimationClose, #xpopup-global-resizeAnimation', function() {
                 settings = getSettingsFromUI();
                 saveSettings(settings);
                 applySettings(settings);
