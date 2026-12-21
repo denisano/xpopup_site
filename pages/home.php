@@ -33,7 +33,7 @@ ob_start();
             <ul>
                 <li>⚡ Быстрый, лёгкий (~25 KB gzip), простой в использовании</li>
                 <li>📦 Не требует внешних зависимостей (кроме jQuery)</li>
-                <li>🔄 Поддержка всех типов контента: inline, iframe, image, ajax, gallery</li>
+                <li>🔄 Поддержка типов контента: inline, iframe, image, ajax, а также галерея изображений</li>
                 <li>🎯 Автоопределение типа контента по URL</li>
             </ul>
 
@@ -62,10 +62,10 @@ ob_start();
             <!-- Группа 4: Галерея и изображения -->
             <h4 style="margin-top: 15px;">🖼️ Галерея и изображения</h4>
             <ul>
-                <li>🔢 Галерея со счётчиком, стрелками и свайпами</li>
+                <li>🔢 Галерея изображений в одном окне: счётчик, стрелки, клавиатура и свайпы</li>
+                <li>👆 Плавное листание с drag-свайпом, доводкой и возвратом на краях</li>
                 <li>📦 Предзагрузка соседних изображений (5 вперёд, 2 назад)</li>
                 <li>💾 Кэширование загруженных изображений</li>
-                <li>↔️ Навигация между окнами разных типов (Left-Right)</li>
             </ul>
 
             <!-- Группа 5: API и события -->
@@ -579,6 +579,7 @@ git submodule add https://github.com/denisano/xpopup.git assets/xpopup
 <script src="assets/xpopup/src/js/xpopup_utils.js"></script>
 <script src="assets/xpopup/src/js/xpopup_storage.js"></script>
 <script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
+<script src="assets/xpopup/src/js/xpopup_gallery.js"></script>
 <script src="assets/xpopup/src/js/xpopup_types.js"></script>
 <script src="assets/xpopup/src/js/xpopup_autorun.js"></script>
 HTML;
@@ -589,7 +590,8 @@ HTML;
         <div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
             <strong>⚠️ Порядок скриптов важен!</strong><br>
             <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>$.xpopup</code>.<br>
-            <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.
+            <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
+            <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений.
         </div>
 
         <h4 style="margin-top: 25px;">3. Используйте</h4>
@@ -777,26 +779,21 @@ $.xpopup.close();
     </div>
 </div>
 
+<!-- Скрытые триггеры галереи для быстрого примера -->
+<div id="quick-gallery-content" style="display:none;">
+    <a class="b-xpopup-gallery" data-xpopup-gallery-id="quick" href="assets/images/example1/1.jpg" title="Цветок 1"></a>
+    <a class="b-xpopup-gallery" data-xpopup-gallery-id="quick" href="assets/images/example1/2.jpg" title="Цветок 2"></a>
+    <a class="b-xpopup-gallery" data-xpopup-gallery-id="quick" href="assets/images/example1/3.jpg" title="Цветок 3"></a>
+</div>
+
 <script>
-    // Функция для открытия галереи
+    // Функция для открытия галереи: кадры собираются из группы триггеров
     function openQuickGallery() {
+        var triggerEl = document.querySelector('#quick-gallery-content .b-xpopup-gallery');
+        if (!triggerEl) return;
         $.xpopup.open({
-            type: 'image',
-            content: 'assets/images/example1/1.jpg',
-            gallery: [{
-                    src: 'assets/images/example1/1.jpg',
-                    title: 'Цветок 1'
-                },
-                {
-                    src: 'assets/images/example1/2.jpg',
-                    title: 'Цветок 2'
-                },
-                {
-                    src: 'assets/images/example1/3.jpg',
-                    title: 'Цветок 3'
-                }
-            ]
-        });
+            type: 'image'
+        }, triggerEl);
     }
 </script>
 

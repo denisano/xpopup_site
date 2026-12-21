@@ -71,6 +71,7 @@ $pageFooter ??= '';
 	<script src="assets/xpopup/src/js/xpopup_utils.js"></script>
 	<script src="assets/xpopup/src/js/xpopup_storage.js"></script>
 	<script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
+	<script src="assets/xpopup/src/js/xpopup_gallery.js"></script>
 	<script src="assets/xpopup/src/js/xpopup_types.js"></script>
 	<script src="assets/xpopup/src/js/xpopup_autorun.js"></script>
 

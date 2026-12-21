@@ -259,7 +259,7 @@ ob_start();
 						backBtn: 'boolean',
 
 						// Галерея и изображения
-						galleryLoop: 'boolean',
+						galleryLoop: 'boolean', // только для галереи изображений: зацикливание листания
 						imageShareAction: 'string',
 						imageDownloadAction: 'string',
 						imageZoomScale: 'integer', // кратность зума: 2, 3; false/<=1 — отключить
