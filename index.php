@@ -14,15 +14,15 @@ $pagePath = "pages/$page.php";
 // Неизвестная/несуществующая страница — показываем главную,
 // вместо warning от include и пустого вывода.
 if ($page === '' || !is_file($pagePath)) {
-    $page = 'home';
-    $pagePath = 'pages/home.php';
+	$page = 'home';
+	$pagePath = 'pages/home.php';
 }
 
 require $pagePath;
 
 // Страницы обязаны задавать $pageTitle и $pageBody, но подстрахуемся,
 // чтобы не получить warning на незаданных переменных.
-$pageTitle ??= 'XPopup';
+$pageTitle ??= 'xPopup';
 $pageBody ??= '';
 $pageHeader ??= '';
 $pageFooter ??= '';
@@ -38,6 +38,13 @@ $pageFooter ??= '';
 	<meta name="robots" content="noindex" />
 
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link rel="shortcut icon" href="favicon.ico" />
+	<link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96" />
+	<link rel="icon" type="image/svg+xml" href="favicons/favicon.svg" />
+	<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
+	<meta name="apple-mobile-web-app-title" content="xPopup" />
+	<link rel="manifest" href="site.webmanifest" />
 
 	<!-- Bootstrap 4 CSS -->
 	<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
