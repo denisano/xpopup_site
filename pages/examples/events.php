@@ -55,7 +55,8 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
                 </tr>
                 <tr>
                     <td><code>xpopup_box_open_after</code></td>
-                    <td>После открытия бокса (DOM создан, анимация завершена)</td>
+                    <td>После открытия бокса: контент вставлен в DOM, анимация открытия запущена
+                        (сразу перед <code>xpopup_window_ready</code>)</td>
                     <td>—</td>
                 </tr>
                 <tr>
@@ -109,7 +110,15 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
             <tbody>
                 <tr>
                     <td><code>xpopup_window_settings_alter</code></td>
-                    <td>Изменение настроек окна плагинами</td>
+                    <td>Изменение настроек окна плагинами. <strong>Только хук плагинов</strong>
+                        (<code>pluginInvokeAll("window_settings_alter", opts)</code>); DOM-событие
+                        ядром не генерируется, константа <code>EVENT_WINDOW_SETTINGS_ALTER</code>
+                        объявлена, но <code>emit()</code> для неё не вызывается</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_window_render_content_before</code></td>
+                    <td>Перед рендером контента окна (после загрузки/обновления, до вставки в DOM)</td>
                     <td>—</td>
                 </tr>
                 <tr>
@@ -149,6 +158,16 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
                 </tr>
             </tbody>
         </table>
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>Важно про <code>xpopup_window_settings_alter</code>:</strong>
+        константа <code>EVENT_WINDOW_SETTINGS_ALTER</code> есть в API, но
+        <code>$(document).on('xpopup_window_settings_alter', ...)</code> не сработает —
+        ядро вызывает плагины напрямую через
+        <code>pluginInvokeAll("window_settings_alter", opts)</code> (хук
+        <code>onWindowSettingsAlter</code>). Подробнее — в разделе
+        <a href="<?= pageUrl('examples/plugins') ?>">Плагины</a>.
     </div>
 
     <!-- ============================================================ -->
@@ -380,10 +399,11 @@ $(document).on('xpopup_window_ajax_success', function (e, api, data) {
                         'xpopup_box_new_status',
                         'xpopup_window_new_status',
                         'xpopup_window_loading',
+                        'xpopup_window_render_content_before',
                         'xpopup_window_change_before',
                         'xpopup_window_change_after',
-                        'xpopup_window_ready',
                         'xpopup_box_open_after',
+                        'xpopup_window_ready',
                         'xpopup_box_close_before',
                         'xpopup_box_closing',
                         'xpopup_window_dispose_before',
@@ -428,6 +448,7 @@ const events = [
     'xpopup_popup_closed',
     'xpopup_window_new_status',
     'xpopup_window_loading',
+    'xpopup_window_render_content_before',
     'xpopup_window_ready',
     'xpopup_window_change_before',
     'xpopup_window_change_after'
@@ -568,6 +589,11 @@ $.xpopup.open({
                     <td>Window</td>
                 </tr>
                 <tr>
+                    <td><code>EVENT_WINDOW_RENDER_CONTENT_BEFORE</code></td>
+                    <td><code>xpopup_window_render_content_before</code></td>
+                    <td>Window</td>
+                </tr>
+                <tr>
                     <td><code>EVENT_WINDOW_NEW_STATUS</code></td>
                     <td><code>xpopup_window_new_status</code></td>
                     <td>Window</td>
@@ -628,7 +654,9 @@ $.xpopup.open({
     <div id="events-content-4" style="display:none;">
         <div style="padding:10px;">
             <p>В логе отображается полная последовательность событий.</p>
-            <p>Обратите внимание на порядок: open_before → статусы → ready → open_after.</p>
+            <p>Обратите внимание на порядок: box_open_before → window_new_status →
+                window_loading → render_content_before → change_before → change_after →
+                box_open_after → window_ready.</p>
             <p>При закрытии: close_before → closing → dispose → closed → popup_closed.</p>
         </div>
     </div>

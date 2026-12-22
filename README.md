@@ -16,8 +16,10 @@
 - **Цепочки окон** — пошаговые мастера, кнопка «Назад», модальные подтверждения
 - **Независимые боксы** — несколько параллельных попапов с разными скинами
 - **Галереи изображений** — свайпы, предзагрузка, зум, карусель
-- **Все скины** — светлые и тёмные версии с живым переключением
+- **Скины и модификаторы** — 8 светлых и 8 тёмных скинов, `darkMode`, `skinMod`, CSS-переменные
 - **API и события** — программное управление, события жизненного цикла
+- **Плагины** — свой тип контента, хуки, `pluginGet`/`pluginInvoke`
+- **i18n** — языки `ru`/`en`, `t()`, свой словарь и переводы
 - **Лоадеры** — встроенные спиннеры, skeleton screens, кастомные загрузчики
 - **Настройки** — размеры, позиционирование, кнопка закрытия, History API
 
@@ -34,19 +36,43 @@
 
 ```text
 xpopup_site/
-├── assets/
-│ └── xpopup/ # Git submodule — плагин XPopup
+├── index.php                # Роутер: ?page=home | examples/<slug>
+├── utils.php                # Хелперы printCodeSnippet(), pageUrl()
+├── includes/
+│   ├── sidebar-nav.php      # Боковая навигация по разделам
+│   └── top-settings-pane.php # Верхняя панель глобальных настроек (язык, тема)
 ├── pages/
-│ ├── index.php # Главная
-│ ├── examples/ # Примеры использования
-│ │ ├── image-gallery.php
-│ │ ├── ajax-content.php
-│ │ ├── inline-content.php
-│ │ ├── iframe-content.php
-│ │ ├── multiple-windows.php
-│ │ ├── skins-dark-mode.php
-│ │ └── api-events.php
-│ └── ...
+│   ├── home.php             # Главная: возможности и таблица опций
+│   └── examples/            # Живые примеры
+│       ├── inline-content.php
+│       ├── ajax.php
+│       ├── ajax-advanced.php
+│       ├── ajax-placeholder.php
+│       ├── iframe.php
+│       ├── media.php
+│       ├── image-gallery-advanced.php
+│       ├── skins.php
+│       ├── headers-footers-actions.php
+│       ├── icons.php
+│       ├── close-button.php
+│       ├── animations.php
+│       ├── loading.php
+│       ├── multiple-windows.php
+│       ├── forms-modal-chains.php
+│       ├── options.php
+│       ├── customization.php
+│       ├── responsive.php
+│       ├── history-api.php
+│       ├── data-container.php
+│       ├── i18n.php
+│       ├── api.php
+│       ├── events.php
+│       └── plugins.php
+├── data/                    # Ответы для AJAX-примеров
+├── assets/
+│   ├── css/, js/, images/   # Стили, скрипты и картинки сайта
+│   └── xpopup/              # Git submodule — плагин XPopup
+├── vendor/                  # Bootstrap, jQuery, Prism, Font Awesome
 ├── .gitmodules
 └── README.md
 ```
@@ -67,11 +93,15 @@ git submodule update
 
 ## Требования
 
-PHP 7.4+
+- PHP 7.4+ (без Composer и сборки)
+- Любой веб-сервер (Apache, Nginx) или встроенный сервер PHP:
 
-Веб-сервер (Apache, Nginx)
+```bash
+php -S 127.0.0.1:8123
+# затем открыть http://127.0.0.1:8123/?page=home
+```
 
-Плагин XPopup подключается автоматически через submodule
+Плагин XPopup подключается автоматически через submodule (`assets/xpopup/src`).
 
 ## 🔗 Связанные проекты
 

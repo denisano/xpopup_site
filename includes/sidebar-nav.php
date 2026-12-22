@@ -66,14 +66,16 @@ $isHome = $page === 'home' || empty($page);
                         <li><a href="<?= pageUrl('examples/responsive') ?>" class="<?= strpos($page, 'responsive') !== false ? 'active' : '' ?>">Адаптивный режим</a></li>
                         <li><a href="<?= pageUrl('examples/history-api') ?>" class="<?= strpos($page, 'history-api') !== false ? 'active' : '' ?>">History API</a></li>
                         <li><a href="<?= pageUrl('examples/data-container') ?>" class="<?= strpos($page, 'data-container') !== false ? 'active' : '' ?>">Управление из контента</a></li>
+                        <li><a href="<?= pageUrl('examples/i18n') ?>" class="<?= strpos($page, 'i18n') !== false ? 'active' : '' ?>">Интернационализация (i18n)</a></li>
                     </ul>
                 </div>
 
                 <div class="xpopup-sidebar-section">
                     <div class="xpopup-sidebar-title">🔌 API и события</div>
                     <ul>
-                        <li><a href="<?= pageUrl('examples/api') ?>" class="<?= strpos($page, 'api') !== false && strpos($page, 'api') === 0 ? 'active' : '' ?>">API справочник</a></li>
+                        <li><a href="<?= pageUrl('examples/api') ?>" class="<?= $page === 'examples/api' ? 'active' : '' ?>">API справочник</a></li>
                         <li><a href="<?= pageUrl('examples/events') ?>" class="<?= strpos($page, 'events') !== false ? 'active' : '' ?>">События</a></li>
+                        <li><a href="<?= pageUrl('examples/plugins') ?>" class="<?= strpos($page, 'plugins') !== false ? 'active' : '' ?>">Плагины и свой контент</a></li>
                     </ul>
                 </div>
             </div>

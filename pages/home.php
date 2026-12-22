@@ -51,8 +51,8 @@ ob_start();
             <li>📄 Управление через <code>data-</code> атрибуты внутри контента (<code>.b-xpopup-data-container</code>)</li>
             <li>🎨 16 готовых скинов (8 светлых + 8 тёмных): default, vk, ios, material3, ya, gos, strong, lite</li>
             <li>🔧 Модификаторы скинов: <code>no-border</code>, <code>header-center</code>, <code>header-bold</code> и другие</li>
-            <li>🌍 Интернационализация (i18n): русский, английский, немецкий, французский</li>
-            <li>🌙 Тёмный режим (Dark Mode): ручной, автоматический или по системным настройкам</li>
+            <li>🌍 Интернационализация (i18n): русский и английский; свой словарь и <code>t()</code> для своих строк</li>
+            <li>🌙 Тёмная тема (Dark Mode): <code>darkMode: true</code> переключает скин на тёмную версию; авторежим по системной теме — на стороне приложения</li>
         </ul>
 
         <!-- Группа 3: Внешний вид и анимации -->
@@ -224,7 +224,7 @@ $.xpopup.open({
 <!-- Раздел 3: Скины и тёмный режим -->
 <div class="doc-section">
     <h3>🎨 Скины и тёмный режим</h3>
-    <p>16 встроенных скинов (8 светлых + 8 тёмных). Тёмный режим можно включить вручную или доверить системным настройкам.</p>
+    <p>16 встроенных скинов (8 светлых + 8 тёмных). Флаг <code>darkMode: true</code> включает тёмную версию текущего скина; режим «по системной теме» делается на стороне приложения через <code>matchMedia</code>.</p>
 
     <div class="doc-demo">
         <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Default skin', skin:'default', content:'#quick-inline-content' })">Default</button>
@@ -239,11 +239,14 @@ $.xpopup.open({
 // Указать конкретный скин
 $.xpopup.open({ skin: 'vk', ... });
 
-// Включить тёмный режим
+// Включить тёмную версию скина ('vk' -> 'vk-dark')
 $.xpopup.open({ darkMode: true, ... });
 
-// Автоматически по системе
-$.xpopup.setGlobalSettings({ common: { darkMode: 'auto' } });
+// Автоматически по системной теме — на стороне приложения:
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+const applyDark = () => $.xpopup.setGlobalSettings({ common: { darkMode: mq.matches } });
+applyDark();
+mq.addEventListener('change', applyDark);
             `);
     </script>
 </div>
@@ -331,6 +334,7 @@ $.xpopup.open({
             <li><a href="#options-table">Таблица всех опций</a> (ниже на странице)</li>
             <li><a href="<?= pageUrl('examples/options') ?>">Конструктор опций</a> — интерактивная настройка</li>
             <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
+            <li><a href="<?= pageUrl('examples/i18n') ?>">Интернационализация (i18n)</a></li>
         </ul>
     </div>
     <div class="col-md-4">
@@ -338,6 +342,7 @@ $.xpopup.open({
         <ul>
             <li><a href="<?= pageUrl('examples/api') ?>">API справочник</a></li>
             <li><a href="<?= pageUrl('examples/events') ?>">События жизненного цикла</a></li>
+            <li><a href="<?= pageUrl('examples/plugins') ?>">Плагины и свой тип контента</a></li>
         </ul>
     </div>
     <div class="col-md-4">
@@ -369,162 +374,321 @@ $.xpopup.open({
         <tbody>
             <tr>
                 <td><strong>type</strong></td>
-                <td><code>'auto'</code></td>
-                <td>Тип контента: <code>inline</code>, <code>ajax</code>, <code>image</code>, <code>iframe</code></td>
+                <td>— (авто)</td>
+                <td>Тип контента: <code>inline</code>, <code>ajax</code>, <code>image</code>, <code>iframe</code> или свой, зарегистрированный плагином</td>
             </tr>
             <tr>
                 <td><strong>content</strong></td>
-                <td>—</span></td>
-                <td>URL, CSS-селектор или HTML-строка</span></td>
+                <td>—</td>
+                <td>URL, CSS-селектор или HTML-строка</td>
+            </tr>
+            <tr>
+                <td><strong>html</strong></td>
+                <td>—</td>
+                <td>Готовый HTML-контент (строка или jQuery-элемент); если задан, плагин типа контента не вызывается</td>
             </tr>
 
             <tr>
                 <td colspan="3" class="table-info"><strong>Внешний вид</strong></td>
             </tr>
             <tr>
-                <td>skin</span></td>
+                <td>skin</td>
                 <td><code>'default'</code></td>
-                <td>Скин: <code>default</code>, <code>vk</code>, <code>ios</code>, <code>material3</code>, <code>ya</code>, <code>gos</code>, <code>strong</code>, <code>lite</code> + тёмные версии</span></td>
+                <td>Скин: <code>default</code>, <code>vk</code>, <code>ios</code>, <code>material3</code>, <code>ya</code>, <code>gos</code>, <code>strong</code>, <code>lite</code> + тёмные версии <code>*-dark</code>; можно несколько через точку</td>
             </tr>
             <tr>
-                <td>skinMod</span></td>
-                <td><code>''</code></span></td>
-                <td>Модификаторы через точку: <code>no-border.header-center</code></span></td>
+                <td>skinMod</td>
+                <td><code>''</code></td>
+                <td>Модификаторы скина через точку: <code>no-border.big-padding.header-center.header-uppercase.header-bold.with-border.content-background-transparent.content-container-overflow</code></td>
             </tr>
             <tr>
-                <td>width</span></td>
-                <td>—</span></td>
-                <td>Ширина: <code>'800'</code>, <code>'80%'</code>, <code>'50em'</code></span></td>
+                <td>darkMode</td>
+                <td><code>false</code></td>
+                <td>Boolean. <code>true</code> добавляет к имени скина <code>-dark</code> (если он ещё не тёмный); <code>'auto'</code> плагин не поддерживает — авторежим по <code>matchMedia</code> делается в приложении</td>
             </tr>
             <tr>
-                <td>height</span></td>
-                <td>—</span></td>
-                <td>Высота: <code>'600'</code>, <code>'80%'</code></span></td>
+                <td>extraClass</td>
+                <td><code>''</code></td>
+                <td>Дополнительные CSS-классы на корневой элемент бокса</td>
             </tr>
             <tr>
-                <td>sizeMode</span></td>
-                <td><code>'auto'</code></span></td>
-                <td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code> — на весь экран без отступов и скруглений</span></td>
+                <td>width</td>
+                <td><code>null</code></td>
+                <td>Ширина: <code>800</code>, <code>'80%'</code>, <code>'50em'</code>, <code>'auto'</code></td>
             </tr>
             <tr>
-                <td>responsive</span></td>
-                <td><code>true</code></span></td>
-                <td>Адаптивный режим для смартфонов (по умолчанию включён)</span></td>
+                <td>height</td>
+                <td><code>null</code></td>
+                <td>Высота: <code>600</code>, <code>'80%'</code>, <code>'auto'</code></td>
+            </tr>
+            <tr>
+                <td>minWidth / minHeight</td>
+                <td><code>null</code></td>
+                <td>Минимальные размеры окна</td>
+            </tr>
+            <tr>
+                <td>maxWidth / maxHeight</td>
+                <td><code>null</code></td>
+                <td>Максимальные размеры окна</td>
+            </tr>
+            <tr>
+                <td>sizeMode</td>
+                <td><code>'auto'</code></td>
+                <td>Режим размеров: <code>auto</code>, <code>strict</code>, <code>screen</code> — на весь экран без отступов и скруглений</td>
+            </tr>
+            <tr>
+                <td>responsive</td>
+                <td><code>true</code></td>
+                <td>Адаптивный режим для смартфонов (по умолчанию включён)</td>
             </tr>
 
             <tr>
                 <td colspan="3" class="table-info"><strong>Шапка и подвал</strong></td>
             </tr>
             <tr>
-                <td>headerCaption</span></td>
-                <td><code>null</code></span></td>
-                <td>Заголовок окна</span></td>
+                <td>headerCaption</td>
+                <td><code>null</code></td>
+                <td>Заголовок окна</td>
             </tr>
             <tr>
-                <td>headerSubcaption</span></td>
-                <td><code>null</code></span></td>
-                <td>Подзаголовок</span></td>
+                <td>headerSubcaption</td>
+                <td><code>null</code></td>
+                <td>Подзаголовок</td>
             </tr>
             <tr>
-                <td>footerActions</span></td>
-                <td><code>null</code></span></td>
-                <td>Массив действий в подвале окна</span></td>
+                <td>headerCaptionIsSelector</td>
+                <td><code>false</code></td>
+                <td>Если <code>true</code>, <code>headerCaption</code> — CSS-селектор элемента, из которого берётся HTML заголовка</td>
+            </tr>
+            <tr>
+                <td>headerIconUrl / headerIconClass</td>
+                <td><code>null</code></td>
+                <td>Иконка в шапке: URL картинки или CSS-класс иконки</td>
+            </tr>
+            <tr>
+                <td>headerIconLink</td>
+                <td><code>null</code></td>
+                <td>URL, на который ведёт иконка в шапке</td>
+            </tr>
+            <tr>
+                <td>headerSticked</td>
+                <td><code>false</code></td>
+                <td>Залипающая шапка при прокрутке контента</td>
+            </tr>
+            <tr>
+                <td>headerHide</td>
+                <td><code>false</code></td>
+                <td>Скрыть шапку</td>
+            </tr>
+            <tr>
+                <td>headerActionsSelector</td>
+                <td><code>null</code></td>
+                <td>Селектор ссылок внутри контента, из которых собираются действия шапки</td>
+            </tr>
+            <tr>
+                <td>headerActions</td>
+                <td><code>null</code></td>
+                <td>Массив действий в шапке</td>
+            </tr>
+            <tr>
+                <td>headerActionsHide</td>
+                <td><code>false</code></td>
+                <td>Скрыть действия в шапке</td>
+            </tr>
+            <tr>
+                <td>footerActions</td>
+                <td><code>null</code></td>
+                <td>Массив действий в подвале окна</td>
+            </tr>
+            <tr>
+                <td>footerHide</td>
+                <td><code>false</code></td>
+                <td>Не рендерить подвал с действиями (в defaults также объявлен <code>footerActionsHide</code>, но рендер проверяет <code>footerHide</code>)</td>
+            </tr>
+            <tr>
+                <td>backBtn</td>
+                <td><code>false</code></td>
+                <td>Показывать кнопку «Назад»</td>
+            </tr>
+            <tr>
+                <td>canBeParent</td>
+                <td><code>true</code></td>
+                <td>Может ли окно быть родителем для других окон (влияет на <code>parentId</code> и <code>back()</code>)</td>
             </tr>
 
             <tr>
                 <td colspan="3" class="table-info"><strong>Поведение</strong></td>
             </tr>
             <tr>
-                <td>closeBtnType</span></td>
-                <td><code>'auto'</code></span></td>
-                <td>Режим кнопки закрытия: <code>auto</code>, <code>inside</code>, <code>outside</code>, <code>screen</code>, <code>none</code></span></td>
+                <td>closeBtnType</td>
+                <td><code>'auto'</code></td>
+                <td>Режим кнопки закрытия: <code>auto</code>, <code>inside</code>, <code>outside</code>, <code>screen</code>, <code>none</code></td>
             </tr>
             <tr>
-                <td>closeOnBgClick</span></td>
-                <td><code>true</code></span></td>
-                <td>Закрывать по клику на фон</span></td>
+                <td>closeOnBgClick</td>
+                <td><code>true</code></td>
+                <td>Закрывать по клику на фон</td>
             </tr>
             <tr>
-                <td>modal</span></td>
-                <td><code>false</code></span></td>
-                <td>Модальный режим (нельзя закрыть кликом на фон или Escape)</span></span></td>
+                <td>closeOnContentClick</td>
+                <td><code>false</code></td>
+                <td>Закрывать по клику на контент</td>
             </tr>
             <tr>
-                <td>bodyScrollable</span></td>
-                <td><code>false</code></span></td>
-                <td>Разрешить скролл страницы при открытом окне</span></td>
+                <td>closeOnEsc</td>
+                <td><code>true</code></td>
+                <td>Закрывать по Escape</td>
             </tr>
             <tr>
-                <td>backBtn</span></td>
-                <td><code>false</code></span></td>
-                <td>Показывать кнопку «Назад»</span></td>
+                <td>modal</td>
+                <td><code>false</code></td>
+                <td>Модальный режим (отключает закрытие кликом на фон, контент и Escape)</td>
+            </tr>
+            <tr>
+                <td>bodyScrollable</td>
+                <td><code>false</code></td>
+                <td>Разрешить скролл страницы при открытом окне</td>
+            </tr>
+            <tr>
+                <td>changeUrl</td>
+                <td><code>false</code></td>
+                <td>Менять URL в адресной строке при открытии окна</td>
+            </tr>
+            <tr>
+                <td>changeUrlHistory</td>
+                <td><code>false</code></td>
+                <td>Сохранять изменения URL в History API</td>
+            </tr>
+            <tr>
+                <td>eventsCommands</td>
+                <td><code>null</code></td>
+                <td>Команды XSyst, выполняемые по событиям окна (см. <a href="<?= pageUrl('examples/events') ?>">События</a>)</td>
+            </tr>
+            <tr>
+                <td>debug</td>
+                <td><code>false</code></td>
+                <td>Отладочные сообщения в консоли</td>
             </tr>
 
             <tr>
-                <td colspan="3" class="table-info"><strong>Изображения и галерея</strong></td>
+                <td colspan="3" class="table-info"><strong>Загрузка</strong></td>
             </tr>
             <tr>
-                <td>imageZoomTrigger</td>
-                <td><code>'click'</code></td>
-                <td>Режим зума: <code>'click'</code> — одиночный клик/тап, <code>'dblclick'</code> — двойной, <code>'none'</code> — зум отключён, кнопка-лупа скрыта</td>
+                <td>preloader</td>
+                <td><code>true</code></td>
+                <td>Предзагрузка соседних кадров галереи (<code>false</code> отключает предзагрузку и индикатор кадра). Индикаторы окна управляются опциями <code>loader</code> / <code>loaderIn</code> / <code>loaderPlaceholder</code></td>
             </tr>
             <tr>
-                <td>imageZoomScale</td>
-                <td><code>2</code></td>
-                <td>Кратность зума изображения: <code>2</code> (200%), <code>3</code> (300%); <code>false</code> или <code>&lt;= 1</code> — зум отключён</td>
+                <td>loader</td>
+                <td><code>null</code> → <code>'pulse'</code></td>
+                <td>Тип внешнего индикатора при первом открытии: <code>default</code>, <code>circle</code>, <code>line</code>, <code>pulse</code>, <code>none</code>, свой CSS-класс</td>
             </tr>
             <tr>
-                <td>imageZoomAction</td>
-                <td><code>'auto'</code></td>
-                <td>Кнопка-лупа в панели действий: <code>'auto'</code> — показывать, <code>'none'</code> — скрыть кнопку (зум жестами остаётся)</td>
+                <td>loaderIn</td>
+                <td><code>null</code></td>
+                <td>Тип индикатора внутри уже открытого окна; <code>null</code> — как <code>loader</code></td>
+            </tr>
+            <tr>
+                <td>loaderPlaceholder</td>
+                <td><code>null</code></td>
+                <td>CSS-селектор элемента-заглушки (skeleton screen) вместо лоадера</td>
+            </tr>
+            <tr>
+                <td>minLoadingTimeout</td>
+                <td><code>0</code></td>
+                <td>Минимальное время показа состояния загрузки, мс</td>
             </tr>
 
             <tr>
                 <td colspan="3" class="table-info"><strong>Анимация</strong></td>
             </tr>
             <tr>
-                <td>boxAnimation</span></span></td>
-                <td><code>true</code></span></td>
-                <td>Анимация открытия/закрытия окна</span></td>
+                <td>boxAnimation</td>
+                <td><code>true</code></td>
+                <td>Анимация открытия/закрытия окна</td>
             </tr>
             <tr>
-                <td>boxAnimationOpen</span></span></td>
-                <td><code>'fade-in'</code></span></td>
-                <td>Эффект открытия: <code>fade-in</code>, <code>slide-down</code>, <code>zoom-in</code></span></td>
+                <td>boxAnimationOpen</td>
+                <td><code>'fade-in'</code></td>
+                <td>Эффект открытия: <code>fade-in</code>, <code>slide-down</code>, <code>zoom-in</code></td>
             </tr>
             <tr>
-                <td>boxAnimationClose</span></span></td>
-                <td><code>'fade-out'</code></span></td>
-                <td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code></span></span></td>
+                <td>boxAnimationClose</td>
+                <td><code>'fade-out'</code></td>
+                <td>Эффект закрытия: <code>fade-out</code>, <code>slide-up</code>, <code>zoom-out</code></td>
             </tr>
             <tr>
-                <td>resizeAnimation</span></span></td>
-                <td><code>true</code></span></span></td>
-                <td>Плавная анимация изменения размеров открытого окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад»</span></span></td>
+                <td>resizeAnimation</td>
+                <td><code>true</code></td>
+                <td>Плавная анимация изменения размеров открытого окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад»</td>
             </tr>
             <tr>
-                <td>bgAnimation</span></span></td>
-                <td><code>true</code></span></td>
-                <td>Анимация фона (плавное затемнение)</span></span></td>
+                <td>bgAnimation</td>
+                <td><code>true</code></td>
+                <td>Анимация фона (плавное затемнение)</td>
             </tr>
             <tr>
-                <td>bgBlur</span></span></td>
-                <td><code>false</code></span></td>
-                <td>Размытие фона</span></span></td>
+                <td>bgBlur</td>
+                <td><code>false</code></td>
+                <td>Размытие фона</td>
             </tr>
 
             <tr>
-                <td colspan="3" class="table-info"><strong>i18n и Dark Mode</strong></td>
+                <td colspan="3" class="table-info"><strong>Изображения и галерея</strong></td>
             </tr>
             <tr>
-                <td>lang</span></td>
-                <td><code>'ru'</code></span></td>
-                <td>Язык интерфейса: <code>ru</code>, <code>en</code>, <code>de</code>, <code>fr</code></span></td>
+                <td>galleryLoop</td>
+                <td><code>true</code></td>
+                <td>Зациклить галерею (последнее ↔ первое)</td>
             </tr>
             <tr>
-                <td>darkMode</span></td>
-                <td><code>false</code></span></td>
-                <td>Тёмный режим: <code>true</code>, <code>false</code>, <code>'auto'</code></span></td>
+                <td>share</td>
+                <td><code>false</code></td>
+                <td>Показать кнопку «Поделиться» (при <code>imageShareAction: 'auto'</code>)</td>
+            </tr>
+            <tr>
+                <td>imageShareAction</td>
+                <td><code>'auto'</code></td>
+                <td>Кнопка «Поделиться»: <code>'auto'</code> — если <code>share</code>, <code>'always'</code> — всегда, <code>'none'</code> — никогда</td>
+            </tr>
+            <tr>
+                <td>downloadUrl</td>
+                <td>—</td>
+                <td>URL для кнопки скачивания</td>
+            </tr>
+            <tr>
+                <td>imageDownloadAction</td>
+                <td><code>'auto'</code></td>
+                <td>Кнопка скачивания: <code>'auto'</code> — если задан <code>downloadUrl</code>, <code>'always'</code> — всегда (фолбэк на <code>content</code>), <code>'none'</code> — никогда</td>
+            </tr>
+            <tr>
+                <td>imageZoomScale</td>
+                <td><code>2</code></td>
+                <td>Кратность зума (<code>2</code> = 200%); <code>false</code> или <code>&lt;= 1</code> — зум отключён</td>
+            </tr>
+            <tr>
+                <td>imageZoomTrigger</td>
+                <td><code>'click'</code></td>
+                <td>Режим зума: <code>'click'</code> — одиночный клик/тап, <code>'dblclick'</code> — двойной, <code>'none'</code> — зум отключён</td>
+            </tr>
+            <tr>
+                <td>imageZoomAction</td>
+                <td><code>'auto'</code></td>
+                <td>Кнопка-лупа в панели действий: <code>'auto'</code> — показывать, <code>'none'</code> — скрыть кнопку</td>
+            </tr>
+
+            <tr>
+                <td colspan="3" class="table-info"><strong>i18n</strong></td>
+            </tr>
+            <tr>
+                <td>lang</td>
+                <td><code>'ru'</code></td>
+                <td>Язык встроенных подписей: <code>'ru'</code>, <code>'en'</code>; для неизвестного языка fallback на <code>ru</code></td>
+            </tr>
+            <tr>
+                <td>i18n</td>
+                <td>словарь ru/en</td>
+                <td>Свой словарь <code>{ ru: {...}, en: {...} }</code>; заменяет встроенный целиком (см. <a href="<?= pageUrl('examples/i18n') ?>">i18n</a>)</td>
             </tr>
         </tbody>
     </table>

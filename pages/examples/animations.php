@@ -35,7 +35,7 @@ ob_start();
 					$(".b-xpopup-trigger-anim-1a").click(function() {
 						$.xpopup.open({
 							type: 'inline',
-							headerCaption: 'С анимацией фона, с разытием фона',
+							headerCaption: 'С анимацией фона, с размытием фона',
 							bgAnimation: true,
 							bgBlur: true,
 							content: '#anim-content-1'
@@ -53,7 +53,7 @@ ob_start();
 					$(".b-xpopup-trigger-anim-1c").click(function() {
 						$.xpopup.open({
 							type: 'inline',
-							headerCaption: 'С анимацией фона, без разытия фона',
+							headerCaption: 'С анимацией фона, без размытия фона',
 							bgAnimation: true,
 							bgBlur: false,
 							content: '#anim-content-1'
@@ -90,10 +90,10 @@ $.xpopup.open({
     content: '#anim-content-1'
 });
 					`);
-					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона включено', `
+					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона отключено', `
 $.xpopup.open({
     type: 'inline',
-    headerCaption: 'С анимацией фона, с размытием фона',
+    headerCaption: 'С анимацией фона, без размытия фона',
     bgAnimation: true,
     bgBlur: false,
     content: '#anim-content-1'
@@ -415,6 +415,91 @@ $(".b-xpopup-trigger-anim-5").xpopup({
 			</div>
 		</div>
 
+
+		<!-- Пример 6: Плавное изменение размеров (resizeAnimation) -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Плавное изменение размеров (<code>resizeAnimation</code>) <a class="anchor-link" href="#example-6">#</a></h3>
+				<p class="card-text">
+					Когда окно уже открыто, его размеры при <code>update()</code>, смене опций (ширина, скин,
+					шапка/подвал), переходах по цепочке и «Назад» меняются плавно через Web Animations API.
+					Отключите <code>resizeAnimation: false</code>, чтобы изменения применялись мгновенно.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-anim-resize-on">Открыть с resizeAnimation: true</button>
+					<button class="btn btn-xs btn-secondary js-anim-resize-off">Открыть с resizeAnimation: false</button>
+				</div>
+				<div class="alert alert-info mt-2 mb-0">
+					<strong>Примечания:</strong> анимация не запускается при первом открытии и закрытии окна,
+					для типа <code>image</code>, при <code>resizeAnimation: false</code>, при системной настройке
+					<code>prefers-reduced-motion: reduce</code> и в браузерах без <code>Element.animate</code>.
+					Также см. <a href="<?= pageUrl('examples/api') ?>">update()</a> в API.
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-anim-resize-on").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							headerCaption: 'resizeAnimation: true',
+							content: '#anim-content-resize',
+							width: 360,
+							resizeAnimation: true
+						}, this);
+					});
+					$(".js-anim-resize-off").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							headerCaption: 'resizeAnimation: false',
+							content: '#anim-content-resize',
+							width: 360,
+							resizeAnimation: false
+						}, this);
+					});
+				});
+
+				// Вызываются кнопками внутри открытого окна.
+				function animResizeToggleWidth() {
+					var winData = $.xpopup.getCurrentWindow();
+					if (!winData) return;
+					var nextWidth = Number(winData.opts.width) === 520 ? 360 : 520;
+					$.xpopup.update({ width: nextWidth });
+				}
+
+				function animResizeToggleSkin() {
+					var winData = $.xpopup.getCurrentWindow();
+					if (!winData) return;
+					var nextSkin = winData.opts.skin === 'vk' ? 'default' : 'vk';
+					$.xpopup.update({ skin: nextSkin });
+				}
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'update() с resizeAnimation', `
+$.xpopup.open({
+    type: 'inline',
+    headerCaption: 'Плавное изменение размеров',
+    content: '#my-content',
+    width: 360,
+    resizeAnimation: true        // по умолчанию true
+});
+
+// Позже: ширина и скин меняются плавно
+$.xpopup.update({ width: 520 });
+$.xpopup.update({ skin: 'vk' });
+
+// Мгновенные изменения без анимации размеров
+$.xpopup.open({
+    type: 'inline',
+    content: '#my-content',
+    width: 360,
+    resizeAnimation: false
+});
+					`);
+				</script>
+			</div>
+		</div>
+
 	</div><!-- /.cards -->
 
 	<!-- Скрытый контент для примеров -->
@@ -436,6 +521,15 @@ $(".b-xpopup-trigger-anim-5").xpopup({
 		<div style="padding:10px;">
 			<p>Этот попап демонстрирует анимацию закрытия бокса.</p>
 			<p>Нажмите на крестик или на фон, чтобы увидеть эффект закрытия.</p>
+		</div>
+	</div>
+
+
+	<div id="anim-content-resize" style="display:none;">
+		<div style="padding:15px;">
+			<p>Нажмите кнопки ниже — окно изменит ширину или скин через <code>$.xpopup.update()</code>.</p>
+			<button class="btn btn-sm btn-primary" onclick="animResizeToggleWidth()">Ширина 360 ↔ 520 px</button>
+			<button class="btn btn-sm btn-secondary" onclick="animResizeToggleSkin()">Скин default ↔ vk</button>
 		</div>
 	</div>
 

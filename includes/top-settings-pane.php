@@ -34,8 +34,6 @@
                 <select id="xpopup-global-lang" class="xpopup-setting-select">
                     <option value="ru">Русский (ru)</option>
                     <option value="en">English (en)</option>
-                    <option value="de">Deutsch (de)</option>
-                    <option value="fr">Français (fr)</option>
                 </select>
             </div>
 

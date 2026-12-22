@@ -6,8 +6,9 @@ ob_start();
 <div>
 	<h1>Скины и модификаторы</h1>
 	<p class="lead">
-		XPopup поставляется с набором готовых скинов и модификаторов, которые можно комбинировать
-		для создания нужного внешнего вида. Скины управляются через опцию <code>skin</code>,
+		XPopup поставляется с 8 светлыми скинами и их 8 тёмными версиями (всего 16), а также
+		модификаторами, которые можно комбинировать. Скины управляются через опцию <code>skin</code>,
+		тёмная версия — через <code>darkMode: true</code> или суффикс <code>-dark</code> в имени скина,
 		модификаторы — через <code>skinMod</code>.
 	</p>
 
@@ -16,6 +17,7 @@ ob_start();
 	<div class="cards">
 
 		<!-- Скин: default -->
+
 		<div class="card">
 			<div class="card-body">
 				<h3 class="card-title">Default (базовый) <a class="anchor-link" href="#skin-default">#</a></h3>
@@ -360,6 +362,139 @@ $.xpopup.open({
 
 	</div><!-- /.cards -->
 
+
+	<!-- ============================================================ -->
+	<h2 id="dark-mode">Тёмные версии скинов и <code>darkMode</code></h2>
+	<p>
+		У каждого из 8 скинов есть тёмная версия: <code>default-dark</code>, <code>strong-dark</code>,
+		<code>vk-dark</code>, <code>lite-dark</code>, <code>ios-dark</code>, <code>material3-dark</code>,
+		<code>ya-dark</code>, <code>gos-dark</code>. Включить её можно явно (имя скина с суффиксом
+		<code>-dark</code>) или флагом <code>darkMode: true</code> — плагин добавит <code>-dark</code>
+		к имени скина, если он ещё не тёмный.
+	</p>
+	<div class="alert alert-warning">
+		<strong>Важно:</strong> <code>darkMode</code> — это boolean-флаг плагина
+		(<code>true</code> / <code>false</code>). Значения <code>darkMode: 'auto'</code> в плагине нет.
+		Автоматический выбор по системной теме делается на стороне приложения через
+		<code>window.matchMedia('(prefers-color-scheme: dark)')</code> и передаётся как boolean
+		(так устроена панель глобальных настроек этого сайта).
+	</div>
+
+	<div class="cards">
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title" id="skinmod-darkmode"><code>darkMode: true</code> <a class="anchor-link" href="#skinmod-darkmode">#</a></h3>
+				<p class="card-text">
+					Один и тот же скин в светлом и тёмном варианте, а также явное указание тёмного скина.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light-default">default (светлый)</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-default">default + darkMode: true</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-vk">vk + darkMode: true</button>
+					<button class="btn btn-xs btn-primary js-skins-explicit-vk-dark">skin: 'vk-dark'</button>
+				</div>
+				<p class="card-text mt-2 mb-0">Все тёмные скины явно:</p>
+				<div>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="default-dark">default-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="strong-dark">strong-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="vk-dark">vk-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="lite-dark">lite-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="ios-dark">ios-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="material3-dark">material3-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="ya-dark">ya-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="gos-dark">gos-dark</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-light-default").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'default',
+							darkMode: false,
+							headerCaption: 'default (светлый)',
+							headerSubcaption: 'darkMode: false',
+							content: '#skins-content'
+						}, this);
+					});
+					$(".js-skins-darkmode-default").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'default',
+							darkMode: true,
+							headerCaption: 'default-dark',
+							headerSubcaption: 'скин default + darkMode: true',
+							content: '#skins-content'
+						}, this);
+					});
+					$(".js-skins-darkmode-vk").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'vk',
+							darkMode: true,
+							headerCaption: 'vk-dark',
+							headerSubcaption: 'скин vk + darkMode: true',
+							content: '#skins-content'
+						}, this);
+					});
+					$(".js-skins-explicit-vk-dark").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'vk-dark',
+							headerCaption: 'vk-dark',
+							headerSubcaption: "явный skin: 'vk-dark'",
+							content: '#skins-content'
+						}, this);
+					});
+					$(".js-skins-dark").click(function() {
+						var skin = $(this).attr("data-skin");
+						$.xpopup.open({
+							type: 'inline',
+							skin: skin,
+							headerCaption: skin,
+							headerSubcaption: 'Тёмная версия скина',
+							content: '#skins-content'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Явный тёмный скин и darkMode: true', `
+// Явно тёмный скин
+$.xpopup.open({
+    skin: 'vk-dark',
+    headerCaption: 'VK Dark',
+    content: '#skins-content'
+});
+
+// Флаг darkMode добавляет -dark к имени скина
+$.xpopup.open({
+    skin: 'vk',
+    darkMode: true,          // -> vk-dark
+    headerCaption: 'VK Dark',
+    content: '#skins-content'
+});
+					`);
+					printCodeSnippet('javascript', 'Авторежим по системной теме (на стороне приложения)', `
+// Плагин принимает только boolean darkMode.
+// Автопереключение по системе делаем в приложении:
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme() {
+    $.xpopup.setGlobalSettings({
+        common: { darkMode: mq.matches }   // true -> скин станет *-dark
+    });
+}
+
+applyTheme();
+mq.addEventListener('change', applyTheme);
+					`);
+				</script>
+			</div>
+		</div>
+	</div>
+
 	<!-- ============================================================ -->
 	<h2>Модификаторы скинов (skinMod)</h2>
 	<p>Модификаторы можно комбинировать с любым скином через точку: <code>skinMod: 'no-border.header-center'</code></p>
@@ -519,6 +654,163 @@ $.xpopup.open({
 			</div>
 		</div>
 
+		<!-- Модификатор: with-border -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">with-border <a class="anchor-link" href="#skinmod-with-border">#</a></h3>
+				<p class="card-text">
+					Принудительно задаёт внутренние отступы контента <code>20px</code> даже у скина/состояния,
+					где они были убраны. Полезно вместе с <code>no-border</code> или <code>lite</code>, когда нужен
+					контент с полями.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-with-border">Показать</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-mod-with-border").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'lite',
+							skinMod: 'with-border',
+							headerCaption: 'with-border',
+							headerSubcaption: 'lite + принудительные отступы 20px',
+							content: '#skins-content'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'with-border', `
+$.xpopup.open({
+    skin: 'lite',
+    skinMod: 'with-border',      // padding: 20px !important
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Модификатор: big-padding -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">big-padding <a class="anchor-link" href="#skinmod-big-padding">#</a></h3>
+				<p class="card-text">
+					Увеличенные отступы на десктопе (<code>min-width: 768px</code>): контент <code>40px</code>,
+					шапка и подвал просторнее. На мобильных остаются обычные отступы.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-big-padding">Показать</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-mod-big-padding").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'default',
+							skinMod: 'big-padding',
+							headerCaption: 'big-padding',
+							headerSubcaption: 'Увеличенные отступы',
+							content: '#skins-content'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'big-padding', `
+$.xpopup.open({
+    skin: 'default',
+    skinMod: 'big-padding',      // на >=768px контент 40px
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Модификатор: content-background-transparent -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">content-background-transparent <a class="anchor-link" href="#skinmod-content-background-transparent">#</a></h3>
+				<p class="card-text">
+					Делает прозрачным фон контейнера и контента (<code>background: unset</code>) —
+					полезно, если фон хотите задать сами или использовать эффекты подложки.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-content-bg-transparent">Показать</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-mod-content-bg-transparent").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'default',
+							skinMod: 'content-background-transparent',
+							headerCaption: 'content-background-transparent',
+							headerSubcaption: 'Прозрачный фон контента',
+							content: '#skins-content-transparent'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'content-background-transparent', `
+$.xpopup.open({
+    skin: 'default',
+    skinMod: 'content-background-transparent',
+    content: '#skins-content-transparent'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Модификатор: content-container-overflow -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">content-container-overflow <a class="anchor-link" href="#skinmod-content-container-overflow">#</a></h3>
+				<p class="card-text">
+					Принудительно включает <code>overflow: hidden</code> у контейнера контента
+					(<code>!important</code>) — чтобы дочерние элементы не выходили за границы окна.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-content-overflow">Показать</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-mod-content-overflow").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'default',
+							skinMod: 'content-container-overflow',
+							headerCaption: 'content-container-overflow',
+							headerSubcaption: 'overflow: hidden у контейнера',
+							content: '#skins-content-overflow'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'content-container-overflow', `
+$.xpopup.open({
+    skin: 'default',
+    skinMod: 'content-container-overflow',   // overflow: hidden !important
+    content: '#skins-content-overflow'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
 		<!-- Комбинация модификаторов -->
 		<div class="card">
 			<div class="card-body">
@@ -582,8 +874,7 @@ $.xpopup.open({
 
 	<!-- ============================================================ -->
 	<h2>Сравнение всех скинов</h2>
-	<p>Ниже таблица сравнения ключевых особенностей каждого скина.</p>
-	<!-- ============================================================ -->
+	<p>Таблица сравнения светлых скинов; тёмные версии повторяют их геометрию и меняют палитру на тёмную.</p>
 
 	<div class="table-responsive">
 		<table class="table table-striped table-bordered">
@@ -593,39 +884,31 @@ $.xpopup.open({
 					<th>Шапка</th>
 					<th>Скругления</th>
 					<th>Тень</th>
-					<th>Отступы</th>
+					<th>Базовый отступ</th>
 					<th>Особенности</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
 					<td><code>default</code></td>
-					<td>Светлая (#fafafa), чёрный текст</td>
-					<td>5px</td>
+					<td><code>#fafafa</code>, чёрный текст</td>
+					<td>16px</td>
 					<td>Есть</td>
 					<td>20px</td>
 					<td>Базовый светлый скин</td>
 				</tr>
 				<tr>
-					<td><code>default-dark</code></td>
-					<td>Тёмная (#2d2d2d), серый текст</td>
-					<td>5px</td>
-					<td>Есть</td>
-					<td>20px</td>
-					<td>Тёмная версия default</td>
-				</tr>
-				<tr>
 					<td><code>strong</code></td>
-					<td>Белая (#fff), uppercase, чёрный текст</td>
-					<td>Нет</td>
+					<td><code>#fff</code>, uppercase, чёрный текст</td>
+					<td>0px</td>
 					<td>Есть</td>
 					<td>20px</td>
-					<td>Корпоративный стиль</td>
+					<td>Строгий корпоративный стиль</td>
 				</tr>
 				<tr>
 					<td><code>vk</code></td>
-					<td>Синяя (#5a88bd), белый текст</td>
-					<td>Нет</td>
+					<td><code>#5a88bd</code>, белый текст</td>
+					<td>12px</td>
 					<td>Есть</td>
 					<td>20px</td>
 					<td>Стиль ВКонтакте</td>
@@ -633,9 +916,9 @@ $.xpopup.open({
 				<tr>
 					<td><code>lite</code></td>
 					<td>Прозрачная, белый текст</td>
+					<td>0px</td>
 					<td>Нет</td>
-					<td>Нет</td>
-					<td>0</td>
+					<td>15px</td>
 					<td>Для изображений и iframe</td>
 				</tr>
 				<tr>
@@ -644,35 +927,124 @@ $.xpopup.open({
 					<td>14px</td>
 					<td>Лёгкая + blur</td>
 					<td>20px</td>
-					<td>Размытый фон, San Francisco</td>
+					<td>Размытый фон, системный шрифт</td>
 				</tr>
 				<tr>
 					<td><code>material3</code></td>
-					<td>Светлая (#f7f2fa), чёрный текст</td>
+					<td><code>#f7f2fa</code>, чёрный текст</td>
 					<td>16px</td>
 					<td>Elevation M3</td>
 					<td>24px</td>
-					<td>Material Design 3, Roboto</td>
+					<td>Material Design 3</td>
 				</tr>
 				<tr>
 					<td><code>ya</code></td>
-					<td>Белая (#fff), чёрный текст</td>
+					<td><code>#fff</code>, чёрный текст</td>
 					<td>8px</td>
 					<td>Заметная</td>
 					<td>20px</td>
-					<td>Стиль Яндекс, акцент #fc3f1d</td>
+					<td>Стиль Яндекс, акцент <code>#fc3f1d</code></td>
 				</tr>
 				<tr>
 					<td><code>gos</code></td>
-					<td>Белая (#fff), чёрный текст</td>
-					<td>48px</td>
+					<td><code>#fff</code>, тёмный текст</td>
+					<td>4px</td>
 					<td>Тонкая</td>
 					<td>24px</td>
-					<td>Стиль ГосУслуги, акцент #2567b3</td>
+					<td>Стиль Госуслуги, синий акцент</td>
 				</tr>
 			</tbody>
 		</table>
 	</div>
+
+	<h3>Тёмные версии</h3>
+	<div class="table-responsive">
+		<table class="table table-striped table-bordered">
+			<thead class="thead-light">
+				<tr>
+					<th>Светлый скин</th>
+					<th>Тёмный скин</th>
+					<th>Фон контента</th>
+					<th>Шапка</th>
+					<th>Текст</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td><code>default</code></td><td><code>default-dark</code></td><td><code>#1e1e1e</code></td><td><code>#2d2d2d</code></td><td><code>#e0e0e0</code></td></tr>
+				<tr><td><code>strong</code></td><td><code>strong-dark</code></td><td><code>#1e1e1e</code></td><td><code>#2d2d2d</code></td><td><code>#e0e0e0</code></td></tr>
+				<tr><td><code>vk</code></td><td><code>vk-dark</code></td><td><code>#222</code></td><td><code>#263f5c</code></td><td><code>#e0e0e0</code></td></tr>
+				<tr><td><code>lite</code></td><td><code>lite-dark</code></td><td>прозрачный</td><td>прозрачная</td><td>белый</td></tr>
+				<tr><td><code>ios</code></td><td><code>ios-dark</code></td><td><code>rgba(28,28,30,.95)</code></td><td>прозрачная</td><td>белый</td></tr>
+				<tr><td><code>material3</code></td><td><code>material3-dark</code></td><td><code>#1d1b20</code></td><td><code>#2b2930</code></td><td><code>#e6e1e5</code></td></tr>
+				<tr><td><code>ya</code></td><td><code>ya-dark</code></td><td><code>#1a1a1a</code></td><td><code>#1a1a1a</code></td><td><code>#e0e0e0</code></td></tr>
+				<tr><td><code>gos</code></td><td><code>gos-dark</code></td><td><code>#1a1d23</code></td><td><code>#1a1d23</code></td><td><code>#e8edf2</code></td></tr>
+			</tbody>
+		</table>
+	</div>
+
+	<h2>CSS-переменные скинов</h2>
+	<p>
+		Скины и модификаторы построены на CSS-переменных <code>--xpopup__*</code> и <code>--xpopup_*</code>.
+		Их можно переопределить в своём CSS (например, в <code>:root</code> или для класса окна через <code>extraClass</code>).
+	</p>
+	<div class="table-responsive">
+		<table class="table table-striped table-bordered">
+			<thead class="thead-light">
+				<tr>
+					<th>Переменная</th>
+					<th>Назначение</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td><code>--xpopup_border-radius</code></td><td>Скругление углов контейнера</td></tr>
+				<tr><td><code>--xpopup_background</code></td><td>Фон контента окна</td></tr>
+				<tr><td><code>--xpopup_box-shadow</code></td><td>Тень контейнера</td></tr>
+				<tr><td><code>--xpopup_padding_base</code></td><td>Базовый отступ скина</td></tr>
+				<tr><td><code>--xpopup__box_padding</code></td><td>Отступ вокруг контейнера</td></tr>
+				<tr><td><code>--xpopup__header_height</code></td><td>Высота шапки</td></tr>
+				<tr><td><code>--xpopup__header_background</code></td><td>Фон шапки</td></tr>
+				<tr><td><code>--xpopup__header_color</code></td><td>Цвет текста и иконок шапки</td></tr>
+				<tr><td><code>--xpopup__header_border-bottom</code></td><td>Нижняя граница шапки</td></tr>
+				<tr><td><code>--xpopup__header_font-size</code></td><td>Размер шрифта шапки</td></tr>
+				<tr><td><code>--xpopup__header_font-weight</code></td><td>Жирность шрифта шапки</td></tr>
+				<tr><td><code>--xpopup__content_padding</code></td><td>Отступы контента</td></tr>
+				<tr><td><code>--xpopup__content_color</code></td><td>Цвет текста контента</td></tr>
+				<tr><td><code>--xpopup__footer_background</code></td><td>Фон подвала</td></tr>
+				<tr><td><code>--xpopup__footer_border-top</code></td><td>Верхняя граница подвала</td></tr>
+				<tr><td><code>--xpopup__footer_color</code></td><td>Цвет текста подвала</td></tr>
+				<tr><td><code>--xpopup__close_type_inside</code></td><td>Цвет кнопки закрытия внутри окна</td></tr>
+				<tr><td><code>--xpopup__ico_close_color</code></td><td>Крестик закрытия (inside)</td></tr>
+				<tr><td><code>--xpopup__ico_close_color_outside</code></td><td>Крестик закрытия (outside)</td></tr>
+				<tr><td><code>--xpopup__ico_back_color</code></td><td>Стрелка «Назад»</td></tr>
+				<tr><td><code>--xpopup__ico_actions_color</code></td><td>Иконка меню действий</td></tr>
+				<tr><td><code>--xpopup__ico_question_color</code></td><td>Иконка подсказки</td></tr>
+				<tr><td><code>--xpopup__ico_arrow_left_color</code></td><td>Стрелка влево в галерее</td></tr>
+				<tr><td><code>--xpopup__ico_arrow_right_color</code></td><td>Стрелка вправо в галерее</td></tr>
+				<tr><td><code>--xpopup__close_outside_top / _left</code></td><td>Позиция внешней кнопки закрытия</td></tr>
+				<tr><td><code>--xpopup__bg_background</code></td><td>Цвет затемнения подложки</td></tr>
+				<tr><td><code>--xpopup__bg_blur</code></td><td>Радиус размытия подложки</td></tr>
+				<tr><td><code>--xpopup-content-bg / -text / -border</code></td><td>Цвета контента для вложенных форм/элементов</td></tr>
+				<tr><td><code>--xpopup-input-bg / -text / -border</code></td><td>Цвета полей ввода внутри окна</td></tr>
+			</tbody>
+		</table>
+	</div>
+
+	<script>
+		printCodeSnippet('css', 'Переопределение переменных скина', `
+/* Свои цвета и скругления для всех окон */
+:root {
+    --xpopup_border-radius: 12px;
+    --xpopup__header_background: #24292f;
+    --xpopup__header_color: #fff;
+}
+
+/* Или только для окон с extraClass: 'my-theme' */
+.b-xpopup_name_my-theme {
+    --xpopup__content_padding: 28px;
+    --xpopup__bg_background: rgba(10, 20, 40, 0.75);
+}
+		`);
+	</script>
 
 	<!-- Скрытый контент для примеров -->
 	<div id="skins-content" style="display:none;">
@@ -680,6 +1052,21 @@ $.xpopup.open({
 			<p>Это демонстрационный контент для просмотра скина.</p>
 			<p>Обратите внимание на оформление шапки, цвет фона, скругления углов и тень окна.</p>
 			<p>Каждый скин имеет свои уникальные особенности.</p>
+		</div>
+	</div>
+
+
+	<div id="skins-content-transparent" style="display:none;">
+		<div style="padding:15px; background:linear-gradient(135deg,#e0f2ff,#f3e8ff); border-radius:8px;">
+			<p style="margin:0;">У контейнера и контента убран фон — видно собственный фон этого блока.</p>
+		</div>
+	</div>
+
+	<div id="skins-content-overflow" style="display:none;">
+		<div style="padding:15px; position:relative;">
+			<p>У контейнера принудительный <code>overflow: hidden</code>.</p>
+			<div style="height:10px; width:200%; background:#007bff; opacity:.3;"></div>
+			<p class="mb-0">Широкий декоративный блок обрезан по границам окна.</p>
 		</div>
 	</div>
 

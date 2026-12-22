@@ -669,9 +669,20 @@ $(document).on('xpopup_window_new_status', function (e, api, data) {
                 <ul>
                     <li><code>'win'</code> или <code>{ objType: 'win' }</code> — закрыть текущее окно (с возвратом к родителю)</li>
                     <li><code>'box'</code> или <code>{ objType: 'box' }</code> — закрыть текущий бокс</li>
-                    <li><code>{ objType: 'win', objCount: 2 }</code> — закрыть 2 окна</li>
-                    <li>Без параметров — закрыть всё</li>
+                    <li><code>objCount: N</code> — закрыть не менее N окон/боксов последовательно
+                        (<code>{ objType: 'win', objCount: 2 }</code>, <code>{ objType: 'box', objCount: 2 }</code>)</li>
+                    <li>Без параметров — закрыть все открытые боксы; используется флаг
+                        <code>requestCloseAll()</code> / проверка <code>isCloseAllRequested()</code></li>
                 </ul>
+                <p class="card-text">
+                    Алиасы: <code>closeWindow()</code> = <code>close('win')</code>,
+                    <code>closeBox()</code> = <code>close('box')</code>.
+                    Для <code>objType: 'win'</code> корневое окно закрывает бокс целиком;
+                    для <code>close()</code> без параметров следующие боксы закрываются
+                    по очереди после завершения анимации текущего. Закрытие без параметров
+                    идёт через <code>requestCloseAll()</code> — флаг
+                    <code>isCloseAllRequested()</code> продолжает цепочку.
+                </p>
                 <div>
                     <button class="btn btn-xs btn-primary js-api-close">Открыть и закрыть через 2 сек</button>
                 </div>
@@ -711,6 +722,15 @@ $.xpopup.close();
 
 // Закрыть 2 окна последовательно
 $.xpopup.close({ objType: 'win', objCount: 2 });
+
+// Закрыть 2 бокса последовательно
+$.xpopup.close({ objType: 'box', objCount: 2 });
+
+// Запросить закрытие всех боксов и проверить флаг
+$.xpopup.requestCloseAll();
+if ($.xpopup.isCloseAllRequested()) {
+    console.log('Закрытие всех боксов запрошено');
+}
                     `);
                 </script>
             </div>
@@ -832,12 +852,24 @@ if ($.xpopup.isOpen()) {
                 <p class="card-text">
                     Устанавливает глобальные настройки для всех попапов или для определённого типа контента.
                 </p>
-                <p><strong>Параметры:</strong></p>
+                <p><strong>Ключи верхнего уровня:</strong></p>
                 <ul>
                     <li><code>'common'</code> — общие настройки для всех попапов</li>
-                    <li><code>'content_type.ajax'</code> — настройки для AJAX-попапов</li>
-                    <li><code>'content_type.image'</code> — настройки для изображений</li>
+                    <li><code>'content_type.ajax'</code>, <code>'content_type.inline'</code>,
+                        <code>'content_type.image'</code>, <code>'content_type.iframe'</code> — настройки
+                        плагинов типов контента</li>
+                    <li><code>'custom.fotorama'</code>, <code>'gallery'</code>,
+                        <code>'window_ctrl'</code> — служебные встроенные плагины</li>
+                    <li>имя любого зарегистрированного плагина (например,
+                        <code>'custom.my_plugin'</code>) — объединяется с его <code>defaults</code></li>
                 </ul>
+                <p class="card-text">
+                    Объединение поверхностное (<code>{ ...defaults, ...settings }</code>):
+                    вложенные объекты (например, <code>i18n</code> или <code>markup</code>)
+                    заменяются целиком. Для глубокого объединения используйте
+                    <code>$.extend(true, {}, ...)</code>.
+                    Подробнее — в разделе <a href="<?= pageUrl('examples/plugins') ?>">Плагины</a>.
+                </p>
                 <div>
                     <button class="btn btn-xs btn-primary js-api-settings">После глобальных настроек</button>
                 </div>
@@ -880,6 +912,16 @@ $.xpopup.setGlobalSettings({
     },
     'content_type.ajax': {
         preloader: false
+    },
+    'content_type.inline': {
+        skin: 'default'
+    }
+});
+
+// Настройки своего плагина (сливаются с plugin.defaults)
+$.xpopup.setGlobalSettings({
+    'custom.my_plugin': {
+        myOption: 'value'
     }
 });
                     `);
@@ -926,6 +968,82 @@ $.xpopup.emit('xpopup_my_custom_event', { key: 'value' });
 $(document).on('xpopup_my_custom_event', function (e, api, data) {
     console.log('Событие получено:', data.key);
 });
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- Плагинная система -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">Плагинная система <a class="anchor-link" href="#api-plugins">#</a></h3>
+                <p class="card-text">
+                    Методы для работы с плагинами: <code>registerPlugin()</code>,
+                    <code>pluginGet()</code>, <code>pluginGetContentTypePlugin()</code>,
+                    <code>pluginInvoke()</code>, <code>pluginInvokeAll()</code>.
+                    Встроенные плагины: <code>content_type.ajax</code>,
+                    <code>content_type.inline</code>, <code>content_type.image</code>,
+                    <code>content_type.iframe</code>, <code>custom.fotorama</code>,
+                    <code>gallery</code>, <code>window_ctrl</code>.
+                </p>
+                <p class="card-text">
+                    Живые примеры своих типов контента и хуков —
+                    в разделе <a href="<?= pageUrl('examples/plugins') ?>">Плагины и свой контент</a>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-plugin-register">Зарегистрировать custom.api_demo</button>
+                    <button class="btn btn-xs btn-primary js-api-plugin-invoke">Вызвать pluginInvoke()</button>
+                    <span class="js-api-plugin-result" style="margin-left:10px; font-weight:bold;"></span>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function() {
+                    $('.js-api-plugin-register').click(function() {
+                        if ($.xpopup.pluginGet('custom.api_demo')) {
+                            $('.js-api-plugin-result').text('custom.api_demo уже зарегистрирован');
+                            return;
+                        }
+                        $.xpopup.registerPlugin('custom.api_demo', {
+                            echo(text) {
+                                return 'echo: ' + text;
+                            }
+                        });
+                        $('.js-api-plugin-result').text('custom.api_demo зарегистрирован');
+                    });
+
+                    $('.js-api-plugin-invoke').click(function() {
+                        const res = $.xpopup.pluginInvoke('custom.api_demo', 'echo', 'привет');
+                        $('.js-api-plugin-result').text(
+                            res === null
+                                ? 'pluginInvoke() вернул null (сначала зарегистрируйте плагин)'
+                                : String(res)
+                        );
+                    });
+                });
+            </script>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Плагины: получение и вызов', `
+// Зарегистрировать свой плагин
+$.xpopup.registerPlugin('custom.api_demo', {
+    echo(text) {
+        return 'echo: ' + text;
+    }
+});
+
+// Получить плагин по имени (или null)
+const plugin = $.xpopup.pluginGet('custom.api_demo');
+const ajax = $.xpopup.pluginGetContentTypePlugin('ajax'); // content_type.ajax
+
+// Вызвать метод плагина; аргументы после funcName передаются как есть
+const res = $.xpopup.pluginInvoke('custom.api_demo', 'echo', 'привет'); // 'echo: привет'
+
+// Вызвать хук у всех плагинов вручную
+$.xpopup.pluginInvokeAll('window_settings_alter', opts);
+
+// Плагин типа контента для open({ type: '...' }) должен иметь
+// fetchAndBuildContent(successCallback, errorCallback)
+// и (опционально) disposeContent(activeWinData, elements).
                     `);
                 </script>
             </div>
@@ -1152,11 +1270,19 @@ $.xpopup.close('win');
                 </tr>
                 <tr>
                     <td><code>$.xpopup.closeWindow()</code></td>
-                    <td>Закрыть текущее окно (алиас)</td>
+                    <td>Закрыть текущее окно (алиас <code>close('win')</code>)</td>
                 </tr>
                 <tr>
                     <td><code>$.xpopup.closeBox()</code></td>
-                    <td>Закрыть текущий бокс (алиас)</td>
+                    <td>Закрыть текущий бокс (алиас <code>close('box')</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>$.xpopup.requestCloseAll()</code></td>
+                    <td>Запросить закрытие всех открытых боксов</td>
+                </tr>
+                <tr>
+                    <td><code>$.xpopup.isCloseAllRequested()</code></td>
+                    <td>Проверить, запрошено ли закрытие всех боксов</td>
                 </tr>
                 <tr>
                     <td><code>$.xpopup.back(options, triggerEl)</code></td>
@@ -1168,7 +1294,7 @@ $.xpopup.close('win');
                 </tr>
                 <tr>
                     <td><code>$.xpopup.setGlobalSettings(settings)</code></td>
-                    <td>Установить глобальные настройки</td>
+                    <td>Установить глобальные настройки для <code>common</code> и/или плагинов (поверхностное объединение)</td>
                 </tr>
                 <tr>
                     <td><code>$.xpopup.emit(eventName, data)</code></td>
@@ -1208,11 +1334,23 @@ $.xpopup.close('win');
                 </tr>
                 <tr>
                     <td><code>$.xpopup.registerPlugin(name, plugin)</code></td>
-                    <td>Зарегистрировать плагин</td>
+                    <td>Зарегистрировать плагин (<code>content_type.&lt;тип&gt;</code>, <code>custom.&lt;имя&gt;</code> и др.)</td>
                 </tr>
                 <tr>
                     <td><code>$.xpopup.pluginGet(name)</code></td>
-                    <td>Получить плагин по имени</td>
+                    <td>Получить плагин по имени или <code>null</code></td>
+                </tr>
+                <tr>
+                    <td><code>$.xpopup.pluginGetContentTypePlugin(contentType)</code></td>
+                    <td>Получить плагин типа контента (<code>content_type.&lt;тип&gt;</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>$.xpopup.pluginInvoke(pluginName, funcName, ...args)</code></td>
+                    <td>Вызвать метод плагина с аргументами; <code>null</code> если плагин/метод не найдены</td>
+                </tr>
+                <tr>
+                    <td><code>$.xpopup.pluginInvokeAll(hookName, newWindowData)</code></td>
+                    <td>Вызвать хук у всех плагинов (для контента — сначала у текущего типа)</td>
                 </tr>
                 <tr>
                     <td><code>$('.selector').xpopup(options)</code></td>

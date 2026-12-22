@@ -79,15 +79,26 @@ ob_start();
 							<div class="col form-group">
 								<label>Skin</label>
 								<select id="example2_skin" class="form-control">
-									<option value="default">Default (базовый светлый скин)</option>
-									<option value="default-dark">Default dark (базовый тёмный скин)</option>
-									<option value="ya">Yandex (Yandex)</option>
-									<option value="gos">GosUslugi (GosUslugi)</option>
-									<option value="ios">iOS (iOS)</option>
-									<option value="material3">Material3 (Material3)</option>
-									<option value="vk">VK (ВКонтакте)</option>
-									<option value="strong">Strong (светлый строгий)</option>
-									<option value="lite">Lite (лёгкий - без фона и отступов))</option>
+									<optgroup label="Светлые">
+										<option value="default">Default (базовый светлый скин)</option>
+										<option value="ya">Yandex (Яндекс)</option>
+										<option value="gos">GosUslugi (Госуслуги)</option>
+										<option value="ios">iOS</option>
+										<option value="material3">Material3</option>
+										<option value="vk">VK (ВКонтакте)</option>
+										<option value="strong">Strong (строгий)</option>
+										<option value="lite">Lite (лёгкий, без фона)</option>
+									</optgroup>
+									<optgroup label="Тёмные">
+										<option value="default-dark">Default Dark</option>
+										<option value="ya-dark">Yandex Dark</option>
+										<option value="gos-dark">GosUslugi Dark</option>
+										<option value="ios-dark">iOS Dark</option>
+										<option value="material3-dark">Material3 Dark</option>
+										<option value="vk-dark">VK Dark</option>
+										<option value="strong-dark">Strong Dark</option>
+										<option value="lite-dark">Lite Dark</option>
+									</optgroup>
 								</select>
 							</div>
 							<div class="col form-group">
@@ -98,9 +109,10 @@ ob_start();
 									<option value="with-border">with-border</option>
 									<option value="big-padding">big-padding</option>
 									<option value="header-center">header-center</option>
-									<option value="header-uppecase">header-uppecase</option>
+									<option value="header-uppercase">header-uppercase</option>
 									<option value="header-bold">header-bold</option>
-									<option value="grey-content">grey-content</option>
+									<option value="content-background-transparent">content-background-transparent</option>
+									<option value="content-container-overflow">content-container-overflow</option>
 								</select>
 							</div>
 						</div>
@@ -166,6 +178,57 @@ ob_start();
 							</div>
 						</div>
 
+						<div class="form-row">
+							<div class="col form-group">
+								<label>closeOnEsc</label>
+								<select id="example2_closeOnEsc" class="form-control">
+									<option value="true">true (закрывать по Escape)</option>
+									<option value="false">false (не закрывать)</option>
+								</select>
+							</div>
+							<div class="col form-group">
+								<label>darkMode</label>
+								<select id="example2_darkMode" class="form-control">
+									<option value="false">false</option>
+									<option value="true">true (тёмная версия скина)</option>
+								</select>
+							</div>
+							<div class="col form-group">
+								<label>lang</label>
+								<select id="example2_lang" class="form-control">
+									<option value="ru">ru</option>
+									<option value="en">en</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="col form-group">
+								<label>preloader</label>
+								<select id="example2_preloader" class="form-control">
+									<option value="true">true</option>
+									<option value="false">false</option>
+								</select>
+							</div>
+							<div class="col form-group">
+								<label>loader</label>
+								<select id="example2_loader" class="form-control">
+									<option value="pulse">pulse (по умолчанию)</option>
+									<option value="default">default</option>
+									<option value="circle">circle</option>
+									<option value="line">line</option>
+									<option value="none">none</option>
+								</select>
+							</div>
+							<div class="col form-group">
+								<label>galleryLoop</label>
+								<select id="example2_galleryLoop" class="form-control">
+									<option value="true">true</option>
+									<option value="false">false</option>
+								</select>
+							</div>
+						</div>
+
 						<div class="form-group">
 							<label>SizeMode</label>
 							<select id="example2_sizeMode" class="form-control">
@@ -223,10 +286,18 @@ ob_start();
 					const paramsMap = {
 						bodyScrollable: 'boolean', //разрешить ли прокрутку контента страницы (содержимое body) при открытом popop-окне
 
+						lang: 'string',
+						darkMode: 'boolean',
+						debug: 'boolean',
+
 						skin: 'string',
 						skinMod: 'string',
 						extraClass: 'string', //позволяет добавить любые доп.классы 
 						preloader: 'boolean',
+						loader: 'string',
+						loaderIn: 'string',
+						loaderPlaceholder: 'string',
+						minLoadingTimeout: 'integer',
 
 						// Анимация бокса
 						boxAnimation: 'boolean',
@@ -277,12 +348,12 @@ ob_start();
 						changeUrl: 'boolean', //Если true, то при открытии xpopup-окна будет изменяться URL в адресной строке браузера
 						changeUrlHistory: 'boolean', //Eсли true, то изменения URL будут сохраняться и отслежаваться через history api. 
 
-						tClose: 'Close',
-						tError: 'Не удалось загрузить: %url%'
+						canBeParent: 'boolean',
+						headerCaptionIsSelector: 'boolean'
 					};
 					Object.keys(paramsMap).forEach((key) => {
 						const $el = $('#example2_' + key);
-						if ($el.size() && $el.val() !== '-') {
+						if ($el.length && $el.val() !== '-') {
 							let val = $el.val();
 
 							const type = paramsMap[key];
@@ -310,7 +381,7 @@ ob_start();
 					const options = buildResultOptions();
 					const sOptions = JSON.stringify(options, null, '  ');
 
-					printCodeSnippet('javascript', 'Опции окна (пока не обновляется!)', `${sOptions}`);
+					printCodeSnippet('javascript', 'Опции по умолчанию (при открытии актуальные — в консоли)', `${sOptions}`);
 					printCodeSnippet('javascript', 'Активация триггера', `
 						$(".b-xpopup-trigger-2").click(function(){
 							const options = buildResultOptions();
