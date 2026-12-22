@@ -338,6 +338,8 @@ $.xpopup.open({
         <ul>
             <li><a href="#options-table">Таблица всех опций</a> (ниже на странице)</li>
             <li><a href="<?= pageUrl('examples/options') ?>">Конструктор опций</a> — интерактивная настройка</li>
+            <li><a href="<?= pageUrl('examples/skins') ?>">Скины и тёмный режим</a></li>
+            <li><a href="<?= pageUrl('examples/custom-skins') ?>">Свои скины и модификаторы</a> — руководство</li>
             <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
             <li><a href="<?= pageUrl('examples/i18n') ?>">Интернационализация (i18n)</a></li>
         </ul>

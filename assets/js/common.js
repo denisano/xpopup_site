@@ -22,9 +22,11 @@ function printCodeSnippet(lang, title, string) {
             ? 'language-html'
             : lang === 'javascript'
               ? 'language-javascript'
-              : lang === 'php'
-                ? 'language-php'
-                : 'language-none';
+              : lang === 'css'
+                ? 'language-css'
+                : lang === 'php'
+                  ? 'language-php'
+                  : 'language-none';
     const html = `
     <pre class='code'><label>${title}</label><code class="${langClass}">
 ${snippet}

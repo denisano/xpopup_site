@@ -41,7 +41,8 @@ $isHome = $page === 'home' || empty($page);
                 <div class="xpopup-sidebar-section">
                     <div class="xpopup-sidebar-title">🎨 Интерфейс</div>
                     <ul>
-                        <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= strpos($page, 'skins') !== false ? 'active' : '' ?>">Скины</a></li>
+                        <li><a href="<?= pageUrl('examples/skins') ?>" class="<?= $page === 'examples/skins' ? 'active' : '' ?>">Скины</a></li>
+                        <li><a href="<?= pageUrl('examples/custom-skins') ?>" class="<?= $page === 'examples/custom-skins' ? 'active' : '' ?>">Свои скины и модификаторы</a></li>
                         <li><a href="<?= pageUrl('examples/headers-footers-actions') ?>" class="<?= strpos($page, 'headers-footers-actions') !== false ? 'active' : '' ?>">Шапки, подвалы, действия</a></li>
                         <li><a href="<?= pageUrl('examples/icons') ?>" class="<?= strpos($page, 'icons') !== false ? 'active' : '' ?>">Система иконок</a></li>
                         <li><a href="<?= pageUrl('examples/close-button') ?>" class="<?= strpos($page, 'close-button') !== false ? 'active' : '' ?>">Кнопка закрытия</a></li>
