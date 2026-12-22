@@ -79,6 +79,7 @@ ob_start();
 							<div class="col form-group">
 								<label>Skin</label>
 								<select id="example2_skin" class="form-control">
+									<option value="auto">Auto (по платформе)</option>
 									<optgroup label="Светлые">
 										<option value="default">Default (базовый светлый скин)</option>
 										<option value="ya">Yandex (Яндекс)</option>
@@ -88,6 +89,9 @@ ob_start();
 										<option value="vk">VK (ВКонтакте)</option>
 										<option value="strong">Strong (строгий)</option>
 										<option value="lite">Lite (лёгкий, без фона)</option>
+										<option value="windows">Windows 11</option>
+										<option value="linux-gnome">Linux GNOME</option>
+										<option value="macos">macOS</option>
 									</optgroup>
 									<optgroup label="Тёмные">
 										<option value="default-dark">Default Dark</option>
@@ -98,6 +102,9 @@ ob_start();
 										<option value="vk-dark">VK Dark</option>
 										<option value="strong-dark">Strong Dark</option>
 										<option value="lite-dark">Lite Dark</option>
+										<option value="windows-dark">Windows 11 Dark</option>
+										<option value="linux-gnome-dark">Linux GNOME Dark</option>
+										<option value="macos-dark">macOS Dark</option>
 									</optgroup>
 								</select>
 							</div>
@@ -191,6 +198,7 @@ ob_start();
 								<select id="example2_darkMode" class="form-control">
 									<option value="false">false</option>
 									<option value="true">true (тёмная версия скина)</option>
+									<option value="auto">auto (по системной теме)</option>
 								</select>
 							</div>
 							<div class="col form-group">
@@ -287,7 +295,7 @@ ob_start();
 						bodyScrollable: 'boolean', //разрешить ли прокрутку контента страницы (содержимое body) при открытом popop-окне
 
 						lang: 'string',
-						darkMode: 'boolean',
+						darkMode: 'boolean|string', // true | false | 'auto'
 						debug: 'boolean',
 
 						skin: 'string',
@@ -362,6 +370,13 @@ ob_start();
 									options[key] = true;
 								else if (val == 'false')
 									options[key] = false;
+							} else if (type == 'boolean|string') {
+								if (val == 'true')
+									options[key] = true;
+								else if (val == 'false')
+									options[key] = false;
+								else
+									options[key] = val;
 							} else if (type == 'integer') {
 								options[key] = parseInt(val);
 							} else {

@@ -6,10 +6,11 @@ ob_start();
 <div>
 	<h1>Скины и модификаторы</h1>
 	<p class="lead">
-		XPopup поставляется с 8 светлыми скинами и их 8 тёмными версиями (всего 16), а также
-		модификаторами, которые можно комбинировать. Скины управляются через опцию <code>skin</code>,
-		тёмная версия — через <code>darkMode: true</code> или суффикс <code>-dark</code> в имени скина,
-		модификаторы — через <code>skinMod</code>.
+		XPopup поставляется с 11 светлыми скинами и их 11 тёмными версиями (всего 22), а также
+		модификаторами, которые можно комбинировать. Скины управляются через опцию <code>skin</code>
+		(включая <code>'auto'</code> — выбор под платформу), тёмная версия — через
+		<code>darkMode: true</code>, <code>darkMode: 'auto'</code> (по системной теме с живым переключением)
+		или суффикс <code>-dark</code> в имени скина, модификаторы — через <code>skinMod</code>.
 	</p>
 
 	<h2>Встроенные скины</h2>
@@ -360,24 +361,115 @@ $.xpopup.open({
 			</div>
 		</div>		
 
+		<!-- Скин: windows -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Windows 11 <a class="anchor-link" href="#skin-windows">#</a></h3>
+				<p class="card-text">
+					Стиль Windows 11 (Fluent Design): шрифт Segoe UI, скругления 8px,
+					полупрозрачная шапка и системный синий акцент <code>#0067c0</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="windows">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'windows', `
+$.xpopup.open({
+    skin: 'windows',
+    headerCaption: 'Windows 11 скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Скин: linux-gnome -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Linux GNOME <a class="anchor-link" href="#skin-linux-gnome">#</a></h3>
+				<p class="card-text">
+					Стиль GNOME / Adwaita: шрифт Cantarell, скругления 12px,
+					синий акцент <code>#3584e4</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="linux-gnome">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'linux-gnome', `
+$.xpopup.open({
+    skin: 'linux-gnome',
+    headerCaption: 'Linux GNOME скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Скин: macos -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">macOS <a class="anchor-link" href="#skin-macos">#</a></h3>
+				<p class="card-text">
+					Стиль macOS (Big Sur и новее): системный шрифт San Francisco,
+					скругления 12px, синий акцент <code>#007aff</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="macos">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'macos', `
+$.xpopup.open({
+    skin: 'macos',
+    headerCaption: 'macOS скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>
+
 	</div><!-- /.cards -->
+
+	<script>
+		$(document).ready(function() {
+			$(".js-skins-light").click(function() {
+				var skin = $(this).attr("data-skin");
+				$.xpopup.open({
+					type: 'inline',
+					skin: skin,
+					headerCaption: 'Скин ' + skin,
+					headerSubcaption: 'Системный скин',
+					content: '#skins-content'
+				}, this);
+			});
+		});
+	</script>
 
 
 	<!-- ============================================================ -->
 	<h2 id="dark-mode">Тёмные версии скинов и <code>darkMode</code></h2>
 	<p>
-		У каждого из 8 скинов есть тёмная версия: <code>default-dark</code>, <code>strong-dark</code>,
+		У каждого из 11 скинов есть тёмная версия: <code>default-dark</code>, <code>strong-dark</code>,
 		<code>vk-dark</code>, <code>lite-dark</code>, <code>ios-dark</code>, <code>material3-dark</code>,
-		<code>ya-dark</code>, <code>gos-dark</code>. Включить её можно явно (имя скина с суффиксом
-		<code>-dark</code>) или флагом <code>darkMode: true</code> — плагин добавит <code>-dark</code>
-		к имени скина, если он ещё не тёмный.
+		<code>ya-dark</code>, <code>gos-dark</code>, <code>windows-dark</code>,
+		<code>linux-gnome-dark</code>, <code>macos-dark</code>. Включить её можно явно (имя скина
+		с суффиксом <code>-dark</code>), флагом <code>darkMode: true</code> — плагин добавит
+		<code>-dark</code> к имени скина, если он ещё не тёмный, — или режимом <code>darkMode: 'auto'</code>.
 	</p>
-	<div class="alert alert-warning">
-		<strong>Важно:</strong> <code>darkMode</code> — это boolean-флаг плагина
-		(<code>true</code> / <code>false</code>). Значения <code>darkMode: 'auto'</code> в плагине нет.
-		Автоматический выбор по системной теме делается на стороне приложения через
-		<code>window.matchMedia('(prefers-color-scheme: dark)')</code> и передаётся как boolean
-		(так устроена панель глобальных настроек этого сайта).
+	<div class="alert alert-info">
+		<strong><code>darkMode: 'auto'</code></strong> — плагин сам выбирает тему по системной настройке
+		<code>prefers-color-scheme: dark</code> и переключает уже открытые окна в реальном времени
+		при смене темы в ОС (без перезагрузки контента). Если <code>matchMedia</code> недоступен,
+		используется светлая тема. Явные <code>true</code> / <code>false</code> — как и раньше,
+		фиксируют режим.
 	</div>
 
 	<div class="cards">
@@ -391,6 +483,7 @@ $.xpopup.open({
 					<button class="btn btn-xs btn-primary js-skins-light-default">default (светлый)</button>
 					<button class="btn btn-xs btn-primary js-skins-darkmode-default">default + darkMode: true</button>
 					<button class="btn btn-xs btn-primary js-skins-darkmode-vk">vk + darkMode: true</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-auto">darkMode: 'auto' (по системной теме)</button>
 					<button class="btn btn-xs btn-primary js-skins-explicit-vk-dark">skin: 'vk-dark'</button>
 				</div>
 				<p class="card-text mt-2 mb-0">Все тёмные скины явно:</p>
@@ -403,6 +496,9 @@ $.xpopup.open({
 					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="material3-dark">material3-dark</button>
 					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="ya-dark">ya-dark</button>
 					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="gos-dark">gos-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="windows-dark">windows-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="linux-gnome-dark">linux-gnome-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="macos-dark">macos-dark</button>
 				</div>
 			</div>
 			<script>
@@ -437,6 +533,16 @@ $.xpopup.open({
 							content: '#skins-content'
 						}, this);
 					});
+					$(".js-skins-darkmode-auto").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'vk',
+							darkMode: 'auto',
+							headerCaption: 'darkMode: auto',
+							headerSubcaption: 'Тема следует системной настройке',
+							content: '#skins-content'
+						}, this);
+					});
 					$(".js-skins-explicit-vk-dark").click(function() {
 						$.xpopup.open({
 							type: 'inline',
@@ -460,7 +566,7 @@ $.xpopup.open({
 			</script>
 			<div class="card-code">
 				<script>
-					printCodeSnippet('javascript', 'Явный тёмный скин и darkMode: true', `
+					printCodeSnippet('javascript', 'Тёмная тема: явно, флагом и по системе', `
 // Явно тёмный скин
 $.xpopup.open({
     skin: 'vk-dark',
@@ -475,20 +581,98 @@ $.xpopup.open({
     headerCaption: 'VK Dark',
     content: '#skins-content'
 });
+
+// Авторежим: тема следует системной prefers-color-scheme: dark
+// (уже открытые окна переключаются в реальном времени)
+$.xpopup.open({
+    skin: 'vk',
+    darkMode: 'auto',        // "auto" | true | false
+    headerCaption: 'VK Auto',
+    content: '#skins-content'
+});
 					`);
-					printCodeSnippet('javascript', 'Авторежим по системной теме (на стороне приложения)', `
-// Плагин принимает только boolean darkMode.
-// Автопереключение по системе делаем в приложении:
-const mq = window.matchMedia('(prefers-color-scheme: dark)');
+				</script>
+			</div>
+		</div>
+	</div>
 
-function applyTheme() {
-    $.xpopup.setGlobalSettings({
-        common: { darkMode: mq.matches }   // true -> скин станет *-dark
-    });
-}
+	<!-- ============================================================ -->
+	<h2 id="skin-auto">Автовыбор скина по платформе (<code>skin: 'auto'</code>)</h2>
+	<p>
+		Значение <code>skin: 'auto'</code> — специальная команда выбрать системный скин
+		под платформу пользователя. Его можно комбинировать с <code>darkMode: 'auto'</code>,
+		чтобы получить оформление, максимально близкое к системному.
+	</p>
+	<div class="table-responsive">
+		<table class="table table-striped table-bordered">
+			<thead class="thead-light">
+				<tr>
+					<th>Платформа</th>
+					<th>Скин</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td>iOS / iPadOS</td><td><code>ios</code></td></tr>
+				<tr><td>Android</td><td><code>material3</code></td></tr>
+				<tr><td>Windows</td><td><code>windows</code></td></tr>
+				<tr><td>Linux</td><td><code>linux-gnome</code></td></tr>
+				<tr><td>macOS</td><td><code>macos</code></td></tr>
+				<tr><td>Неизвестная платформа</td><td><code>default</code></td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p class="text-muted">
+		Платформа определяется по <code>navigator.userAgent</code> / <code>navigator.platform</code>
+		(включая iPadOS, который может представляться как macOS при наличии touch-точек).
+		Android проверяется раньше Linux, так как его User-Agent содержит слово Linux.
+	</p>
 
-applyTheme();
-mq.addEventListener('change', applyTheme);
+	<div class="cards">
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title" id="skin-auto-demo"><code>skin: 'auto'</code> <a class="anchor-link" href="#skin-auto-demo">#</a></h3>
+				<p class="card-text">
+					Системный скин под текущую платформу. В связке с <code>darkMode: 'auto'</code>
+					окно следует системной теме и переключается на лету.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-auto">skin: 'auto' + darkMode: 'auto'</button>
+					<button class="btn btn-xs btn-primary js-skins-auto-light">skin: 'auto' (светлый)</button>
+				</div>
+			</div>
+			<script>
+				$(document).ready(function() {
+					$(".js-skins-auto").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'auto',
+							darkMode: 'auto',
+							headerCaption: 'skin: auto',
+							headerSubcaption: 'Системный скин и тема по системе',
+							content: '#skins-content'
+						}, this);
+					});
+					$(".js-skins-auto-light").click(function() {
+						$.xpopup.open({
+							type: 'inline',
+							skin: 'auto',
+							darkMode: false,
+							headerCaption: 'skin: auto',
+							headerSubcaption: 'Системный скин, светлая тема',
+							content: '#skins-content'
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', "skin: 'auto' и darkMode: 'auto'", `
+$.xpopup.open({
+    skin: 'auto',          // ios | material3 | windows | linux-gnome | macos | default
+    darkMode: 'auto',      // светлая/тёмная по prefers-color-scheme
+    headerCaption: 'Системное окно',
+    content: '#skins-content'
+});
 					`);
 				</script>
 			</div>
@@ -953,6 +1137,30 @@ $.xpopup.open({
 					<td>24px</td>
 					<td>Стиль Госуслуги, синий акцент</td>
 				</tr>
+				<tr>
+					<td><code>windows</code></td>
+					<td><code>#f3f3f3</code>, тёмный текст</td>
+					<td>8px</td>
+					<td>Мягкая + рамка</td>
+					<td>20px</td>
+					<td>Windows 11 Fluent, акцент <code>#0067c0</code></td>
+				</tr>
+				<tr>
+					<td><code>linux-gnome</code></td>
+					<td><code>#ebebeb</code>, тёмный текст</td>
+					<td>12px</td>
+					<td>Мягкая + рамка</td>
+					<td>20px</td>
+					<td>GNOME / Adwaita, акцент <code>#3584e4</code></td>
+				</tr>
+				<tr>
+					<td><code>macos</code></td>
+					<td><code>#f6f6f6</code>, тёмный текст</td>
+					<td>12px</td>
+					<td>Мягкая + рамка</td>
+					<td>20px</td>
+					<td>macOS, акцент <code>#007aff</code></td>
+				</tr>
 			</tbody>
 		</table>
 	</div>
@@ -978,6 +1186,9 @@ $.xpopup.open({
 				<tr><td><code>material3</code></td><td><code>material3-dark</code></td><td><code>#1d1b20</code></td><td><code>#2b2930</code></td><td><code>#e6e1e5</code></td></tr>
 				<tr><td><code>ya</code></td><td><code>ya-dark</code></td><td><code>#1a1a1a</code></td><td><code>#1a1a1a</code></td><td><code>#e0e0e0</code></td></tr>
 				<tr><td><code>gos</code></td><td><code>gos-dark</code></td><td><code>#1a1d23</code></td><td><code>#1a1d23</code></td><td><code>#e8edf2</code></td></tr>
+				<tr><td><code>windows</code></td><td><code>windows-dark</code></td><td><code>#202020</code></td><td><code>#2b2b2b</code></td><td><code>#f0f0f0</code></td></tr>
+				<tr><td><code>linux-gnome</code></td><td><code>linux-gnome-dark</code></td><td><code>#242424</code></td><td><code>#303030</code></td><td><code>#f6f5f4</code></td></tr>
+				<tr><td><code>macos</code></td><td><code>macos-dark</code></td><td><code>#28282a</code></td><td><code>#323235</code></td><td><code>#f5f5f7</code></td></tr>
 			</tbody>
 		</table>
 	</div>

@@ -51,6 +51,7 @@
             <div class="xpopup-setting-row">
                 <label for="xpopup-global-skin">🎨 Skin:</label>
                 <select id="xpopup-global-skin" class="xpopup-setting-select">
+                    <option value="auto">Auto (по платформе)</option>
                     <optgroup label="Светлые скины">
                         <option value="default">Default</option>
                         <option value="vk">VK</option>
@@ -60,6 +61,9 @@
                         <option value="gos">Госуслуги</option>
                         <option value="strong">Strong</option>
                         <option value="lite">Lite</option>
+                        <option value="windows">Windows</option>
+                        <option value="linux-gnome">Linux GNOME</option>
+                        <option value="macos">macOS</option>
                     </optgroup>
                     <optgroup label="Тёмные скины">
                         <option value="default-dark">Default Dark</option>
@@ -70,6 +74,9 @@
                         <option value="gos-dark">Госуслуги Dark</option>
                         <option value="strong-dark">Strong Dark</option>
                         <option value="lite-dark">Lite Dark</option>
+                        <option value="windows-dark">Windows Dark</option>
+                        <option value="linux-gnome-dark">Linux GNOME Dark</option>
+                        <option value="macos-dark">macOS Dark</option>
                     </optgroup>
                 </select>
             </div>
@@ -468,11 +475,11 @@
                 globalConfig.common.lang = settings.lang;
             }
 
-            // Тёмный режим
+            // Тёмный режим: 'auto' передаём как есть — плагин сам следит
+            // за prefers-color-scheme и переключает открытые окна
             if (settings.darkMode !== undefined) {
                 if (settings.darkMode === 'auto') {
-                    const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    globalConfig.common.darkMode = isDark;
+                    globalConfig.common.darkMode = 'auto';
                 } else {
                     globalConfig.common.darkMode = settings.darkMode === 'true';
                 }
@@ -679,30 +686,6 @@
             $(document).on('click', '#xpopup-global-reset', function() {
                 resetSettings();
             });
-
-            // ========================================================
-            // ОТСЛЕЖИВАНИЕ СИСТЕМНОЙ ТЕМЫ (для darkMode: auto)
-            // ========================================================
-            if (window.matchMedia) {
-                const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-                const handleSystemThemeChange = (e) => {
-                    const currentDarkMode = $('#xpopup-global-darkMode').val();
-                    if (currentDarkMode === 'auto') {
-                        const currentSettings = getSettingsFromUI();
-                        applySettings(currentSettings);
-                    }
-                };
-
-                // Современный API
-                if (darkModeQuery.addEventListener) {
-                    darkModeQuery.addEventListener('change', handleSystemThemeChange);
-                }
-                // Fallback для старых браузеров
-                else if (darkModeQuery.addListener) {
-                    darkModeQuery.addListener(handleSystemThemeChange);
-                }
-            }
         });
 
     })();

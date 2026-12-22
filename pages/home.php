@@ -49,10 +49,11 @@ ob_start();
         <ul>
             <li>🏷️ Полная конфигурация через <code>data-</code> атрибуты элемента-триггера</li>
             <li>📄 Управление через <code>data-</code> атрибуты внутри контента (<code>.b-xpopup-data-container</code>)</li>
-            <li>🎨 16 готовых скинов (8 светлых + 8 тёмных): default, vk, ios, material3, ya, gos, strong, lite</li>
+            <li>🎨 22 готовых скина (11 светлых + 11 тёмных): default, vk, ios, material3, ya, gos, strong, lite, windows, linux-gnome, macos</li>
             <li>🔧 Модификаторы скинов: <code>no-border</code>, <code>header-center</code>, <code>header-bold</code> и другие</li>
             <li>🌍 Интернационализация (i18n): русский и английский; свой словарь и <code>t()</code> для своих строк</li>
-            <li>🌙 Тёмная тема (Dark Mode): <code>darkMode: true</code> переключает скин на тёмную версию; авторежим по системной теме — на стороне приложения</li>
+            <li>🌙 Тёмная тема (Dark Mode): <code>darkMode: true</code> переключает скин на тёмную версию, <code>darkMode: 'auto'</code> следует системной теме и переключает открытые окна на лету</li>
+            <li>🖥️ Системный скин под платформу: <code>skin: 'auto'</code> выбирает iOS, Material 3 (Android), Windows, Linux GNOME или macOS</li>
         </ul>
 
         <!-- Группа 3: Внешний вид и анимации -->
@@ -224,13 +225,17 @@ $.xpopup.open({
 <!-- Раздел 3: Скины и тёмный режим -->
 <div class="doc-section">
     <h3>🎨 Скины и тёмный режим</h3>
-    <p>16 встроенных скинов (8 светлых + 8 тёмных). Флаг <code>darkMode: true</code> включает тёмную версию текущего скина; режим «по системной теме» делается на стороне приложения через <code>matchMedia</code>.</p>
+    <p>22 встроенных скина (11 светлых + 11 тёмных). Флаг <code>darkMode: true</code> включает тёмную версию текущего скина,
+        <code>darkMode: 'auto'</code> следует системной теме и переключает уже открытые окна в реальном времени,
+        а <code>skin: 'auto'</code> выбирает системный скин под платформу.</p>
 
     <div class="doc-demo">
         <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Default skin', skin:'default', content:'#quick-inline-content' })">Default</button>
         <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'VK skin', skin:'vk', content:'#quick-inline-content' })">VK</button>
         <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'iOS skin', skin:'ios', content:'#quick-inline-content' })">iOS</button>
+        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Windows skin', skin:'windows', content:'#quick-inline-content' })">Windows</button>
         <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Dark mode', darkMode:true, content:'#quick-inline-content' })">🌙 Dark</button>
+        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Auto', skin:'auto', darkMode:'auto', content:'#quick-inline-content' })">Auto (skin + тема)</button>
         <a href="<?= pageUrl('examples/skins') ?>" class="btn btn-sm btn-link">Все скины →</a>
     </div>
 
@@ -242,11 +247,11 @@ $.xpopup.open({ skin: 'vk', ... });
 // Включить тёмную версию скина ('vk' -> 'vk-dark')
 $.xpopup.open({ darkMode: true, ... });
 
-// Автоматически по системной теме — на стороне приложения:
-const mq = window.matchMedia('(prefers-color-scheme: dark)');
-const applyDark = () => $.xpopup.setGlobalSettings({ common: { darkMode: mq.matches } });
-applyDark();
-mq.addEventListener('change', applyDark);
+// Автоматически по системной теме (открытые окна переключаются на лету)
+$.xpopup.open({ skin: 'vk', darkMode: 'auto', ... });
+
+// Системный скин под платформу + системная тема
+$.xpopup.open({ skin: 'auto', darkMode: 'auto', ... });
             `);
     </script>
 </div>
@@ -394,7 +399,7 @@ $.xpopup.open({
             <tr>
                 <td>skin</td>
                 <td><code>'default'</code></td>
-                <td>Скин: <code>default</code>, <code>vk</code>, <code>ios</code>, <code>material3</code>, <code>ya</code>, <code>gos</code>, <code>strong</code>, <code>lite</code> + тёмные версии <code>*-dark</code>; можно несколько через точку</td>
+                <td>Скин: <code>default</code>, <code>vk</code>, <code>ios</code>, <code>material3</code>, <code>ya</code>, <code>gos</code>, <code>strong</code>, <code>lite</code>, <code>windows</code>, <code>linux-gnome</code>, <code>macos</code> + тёмные версии <code>*-dark</code>; можно несколько через точку; <code>'auto'</code> — системный скин под платформу</td>
             </tr>
             <tr>
                 <td>skinMod</td>
@@ -404,7 +409,7 @@ $.xpopup.open({
             <tr>
                 <td>darkMode</td>
                 <td><code>false</code></td>
-                <td>Boolean. <code>true</code> добавляет к имени скина <code>-dark</code> (если он ещё не тёмный); <code>'auto'</code> плагин не поддерживает — авторежим по <code>matchMedia</code> делается в приложении</td>
+                <td><code>true</code> добавляет к имени скина <code>-dark</code> (если он ещё не тёмный); <code>'auto'</code> — тема по системной настройке <code>prefers-color-scheme: dark</code> с живым переключением открытых окон (без <code>matchMedia</code> — светлая)</td>
             </tr>
             <tr>
                 <td>extraClass</td>
