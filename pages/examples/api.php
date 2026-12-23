@@ -1349,8 +1349,12 @@ $.xpopup.close('win');
                     <td>Вызвать метод плагина с аргументами; <code>null</code> если плагин/метод не найдены</td>
                 </tr>
                 <tr>
-                    <td><code>$.xpopup.pluginInvokeAll(hookName, newWindowData)</code></td>
-                    <td>Вызвать хук у всех плагинов (для контента — сначала у текущего типа)</td>
+                    <td><code>$.xpopup.pluginInvokeAll(hookName, data, context?)</code></td>
+                    <td>Вызвать хук у всех плагинов (сначала у плагина текущего типа контента).
+                        Обработчик получает <code>ctx = { hook, data, options, winData, elements }</code>;
+                        <code>context</code> позволяет явно передать <code>winData</code>, <code>type</code>
+                        и <code>elements</code> (для <code>window_settings_alter</code> в
+                        <code>ctx.options</code> лежат изменяемые опции нового окна)</td>
                 </tr>
                 <tr>
                     <td><code>$('.selector').xpopup(options)</code></td>

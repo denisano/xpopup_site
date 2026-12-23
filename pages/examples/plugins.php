@@ -30,8 +30,10 @@ ob_start();
 	<p>
 		При регистрации <code>registerPlugin()</code> автоматически добавляет плагину методы
 		<code>getStorage()</code>, <code>getWindowCtrl()</code>, <code>getBoxCtrl()</code> и
-		<code>getWindowData(checkNewData)</code>. Обработчики событий вызываются с
-		<code>this</code>, указывающим на сам плагин.
+		<code>getWindowData()</code> (возвращает опции текущего окна; <code>getWindowData(true)</code>
+		внутри хука — опции собираемого окна). Обработчики событий вызываются с
+		<code>this</code>, указывающим на сам плагин, и получают объект контекста
+		<code>ctx</code>: <code>{ hook, data, options, winData, elements }</code>.
 	</p>
 
 	<div class="alert alert-info">
@@ -353,9 +355,9 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 				<h3 class="card-title">Хук <code>onWindowSettingsAlter</code> — правка опций до открытия <a class="anchor-link" href="#example-3">#</a></h3>
 				<p class="card-text">
 					Хук <code>window_settings_alter</code> вызывается для каждого окна в конце сборки
-					его итоговых опций. В обработчике <code>this.getWindowData(true)</code> возвращает
-					изменяемый объект опций нового окна. Плагин ниже добавляет подвал и подзаголовок,
-					если передан флаг <code>demoFooter: true</code>.
+					его итоговых опций. В обработчике <code>ctx.options</code> — изменяемый объект
+					опций нового окна (также доступен через <code>this.getWindowData(true)</code>).
+					Плагин ниже добавляет подвал и подзаголовок, если передан флаг <code>demoFooter: true</code>.
 				</p>
 				<div>
 					<button class="btn btn-xs btn-primary js-plugin-settings-open">Открыть окно с demoFooter: true</button>
@@ -365,8 +367,8 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 			<script>
 				$(document).ready(function() {
 					$.xpopup.registerPlugin('custom.demo_footer', {
-						onWindowSettingsAlter() {
-							const o = this.getWindowData(true);
+						onWindowSettingsAlter(ctx) {
+							const o = ctx.options;
 							if (!o || !o.demoFooter) return;
 							o.headerSubcaption = o.headerSubcaption || 'Подзаголовок добавлен плагином';
 							if (!o.footerActions) {
@@ -410,9 +412,9 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 				<script>
 					printCodeSnippet('javascript', 'Правка опций нового окна', `
 $.xpopup.registerPlugin('custom.demo_footer', {
-    onWindowSettingsAlter() {
-        // getWindowData(true) внутри хука возвращает опции собираемого окна
-        const o = this.getWindowData(true);
+    onWindowSettingsAlter(ctx) {
+        // ctx.options — опции собираемого окна (getWindowData(true) тоже работает)
+        const o = ctx.options;
         if (!o || !o.demoFooter) return;
 
         o.headerSubcaption = 'Добавлено плагином';
@@ -442,8 +444,15 @@ $.xpopup.open({
 		Хуки — это методы плагина, которые <code>pluginInvokeAll()</code> вызывает при
 		событиях XPopup: имя события <code>xpopup_&lt;имя&gt;</code> преобразуется
 		в метод <code>on&lt;Имя&gt;</code> (snake_case → PascalCase). Хук получает
-		<code>this</code> = плагин. Для события <code>window_ready</code> это
-		<code>onWindowReady</code>, для <code>box_closed</code> — <code>onBoxClosed</code> и т.д.
+		<code>this</code> = плагин и явный контекст <code>ctx</code>. Для события
+		<code>window_ready</code> это <code>onWindowReady(ctx)</code>, для
+		<code>box_closed</code> — <code>onBoxClosed(ctx)</code> и т.д. Поля контекста:
+		<code>hook</code> — имя хука, <code>data</code> — payload события,
+		<code>options</code> — изменяемые опции для <code>window_settings_alter</code>
+		(иначе <code>null</code>), <code>winData</code> — данные окна,
+		<code>elements</code> — DOM-элементы активного бокса. Контекст передаётся в каждый
+		вызов, поэтому вложенные <code>pluginInvokeAll()</code> и ошибки в одном плагине
+		не влияют на остальные обработчики.
 	</p>
 
 	<div class="table-responsive">
@@ -459,7 +468,7 @@ $.xpopup.open({
 				<tr>
 					<td><code>window_settings_alter</code></td>
 					<td><code>onWindowSettingsAlter</code></td>
-					<td>При сборке итоговых опций окна; <code>getWindowData(true)</code> — изменяемые опции нового окна</td>
+					<td>При сборке итоговых опций окна; <code>ctx.options</code> (и <code>getWindowData(true)</code>) — изменяемые опции нового окна</td>
 				</tr>
 				<tr>
 					<td><code>xpopup_window_loading</code></td>

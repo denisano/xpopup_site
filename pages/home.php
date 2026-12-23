@@ -756,6 +756,8 @@ git submodule add https://github.com/denisano/xpopup.git assets/xpopup
 <script src="assets/xpopup/src/js/jquery.xpopup.js"></script>
 <script src="assets/xpopup/src/js/xpopup_utils.js"></script>
 <script src="assets/xpopup/src/js/xpopup_storage.js"></script>
+<script src="assets/xpopup/src/js/xpopup_window_image.js"></script>
+<script src="assets/xpopup/src/js/xpopup_window_ui.js"></script>
 <script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
 <script src="assets/xpopup/src/js/xpopup_gallery.js"></script>
 <script src="assets/xpopup/src/js/xpopup_types.js"></script>
@@ -769,6 +771,7 @@ HTML;
         <strong>⚠️ Порядок скриптов важен!</strong><br>
         <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>$.xpopup</code>.<br>
         <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
+        <code>xpopup_window_image.js</code> и <code>xpopup_window_ui.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений и построение шапки/подвала).<br>
         <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений.
     </div>
 

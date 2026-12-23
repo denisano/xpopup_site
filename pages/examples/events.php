@@ -166,7 +166,8 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
         <code>$(document).on('xpopup_window_settings_alter', ...)</code> не сработает —
         ядро вызывает плагины напрямую через
         <code>pluginInvokeAll("window_settings_alter", opts)</code> (хук
-        <code>onWindowSettingsAlter</code>). Подробнее — в разделе
+        <code>onWindowSettingsAlter(ctx)</code>, изменяемые опции — в <code>ctx.options</code>).
+        Подробнее — в разделе
         <a href="<?= pageUrl('examples/plugins') ?>">Плагины</a>.
     </div>
 
