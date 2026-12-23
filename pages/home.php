@@ -92,7 +92,9 @@ ob_start();
             <li>⏳ Два режима загрузчика: спиннер (на весь экран) и оверлей (внутри окна)</li>
             <li>🎭 Placeholder (skeleton screen) для имитации мгновенной загрузки</li>
             <li>🔒 Модальный режим (запрет закрытия по клику на фон)</li>
-            <li>⌨️ Управление с клавиатуры (Escape для закрытия, стрелки для галереи)</li>
+            <li>♿ Доступность: <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>/<code>aria-label</code> и <code>aria-hidden</code> на фоне</li>
+            <li>⌨️ Управление с клавиатуры: <code>Esc</code>, <code>Tab</code>, <code>Enter</code>/<code>Space</code> для кнопок, стрелки ←/→ для галереи</li>
+            <li>🎯 Управление фокусом: перенос в диалог при открытии и возврат на триггер при закрытии (без прокрутки)</li>
             <li>📥 Скачивание изображений и кнопка "Поделиться" (Web Share API)</li>
         </ul>
     </div>
@@ -222,6 +224,36 @@ $.xpopup.open({
     </script>
 </div>
 
+<!-- Раздел: Доступность -->
+<div class="doc-section">
+    <h3>♿ Доступность и управление фокусом</h3>
+    <p>Окно оформляется как модальный диалог: <code>role="dialog"</code>, <code>aria-modal="true"</code>,
+        <code>tabindex="-1"</code> и доступное имя через <code>aria-labelledby</code> (для видимого заголовка)
+        или <code>aria-label</code> (запасной вариант). Фон получает <code>aria-hidden="true"</code>,
+        кнопки закрытия, «Назад», стрелки и переключатель меню — <code>role="button"</code>,
+        <code>tabindex="0"</code>, <code>aria-label</code> и активацию <code>Enter</code>/<code>Space</code>.
+        Фокус переносится в диалог при открытии и возвращается на триггер при закрытии без прокрутки
+        страницы; независимые боксы хранят фокус и обработчики раздельно.</p>
+
+    <div class="doc-demo">
+        <button class="btn btn-sm btn-primary" title="Открыть диалог"
+            onclick="$.xpopup.open({ type:'inline', headerCaption:'Доступное окно', headerActions:[{ title:'Пункт меню', url:'javascript:void(0);' }], content:'#quick-inline-content' }, this)">
+            Открыть доступное окно
+        </button>
+        <a href="<?= pageUrl('examples/accessibility') ?>" class="btn btn-sm btn-link">Подробнее об ARIA и фокусе →</a>
+    </div>
+
+    <script>
+        printCodeSnippet('javascript', 'Итог для вспомогательных технологий', `
+<!-- Внутри .b-xpopup__box -->
+role="dialog"
+aria-modal="true"
+tabindex="-1"
+aria-labelledby="b-xpopup-dialog-title-1"  // или aria-label="..."
+            `);
+    </script>
+</div>
+
 <!-- Раздел 3: Скины и тёмный режим -->
 <div class="doc-section">
     <h3>🎨 Скины и тёмный режим</h3>
@@ -342,6 +374,7 @@ $.xpopup.open({
             <li><a href="<?= pageUrl('examples/custom-skins') ?>">Свои скины и модификаторы</a> — руководство</li>
             <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
             <li><a href="<?= pageUrl('examples/i18n') ?>">Интернационализация (i18n)</a></li>
+            <li><a href="<?= pageUrl('examples/accessibility') ?>">Доступность: ARIA и фокус</a></li>
         </ul>
     </div>
     <div class="col-md-4">
@@ -758,6 +791,8 @@ git submodule add https://github.com/denisano/xpopup.git assets/xpopup
 <script src="assets/xpopup/src/js/xpopup_storage.js"></script>
 <script src="assets/xpopup/src/js/xpopup_window_image.js"></script>
 <script src="assets/xpopup/src/js/xpopup_window_ui.js"></script>
+<script src="assets/xpopup/src/js/xpopup_window_size.js"></script>
+<script src="assets/xpopup/src/js/xpopup_window_anim.js"></script>
 <script src="assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
 <script src="assets/xpopup/src/js/xpopup_gallery.js"></script>
 <script src="assets/xpopup/src/js/xpopup_types.js"></script>
@@ -771,8 +806,8 @@ HTML;
         <strong>⚠️ Порядок скриптов важен!</strong><br>
         <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>$.xpopup</code>.<br>
         <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
-        <code>xpopup_window_image.js</code> и <code>xpopup_window_ui.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений и построение шапки/подвала).<br>
-        <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений.
+        <code>xpopup_window_image.js</code>, <code>xpopup_window_ui.js</code>, <code>xpopup_window_size.js</code> и <code>xpopup_window_anim.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений, построение шапки/подвала, размеры окна и resize-анимации, анимации открытия/закрытия бокса и фона).<br>
+        <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений и стрелки навигации.
     </div>
 
     <h4 style="margin-top: 25px;">3. Используйте</h4>

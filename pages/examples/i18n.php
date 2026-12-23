@@ -170,55 +170,62 @@ $.xpopup.setGlobalSettings({
 					<td><code>Label__Close</code></td>
 					<td>Закрыть</td>
 					<td>Close</td>
-					<td>Кнопка действия <code>xtype: 'close'</code> без текста</td>
+					<td>Кнопка действия <code>xtype: 'close'</code> без текста, <code>title</code> и
+						<code>aria-label</code> кнопки закрытия</td>
 				</tr>
 				<tr>
 					<td><code>Label__Actions</code></td>
 					<td>Действия</td>
 					<td>Actions</td>
-					<td>Переключатель выпадающих действий в шапке</td>
+					<td>Переключатель выпадающих действий в шапке (текст, <code>title</code>, <code>aria-label</code>)</td>
 				</tr>
 				<tr>
 					<td><code>Label__Back</code></td>
 					<td>Назад</td>
 					<td>Back</td>
-					<td>Подсказка кнопки «Назад»</td>
+					<td>Кнопка «Назад»: <code>title</code> и <code>aria-label</code></td>
 				</tr>
 				<tr>
 					<td><code>Label__Download</code></td>
 					<td>Скачать</td>
 					<td>Download</td>
-					<td>Подсказка кнопки скачивания изображения</td>
+					<td><code>title</code> и <code>aria-label</code> кнопки скачивания изображения</td>
 				</tr>
 				<tr>
 					<td><code>Label__Share</code></td>
 					<td>Поделиться</td>
 					<td>Share</td>
-					<td>Подсказка кнопки «Поделиться»</td>
+					<td><code>title</code> и <code>aria-label</code> кнопки «Поделиться»</td>
 				</tr>
 				<tr>
 					<td><code>Label__ZoomIn</code></td>
 					<td>Увеличить</td>
 					<td>Zoom in</td>
-					<td>Подсказка кнопки-лупы (обычный масштаб)</td>
+					<td>Подпись кнопки-лупы (обычный масштаб)</td>
 				</tr>
 				<tr>
 					<td><code>Label__ZoomOut</code></td>
 					<td>Уменьшить</td>
 					<td>Zoom out</td>
-					<td>Подсказка кнопки-лупы (увеличенное изображение)</td>
+					<td>Подпись кнопки-лупы (увеличенное изображение)</td>
 				</tr>
 				<tr>
 					<td><code>Label__Previous</code></td>
 					<td>Предыдущий</td>
 					<td>Prev</td>
-					<td>Зарезервирован для навигации по галерее</td>
+					<td><code>aria-label</code> стрелки «Предыдущий» в галерее и цепочке окон</td>
 				</tr>
 				<tr>
 					<td><code>Label__Next</code></td>
 					<td>Следующий</td>
 					<td>Next</td>
-					<td>Зарезервирован для навигации по галерее</td>
+					<td><code>aria-label</code> стрелки «Следующий» в галерее и цепочке окон</td>
+				</tr>
+				<tr>
+					<td><code>Label__Window</code></td>
+					<td>Окно</td>
+					<td>Window</td>
+					<td>Запасное доступное имя диалога, если нет заголовка, кадра и <code>title</code> триггера</td>
 				</tr>
 				<tr>
 					<td><code>Msg__Failed_to_load_Xurl</code></td>
@@ -259,6 +266,15 @@ $.xpopup.setGlobalSettings({
 			</tbody>
 		</table>
 	</div>
+
+	<p class="text-muted">
+		Подписи <code>Label__*</code> используются одновременно как видимый текст/подсказка
+		(<code>title</code>) и как доступные имена <code>aria-label</code> для кнопок диалога
+		(закрытие, «Назад», меню действий, стрелки, зум, «Поделиться», «Скачать»).
+		<code>Label__Window</code> — запасное имя диалога, если у окна нет заголовка,
+		заголовка кадра и <code>title</code> у триггера. Подробнее —
+		<a href="<?= pageUrl('examples/accessibility') ?>">Доступность: ARIA и фокус</a>.
+	</p>
 
 	<!-- ============================================================ -->
 	<h2>Функция $.xpopup.t() и плейсхолдеры</h2>

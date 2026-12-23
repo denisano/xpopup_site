@@ -56,6 +56,7 @@ $isHome = $page === 'home' || empty($page);
                         <li><a href="<?= pageUrl('examples/loading') ?>" class="<?= strpos($page, 'loading') !== false ? 'active' : '' ?>">Индикаторы загрузки</a></li>
                         <li><a href="<?= pageUrl('examples/multiple-windows') ?>" class="<?= strpos($page, 'multiple-windows') !== false ? 'active' : '' ?>">Несколько окон</a></li>
                         <li><a href="<?= pageUrl('examples/forms-modal-chains') ?>" class="<?= strpos($page, 'forms-modal-chains') !== false ? 'active' : '' ?>">Формы и модальные цепочки</a></li>
+                        <li><a href="<?= pageUrl('examples/accessibility') ?>" class="<?= strpos($page, 'accessibility') !== false ? 'active' : '' ?>">Доступность (ARIA, фокус)</a></li>
                     </ul>
                 </div>
 
