@@ -27,7 +27,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-ajax-1").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'GET-параметры',
                             content: 'data/ajax-content-1.php?section=1&lang=ru'
@@ -38,7 +38,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'GET-параметры в URL', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     headerCaption: 'GET-параметры',
     content: 'data/ajax-content-1.php?section=1&lang=ru'
@@ -67,7 +67,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-ajax-2").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'POST-параметры',
                             content: 'data/ajax-content-1.php'
@@ -98,7 +98,7 @@ $(".my-trigger").xpopup();
                 <h3 class="card-title">POST-параметры через reqParams <a class="anchor-link" href="#example-3">#</a></h3>
                 <p class="card-text">
                     Опция <code>reqParams</code> позволяет передать объект с параметрами запроса.
-                    Удобно при программном вызове <code>$.xpopup.open()</code>.
+                    Удобно при программном вызове <code>XPopup.open()</code>.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-3">Отправить с reqParams</button>
@@ -107,7 +107,7 @@ $(".my-trigger").xpopup();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-ajax-3").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'reqParams',
                             content: 'data/ajax-content-1.php',
@@ -123,7 +123,7 @@ $(".my-trigger").xpopup();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'reqParams', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     headerCaption: 'reqParams',
     content: 'data/ajax-content-1.php',
@@ -153,7 +153,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-ajax-4").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'GET + POST',
                             content: 'data/ajax-content-1.php?format=html',
@@ -168,7 +168,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'GET + POST', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     headerCaption: 'GET + POST',
     content: 'data/ajax-content-1.php?format=html',  // GET-параметры
@@ -211,7 +211,7 @@ $.xpopup.open({
                                 width: 500
                             };
                         });
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'Загрузка...',
                             content: 'data/ajax-content-1.php'
@@ -231,7 +231,7 @@ $(document).on('xpopup_window_ajax_success', function (e, api, data) {
     };
 });
 
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: '/api/endpoint'
 });
@@ -267,7 +267,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-ajax-6a").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'С прелоадером',
                             preloader: true,
@@ -275,7 +275,7 @@ $.xpopup.open({
                         }, this);
                     });
                     $(".b-xpopup-trigger-ajax-6b").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'Без прелоадера',
                             preloader: false,
@@ -287,7 +287,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'preloader', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     preloader: true,   // показывать спиннер при загрузке
     // preloader: false,  // не показывать спиннер
@@ -319,7 +319,7 @@ $.xpopup.open({
                             // Можно модифицировать URL, данные, заголовки
                             ajaxOpts.url = ajaxOpts.url + '?intercepted=true';
                         });
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'События AJAX',
                             content: 'data/ajax-content-1.php'

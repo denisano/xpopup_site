@@ -37,7 +37,7 @@ ob_start();
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-0").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							headerCaption: 'Окно 0: Выбор действия',
 							content: '#multi-content-0-1'
 						}, this);
@@ -48,13 +48,13 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Открытие первого окна (без boxId)', `
-$.xpopup.open({
+XPopup.open({
     headerCaption: 'Окно 0: Выбор действия',
     content: '#multi-content-0-1'
 });
 					`);
 					printCodeSnippet('html', 'Кнопка в контенте первого окна', `
-<button class="btn btn-primary" onclick="$.xpopup.open({
+<button class="btn btn-primary" onclick="XPopup.open({
     type:'inline',
     headerCaption:'Окно 1: Выбор действия',
     backBtn:false,
@@ -63,7 +63,7 @@ $.xpopup.open({
 }, this)">Показать детали!</button>
 					`);
 					printCodeSnippet('text', 'Пояснение', `
-Первый вызов $.xpopup.open() — без boxId → бокс создаётся автоматически (boxId=1).
+Первый вызов XPopup.open() — без boxId → бокс создаётся автоматически (boxId=1).
 Второй вызов — с boxId: 2 → создаётся новый бокс поверх первого.
 Кнопка «Назад» скрыта (backBtn:false), так как боксы не связаны.
 					`);
@@ -102,7 +102,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-box1").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							boxId: 1,
 							headerCaption: 'Бокс 1 — Default',
@@ -110,7 +110,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-multi-box2").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							boxId: 2,
 							skin: 'vk',
@@ -119,7 +119,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-multi-box3").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							boxId: 3,
 							skin: 'ios',
@@ -135,7 +135,7 @@ $.xpopup.open({
 				<script>
 					printCodeSnippet('javascript', 'Три независимых бокса', `
 // Бокс 1 — стандартный
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxId: 1,
     headerCaption: 'Бокс 1 — Default',
@@ -143,7 +143,7 @@ $.xpopup.open({
 });
 
 // Бокс 2 — скин VK
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxId: 2,
     skin: 'vk',
@@ -152,7 +152,7 @@ $.xpopup.open({
 });
 
 // Бокс 3 — тёмный iOS
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxId: 3,
     skin: 'ios',
@@ -189,7 +189,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-box-chain").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							// boxId: 10,
 							skin: 'material3',
@@ -204,7 +204,7 @@ $.xpopup.open({
 				<script>
 					printCodeSnippet('javascript', 'Цепочка в отдельном боксе', `
 // Шаг 1 — открываем бокс
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxId: 10,
     skin: 'material3',
@@ -213,7 +213,7 @@ $.xpopup.open({
 });
 
 // Шаг 2 — вложенное окно (в контенте шага 1)
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Мастер настройки (2/3)',
     backBtn: true,
@@ -221,7 +221,7 @@ $.xpopup.open({
 }, this);
 
 // Шаг 3 — ещё одно вложенное окно
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Мастер настройки (3/3)',
     backBtn: true,
@@ -256,7 +256,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-1").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Окно 1: Выбор действия',
 							content: '#multi-content-1'
@@ -268,14 +268,14 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Открытие первого окна', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Окно 1: Выбор действия',
     content: '#multi-content-1'
 });
 					`);
 					printCodeSnippet('html', 'Кнопка в контенте первого окна', `
-<button class="btn btn-primary" onclick="$.xpopup.open({
+<button class="btn btn-primary" onclick="XPopup.open({
     type:'inline',
     headerCaption:'Окно 2: Детали',
     backBtn:true,
@@ -314,7 +314,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-2").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							headerCaption: 'Шаг 1: Приветствие',
@@ -327,14 +327,14 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Шаг 1 (начало мастера)', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Шаг 1: Приветствие',
     content: '#multi-content-2-step1'
 });
 					`);
 					printCodeSnippet('html', 'Кнопка «Далее» (шаг 1 → шаг 2)', `
-<button onclick="$.xpopup.open({
+<button onclick="XPopup.open({
     type:'inline',
     headerCaption:'Шаг 2: Подтверждение',
     backBtn:true,
@@ -342,7 +342,7 @@ $.xpopup.open({
 }, this)">Далее</button>
 					`);
 					printCodeSnippet('html', 'Кнопка «Завершить» (шаг 2 → шаг 3)', `
-<button onclick="$.xpopup.open({
+<button onclick="XPopup.open({
     type:'inline',
     headerCaption:'Шаг 3: Завершение',
     backBtn:true,
@@ -377,7 +377,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-3").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							modal: true,
 							headerCaption: 'Подтверждение действия',
@@ -390,7 +390,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Модальное окно с подтверждением', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     modal: true,           // модальное — нельзя закрыть кликом на фон
     headerCaption: 'Подтверждение действия',
@@ -398,7 +398,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('html', 'Кнопки в модальном окне', `
-<button class="btn btn-danger" onclick="$.xpopup.open({
+<button class="btn btn-danger" onclick="XPopup.open({
     type:'inline',
     modal:true,
     headerCaption:'Действие выполнено',
@@ -406,7 +406,7 @@ $.xpopup.open({
     footerActions:[{xtype:'close', text:'OK', classes:'btn btn-success'}],
     content:'#multi-content-3-step2'
 }, this)">Да, удалить</button>
-<button class="btn btn-secondary" onclick="$.xpopup.close('win')">Отмена</button>
+<button class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
 					`);
 				</script>
 			</div>
@@ -442,7 +442,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					function openSkinChain(skin) {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: skin,
 							headerCaption: skin + ' — Окно 1',
@@ -464,7 +464,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('html', 'Кнопка в контенте (любой скин)', `
-<button class="btn btn-primary" onclick="$.xpopup.open({
+<button class="btn btn-primary" onclick="XPopup.open({
     type:'inline',
     headerCaption:'Окно 2',
     backBtn:true,
@@ -507,7 +507,7 @@ $.xpopup.open({
 				$(document).ready(function() {
 					// Обычная цепочка
 					$(".b-xpopup-trigger-multi-5a").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Обычное родительское окно',
 							canBeParent: true,
@@ -516,7 +516,7 @@ $.xpopup.open({
 					});
 					// Запрет родительства
 					$(".b-xpopup-trigger-multi-5b").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Окно без родительства',
 							canBeParent: false,
@@ -529,7 +529,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'canBeParent: true (по умолчанию)', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Обычное родительское окно',
     canBeParent: true,
@@ -537,7 +537,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'canBeParent: false', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Окно без родительства',
     canBeParent: false,
@@ -559,15 +559,15 @@ $.xpopup.open({
 					<a class="anchor-link" href="#example-6">#</a>
 				</h3>
 				<p class="card-text">
-					Методы <code>$.xpopup</code> для программного управления.
+					Методы <code>XPopup</code> для программного управления.
 				</p>
 				<ul>
-					<li><code>$.xpopup.close()</code> — закрыть все боксы</li>
-					<li><code>$.xpopup.close('win')</code> — закрыть текущее окно (вернуться к родителю)</li>
-					<li><code>$.xpopup.close('box')</code> — закрыть текущий бокс</li>
-					<li><code>$.xpopup.close({objType:'win', objCount:2})</code> — закрыть 2 последних окна</li>
-					<li><code>$.xpopup.back()</code> — программно нажать «Назад»</li>
-					<li><code>$.xpopup.isOpen()</code> — проверка, открыт ли попап</li>
+					<li><code>XPopup.close()</code> — закрыть все боксы</li>
+					<li><code>XPopup.close('win')</code> — закрыть текущее окно (вернуться к родителю)</li>
+					<li><code>XPopup.close('box')</code> — закрыть текущий бокс</li>
+					<li><code>XPopup.close({objType:'win', objCount:2})</code> — закрыть 2 последних окна</li>
+					<li><code>XPopup.back()</code> — программно нажать «Назад»</li>
+					<li><code>XPopup.isOpen()</code> — проверка, открыт ли попап</li>
 				</ul>
 				<div>
 					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-6">
@@ -579,7 +579,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-multi-6").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Управление окнами',
 							content: '#multi-content-6'
@@ -592,22 +592,22 @@ $.xpopup.open({
 				<script>
 					printCodeSnippet('javascript', 'API управления окнами', `
 // Закрыть всё
-$.xpopup.close();
+XPopup.close();
 
 // Закрыть текущее окно (вернуться к родителю)
-$.xpopup.close('win');
+XPopup.close('win');
 
 // Закрыть текущий бокс со всеми окнами
-$.xpopup.close('box');
+XPopup.close('box');
 
 // Закрыть 2 последних окна
-$.xpopup.close({objType:'win', objCount:2});
+XPopup.close({objType:'win', objCount:2});
 
 // Программно нажать "Назад"
-$.xpopup.back();
+XPopup.back();
 
 // Проверить, открыт ли попап
-if ($.xpopup.isOpen()) {
+if (XPopup.isOpen()) {
     console.log('Попап открыт');
 }
 					`);
@@ -626,7 +626,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-0-1" style="display:none;">
 		<div>
 			<p>Вы в первом окне. Выберите действие:</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Окно 1: Выбор действия',
 					backBtn:false,
@@ -649,7 +649,7 @@ if ($.xpopup.isOpen()) {
 		<div>
 			<p>Это <strong>Бокс 1</strong> со скином default.</p>
 			<p>Откройте другие боксы кнопками на странице — они не закроют этот.</p>
-			<button class="btn btn-sm btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-sm btn-primary" onclick="XPopup.open({
 				type:'inline',
 				headerCaption:'Вложенное окно в Боксе 1',
 				backBtn:true,
@@ -683,7 +683,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-box-chain-1" style="display:none;">
 		<div>
 			<p><strong>Шаг 1 из 3.</strong> Настройка параметров профиля.</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 				type:'inline',
 				headerCaption:'Мастер настройки (2/3)',
 				backBtn:true,
@@ -695,13 +695,13 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-box-chain-2" style="display:none;">
 		<div>
 			<p><strong>Шаг 2 из 3.</strong> Подтвердите выбранные настройки.</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 				type:'inline',
 				headerCaption:'Мастер настройки (3/3)',
 				backBtn:true,
 				content:'#multi-content-box-chain-3'
 			}, this)">Завершить →</button>
-			<button class="btn btn-secondary" onclick="$.xpopup.close('win')">Пропустить</button>
+			<button class="btn btn-secondary" onclick="XPopup.close('win')">Пропустить</button>
 		</div>
 	</div>
 
@@ -716,7 +716,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-1" style="display:none;">
 		<div>
 			<p>Вы в первом окне. Выберите действие:</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Окно 2: Детали',
 					backBtn:true,
@@ -736,7 +736,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-2-step1" style="display:none;">
 		<div>
 			<p><strong>Шаг 1 из 3.</strong> Добро пожаловать в пошаговый мастер.</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Шаг 2: Подтверждение',
 					backBtn:true,
@@ -748,13 +748,13 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-2-step2" style="display:none;">
 		<div>
 			<p><strong>Шаг 2 из 3.</strong> Подтвердите продолжение.</p>
-			<button class="btn btn-success" onclick="$.xpopup.open({
+			<button class="btn btn-success" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Шаг 3: Завершение',
 					backBtn:true,
 					content:'#multi-content-2-step3'
 				}, this)">Подтвердить и продолжить</button>
-			<button class="btn btn-secondary" onclick="$.xpopup.close('win')">Отмена</button>
+			<button class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
 		</div>
 	</div>
 
@@ -770,7 +770,7 @@ if ($.xpopup.isOpen()) {
 		<div>
 			<p>Вы уверены, что хотите удалить запись?</p>
 			<p>Это действие нельзя отменить.</p>
-			<button class="btn btn-danger" onclick="$.xpopup.open({
+			<button class="btn btn-danger" onclick="XPopup.open({
 					type:'inline',
 					modal:true,
 					headerCaption:'Действие выполнено',
@@ -778,7 +778,7 @@ if ($.xpopup.isOpen()) {
 					footerActions:[{xtype:'close', text:'OK', classes:'btn btn-success'}],
 					content:'#multi-content-3-step2'
 				}, this)">Да, удалить</button>
-			<button class="btn btn-secondary" onclick="$.xpopup.close('win')">Отмена</button>
+			<button class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
 		</div>
 	</div>
 
@@ -793,7 +793,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-4" style="display:none;">
 		<div>
 			<p>Это первое окно. Откройте второе с кнопкой «Назад»:</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Окно 2',
 					backBtn:true,
@@ -813,7 +813,7 @@ if ($.xpopup.isOpen()) {
 	<div id="multi-content-5a" style="display:none;">
 		<div>
 			<p>Это родительское окно (<code>canBeParent: true</code>).</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Дочернее окно',
 					backBtn:true,
@@ -826,7 +826,7 @@ if ($.xpopup.isOpen()) {
 		<div>
 			<p>Это окно с <code>canBeParent: false</code>.</p>
 			<p>Окно, открытое отсюда, <strong>не будет</strong> иметь кнопки «Назад».</p>
-			<button class="btn btn-primary" onclick="$.xpopup.open({
+			<button class="btn btn-primary" onclick="XPopup.open({
 					type:'inline',
 					headerCaption:'Окно без родителя',
 					backBtn:true,
@@ -854,7 +854,7 @@ if ($.xpopup.isOpen()) {
 			<div>
 				<p>Демонстрация программного управления окнами.</p>
 				<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-					<button class="btn btn-sm btn-primary" onclick="$.xpopup.open({
+					<button class="btn btn-sm btn-primary" onclick="XPopup.open({
 						type:'inline',
 						headerCaption:'Вложенное окно',
 						backBtn:true,
@@ -862,13 +862,13 @@ if ($.xpopup.isOpen()) {
 					}, this)">Открыть вложенное окно</button>
 				</div>
 				<div style="display:flex;flex-wrap:wrap;gap:8px;">
-					<button class="btn btn-sm btn-warning" onclick="$.xpopup.close('win')">
+					<button class="btn btn-sm btn-warning" onclick="XPopup.close('win')">
 						Закрыть окно (close('win'))
 					</button>
-					<button class="btn btn-sm btn-danger" onclick="$.xpopup.close('box')">
+					<button class="btn btn-sm btn-danger" onclick="XPopup.close('box')">
 						Закрыть бокс (close('box'))
 					</button>
-					<button class="btn btn-sm btn-dark" onclick="$.xpopup.close()">
+					<button class="btn btn-sm btn-dark" onclick="XPopup.close()">
 						Закрыть всё (close())
 					</button>
 				</div>
@@ -881,7 +881,7 @@ if ($.xpopup.isOpen()) {
 				setInterval(function() {
 					var statusEl = document.getElementById('xpopup-status');
 					if (statusEl) {
-						statusEl.textContent = $.xpopup.isOpen() ? 'открыт' : 'закрыт';
+						statusEl.textContent = XPopup.isOpen() ? 'открыт' : 'закрыт';
 					}
 				}, 500);
 			</script>
@@ -891,10 +891,10 @@ if ($.xpopup.isOpen()) {
 		<div>
 			<p>Вложенное окно. Доступные действия:</p>
 			<div style="display:flex;flex-wrap:wrap;gap:8px;">
-				<button class="btn btn-sm btn-warning" onclick="$.xpopup.close('win')">
+				<button class="btn btn-sm btn-warning" onclick="XPopup.close('win')">
 					Закрыть это окно
 				</button>
-				<button class="btn btn-sm btn-dark" onclick="$.xpopup.close()">
+				<button class="btn btn-sm btn-dark" onclick="XPopup.close()">
 					Закрыть всё
 				</button>
 			</div>

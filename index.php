@@ -88,7 +88,7 @@ $pageFooter ??= '';
 			if (typeof Prism !== 'undefined') {
 				Prism.highlightAll();
 
-				$.xpopup.setGlobalSettings({
+				XPopup.setGlobalSettings({
 					'common': {
 						'debug': true,
 						// 'lang': 'en',

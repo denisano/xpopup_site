@@ -79,12 +79,16 @@ ob_start();
         <!-- Группа 5: API и события -->
         <h4 style="margin-top: 15px;">🔌 API и расширение</h4>
         <ul>
-            <li>💻 Полноценный API для программного управления (<code>$.xpopup.open()</code>, <code>$.xpopup.close()</code>)</li>
+            <li>💻 Полноценный API для программного управления (<code>XPopup.open()</code>, <code>XPopup.close()</code>)</li>
             <li>📡 Система событий жизненного цикла (открытие, закрытие, загрузка контента)</li>
             <li>🔌 Плагинная архитектура для расширения функциональности</li>
             <li>🔄 Поддержка History API и уникальных URL для каждого окна</li>
             <li>📜 Навигация по стеку открытых окон, кнопка «Назад»</li>
         </ul>
+        <p class="text-muted small mb-0">
+            API публикуется как глобальный объект <code>XPopup</code> (<code>window.XPopup</code>).
+            Старый алиас <code>$.xpopup</code> оставлен как deprecated.
+        </p>
 
         <!-- Группа 6: Дополнительно -->
         <h4 style="margin-top: 15px;">⚙️ Дополнительные возможности</h4>
@@ -110,7 +114,7 @@ ob_start();
 
             <!-- Пример 1: Простой inline -->
             <div class="quick-example-item">
-                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'inline', headerCaption:'Простой inline', content:'#quick-inline-content' })">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Простой inline', content:'#quick-inline-content' })">
                     📄 Простой inline
                 </button>
                 <span class="quick-example-desc">Текстовый контент со страницы</span>
@@ -118,7 +122,7 @@ ob_start();
 
             <!-- Пример 2: Изображение -->
             <div class="quick-example-item">
-                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'image', content:'assets/images/example1/1.jpg', headerCaption:'Пример изображения' })">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'image', content:'assets/images/example1/1.jpg', headerCaption:'Пример изображения' })">
                     🖼️ Просмотр изображения
                 </button>
                 <span class="quick-example-desc">С затемнением фона и кнопкой закрытия</span>
@@ -126,7 +130,7 @@ ob_start();
 
             <!-- Пример 3: AJAX -->
             <div class="quick-example-item">
-                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'ajax', content:'data/ajax-content-1.php', headerCaption:'AJAX-контент' })">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'ajax', content:'data/ajax-content-1.php', headerCaption:'AJAX-контент' })">
                     🔄 AJAX-загрузка
                 </button>
                 <span class="quick-example-desc">Контент подгружается с сервера</span>
@@ -134,7 +138,7 @@ ob_start();
 
             <!-- Пример 4: Форма -->
             <div class="quick-example-item">
-                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'inline', headerCaption:'Форма обратной связи', content:'#quick-form-content', width:450 })">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Форма обратной связи', content:'#quick-form-content', width:450 })">
                     📝 Форма входа
                 </button>
                 <span class="quick-example-desc">С полями ввода и кнопкой отправки</span>
@@ -142,7 +146,7 @@ ob_start();
 
             <!-- Пример 5: YouTube видео -->
             <div class="quick-example-item">
-                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="$.xpopup.open({ type:'iframe', content:'https://www.youtube.com/embed/DMoloSUjDkk', headerCaption:'Видео YouTube', width:800, height:450 })">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'iframe', content:'https://www.youtube.com/embed/DMoloSUjDkk', headerCaption:'Видео YouTube', width:800, height:450 })">
                     🎥 YouTube видео
                 </button>
                 <span class="quick-example-desc">Встраивание видео через iframe</span>
@@ -179,22 +183,22 @@ ob_start();
     <p>Размеры задаются через опции <code>width</code> и <code>height</code>. Можно использовать пиксели, проценты или auto.</p>
 
     <div class="doc-demo">
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Маленькое окно', content:'#quick-inline-content', width:300 })">300px</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Большое окно', content:'#quick-inline-content', width:'80%', height:'80%' })">80% × 80%</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Авторазмер', content:'#quick-inline-content', width:'auto' })">Авто</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Маленькое окно', content:'#quick-inline-content', width:300 })">300px</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Большое окно', content:'#quick-inline-content', width:'80%', height:'80%' })">80% × 80%</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Авторазмер', content:'#quick-inline-content', width:'auto' })">Авто</button>
         <a href="<?= pageUrl('examples/customization') ?>" class="btn btn-sm btn-link">Подробнее →</a>
     </div>
 
     <script>
         printCodeSnippet('javascript', 'Примеры задания размеров', `
 // Фиксированный размер
-$.xpopup.open({ width: 400, height: 300, ... });
+XPopup.open({ width: 400, height: 300, ... });
 
 // Относительный размер
-$.xpopup.open({ width: '80%', height: '80%', ... });
+XPopup.open({ width: '80%', height: '80%', ... });
 
 // Авторазмер (по содержимому)
-$.xpopup.open({ width: 'auto', ... });
+XPopup.open({ width: 'auto', ... });
             `);
     </script>
 </div>
@@ -205,15 +209,15 @@ $.xpopup.open({ width: 'auto', ... });
     <p>XPopup поддерживает плавные CSS-анимации: fade, slide, zoom. Анимации окна и фона настраиваются отдельно.</p>
 
     <div class="doc-demo">
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Fade', boxAnimation:true, boxAnimationOpen:'fade-in', boxAnimationClose:'fade-out', content:'#quick-inline-content' })">Fade</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Slide', boxAnimation:true, boxAnimationOpen:'slide-down', boxAnimationClose:'slide-up', content:'#quick-inline-content' })">Slide</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Zoom', boxAnimation:true, boxAnimationOpen:'zoom-in', boxAnimationClose:'zoom-out', content:'#quick-inline-content' })">Zoom</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Fade', boxAnimation:true, boxAnimationOpen:'fade-in', boxAnimationClose:'fade-out', content:'#quick-inline-content' })">Fade</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Slide', boxAnimation:true, boxAnimationOpen:'slide-down', boxAnimationClose:'slide-up', content:'#quick-inline-content' })">Slide</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Zoom', boxAnimation:true, boxAnimationOpen:'zoom-in', boxAnimationClose:'zoom-out', content:'#quick-inline-content' })">Zoom</button>
         <a href="<?= pageUrl('examples/animations') ?>" class="btn btn-sm btn-link">Подробнее →</a>
     </div>
 
     <script>
         printCodeSnippet('javascript', 'Настройка анимаций', `
-$.xpopup.open({
+XPopup.open({
     boxAnimation: true,
     boxAnimationOpen: 'zoom-in',
     boxAnimationClose: 'zoom-out',
@@ -237,7 +241,7 @@ $.xpopup.open({
 
     <div class="doc-demo">
         <button class="btn btn-sm btn-primary" title="Открыть диалог"
-            onclick="$.xpopup.open({ type:'inline', headerCaption:'Доступное окно', headerActions:[{ title:'Пункт меню', url:'javascript:void(0);' }], content:'#quick-inline-content' }, this)">
+            onclick="XPopup.open({ type:'inline', headerCaption:'Доступное окно', headerActions:[{ title:'Пункт меню', url:'javascript:void(0);' }], content:'#quick-inline-content' }, this)">
             Открыть доступное окно
         </button>
         <a href="<?= pageUrl('examples/accessibility') ?>" class="btn btn-sm btn-link">Подробнее об ARIA и фокусе →</a>
@@ -262,28 +266,28 @@ aria-labelledby="b-xpopup-dialog-title-1"  // или aria-label="..."
         а <code>skin: 'auto'</code> выбирает системный скин под платформу.</p>
 
     <div class="doc-demo">
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Default skin', skin:'default', content:'#quick-inline-content' })">Default</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'VK skin', skin:'vk', content:'#quick-inline-content' })">VK</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'iOS skin', skin:'ios', content:'#quick-inline-content' })">iOS</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Windows skin', skin:'windows', content:'#quick-inline-content' })">Windows</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Dark mode', darkMode:true, content:'#quick-inline-content' })">🌙 Dark</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Auto', skin:'auto', darkMode:'auto', content:'#quick-inline-content' })">Auto (skin + тема)</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Default skin', skin:'default', content:'#quick-inline-content' })">Default</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'VK skin', skin:'vk', content:'#quick-inline-content' })">VK</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'iOS skin', skin:'ios', content:'#quick-inline-content' })">iOS</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Windows skin', skin:'windows', content:'#quick-inline-content' })">Windows</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Dark mode', darkMode:true, content:'#quick-inline-content' })">🌙 Dark</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Auto', skin:'auto', darkMode:'auto', content:'#quick-inline-content' })">Auto (skin + тема)</button>
         <a href="<?= pageUrl('examples/skins') ?>" class="btn btn-sm btn-link">Все скины →</a>
     </div>
 
     <script>
         printCodeSnippet('javascript', 'Смена скина и тёмного режима', `
 // Указать конкретный скин
-$.xpopup.open({ skin: 'vk', ... });
+XPopup.open({ skin: 'vk', ... });
 
 // Включить тёмную версию скина ('vk' -> 'vk-dark')
-$.xpopup.open({ darkMode: true, ... });
+XPopup.open({ darkMode: true, ... });
 
 // Автоматически по системной теме (открытые окна переключаются на лету)
-$.xpopup.open({ skin: 'vk', darkMode: 'auto', ... });
+XPopup.open({ skin: 'vk', darkMode: 'auto', ... });
 
 // Системный скин под платформу + системная тема
-$.xpopup.open({ skin: 'auto', darkMode: 'auto', ... });
+XPopup.open({ skin: 'auto', darkMode: 'auto', ... });
             `);
     </script>
 </div>
@@ -294,18 +298,18 @@ $.xpopup.open({ skin: 'auto', darkMode: 'auto', ... });
     <p>Три режима позиционирования: внутри окна, снаружи (адаптивно) или зафиксированная на экране.</p>
 
     <div class="doc-demo">
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Inside', closeBtnType:'inside', content:'#quick-inline-content' })">Inside</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', closeBtnType:'outside', width:300, content:'#quick-inline-content' })">Outside</button>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.open({ type:'inline', headerCaption:'Screen', closeBtnType:'screen', sizeMode:'screen', content:'#quick-inline-content' })">Screen</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Inside', closeBtnType:'inside', content:'#quick-inline-content' })">Inside</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', closeBtnType:'outside', width:300, content:'#quick-inline-content' })">Outside</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.open({ type:'inline', headerCaption:'Screen', closeBtnType:'screen', sizeMode:'screen', content:'#quick-inline-content' })">Screen</button>
         <a href="<?= pageUrl('examples/close-button') ?>" class="btn btn-sm btn-link">Подробнее →</a>
     </div>
 
     <script>
         printCodeSnippet('javascript', 'Режимы кнопки закрытия', `
-$.xpopup.open({ closeBtnType: 'inside' ... });  // внутри окна
-$.xpopup.open({ closeBtnType: 'outside' ... }); // снаружи (адаптивно)
-$.xpopup.open({ closeBtnType: 'screen' ... });  // фиксированная на экране
-$.xpopup.open({ closeBtnType: 'none' ... });    // без кнопки
+XPopup.open({ closeBtnType: 'inside' ... });  // внутри окна
+XPopup.open({ closeBtnType: 'outside' ... }); // снаружи (адаптивно)
+XPopup.open({ closeBtnType: 'screen' ... });  // фиксированная на экране
+XPopup.open({ closeBtnType: 'none' ... });    // без кнопки
             `);
     </script>
 </div>
@@ -322,14 +326,14 @@ $.xpopup.open({ closeBtnType: 'none' ... });    // без кнопки
 
     <script>
         printCodeSnippet('javascript', 'Кнопка «Назад»', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Окно 1',
     content: '#content1'
 });
 
 // В контенте открываем второе окно с кнопкой «Назад»
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Окно 2',
     backBtn: true,
@@ -338,7 +342,7 @@ $.xpopup.open({
             `);
 
         function openFirstWindow() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'Шаг 1: Главное окно',
                 content: '<div style="padding:20px"><p>Нажмите кнопку, чтобы открыть второе окно</p><button class="btn btn-primary" onclick="openSecondWindow()">Открыть окно 2</button></div>'
@@ -346,7 +350,7 @@ $.xpopup.open({
         }
 
         function openSecondWindow() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'Шаг 2: Второе окно',
                 backBtn: true,
@@ -806,7 +810,7 @@ HTML;
 
     <div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
         <strong>⚠️ Порядок скриптов важен!</strong><br>
-        <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>$.xpopup</code>.<br>
+        <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>XPopup</code>.<br>
         <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
         <code>xpopup_window_image.js</code>, <code>xpopup_window_ui.js</code>, <code>xpopup_window_size.js</code> и <code>xpopup_window_anim.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений, построение шапки/подвала, размеры окна и resize-анимации, анимации открытия/закрытия бокса и фона).<br>
         <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений и стрелки навигации.
@@ -817,13 +821,13 @@ HTML;
     <script>
         printCodeSnippet('javascript', 'Программный вызов', `
 // Открыть изображение
-$.xpopup.open({ content: 'photo.jpg' });
+XPopup.open({ content: 'photo.jpg' });
 
 // Открыть скрытый HTML
-$.xpopup.open({ type: 'inline', content: '#my-content' });
+XPopup.open({ type: 'inline', content: '#my-content' });
 
 // Закрыть
-$.xpopup.close();
+XPopup.close();
             `);
     </script>
 
@@ -972,13 +976,13 @@ $.xpopup.close();
         <h4>Пример контента</h4>
         <p>Этот контент взят со страницы и показан во всплывающем окне.</p>
         <p>Вы можете размещать здесь любую информацию: текст, изображения, формы.</p>
-        <button class="btn btn-sm btn-secondary" onclick="$.xpopup.close('win')">Закрыть</button>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.close('win')">Закрыть</button>
     </div>
 </div>
 
 <div id="quick-form-content" style="display:none;">
     <div style="padding: 20px;">
-        <form onsubmit="alert('Форма отправлена!'); $.xpopup.close(); return false;">
+        <form onsubmit="alert('Форма отправлена!'); XPopup.close(); return false;">
             <div class="form-group">
                 <label>Имя</label>
                 <input type="text" class="form-control" placeholder="Ваше имя" required>
@@ -992,7 +996,7 @@ $.xpopup.close();
                 <textarea class="form-control" rows="3" placeholder="Ваше сообщение"></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Отправить</button>
-            <button type="button" class="btn btn-secondary" onclick="$.xpopup.close('win')">Отмена</button>
+            <button type="button" class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
         </form>
     </div>
 </div>
@@ -1009,7 +1013,7 @@ $.xpopup.close();
     function openQuickGallery() {
         var triggerEl = document.querySelector('#quick-gallery-content .b-xpopup-gallery');
         if (!triggerEl) return;
-        $.xpopup.open({
+        XPopup.open({
             type: 'image'
         }, triggerEl);
     }

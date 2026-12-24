@@ -38,7 +38,7 @@ ob_start();
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-default").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							headerCaption: 'Default скин',
@@ -51,7 +51,7 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'default', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     headerCaption: 'Default скин',
     content: '#skins-content'
@@ -76,7 +76,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-default-dark").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default-dark',
 							headerCaption: 'Default Dark скин',
@@ -89,7 +89,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'default-dark', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default-dark',
     headerCaption: 'Default Dark скин',
     content: '#skins-content'
@@ -114,7 +114,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-strong").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'strong',
 							headerCaption: 'Strong скин',
@@ -127,7 +127,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'strong', `
-$.xpopup.open({
+XPopup.open({
     skin: 'strong',
     headerCaption: 'Strong скин',
     content: '#skins-content'
@@ -152,7 +152,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-vk").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'vk',
 							headerCaption: 'VK скин',
@@ -165,7 +165,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'vk', `
-$.xpopup.open({
+XPopup.open({
     skin: 'vk',
     headerCaption: 'VK скин',
     content: '#skins-content'
@@ -190,7 +190,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-lite").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'lite',
 							headerCaption: 'Lite скин',
@@ -203,7 +203,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'lite', `
-$.xpopup.open({
+XPopup.open({
     skin: 'lite',
     headerCaption: 'Lite скин',
     content: '#skins-content'
@@ -228,7 +228,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-ios").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'ios',
 							headerCaption: 'iOS скин',
@@ -241,7 +241,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'ios', `
-$.xpopup.open({
+XPopup.open({
     skin: 'ios',
     headerCaption: 'iOS скин',
     content: '#skins-content'
@@ -266,7 +266,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-material3").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'material3',
 							headerCaption: 'Material 3 скин',
@@ -279,7 +279,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'material3', `
-$.xpopup.open({
+XPopup.open({
     skin: 'material3',
     headerCaption: 'Material 3 скин',
     content: '#skins-content'
@@ -304,7 +304,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-ya").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'ya',
 							headerCaption: 'Яндекс скин',
@@ -317,7 +317,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'ya', `
-$.xpopup.open({
+XPopup.open({
     skin: 'ya',
     headerCaption: 'Яндекс скин',
     content: '#skins-content'
@@ -343,7 +343,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skin-gos").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'gos',
 							headerCaption: 'ГосУслуги скин',
@@ -356,7 +356,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'gos', `
-$.xpopup.open({
+XPopup.open({
     skin: 'gos',
     headerCaption: 'ГосУслуги скин',
     content: '#skins-content'
@@ -381,7 +381,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'windows', `
-$.xpopup.open({
+XPopup.open({
     skin: 'windows',
     headerCaption: 'Windows 11 скин',
     content: '#skins-content'
@@ -406,7 +406,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'linux-gnome', `
-$.xpopup.open({
+XPopup.open({
     skin: 'linux-gnome',
     headerCaption: 'Linux GNOME скин',
     content: '#skins-content'
@@ -431,7 +431,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'macos', `
-$.xpopup.open({
+XPopup.open({
     skin: 'macos',
     headerCaption: 'macOS скин',
     content: '#skins-content'
@@ -447,7 +447,7 @@ $.xpopup.open({
 		$(document).ready(function() {
 			$(".js-skins-light").click(function() {
 				var skin = $(this).attr("data-skin");
-				$.xpopup.open({
+				XPopup.open({
 					type: 'inline',
 					skin: skin,
 					headerCaption: 'Скин ' + skin,
@@ -509,7 +509,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-light-default").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							darkMode: false,
@@ -519,7 +519,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".js-skins-darkmode-default").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							darkMode: true,
@@ -529,7 +529,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".js-skins-darkmode-vk").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'vk',
 							darkMode: true,
@@ -539,7 +539,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".js-skins-darkmode-auto").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'vk',
 							darkMode: 'auto',
@@ -549,7 +549,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".js-skins-explicit-vk-dark").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'vk-dark',
 							headerCaption: 'vk-dark',
@@ -559,7 +559,7 @@ $.xpopup.open({
 					});
 					$(".js-skins-dark").click(function() {
 						var skin = $(this).attr("data-skin");
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: skin,
 							headerCaption: skin,
@@ -573,14 +573,14 @@ $.xpopup.open({
 				<script>
 					printCodeSnippet('javascript', 'Тёмная тема: явно, флагом и по системе', `
 // Явно тёмный скин
-$.xpopup.open({
+XPopup.open({
     skin: 'vk-dark',
     headerCaption: 'VK Dark',
     content: '#skins-content'
 });
 
 // Флаг darkMode добавляет -dark к имени скина
-$.xpopup.open({
+XPopup.open({
     skin: 'vk',
     darkMode: true,          // -> vk-dark
     headerCaption: 'VK Dark',
@@ -589,7 +589,7 @@ $.xpopup.open({
 
 // Авторежим: тема следует системной prefers-color-scheme: dark
 // (уже открытые окна переключаются в реальном времени)
-$.xpopup.open({
+XPopup.open({
     skin: 'vk',
     darkMode: 'auto',        // "auto" | true | false
     headerCaption: 'VK Auto',
@@ -648,7 +648,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-auto").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'auto',
 							darkMode: 'auto',
@@ -658,7 +658,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".js-skins-auto-light").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'auto',
 							darkMode: false,
@@ -672,7 +672,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', "skin: 'auto' и darkMode: 'auto'", `
-$.xpopup.open({
+XPopup.open({
     skin: 'auto',          // ios | material3 | windows | linux-gnome | macos | default
     darkMode: 'auto',      // светлая/тёмная по prefers-color-scheme
     headerCaption: 'Системное окно',
@@ -705,7 +705,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skinmod-no-border").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'no-border',
@@ -718,7 +718,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'no-border', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'no-border',
     headerCaption: 'Без отступов',
@@ -743,7 +743,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skinmod-header-center").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'header-center',
@@ -756,7 +756,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'header-center', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'header-center',
     headerCaption: 'Заголовок по центру',
@@ -781,7 +781,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skinmod-header-uppercase").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'header-uppercase',
@@ -794,7 +794,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'header-uppercase', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'header-uppercase',
     headerCaption: 'Uppercase',
@@ -819,7 +819,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skinmod-header-bold").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'header-bold',
@@ -832,7 +832,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'header-bold', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'header-bold',
     headerCaption: 'Жирный заголовок',
@@ -859,7 +859,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-mod-with-border").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'lite',
 							skinMod: 'with-border',
@@ -873,7 +873,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'with-border', `
-$.xpopup.open({
+XPopup.open({
     skin: 'lite',
     skinMod: 'with-border',      // padding: 20px !important
     content: '#skins-content'
@@ -898,7 +898,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-mod-big-padding").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'big-padding',
@@ -912,7 +912,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'big-padding', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'big-padding',      // на >=768px контент 40px
     content: '#skins-content'
@@ -937,7 +937,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-mod-content-bg-transparent").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'content-background-transparent',
@@ -951,7 +951,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'content-background-transparent', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'content-background-transparent',
     content: '#skins-content-transparent'
@@ -976,7 +976,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".js-skins-mod-content-overflow").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'content-container-overflow',
@@ -990,7 +990,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'content-container-overflow', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'content-container-overflow',   // overflow: hidden !important
     content: '#skins-content-overflow'
@@ -1018,7 +1018,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-skinmod-combo").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'default',
 							skinMod: 'header-center.header-uppercase.header-bold',
@@ -1027,7 +1027,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-skinmod-combo-vk").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							skin: 'vk',
 							skinMod: 'header-center',
@@ -1040,7 +1040,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Комбинация модификаторов', `
-$.xpopup.open({
+XPopup.open({
     skin: 'default',
     skinMod: 'header-center.header-uppercase.header-bold',
     headerCaption: 'Все модификаторы',
@@ -1048,7 +1048,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'VK + модификатор', `
-$.xpopup.open({
+XPopup.open({
     skin: 'vk',
     skinMod: 'header-center',
     headerCaption: 'VK с центрированным заголовком',

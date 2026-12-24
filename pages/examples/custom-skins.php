@@ -705,14 +705,14 @@ ob_start();
     <script>
         printCodeSnippet('javascript', 'Использование в JS', `
 // Светлая версия
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     headerCaption: 'Окно mybrand',
     content: '#my-content'
 });
 
 // Тёмная версия: плагин сам превратит mybrand в mybrand-dark
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     darkMode: true,
     headerCaption: 'Окно mybrand-dark',
@@ -720,7 +720,7 @@ $.xpopup.open({
 });
 
 // Следует системной теме и переключает уже открытые окна на лету
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     darkMode: 'auto',
     headerCaption: 'Окно mybrand auto',
@@ -728,12 +728,12 @@ $.xpopup.open({
 });
 
 // Скин по умолчанию для всех новых окон
-$.xpopup.setGlobalSettings({
+XPopup.setGlobalSettings({
     common: { skin: 'mybrand', darkMode: 'auto' }
 });
 
 // Переключить оформление уже открытого окна
-$.xpopup.update({ skin: 'mybrand', darkMode: false });
+XPopup.update({ skin: 'mybrand', darkMode: false });
         `);
     </script>
 
@@ -849,7 +849,7 @@ $.xpopup.update({ skin: 'mybrand', darkMode: false });
     <script>
         printCodeSnippet('javascript', 'Использование skinMod', `
 // Один модификатор
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     skinMod: 'brand-compact',
     headerCaption: 'Компактное окно',
@@ -857,7 +857,7 @@ $.xpopup.open({
 });
 
 // Несколько модификаторов через точку
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     skinMod: 'brand-compact.brand-accent',
     headerCaption: 'Компактное акцентное окно',
@@ -865,7 +865,7 @@ $.xpopup.open({
 });
 
 // Или массивом
-$.xpopup.open({
+XPopup.open({
     skin: 'mybrand',
     skinMod: ['brand-compact', 'brand-accent'],
     headerCaption: 'То же самое массивом',
@@ -873,7 +873,7 @@ $.xpopup.open({
 });
 
 // Смена модификаторов у открытого окна (старые классы снимутся)
-$.xpopup.update({ skinMod: 'brand-accent' });
+XPopup.update({ skinMod: 'brand-accent' });
         `);
     </script>
 
@@ -916,7 +916,7 @@ $.xpopup.update({ skinMod: 'brand-accent' });
             </div>
             <script>
                 printCodeSnippet('javascript', 'Демо скина mybrand', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'mybrand',
     darkMode: true,                 // true | false | 'auto'
@@ -946,7 +946,7 @@ $.xpopup.open({
             </div>
             <script>
                 printCodeSnippet('javascript', 'Демо skinMod', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'mybrand',
     darkMode: 'auto',
@@ -1022,7 +1022,7 @@ $.xpopup.open({
                     <td>
                         <code>'auto'</code> — встроенная карта платформ. Указывайте свой скин явно:
                         <code>skin: 'mybrand'</code>, либо сделайте его скином по умолчанию через
-                        <code>$.xpopup.setGlobalSettings({ common: { skin: 'mybrand' } })</code>.
+                        <code>XPopup.setGlobalSettings({ common: { skin: 'mybrand' } })</code>.
                     </td>
                 </tr>
             </tbody>
@@ -1065,7 +1065,7 @@ $.xpopup.open({
                 dark = false;
             }
 
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 skin: 'mybrand',
                 darkMode: dark,

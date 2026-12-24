@@ -24,7 +24,7 @@ ob_start();
 			</div>
 
 			<script>
-				$.xpopup.setGlobalSettings({
+				XPopup.setGlobalSettings({
 					common: {
 						skin: 'vk',
 						headerCaption: 'Hello!'

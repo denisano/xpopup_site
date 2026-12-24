@@ -14,7 +14,7 @@ ob_start();
 	<div class="alert alert-info">
 		<strong>Важно:</strong> встроенных словарей только два — <code>ru</code> и <code>en</code>.
 		Язык интерфейса задаётся опцией <code>lang</code> (отдельное окно) или глобально через
-		<code>$.xpopup.setGlobalSettings({ common: { lang: 'en' } })</code>.
+		<code>XPopup.setGlobalSettings({ common: { lang: 'en' } })</code>.
 		Переключатель в панели глобальных настроек сайта (иконка ⚙️) делает то же самое.
 	</div>
 
@@ -54,7 +54,7 @@ ob_start();
 			<script>
 				$(document).ready(function() {
 					$(".js-i18n-open-ru").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							lang: 'ru',
 							headerCaption: 'Язык интерфейса: ru',
@@ -65,7 +65,7 @@ ob_start();
 					});
 
 					$(".js-i18n-open-en").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							lang: 'en',
 							headerCaption: 'Interface language: en',
@@ -76,7 +76,7 @@ ob_start();
 					});
 
 					$(".js-i18n-image-ru").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'image',
 							lang: 'ru',
 							content: 'assets/images/example1/1.jpg',
@@ -87,7 +87,7 @@ ob_start();
 					});
 
 					$(".js-i18n-image-en").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'image',
 							lang: 'en',
 							content: 'assets/images/example1/1.jpg',
@@ -98,7 +98,7 @@ ob_start();
 					});
 
 					$(".js-i18n-error-ru").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							lang: 'ru',
 							headerCaption: 'Ошибка (ru)',
@@ -107,7 +107,7 @@ ob_start();
 					});
 
 					$(".js-i18n-error-en").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							lang: 'en',
 							headerCaption: 'Error (en)',
@@ -119,7 +119,7 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Язык для отдельного окна', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     lang: 'en',                       // 'ru' (по умолчанию) или 'en'
     headerCaption: 'Interface language: en',
@@ -128,7 +128,7 @@ $.xpopup.open({
 });
 
 // Подсказки кнопок действий изображения тоже переводятся
-$.xpopup.open({
+XPopup.open({
     type: 'image',
     lang: 'en',
     content: 'photo.jpg',
@@ -137,7 +137,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'Глобальный язык для всех окон', `
-$.xpopup.setGlobalSettings({
+XPopup.setGlobalSettings({
     common: { lang: 'en' }
 });
 					`);
@@ -151,7 +151,7 @@ $.xpopup.setGlobalSettings({
 	<!-- ============================================================ -->
 
 	<p>
-		Плагин вызывает <code>$.xpopup.t(key, args, winData)</code> со следующими ключами.
+		Плагин вызывает <code>XPopup.t(key, args, winData)</code> со следующими ключами.
 		Их можно переопределить своим словарём <code>i18n</code>.
 	</p>
 
@@ -277,7 +277,7 @@ $.xpopup.setGlobalSettings({
 	</p>
 
 	<!-- ============================================================ -->
-	<h2>Функция $.xpopup.t() и плейсхолдеры</h2>
+	<h2>Функция XPopup.t() и плейсхолдеры</h2>
 	<!-- ============================================================ -->
 
 	<div class="cards">
@@ -285,7 +285,7 @@ $.xpopup.setGlobalSettings({
 			<div class="card-body">
 				<h3 class="card-title">Перевод строк и подстановка аргументов <a class="anchor-link" href="#i18n-t">#</a></h3>
 				<p class="card-text">
-					<code>$.xpopup.t(key, args, winData)</code> берёт словарь из
+					<code>XPopup.t(key, args, winData)</code> берёт словарь из
 					<code>winData.opts.i18n</code> (или глобальных настроек), язык — из
 					<code>winData.opts.lang</code> (по умолчанию <code>'ru'</code>).
 					Если передан только <code>key</code> — возвращается строка без подстановок.
@@ -318,8 +318,8 @@ $.xpopup.setGlobalSettings({
 				$(document).ready(function() {
 					// Расширяем встроенный словарь, не теряя стандартные ключи.
 					// i18n в опциях/настройках заменяет словарь целиком (shallow merge),
-					// поэтому мержим глубоко с $.xpopup.defaults.i18n.
-					const customI18n = $.extend(true, {}, $.xpopup.defaults.i18n, {
+					// поэтому мержим глубоко с XPopup.defaults.i18n.
+					const customI18n = $.extend(true, {}, XPopup.defaults.i18n, {
 						ru: {
 							Demo__Greeting: 'Привет, %name! Email: @email. Сырой HTML: !html'
 						},
@@ -335,7 +335,7 @@ $.xpopup.setGlobalSettings({
 					};
 
 					function translateDemo(lang) {
-						return $.xpopup.t('Demo__Greeting', demoArgs, {
+						return XPopup.t('Demo__Greeting', demoArgs, {
 							opts: { lang: lang, i18n: customI18n }
 						});
 					}
@@ -348,12 +348,12 @@ $.xpopup.setGlobalSettings({
 							'<hr>' +
 							'<p style="font-size:12px; color:#666; margin-bottom:0;">' +
 							'В этом окне заданы <code>lang: "' + lang + '"</code> и собственный словарь ' +
-							'<code>i18n</code>, расширенный через <code>$.extend(true, {}, $.xpopup.defaults.i18n, ...)</code>. ' +
+							'<code>i18n</code>, расширенный через <code>$.extend(true, {}, XPopup.defaults.i18n, ...)</code>. ' +
 							'Кнопка закрытия в подвале тоже переведена.' +
 							'</p>' +
 							'</div>';
 
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							lang: lang,
 							i18n: customI18n,
@@ -379,7 +379,7 @@ $.xpopup.setGlobalSettings({
 					printCodeSnippet('javascript', 'Свой словарь и вызов t()', `
 // Словарь i18n заменяет встроенный целиком,
 // поэтому расширяем его копию, а не перезаписываем.
-const myI18n = $.extend(true, {}, $.xpopup.defaults.i18n, {
+const myI18n = $.extend(true, {}, XPopup.defaults.i18n, {
     ru: {
         Demo__Greeting: 'Привет, %name! Email: @email. HTML: !html'
     },
@@ -389,10 +389,10 @@ const myI18n = $.extend(true, {}, $.xpopup.defaults.i18n, {
 });
 
 // Глобально (все окна):
-// $.xpopup.setGlobalSettings({ common: { lang: 'en', i18n: myI18n } });
+// XPopup.setGlobalSettings({ common: { lang: 'en', i18n: myI18n } });
 
 // Для одного окна:
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     lang: 'en',
     i18n: myI18n,
@@ -400,18 +400,18 @@ $.xpopup.open({
 });
 
 // Перевод строки:
-// winData можно получить через $.xpopup.getCurrentWindow()
+// winData можно получить через XPopup.getCurrentWindow()
 const args = {
     '%name': 'Иван <b>',          // экранирован + <em>
     '@email': 'a@mail.ru',        // экранирован
     '!html': '<u>HTML</u>'        // как есть (доверенный HTML!)
 };
-const text = $.xpopup.t('Demo__Greeting', args, {
+const text = XPopup.t('Demo__Greeting', args, {
     opts: { lang: 'en', i18n: myI18n }
 });
 
 // Готовый пример со встроенным ключом и плейсхолдером %url:
-const err = $.xpopup.t(
+const err = XPopup.t(
     'Msg__Failed_to_load_Xurl',
     { '%url': 'data/ajax.php' },
     { opts: { lang: 'en' } }
@@ -443,7 +443,7 @@ const err = $.xpopup.t(
 						<strong>Замена словаря:</strong> <code>i18n</code> в опцияx окна и в
 						<code>setGlobalSettings({ common: { i18n } })</code> заменяет словарь целиком
 						(верхнеуровневый shallow-merge). Для добавления своих строк копируйте
-						<code>$.xpopup.defaults.i18n</code> через <code>$.extend(true, {}, ...)</code>.
+						<code>XPopup.defaults.i18n</code> через <code>$.extend(true, {}, ...)</code>.
 					</li>
 					<li>
 						<strong>Неизвестный ключ:</strong> <code>t()</code> вернёт сам ключ — это удобно для
@@ -474,7 +474,7 @@ const err = $.xpopup.t(
 
 	<script>
 		printCodeSnippet('javascript', 'Добавление нового языка без потери встроенных', `
-const i18n = $.extend(true, {}, $.xpopup.defaults.i18n, {
+const i18n = $.extend(true, {}, XPopup.defaults.i18n, {
     de: {
         Label__Close: 'Schließen',
         Label__Share: 'Teilen',
@@ -485,23 +485,23 @@ const i18n = $.extend(true, {}, $.xpopup.defaults.i18n, {
     }
 });
 
-$.xpopup.setGlobalSettings({
+XPopup.setGlobalSettings({
     common: { lang: 'de', i18n: i18n }
 });
 		`);
 		printCodeSnippet('javascript', 'Перевод в своём коде', `
 // Строка из встроенного словаря
-const closeLabel = $.xpopup.t('Label__Close', null, $.xpopup.getCurrentWindow());
+const closeLabel = XPopup.t('Label__Close', null, XPopup.getCurrentWindow());
 
 // Экранирование данных пользователя: используйте @ или %
-const message = $.xpopup.t(
+const message = XPopup.t(
     'Msg__The_image_Xurl_is_not_available',
     { '%url': location.href },
-    $.xpopup.getCurrentWindow()
+    XPopup.getCurrentWindow()
 );
 
 // Сырой HTML подставляйте только для доверенных данных (!)
-const custom = $.xpopup.t('Msg__Custom', { '!details': trustedHtml });
+const custom = XPopup.t('Msg__Custom', { '!details': trustedHtml });
 		`);
 	</script>
 

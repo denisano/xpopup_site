@@ -95,7 +95,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-resp-1a").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Адаптивное окно',
                             responsive: true,
@@ -103,7 +103,7 @@ ob_start();
                         }, this);
                     });
                     $(".b-xpopup-trigger-resp-1b").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Обычное окно',
                             responsive: false,
@@ -115,7 +115,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive: true', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Адаптивное окно',
     responsive: true,
@@ -141,7 +141,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-resp-2").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Вход в систему',
                             responsive: true,
@@ -154,7 +154,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Форма с адаптивным режимом', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Вход в систему',
     responsive: true,
@@ -181,7 +181,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-resp-3").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Длинный контент',
                             headerSubcaption: 'Шапка залипает',
@@ -195,7 +195,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive + headerSticked', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Длинный контент',
     responsive: true,
@@ -222,7 +222,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-resp-4").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Подтверждение',
                             responsive: true,
@@ -248,7 +248,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Модальное адаптивное окно', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Подтверждение',
     responsive: true,
@@ -369,7 +369,7 @@ $.xpopup.open({
 
     <div id="resp-content-form" style="display:none;">
         <div style="padding:20px;">
-            <form onsubmit="alert('Форма отправлена!'); $.xpopup.close(); return false;">
+            <form onsubmit="alert('Форма отправлена!'); XPopup.close(); return false;">
                 <div class="form-group">
                     <label for="resp-email">Email</label>
                     <input type="email" class="form-control" id="resp-email" placeholder="Введите email" required>

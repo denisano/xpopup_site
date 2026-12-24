@@ -40,7 +40,7 @@ ob_start();
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-anim-1a").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'С анимацией фона, с размытием фона',
 							bgAnimation: true,
@@ -49,7 +49,7 @@ ob_start();
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-1b").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Без анимации фона, с размытием фона',
 							bgAnimation: false,
@@ -58,7 +58,7 @@ ob_start();
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-1c").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'С анимацией фона, без размытия фона',
 							bgAnimation: true,
@@ -67,7 +67,7 @@ ob_start();
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-1d").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Без анимации фона, без размытия фона',
 							bgAnimation: false,
@@ -80,7 +80,7 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона включено', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'С анимацией фона, с размытием фона',
     bgAnimation: true,
@@ -89,7 +89,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона включено', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Без анимации фона, с размытием фона',
     bgAnimation: false,
@@ -98,7 +98,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона отключено', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'С анимацией фона, без размытия фона',
     bgAnimation: true,
@@ -107,7 +107,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона отключено', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Без анимации фона, без размытия фона',
     bgAnimation: false,
@@ -137,7 +137,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-anim-2a").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'fade-in',
 							boxAnimation: true,
@@ -146,7 +146,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-2b").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'slide-down',
 							boxAnimation: true,
@@ -155,7 +155,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-2c").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'zoom-in',
 							boxAnimation: true,
@@ -164,7 +164,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-2d").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'none',
 							boxAnimation: true,
@@ -177,7 +177,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'fade-in', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationOpen: 'fade-in',
@@ -185,7 +185,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'slide-down', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationOpen: 'slide-down',
@@ -193,7 +193,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'zoom-in', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationOpen: 'zoom-in',
@@ -201,7 +201,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'none', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationOpen: 'none',
@@ -230,7 +230,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-anim-3a").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'fade-out',
 							boxAnimation: true,
@@ -239,7 +239,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-3b").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'slide-up',
 							boxAnimation: true,
@@ -248,7 +248,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-3c").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'zoom-out',
 							boxAnimation: true,
@@ -257,7 +257,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-3d").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'none',
 							boxAnimation: true,
@@ -270,7 +270,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'fade-out', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationClose: 'fade-out',
@@ -278,7 +278,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'slide-up', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationClose: 'slide-up',
@@ -286,7 +286,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'zoom-out', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationClose: 'zoom-out',
@@ -294,7 +294,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'none', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationClose: 'none',
@@ -322,7 +322,7 @@ $.xpopup.open({
 			<script>
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-anim-4a").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'slide-down + fade-out',
 							boxAnimation: true,
@@ -332,7 +332,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-4b").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'zoom-in + slide-up',
 							boxAnimation: true,
@@ -342,7 +342,7 @@ $.xpopup.open({
 						}, this);
 					});
 					$(".b-xpopup-trigger-anim-4c").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Только анимация фона',
 							boxAnimation: false,
@@ -355,7 +355,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Комбинация 1', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: true,
     boxAnimationOpen: 'slide-down',
@@ -364,7 +364,7 @@ $.xpopup.open({
 });
 					`);
 					printCodeSnippet('javascript', 'Только анимация фона', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     boxAnimation: false,       // без анимации бокса
     bgAnimation: true,         // с плавным фоном
@@ -446,7 +446,7 @@ $(".b-xpopup-trigger-anim-5").xpopup({
 			<script>
 				$(document).ready(function() {
 					$(".js-anim-resize-on").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'resizeAnimation: true',
 							content: '#anim-content-resize',
@@ -455,7 +455,7 @@ $(".b-xpopup-trigger-anim-5").xpopup({
 						}, this);
 					});
 					$(".js-anim-resize-off").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'resizeAnimation: false',
 							content: '#anim-content-resize',
@@ -467,23 +467,23 @@ $(".b-xpopup-trigger-anim-5").xpopup({
 
 				// Вызываются кнопками внутри открытого окна.
 				function animResizeToggleWidth() {
-					var winData = $.xpopup.getCurrentWindow();
+					var winData = XPopup.getCurrentWindow();
 					if (!winData) return;
 					var nextWidth = Number(winData.opts.width) === 520 ? 360 : 520;
-					$.xpopup.update({ width: nextWidth });
+					XPopup.update({ width: nextWidth });
 				}
 
 				function animResizeToggleSkin() {
-					var winData = $.xpopup.getCurrentWindow();
+					var winData = XPopup.getCurrentWindow();
 					if (!winData) return;
 					var nextSkin = winData.opts.skin === 'vk' ? 'default' : 'vk';
-					$.xpopup.update({ skin: nextSkin });
+					XPopup.update({ skin: nextSkin });
 				}
 			</script>
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'update() с resizeAnimation', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Плавное изменение размеров',
     content: '#my-content',
@@ -492,11 +492,11 @@ $.xpopup.open({
 });
 
 // Позже: ширина и скин меняются плавно
-$.xpopup.update({ width: 520 });
-$.xpopup.update({ skin: 'vk' });
+XPopup.update({ width: 520 });
+XPopup.update({ skin: 'vk' });
 
 // Мгновенные изменения без анимации размеров
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     content: '#my-content',
     width: 360,
@@ -534,7 +534,7 @@ $.xpopup.open({
 
 	<div id="anim-content-resize" style="display:none;">
 		<div style="padding:15px;">
-			<p>Нажмите кнопки ниже — окно изменит ширину или скин через <code>$.xpopup.update()</code>.</p>
+			<p>Нажмите кнопки ниже — окно изменит ширину или скин через <code>XPopup.update()</code>.</p>
 			<button class="btn btn-sm btn-primary" onclick="animResizeToggleWidth()">Ширина 360 ↔ 520 px</button>
 			<button class="btn btn-sm btn-secondary" onclick="animResizeToggleSkin()">Скин default ↔ vk</button>
 		</div>

@@ -16,7 +16,7 @@ ob_start();
 	<!-- ============================================================ -->
 
 	<p>
-		Плагин регистрируется методом <code>$.xpopup.registerPlugin(name, plugin)</code>.
+		Плагин регистрируется методом <code>XPopup.registerPlugin(name, plugin)</code>.
 		Имя задаёт тип плагина:
 	</p>
 	<ul>
@@ -71,8 +71,8 @@ ob_start();
 			</div>
 			<script>
 				$(document).ready(function() {
-					// Регистрируем тип контента. Плагин доступен как $.xpopup.pluginGet('content_type.hello').
-					$.xpopup.registerPlugin('content_type.hello', {
+					// Регистрируем тип контента. Плагин доступен как XPopup.pluginGet('content_type.hello').
+					XPopup.registerPlugin('content_type.hello', {
 						defaults: {
 							headerCaption: 'Привет от плагина',
 							width: 520,
@@ -99,14 +99,14 @@ ob_start();
 										? text.slice(6).trim() || 'Ошибка из плагина hello'
 										: 'Плагин hello: не передан content';
 									winData.opts.html =
-										'<div class="b-xpopup-error">' + $.xpopup.escapeHtml(msg) + '</div>';
+										'<div class="b-xpopup-error">' + XPopup.escapeHtml(msg) + '</div>';
 									errorCallback(winData, msg);
 									return;
 								}
 
-								const $html = $($.xpopup.getUtils().renderTemplate(winData.opts.helloMarkup, {
-									text: $.xpopup.escapeHtml(text),
-									caption: $.xpopup.escapeHtml(winData.opts.headerCaption || '')
+								const $html = $(XPopup.getUtils().renderTemplate(winData.opts.helloMarkup, {
+									text: XPopup.escapeHtml(text),
+									caption: XPopup.escapeHtml(winData.opts.headerCaption || '')
 								}));
 								winData.opts.html = $html;
 								successCallback(winData);
@@ -140,7 +140,7 @@ ob_start();
 					});
 
 					$('.js-plugin-hello').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'hello',
 							content: 'Этот текст передан в опции content и отрисован плагином.',
 							headerCaption: 'Свой тип контента',
@@ -150,7 +150,7 @@ ob_start();
 					});
 
 					$('.js-plugin-hello-delay').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'hello',
 							content: 'Контент «загрузился» через 900 мс.',
 							headerCaption: 'Асинхронный плагин',
@@ -163,7 +163,7 @@ ob_start();
 					});
 
 					$('.js-plugin-hello-error').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'hello',
 							content: 'error: Сервер вернул ошибку 503',
 							headerCaption: 'Ошибка плагина',
@@ -173,7 +173,7 @@ ob_start();
 					});
 
 					$('.js-plugin-hello-update').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							id: 'plugin-hello-switch',
 							type: 'inline',
 							headerCaption: 'Сначала inline',
@@ -185,7 +185,7 @@ ob_start();
 					});
 
 					$(document).on('click', '.js-plugin-hello-switch', function() {
-						$.xpopup.update({
+						XPopup.update({
 							type: 'hello',
 							content: 'Тип изменён через update({ type: "hello", content: ... })',
 							headerCaption: 'Теперь это плагин hello'
@@ -196,7 +196,7 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Минимальный плагин типа контента', `
-$.xpopup.registerPlugin('content_type.hello', {
+XPopup.registerPlugin('content_type.hello', {
     defaults: {
         headerCaption: 'Привет',
         width: 520,
@@ -216,9 +216,9 @@ $.xpopup.registerPlugin('content_type.hello', {
         }
 
         // renderTemplate() подставляет {text} в markup
-        winData.opts.html = $($.xpopup.getUtils().renderTemplate(
+        winData.opts.html = $(XPopup.getUtils().renderTemplate(
             winData.opts.helloMarkup,
-            { text: $.xpopup.escapeHtml(text) }
+            { text: XPopup.escapeHtml(text) }
         ));
         successCallback(winData);
     },
@@ -233,7 +233,7 @@ $.xpopup.registerPlugin('content_type.hello', {
 });
 
 // Использование
-$.xpopup.open({
+XPopup.open({
     type: 'hello',
     content: 'Привет, мир!'
 });
@@ -270,7 +270,7 @@ $.xpopup.open({
 					let readyCount = 0;
 					let closedCount = 0;
 
-					$.xpopup.registerPlugin('custom.observer', {
+					XPopup.registerPlugin('custom.observer', {
 						// Хук для xpopup_window_ready (any type)
 						onWindowReady() {
 							readyCount++;
@@ -288,7 +288,7 @@ $.xpopup.open({
 					});
 
 					$('.js-plugin-observer-open').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Наблюдатель: onWindowReady',
 							content: '#plugin-content-observer',
@@ -299,7 +299,7 @@ $.xpopup.open({
 					});
 
 					$('.js-plugin-observer-ping').click(function() {
-						const result = $.xpopup.pluginInvoke('custom.observer', 'ping', 'из API');
+						const result = XPopup.pluginInvoke('custom.observer', 'ping', 'из API');
 						$('.js-plugin-observer-ping-result').text(
 							result === null ? 'плагин или метод не найдены' : String(result)
 						);
@@ -310,7 +310,7 @@ $.xpopup.open({
 							'content_type.image', 'content_type.iframe', 'gallery',
 							'window_ctrl', 'custom.observer', 'content_type.hello'];
 						const found = names.map(function(name) {
-							const p = $.xpopup.pluginGet(name);
+							const p = XPopup.pluginGet(name);
 							return name + ': ' + (p ? 'да' : 'нет');
 						});
 						$('.js-plugin-observer-info-result').text(found.join(' · '));
@@ -320,7 +320,7 @@ $.xpopup.open({
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Наблюдатель и вызов методов плагина', `
-$.xpopup.registerPlugin('custom.observer', {
+XPopup.registerPlugin('custom.observer', {
     onWindowReady() {
         console.log('Окно готово:', this.getStorage().getCurrentWindow().id);
     },
@@ -333,17 +333,17 @@ $.xpopup.registerPlugin('custom.observer', {
 });
 
 // Получить плагин по имени
-const observer = $.xpopup.pluginGet('custom.observer');
+const observer = XPopup.pluginGet('custom.observer');
 console.log(!!observer);
 
 // Получить плагин типа контента
-const ajaxPlugin = $.xpopup.pluginGetContentTypePlugin('ajax');
+const ajaxPlugin = XPopup.pluginGetContentTypePlugin('ajax');
 
 // Вызвать метод плагина (args передаются как есть)
-const res = $.xpopup.pluginInvoke('custom.observer', 'ping', 'привет'); // 'pong: привет'
+const res = XPopup.pluginInvoke('custom.observer', 'ping', 'привет'); // 'pong: привет'
 
 // Вызвать хук у всех плагинов вручную
-$.xpopup.pluginInvokeAll('window_settings_alter', opts);
+XPopup.pluginInvokeAll('window_settings_alter', opts);
 					`);
 				</script>
 			</div>
@@ -366,7 +366,7 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 			</div>
 			<script>
 				$(document).ready(function() {
-					$.xpopup.registerPlugin('custom.demo_footer', {
+					XPopup.registerPlugin('custom.demo_footer', {
 						onWindowSettingsAlter(ctx) {
 							const o = ctx.options;
 							if (!o || !o.demoFooter) return;
@@ -385,7 +385,7 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 					});
 
 					$('.js-plugin-settings-open').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Хук onWindowSettingsAlter',
 							demoFooter: true,
@@ -397,7 +397,7 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 					});
 
 					$('.js-plugin-settings-plain').click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							headerCaption: 'Без demoFooter',
 							content: '#plugin-content-settings',
@@ -411,7 +411,7 @@ $.xpopup.pluginInvokeAll('window_settings_alter', opts);
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Правка опций нового окна', `
-$.xpopup.registerPlugin('custom.demo_footer', {
+XPopup.registerPlugin('custom.demo_footer', {
     onWindowSettingsAlter(ctx) {
         // ctx.options — опции собираемого окна (getWindowData(true) тоже работает)
         const o = ctx.options;
@@ -424,7 +424,7 @@ $.xpopup.registerPlugin('custom.demo_footer', {
     }
 });
 
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Заголовок',
     demoFooter: true,       // наш флаг
@@ -540,7 +540,7 @@ $.xpopup.open({
 	<h2>Глобальные настройки плагинов</h2>
 	<!-- ============================================================ -->
 	<p>
-		<code>$.xpopup.setGlobalSettings(settings)</code> поверхностно объединяет настройки с
+		<code>XPopup.setGlobalSettings(settings)</code> поверхностно объединяет настройки с
 		<code>defaults</code> плагина. Ключ верхнего уровня — имя плагина (или <code>common</code>
 		для общих опций). Для встроенных типов контента доступны
 		<code>content_type.ajax</code>, <code>content_type.image</code>, <code>content_type.inline</code>,
@@ -549,7 +549,7 @@ $.xpopup.open({
 	</p>
 	<script>
 		printCodeSnippet('javascript', 'Настройки конкретных плагинов', `
-$.xpopup.setGlobalSettings({
+XPopup.setGlobalSettings({
     // Общие опции для всех окон
     common: {
         skin: 'default',
@@ -588,11 +588,11 @@ $.xpopup.setGlobalSettings({
 		<code>content_type.image</code> и <code>content_type.iframe</code>), а затем подставлять
 		данные утилитой <code>xpopupUtils.renderTemplate(template, values)</code>.
 		Плейсхолдеры имеют вид <code>{name}</code>, подставляемые значения нужно экранировать
-		через <code>$.xpopup.escapeHtml()</code>.
+		через <code>XPopup.escapeHtml()</code>.
 	</p>
 	<script>
 		printCodeSnippet('javascript', 'Шаблон и подстановка значений', `
-const utils = $.xpopup.getUtils();
+const utils = XPopup.getUtils();
 
 const markup = '<div style="padding:20px;">' +
     '<h5>{title}</h5>' +
@@ -600,8 +600,8 @@ const markup = '<div style="padding:20px;">' +
 '</div>';
 
 const html = utils.renderTemplate(markup, {
-    title: $.xpopup.escapeHtml('Заголовок'),
-    text: $.xpopup.escapeHtml('Текст с <b>тегами</b>')
+    title: XPopup.escapeHtml('Заголовок'),
+    text: XPopup.escapeHtml('Текст с <b>тегами</b>')
 });
 
 // renderTemplate не экранирует сам — экранируйте значения заранее

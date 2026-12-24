@@ -84,7 +84,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-close-inside").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Кнопка inside',
                             closeBtnType: 'inside',
@@ -92,7 +92,7 @@ ob_start();
                         }, this);
                     });
                     $(".b-xpopup-trigger-close-inside-noheader").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             closeBtnType: 'inside',
                             content: '#close-content-noheader'
@@ -103,7 +103,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'inside', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Кнопка inside',
     closeBtnType: 'inside',
@@ -134,7 +134,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-close-outside").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             closeBtnType: 'outside',
                             width: 400,
@@ -146,7 +146,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'outside', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     closeBtnType: 'outside',
     width: 400,
@@ -182,7 +182,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-close-outside-adaptive").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             closeBtnType: 'outside',
                             width: '90%',
@@ -210,7 +210,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-close-screen").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Кнопка screen',
                             closeBtnType: 'screen',
@@ -223,7 +223,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'screen', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Полноэкранное окно',
     closeBtnType: 'screen',
@@ -271,7 +271,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-close-none").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Без кнопки закрытия',
                             closeBtnType: 'none',
@@ -289,7 +289,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'none', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Без кнопки закрытия',
     closeBtnType: 'none',

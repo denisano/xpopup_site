@@ -17,6 +17,6 @@
 
   <p style="margin-bottom:0;">
     Кнопка «Назад» возвращает к первому AJAX-окну, а «Закрыть все окна» вызывает
-    <code>$.xpopup.close()</code>.
+    <code>XPopup.close()</code>.
   </p>
 </div>

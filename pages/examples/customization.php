@@ -32,7 +32,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-1").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'В кастомном контейнере',
                             prependTo: '#custom-container',
@@ -45,7 +45,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'prependTo', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'В кастомном контейнере',
     prependTo: '#custom-container',  // CSS-селектор контейнера
@@ -81,7 +81,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-2a").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'bodyScrollable: true',
                             bodyScrollable: true,
@@ -89,7 +89,7 @@ $.xpopup.open({
                         }, this);
                     });
                     $(".b-xpopup-trigger-custom-2b").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'bodyScrollable: false',
                             bodyScrollable: false,
@@ -102,14 +102,14 @@ $.xpopup.open({
                 <script>
                     printCodeSnippet('javascript', 'bodyScrollable', `
 // Разрешить прокрутку страницы
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     bodyScrollable: true,
     content: '#custom-content-2'
 });
 
 // Запретить прокрутку (по умолчанию)
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     bodyScrollable: false,
     content: '#custom-content-2'
@@ -140,7 +140,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-3").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Залипающая шапка',
                             headerSubcaption: 'Прокрутите окно вниз',
@@ -154,7 +154,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'headerSticked', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Залипающая шапка',
     headerSubcaption: 'Прокрутите окно вниз',
@@ -194,7 +194,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-sticky-skin-footer").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'material3',
                             headerCaption: 'Настройки уведомлений',
@@ -223,7 +223,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'headerSticked + skin + footerActions', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'material3',
     headerCaption: 'Настройки уведомлений',
@@ -260,7 +260,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-sticky-actions").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'vk',
                             headerCaption: 'Список документов',
@@ -288,7 +288,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'headerSticked + headerActions', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'vk',
     headerCaption: 'Список документов',
@@ -373,7 +373,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-4").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Адаптивный режим',
                             headerSubcaption: 'Работает на смартфонах < 480px',
@@ -386,7 +386,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Адаптивный режим',
     responsive: true,      // включить адаптивность (по умолчанию уже true)
@@ -418,7 +418,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-responsive-sticky").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'ios',
                             headerCaption: 'Инструкция',
@@ -434,7 +434,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive + headerSticked', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'ios',
     headerCaption: 'Инструкция',
@@ -469,7 +469,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-responsive-form").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'material3',
                             headerCaption: 'Обратная связь',
@@ -497,7 +497,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive + форма + footerActions', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'material3',
     headerCaption: 'Обратная связь',
@@ -534,7 +534,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-responsive-actions").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'vk',
                             headerCaption: 'Настройки',
@@ -561,7 +561,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive + headerActions', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     skin: 'vk',
     headerCaption: 'Настройки',
@@ -600,7 +600,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-5a").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'maxSize: screen',
                             maxSize: 'screen',
@@ -610,7 +610,7 @@ $.xpopup.open({
                         }, this);
                     });
                     $(".b-xpopup-trigger-custom-5b").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Без maxSize',
                             content: '#custom-content-5'
@@ -622,7 +622,7 @@ $.xpopup.open({
                 <script>
                     printCodeSnippet('javascript', 'maxSize', `
 // С ограничением размера
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     maxSize: 'screen',   // окно не больше экрана
     maxHeight: '100%',
@@ -631,7 +631,7 @@ $.xpopup.open({
 });
 
 // Без ограничения (по умолчанию)
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     // maxSize не задан — окно может быть больше экрана
     content: '#custom-content-5'
@@ -656,7 +656,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-custom-6").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'default',
                             headerCaption: 'Полная кастомизация',
@@ -674,7 +674,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Комбинация', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Полная кастомизация',
     headerSticked: true,     // залипающая шапка

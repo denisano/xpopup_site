@@ -1,6 +1,6 @@
 <div >
     <p>Вы в первом окне. Выберите действие:</p>
-    <button class="btn btn-primary" onclick="$.xpopup.open({
+    <button class="btn btn-primary" onclick="XPopup.open({
         type:'inline',
         headerCaption:'Окно 2: Детали',
         backBtn:false,

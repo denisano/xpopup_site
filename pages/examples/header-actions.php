@@ -9,7 +9,7 @@ ob_start();
 		Опция <code>headerActions</code> создаёт выпадающее меню в шапке окна. Пункты меню могут быть
 		обычными ссылками, выполнять JavaScript-обработчик <code>action</code>, отправлять AJAX-запросы
 		и обновляться программно — через контекст обработчика или публичные методы
-		<code>$.xpopup.updateHeaderAction()</code> / <code>$.xpopup.updateHeaderActions()</code>.
+		<code>XPopup.updateHeaderAction()</code> / <code>XPopup.updateHeaderActions()</code>.
 	</p>
 
 	<div class="cards">
@@ -118,7 +118,7 @@ ob_start();
 
 					$(".b-xpopup-trigger-ha-1").click(function() {
 						ha1Clicks = 0;
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							content: '#ha-content-1',
 							headerCaption: 'Действия с обработчиком',
@@ -166,7 +166,7 @@ ob_start();
 			<div class="card-code">
 				<script>
 					printCodeSnippet('javascript', 'Действия с action и disabled', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     content: '#ha-content-1',
     headerCaption: 'Действия с обработчиком',
@@ -260,7 +260,7 @@ $.xpopup.open({
 
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-ha-2").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							content: '#ha-content-2',
 							headerCaption: 'Модерация пользователя',
@@ -316,7 +316,7 @@ function createModerationHeaderAction(blocked) {
     };
 }
 
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     content: '#ha-content-2',
     headerCaption: 'Модерация пользователя',
@@ -393,7 +393,7 @@ $.xpopup.open({
 
 				$(document).ready(function() {
 					$(".b-xpopup-trigger-ha-3").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'inline',
 							content: '#ha-content-3',
 							headerCaption: 'Программное управление меню',
@@ -406,20 +406,20 @@ $.xpopup.open({
 
 					$(document).on('click', '.js-ha3-add', function() {
 						const $status = $(this).closest('.b-xpopup__box').find('.ha3-status');
-						const win = $.xpopup.getCurrentWindow();
+						const win = XPopup.getCurrentWindow();
 						const actions = win && Array.isArray(win.opts.headerActions)
 							? win.opts.headerActions.slice()
 							: [];
 						if (!actions.some(function(item) { return item.id === 'extra'; })) {
 							actions.push(createExtraHeaderAction());
 						}
-						$.xpopup.updateHeaderActions(actions);
+						XPopup.updateHeaderActions(actions);
 						$status.text('Добавлен пункт «extra» через updateHeaderActions()');
 					});
 
 					$(document).on('click', '.js-ha3-rename', function() {
 						const $status = $(this).closest('.b-xpopup__box').find('.ha3-status');
-						const updated = $.xpopup.updateHeaderAction('retry', function(item) {
+						const updated = XPopup.updateHeaderAction('retry', function(item) {
 							return {
 								title: item.title + ' (проверено)',
 								iconClass: 'fas fa-check'
@@ -432,7 +432,7 @@ $.xpopup.open({
 
 					$(document).on('click', '.js-ha3-remove', function() {
 						const $status = $(this).closest('.b-xpopup__box').find('.ha3-status');
-						const updated = $.xpopup.updateHeaderAction('extra', function() {
+						const updated = XPopup.updateHeaderAction('extra', function() {
 							return null; // вернуть null — удалить пункт
 						});
 						$status.text(updated
@@ -442,13 +442,13 @@ $.xpopup.open({
 
 					$(document).on('click', '.js-ha3-hide', function() {
 						const $status = $(this).closest('.b-xpopup__box').find('.ha3-status');
-						$.xpopup.updateHeaderActions(null);
+						XPopup.updateHeaderActions(null);
 						$status.text('Меню скрыто: updateHeaderActions(null)');
 					});
 
 					$(document).on('click', '.js-ha3-show', function() {
 						const $status = $(this).closest('.b-xpopup__box').find('.ha3-status');
-						$.xpopup.updateHeaderActions([
+						XPopup.updateHeaderActions([
 							createRetryHeaderAction(),
 							createExtraHeaderAction()
 						]);
@@ -460,27 +460,27 @@ $.xpopup.open({
 				<script>
 					printCodeSnippet('javascript', 'Публичные методы обновления пунктов', `
 // 1. Заменить весь массив действий (null или [] — убрать меню)
-$.xpopup.updateHeaderActions([
+XPopup.updateHeaderActions([
     { id: 'retry', title: 'Запросить сервер', url: 'data/header-action.php', ajax: true },
     { id: 'extra', title: 'Добавленный пункт', url: '#extra' }
 ]);
 
 // 2. Обновить один пункт по id (или индексу в массиве).
 //    Патч-объект объединяется с текущим пунктом.
-$.xpopup.updateHeaderAction('retry', {
+XPopup.updateHeaderAction('retry', {
     title: 'Повторить запрос',
     iconClass: 'fas fa-redo'
 });
 
 // 3. Патч-функция получает копию текущего пункта и его индекс.
 //    Возврат null удаляет пункт.
-$.xpopup.updateHeaderAction('extra', function(item, index) {
+XPopup.updateHeaderAction('extra', function(item, index) {
     return { title: item.title + ' (' + index + ')' };
 });
-$.xpopup.updateHeaderAction('extra', function() { return null; });
+XPopup.updateHeaderAction('extra', function() { return null; });
 
 // 4. Обновить меню фонового окна по его id
-$.xpopup.updateHeaderActions(newActions, 'window-id');
+XPopup.updateHeaderActions(newActions, 'window-id');
 
 // 5. Из обработчика пункта доступны ctx.updateAction(patch) и ctx.updateActions(array)
 action(ctx, event) {

@@ -112,7 +112,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'default', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'default',
     minLoadingTimeout: 2000,   // минимум 2 сек показываем лоадер
@@ -137,7 +137,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'circle', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'circle',
     minLoadingTimeout: 2000,
@@ -163,7 +163,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'line', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'line',
     minLoadingTimeout: 2000,
@@ -188,7 +188,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'pulse', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'pulse',
     minLoadingTimeout: 2000,
@@ -214,7 +214,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'none', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'none',
     minLoadingTimeout: 2000,
@@ -265,7 +265,7 @@ $.xpopup.open({
                     </script>
                     <script>
                         printCodeSnippet('javascript', 'Использование', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'my-heart-loader',
     minLoadingTimeout: 2500,
@@ -307,7 +307,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Раздельные лоадеры', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     loader: 'circle',
     loaderIn: 'line',
@@ -357,7 +357,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Placeholder', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Диалог',
     loaderPlaceholder: '#skeleton-placeholder',
@@ -501,7 +501,7 @@ $.xpopup.open({
 
         // Пример 1: default
         $(".b-xpopup-trigger-loading-default").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'default',
                 loader: 'default',
@@ -512,7 +512,7 @@ $.xpopup.open({
 
         // Пример 2: circle
         $(".b-xpopup-trigger-loading-circle").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'circle',
                 loader: 'circle',
@@ -523,7 +523,7 @@ $.xpopup.open({
 
         // Пример 4: line
         $(".b-xpopup-trigger-loading-line").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'line',
                 loader: 'line',
@@ -534,7 +534,7 @@ $.xpopup.open({
 
         // Пример 5: pulse
         $(".b-xpopup-trigger-loading-pulse").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'pulse',
                 loader: 'pulse',
@@ -545,7 +545,7 @@ $.xpopup.open({
 
         // Пример 6: none (без лоадера — но с задержкой)
         $(".b-xpopup-trigger-loading-none").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'none',
                 loader: 'none',
@@ -556,7 +556,7 @@ $.xpopup.open({
 
         // Пример 7: кастомное сердце
         $(".b-xpopup-trigger-loading-heart").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'Кастомный лоадер',
                 loader: 'my-heart-loader',
@@ -567,7 +567,7 @@ $.xpopup.open({
 
         // Пример 8: раздельные лоадеры (без minLoadingTimeout — сразу готов)
         $(".b-xpopup-trigger-loading-separate").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'Раздельные лоадеры',
                 loader: 'circle',
@@ -578,7 +578,7 @@ $.xpopup.open({
 
         // Пример 9: placeholder (skeleton screen)
         $(".b-xpopup-trigger-loading-placeholder").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'inline',
                 headerCaption: 'Диалог с заглушкой',
                 loaderPlaceholder: '#skeleton-placeholder',

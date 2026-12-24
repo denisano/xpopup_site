@@ -23,10 +23,10 @@ ob_start();
         <strong>Приоритет опций (от низшего к высшему):</strong>
     </p>
     <ol>
-        <li>Глобальные настройки (<code>$.xpopup.defaults</code>)</li>
+        <li>Глобальные настройки (<code>XPopup.defaults</code>)</li>
         <li>Настройки плагина типа контента</li>
         <li>Автоопределённые настройки</li>
-        <li>Опции, переданные в <code>$.xpopup.open()</code></li>
+        <li>Опции, переданные в <code>XPopup.open()</code></li>
         <li><strong>Data-атрибуты триггера</strong></li>
         <li><strong>AJAX-ответ (JSON)</strong></li>
         <li><strong><code>.b-xpopup-data-container</code> в контенте</strong> ← наивысший приоритет</li>
@@ -80,7 +80,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-1").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             content: 'data/ajax-content-2.php' // содержит .b-xpopup-data-container
                         }, this);
@@ -118,7 +118,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-2").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-2'
                         }, this);
@@ -159,7 +159,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-3").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-3'
                         }, this);
@@ -197,7 +197,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-4").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-4'
                         }, this);
@@ -239,7 +239,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-5").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-5'
                         }, this);
@@ -283,7 +283,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-6").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-6'
                         }, this);
@@ -321,7 +321,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-dc-7").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             content: '#dc-content-7'
                         }, this);

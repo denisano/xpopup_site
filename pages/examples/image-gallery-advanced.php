@@ -229,7 +229,7 @@ $(".b-xpopup-trigger-gallery-3").xpopup({
 					});
 
 					$(".js-gallery-error-single").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'image',
 							content: 'assets/images/example1/missing.jpg',
 							headerCaption: 'Недоступное изображение'
@@ -247,7 +247,7 @@ $(".b-xpopup-trigger-gallery-3").xpopup({
 $(".my-gallery .b-xpopup-gallery").xpopup();
 
 // Одиночное битое изображение (без галереи)
-$.xpopup.open({
+XPopup.open({
     type: 'image',
     content: '/images/does-not-exist.jpg',
     headerCaption: 'Недоступное изображение'
@@ -410,7 +410,7 @@ $(".my-image").xpopup({
 			<script>
 				$(document).ready(function() {
 					$(".js-gallery-close-bg-off").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'image',
 							content: 'assets/images/example1/1.jpg',
 							headerCaption: 'Вертикальный свайп не закроет',
@@ -419,7 +419,7 @@ $(".my-image").xpopup({
 					});
 
 					$(".js-gallery-close-bg-on").click(function() {
-						$.xpopup.open({
+						XPopup.open({
 							type: 'image',
 							content: 'assets/images/example1/1.jpg',
 							headerCaption: 'Вертикальный свайп закроет',
@@ -432,7 +432,7 @@ $(".my-image").xpopup({
 			<div class="card-code" id="example6_code">
 				<script>
 					printCodeSnippet('javascript', 'Закрытие свайпом и клавиатура', `
-$.xpopup.open({
+XPopup.open({
     type: 'image',
     content: '/images/photo.jpg',
     closeOnBgClick: true,   // разрешает закрытие вертикальным свайпом и кликом по фону

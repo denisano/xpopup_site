@@ -44,7 +44,7 @@ ob_start();
 					`);
                     printCodeSnippet('html', 'Содержимое формы (скрыто)', `
 <div id="example1-form-content" style="display:none;">
-	<form class="form-signin" onsubmit="alert('Форма отправлена!'); $.xpopup.close(); return false;">
+	<form class="form-signin" onsubmit="alert('Форма отправлена!'); XPopup.close(); return false;">
 		<img class="mb-4" src="https://getbootstrap.com/docs/4.4/assets/brand/bootstrap-solid.svg" alt="" width="72" height="72">
 		<h1 class="h3 mb-3 font-weight-normal">Пожалуйста, войдите</h1>
 		<label for="inputEmail" class="sr-only">Email</label>
@@ -178,7 +178,7 @@ $(document).ready(function () {
 
     <!-- Скрытый контент для примеров -->
     <div id="example1-form-content" style="display:none;">
-        <form class="form-signin" onsubmit="alert('Форма отправлена!'); $.xpopup.close(); return false;">
+        <form class="form-signin" onsubmit="alert('Форма отправлена!'); XPopup.close(); return false;">
             <img class="mb-4" src="https://getbootstrap.com/docs/4.4/assets/brand/bootstrap-solid.svg" alt=""
                 width="72" height="72">
             <h1 class="h3 mb-3 font-weight-normal">Пожалуйста, войдите</h1>

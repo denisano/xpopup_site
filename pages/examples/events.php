@@ -29,7 +29,7 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
         Большинство событий передают два аргумента в обработчик:
     </p>
     <ul>
-        <li><code>api</code> — ссылка на объект <code>$.xpopup</code> (XpopupApi)</li>
+        <li><code>api</code> — ссылка на объект <code>XPopup</code> (XpopupApi)</li>
         <li><code>data</code> — объект с дополнительными данными события (опционально)</li>
     </ul>
 
@@ -233,7 +233,7 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
                     });
 
                     $(".b-xpopup-trigger-events-1").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'События открытия/закрытия',
                             content: '#events-content-1'
@@ -293,7 +293,7 @@ $(document).on('xpopup_box_closed', function (e, api) {
                         // Очищаем лог
                         $('#events-log-2-content').text('');
                         $('#events-log-2').show();
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Статусы окна',
                             content: '#events-content-2'
@@ -346,7 +346,7 @@ $(document).on('xpopup_window_ready', function (e, api) {
                     $(".b-xpopup-trigger-events-3").click(function() {
                         $('#events-log-3-content').text('');
                         $('#events-log-3').show();
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'ajax',
                             headerCaption: 'AJAX события',
                             content: 'data/ajax-content-1.php'
@@ -428,7 +428,7 @@ $(document).on('xpopup_window_ajax_success', function (e, api, data) {
                     $(".b-xpopup-trigger-events-4").click(function() {
                         $('#events-log-4-content').text('');
                         $('#events-log-4').show();
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Полный цикл',
                             content: '#events-content-4'
@@ -481,7 +481,7 @@ events.forEach(function (eventName) {
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'eventsCommands — вариант 1 (строка)', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'С командой',
     eventsCommands: {
@@ -491,7 +491,7 @@ $.xpopup.open({
 });
                     `);
                     printCodeSnippet('javascript', 'eventsCommands — вариант 2 (объект)', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     eventsCommands: {
         box_closed: {
@@ -503,7 +503,7 @@ $.xpopup.open({
 });
                     `);
                     printCodeSnippet('javascript', 'eventsCommands — вариант 3 (массив)', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     eventsCommands: {
         box_closed: [

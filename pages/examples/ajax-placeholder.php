@@ -339,7 +339,7 @@ ob_start();
                         <li>Появляется окно с контентом</li>
                     </ul>
                     <pre style="font-size:12px; background:#f5f5f5; padding:10px; border-radius:5px;">
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: '/api/data'
 });
@@ -357,7 +357,7 @@ $.xpopup.open({
                         <li>После загрузки — <strong>плавная замена</strong></li>
                     </ul>
                     <pre style="font-size:12px; background:#f5f5f5; padding:10px; border-radius:5px;">
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: '/api/data',
     placeholder: '#mySkeleton',   // ← главное отличие
@@ -395,7 +395,7 @@ $.xpopup.open({
                 <script>
                     printCodeSnippet('javascript', 'Код примера с диалогом', `
 $(".b-xpopup-trigger-dialog").click(function() {
-    $.xpopup.open({
+    XPopup.open({
         type: 'ajax',
         content: 'data/ajax-dialog-content.php',
         placeholder: '#dialog-skeleton',
@@ -452,7 +452,7 @@ $(".b-xpopup-trigger-dialog").click(function() {
                 <script>
                     printCodeSnippet('javascript', 'Код примера с товаром', `
 $(".b-xpopup-trigger-product").click(function() {
-    $.xpopup.open({
+    XPopup.open({
         type: 'ajax',
         content: 'data/ajax-product-content.php',
         placeholder: '#product-skeleton',
@@ -508,7 +508,7 @@ $(".b-xpopup-trigger-product").click(function() {
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Обычный AJAX (спиннер)', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: 'data/ajax-slow-content.php?delay=1500',
     headerCaption: 'Загрузка...',
@@ -516,7 +516,7 @@ $.xpopup.open({
 });
                     `);
                     printCodeSnippet('javascript', 'AJAX со скелетоном', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: 'data/ajax-slow-content.php?delay=1500',
     placeholder: '#dialog-skeleton',
@@ -546,7 +546,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'replaceAnimation: false', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: 'data/ajax-dialog-content.php',
     placeholder: '#dialog-skeleton',
@@ -576,7 +576,7 @@ $.xpopup.open({
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'replaceDelay', `
-$.xpopup.open({
+XPopup.open({
     type: 'ajax',
     content: 'data/ajax-dialog-content.php',
     placeholder: '#dialog-skeleton',
@@ -705,7 +705,7 @@ $.xpopup.open({
 
         // Пример 1: Диалог
         $(".b-xpopup-trigger-dialog").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 headerCaption: 'Алексей Иванов',
                 headerSubcaption: 'Был(а) 5 мин назад',
                 content: '#dialog-skeleton',
@@ -714,7 +714,7 @@ $.xpopup.open({
                 skin: 'default',
                 skinMod: 'no-border'
             });
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-dialog-content.php',
                 // loaderPlaceholder: '#dialog-skeleton',
@@ -731,7 +731,7 @@ $.xpopup.open({
 
         // Пример 2: Товар
         $(".b-xpopup-trigger-product").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-product-content.php',
                 placeholder: '#product-skeleton',
@@ -744,7 +744,7 @@ $.xpopup.open({
 
         // Пример 3: Сравнение — обычный AJAX (спиннер)
         $(".b-xpopup-trigger-compare-spinner").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-slow-content.php?delay=1500',
                 headerCaption: 'Обычная загрузка...',
@@ -755,7 +755,7 @@ $.xpopup.open({
 
         // Пример 3: Сравнение — AJAX со скелетоном
         $(".b-xpopup-trigger-compare-skeleton").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-slow-content.php?delay=1500',
                 placeholder: '#dialog-skeleton',
@@ -771,7 +771,7 @@ $.xpopup.open({
 
         // Пример 4: Без анимации замены
         $(".b-xpopup-trigger-no-animation").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-dialog-content.php',
                 placeholder: '#dialog-skeleton',
@@ -784,7 +784,7 @@ $.xpopup.open({
 
         // Пример 5: С задержкой замены
         $(".b-xpopup-trigger-delay").click(function() {
-            $.xpopup.open({
+            XPopup.open({
                 type: 'ajax',
                 content: 'data/ajax-dialog-content.php',
                 placeholder: '#dialog-skeleton',

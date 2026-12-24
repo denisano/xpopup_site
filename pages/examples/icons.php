@@ -134,7 +134,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-icons-default").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'default',
                             headerCaption: 'Default скин',
@@ -174,7 +174,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-icons-vk").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'vk',
                             headerCaption: 'VK скин',
@@ -214,7 +214,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-icons-strong").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'strong',
                             headerCaption: 'Strong скин',
@@ -254,7 +254,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-icons-lite").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             skin: 'lite',
                             headerCaption: 'Lite скин',
@@ -280,7 +280,7 @@ ob_start();
 
     <script>
         printCodeSnippet('javascript', 'Пример headerActions с иконками', `
-$.xpopup.open({
+XPopup.open({
     headerActions: [
         {
             url: '/share',
@@ -321,7 +321,7 @@ $.xpopup.open({
 }
 
 /* Использование в headerActions */
-$.xpopup.open({
+XPopup.open({
     headerActions: [
         { url: 'mailto:...', title: 'Написать', iconClass: 'b-xpopup-ico b-xpopup-ico_mail' }
     ]

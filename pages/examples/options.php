@@ -285,7 +285,7 @@ ob_start();
 				$(".b-xpopup-trigger-2").click(function() {
 					const options = buildResultOptions();
 					console.log(options)
-					$.xpopup.open(options, this);
+					XPopup.open(options, this);
 					return false;
 				});
 
@@ -401,7 +401,7 @@ ob_start();
 						$(".b-xpopup-trigger-2").click(function(){
 							const options = buildResultOptions();
 							console.log(options)
-							$.xpopup.open(options, this);
+							XPopup.open(options, this);
 							return false;
 						});
 					`);

@@ -83,7 +83,7 @@ ob_start();
 	<h3>Как формируется доступное имя окна</h3>
 	<p>
 		Имя диалога обновляется при рендере, смене кадра галереи, обновлении опций через
-		<code>$.xpopup.update()</code> и изменении <code>headerCaption</code>. Приоритет источников:
+		<code>XPopup.update()</code> и изменении <code>headerCaption</code>. Приоритет источников:
 	</p>
 	<ol>
 		<li>Видимый заголовок <code>.b-xpopup__header-caption</code> с непустым текстом — ему
@@ -286,7 +286,7 @@ $(".b-xpopup-a11y-demo-1").xpopup({
 			<label for="a11y-demo-input">Ваше имя</label>
 			<input id="a11y-demo-input" class="form-control" type="text" placeholder="Введите имя">
 			<div style="margin-top: 15px;">
-				<button class="btn btn-sm btn-success" onclick="$.xpopup.close('win')">Готово</button>
+				<button class="btn btn-sm btn-success" onclick="XPopup.close('win')">Готово</button>
 			</div>
 		</div>
 	</div>

@@ -36,7 +36,7 @@ ob_start();
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-history-1").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'С changeUrl',
                             changeUrl: true,
@@ -44,7 +44,7 @@ ob_start();
                         }, this);
                     });
                     $(".b-xpopup-trigger-history-1b").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Без changeUrl',
                             changeUrl: false,
@@ -56,7 +56,7 @@ ob_start();
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'changeUrl: true', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'С changeUrl',
     changeUrl: true,          // меняет URL при открытии
@@ -89,7 +89,7 @@ https://example.com/page#xpopup=type:inline,content:%23history-content-1,headerC
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-history-2").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Окно с историей',
                             changeUrl: true,
@@ -102,7 +102,7 @@ https://example.com/page#xpopup=type:inline,content:%23history-content-1,headerC
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'changeUrlHistory: true', `
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Окно с историей',
     changeUrl: true,
@@ -111,7 +111,7 @@ $.xpopup.open({
 });
                     `);
                     printCodeSnippet('html', 'Кнопка в контенте (шаг 1→2)', `
-<button class="btn btn-primary" onclick="$.xpopup.open({
+<button class="btn btn-primary" onclick="XPopup.open({
     type:'inline',
     headerCaption:'Окно 2',
     changeUrl:true,
@@ -143,7 +143,7 @@ $.xpopup.open({
             <script>
                 $(document).ready(function() {
                     $(".b-xpopup-trigger-history-3").click(function() {
-                        $.xpopup.open({
+                        XPopup.open({
                             type: 'inline',
                             headerCaption: 'Шаг 1: Начало',
                             changeUrl: true,
@@ -157,7 +157,7 @@ $.xpopup.open({
                 <script>
                     printCodeSnippet('javascript', 'Цепочка с историей', `
 // Шаг 1
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Шаг 1: Начало',
     changeUrl: true,
@@ -166,7 +166,7 @@ $.xpopup.open({
 });
 
 // Шаг 2 (из контента шага 1)
-$.xpopup.open({
+XPopup.open({
     type: 'inline',
     headerCaption: 'Шаг 2: Продолжение',
     changeUrl: true,
@@ -288,7 +288,7 @@ window.location.hash = '';
         <div>
             <p><strong>Окно 1.</strong> Это окно добавлено в историю браузера.</p>
             <p>Теперь у вас работает кнопка «Назад» в браузере.</p>
-            <button class="btn btn-primary" onclick="$.xpopup.open({
+            <button class="btn btn-primary" onclick="XPopup.open({
                     type:'inline',
                     headerCaption:'Окно 2',
                     changeUrl:true,
@@ -310,7 +310,7 @@ window.location.hash = '';
     <div id="history-content-3-step1" style="display:none;">
         <div>
             <p><strong>Шаг 1 из 3.</strong> Начало цепочки с историей.</p>
-            <button class="btn btn-primary" onclick="$.xpopup.open({
+            <button class="btn btn-primary" onclick="XPopup.open({
                     type:'inline',
                     headerCaption:'Шаг 2: Продолжение',
                     changeUrl:true,
@@ -324,7 +324,7 @@ window.location.hash = '';
     <div id="history-content-3-step2" style="display:none;">
         <div>
             <p><strong>Шаг 2 из 3.</strong> Продолжаем.</p>
-            <button class="btn btn-success" onclick="$.xpopup.open({
+            <button class="btn btn-success" onclick="XPopup.open({
                     type:'inline',
                     headerCaption:'Шаг 3: Завершение',
                     changeUrl:true,

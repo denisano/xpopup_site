@@ -77,13 +77,13 @@ ob_start();
 				</tr>
 				<tr>
 					<td><code>data-xpopup-close</code></td>
-					<td>Закрыть открытые окна XPopup. Вызывает <code>$.xpopup.close()</code>.</td>
+					<td>Закрыть открытые окна XPopup. Вызывает <code>XPopup.close()</code>.</td>
 					<td><code>&lt;button data-xpopup-close&gt;Закрыть&lt;/button&gt;</code></td>
 				</tr>
 				<tr>
 					<td><code>data-xpopup-back</code></td>
 					<td>Вернуться к родительскому окну в цепочке. Вызывает
-						<code>$.xpopup.back()</code>; у корневого окна родителя нет.</td>
+						<code>XPopup.back()</code>; у корневого окна родителя нет.</td>
 					<td><code>&lt;button data-xpopup-back&gt;Назад&lt;/button&gt;</code></td>
 				</tr>
 			</tbody>
@@ -339,7 +339,7 @@ ob_start();
 		Ниже перечислены основные атрибуты. Полный список опций смотрите в
 		<a href="<?= pageUrl('examples/options') ?>">конструкторе опций</a> и
 		<a href="<?= pageUrl('examples/api') ?>">API справочнике</a>: любая опция из
-		<code>$.xpopup.defaults</code> доступна как <code>data-xpopup-*</code>.
+		<code>XPopup.defaults</code> доступна как <code>data-xpopup-*</code>.
 	</p>
 	<div class="table-responsive">
 		<table class="table table-sm table-bordered">
@@ -467,7 +467,7 @@ ob_start();
 			закрытия окна.
 		</li>
 		<li>
-			<code>data-xpopup-close</code> вызывает <code>$.xpopup.close()</code> и закрывает
+			<code>data-xpopup-close</code> вызывает <code>XPopup.close()</code> и закрывает
 			открытые окна. Если нужно вернуться не ко всей странице, а к предыдущему окну
 			цепочки, используйте <code>data-xpopup-back</code>.
 		</li>

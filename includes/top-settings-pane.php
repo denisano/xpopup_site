@@ -536,8 +536,8 @@
             }
 
             // Применяем глобальные настройки
-            if ($.xpopup && $.xpopup.setGlobalSettings) {
-                $.xpopup.setGlobalSettings(globalConfig);
+            if (typeof XPopup !== 'undefined' && XPopup.setGlobalSettings) {
+                XPopup.setGlobalSettings(globalConfig);
                 console.debug('[XPopup Settings] Applied:', globalConfig);
             }
 
@@ -644,13 +644,13 @@
                 e.stopPropagation();
 
                 // Проверяем, не открыто ли уже окно настроек
-                if ($.xpopup.isOpen() && window._settingsWindowOpen) {
+                if (XPopup.isOpen() && window._settingsWindowOpen) {
                     return;
                 }
 
                 window._settingsWindowOpen = true;
 
-                $.xpopup.open({
+                XPopup.open({
                     type: 'inline',
                     content: '#xpopup-settings-content',
                     headerCaption: '⚙️ Глобальные настройки XPopup',
