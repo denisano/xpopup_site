@@ -1046,6 +1046,9 @@ function createTaskActions() {
 						получает <code>max-height</code> и внутреннюю прокрутку. Стрелка остаётся напротив
 						переключателя и не выходит за края меню. Позиция пересчитывается при открытии,
 						изменении размеров окна, прокрутке и <code>update()</code> с открытым меню.</li>
+					<li>Пока меню открыто, контейнеру окна снимается <code>overflow: hidden</code> (класс
+						<code>b-xpopup_has-header-actions-open</code>), поэтому меню не обрезается по нижней
+						или боковой границе окна, а остаётся в пределах экрана.</li>
 					<li>Внешний блок <code>.b-xpopup__header-actions-items</code> держит фон, тень и стрелку,
 						а внутренний <code>ul.b-xpopup__header-actions-list</code> прокручивается — так
 						<code>overflow</code> не обрезает стрелку. Поэтому <code>ctx.$menu</code> указывает на
