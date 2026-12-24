@@ -15,9 +15,56 @@ ob_start();
     <h2>Встроенные иконки</h2>
     <!-- ============================================================ -->
     <p>
-        Четыре базовые иконки, которые используются в интерфейсе XPopup.
-        Каждая иконка имеет CSS-класс <code>.b-xpopup-ico_{имя}</code>.
+        Встроенный набор иконок используется в интерфейсе XPopup и доступен для пунктов
+        меню действий (<code>headerActions</code>). Каждая иконка имеет CSS-класс
+        <code>.b-xpopup-ico_{имя}</code>.
     </p>
+
+    <?php
+    $builtInIcons = [
+        'close' => 'Закрытие окна',
+        'back' => 'Стрелка «Назад»',
+        'actions' => 'Три точки — меню действий',
+        'question' => 'Знак вопроса — подсказка',
+        'arrow-left' => 'Стрелка влево',
+        'arrow-right' => 'Стрелка вправо',
+        'arrow-left-filled' => 'Стрелка влево (закрашенная)',
+        'arrow-right-filled' => 'Стрелка вправо (закрашенная)',
+        'arrow-up' => 'Стрелка вверх',
+        'arrow-down' => 'Стрелка вниз',
+        'check' => 'Галочка / выбранный пункт',
+        'circle' => 'Пустой кружок / невыбранный пункт',
+        'dot' => 'Точка / маркер',
+        'info' => 'Информация',
+        'warning' => 'Предупреждение',
+        'error' => 'Ошибка',
+        'plus' => 'Добавить',
+        'minus' => 'Убрать',
+        'trash' => 'Удалить',
+        'refresh' => 'Обновить / повторить',
+        'search' => 'Поиск',
+        'edit' => 'Редактировать',
+        'copy' => 'Копировать',
+        'download' => 'Скачать / сохранить',
+        'upload' => 'Загрузить / отправить',
+        'share' => 'Поделиться',
+        'link' => 'Ссылка',
+        'eye' => 'Просмотр / показать',
+        'lock' => 'Заблокировать / закрыто',
+        'unlock' => 'Разблокировать / открыто',
+        'message' => 'Сообщение / чат',
+        'mail' => 'Почта / написать',
+        'user' => 'Пользователь / профиль',
+        'users' => 'Группа / пользователи',
+        'heart' => 'Нравится / избранное',
+        'star' => 'Звезда / важное',
+        'settings' => 'Настройки',
+        'bell' => 'Уведомления',
+        'calendar' => 'Календарь / дата',
+        'folder' => 'Папка',
+        'file' => 'Файл / документ',
+    ];
+    ?>
 
     <div class="table-responsive">
         <table class="table table-striped table-bordered">
@@ -29,34 +76,23 @@ ob_start();
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><span class="b-xpopup-ico b-xpopup-ico_close" style="color:#000;"></span></td>
-                    <td><code>.b-xpopup-ico_close</code></td>
-                    <td>Крестик закрытия окна</td>
-                </tr>
-                <tr>
-                    <td><span class="b-xpopup-ico b-xpopup-ico_back" style="color:#000;"></span></td>
-                    <td><code>.b-xpopup-ico_back</code></td>
-                    <td>Стрелка «Назад»</td>
-                </tr>
-                <tr>
-                    <td><span class="b-xpopup-ico b-xpopup-ico_actions" style="color:#000;"></span></td>
-                    <td><code>.b-xpopup-ico_actions</code></td>
-                    <td>Три точки — меню действий</td>
-                </tr>
-                <tr>
-                    <td><span class="b-xpopup-ico b-xpopup-ico_question" style="color:#000;"></span></td>
-                    <td><code>.b-xpopup-ico_question</code></td>
-                    <td>Знак вопроса — подсказка</td>
-                </tr>
+                <?php foreach ($builtInIcons as $iconName => $iconPurpose): ?>
+                    <tr>
+                        <td><span class="b-xpopup-ico b-xpopup-ico_<?= $iconName ?>" style="color:#000;"></span></td>
+                        <td><code>.b-xpopup-ico_<?= $iconName ?></code></td>
+                        <td><?= $iconPurpose ?></td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
 
     <div class="alert alert-info">
         <strong>Как это работает:</strong> иконки используют CSS-свойство <code>mask-image</code>
-        с встроенным SVG. Цвет задаётся через <code>background-color: currentColor</code>,
-        поэтому иконка всегда имеет цвет текста родительского элемента.
+        с встроенным SVG из переменной <code>--xpopup-ico-svg</code>. Цвет задаётся через
+        <code>background-color: currentColor</code>, поэтому иконка обычно наследует цвет текста
+        родительского элемента; у базовых иконок интерфейса он дополнительно управляется
+        CSS-переменными скина.
     </div>
 
     <!-- ============================================================ -->
@@ -274,8 +310,10 @@ ob_start();
     <!-- ============================================================ -->
     <p>
         Для добавления иконок в меню действий используйте поле <code>iconClass</code>
-        с полным CSS-классом иконки. Можно использовать как встроенные иконки XPopup,
-        так и любые другие (например, Font Awesome).
+        с полным CSS-классом иконки. Можно использовать как встроенные иконки XPopup.
+        В меню, где иконки есть только у части пунктов, колонка иконки резервируется для всех
+        пунктов — подписи остаются выровненными. Также можно использовать свои классы
+        (например, Font Awesome).
     </p>
 
     <script>
@@ -285,12 +323,12 @@ XPopup.open({
         {
             url: '/share',
             title: 'Поделиться',
-            iconClass: 'b-xpopup-ico b-xpopup-ico_share'  // встроенная иконка XPopup
+            iconClass: 'b-xpopup-ico b-xpopup-ico_share'    // встроенная иконка XPopup
         },
         {
             url: '/settings',
             title: 'Настройки',
-            iconClass: 'fas fa-cog'                        // Font Awesome иконка
+            iconClass: 'b-xpopup-ico b-xpopup-ico_settings' // встроенная иконка XPopup
         },
         { type: 'separator' },
         {
@@ -313,17 +351,15 @@ XPopup.open({
 
     <script>
         printCodeSnippet('css', 'Пример создания своей иконки', `
-/* Определяем свою иконку */
-.b-xpopup-ico_mail {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' fill='white'/%3E%3C/svg%3E");
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' fill='white'/%3E%3C/svg%3E");
-    background-color: var(--xpopup__ico_question_color, currentColor);
+/* Определяем свою иконку: достаточно задать SVG-маску */
+.b-xpopup-ico_custom {
+    --xpopup-ico-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' fill='white'/%3E%3C/svg%3E");
 }
 
 /* Использование в headerActions */
 XPopup.open({
     headerActions: [
-        { url: 'mailto:...', title: 'Написать', iconClass: 'b-xpopup-ico b-xpopup-ico_mail' }
+        { url: 'mailto:...', title: 'Написать', iconClass: 'b-xpopup-ico b-xpopup-ico_custom' }
     ]
 });
             `);

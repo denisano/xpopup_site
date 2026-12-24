@@ -127,7 +127,7 @@ $(document).ready(function () {
 				<div>
 					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-3" data-xpopup-type="inline"
 						data-xpopup-header-caption="Окно с действиями"
-						data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"fas fa-external-link-alt"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"fas fa-search"}]'
+						data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"b-xpopup-ico b-xpopup-ico_share"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"b-xpopup-ico b-xpopup-ico_search"}]'
 						href="#example3-content">Показать окно</a>
 				</div>
 			</div>
@@ -142,7 +142,7 @@ $(document).ready(function () {
 <a class="btn btn-xs btn-primary b-xpopup-trigger-header-3" 
    data-xpopup-type="inline" 
    data-xpopup-header-caption="Окно с действиями"
-   data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"fas fa-external-link-alt"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"fas fa-search"}]'
+   data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"b-xpopup-ico b-xpopup-ico_share"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"b-xpopup-ico b-xpopup-ico_search"}]'
    href="#example3-content" >Показать окно</a>
 					`);
 					printCodeSnippet('html', 'Содержимое окна', `

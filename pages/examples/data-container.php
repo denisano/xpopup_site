@@ -172,7 +172,7 @@ ob_start();
 <div id="dc-content-3" style="display:none;">
     <div class="b-xpopup-data-container"
          data-xpopup-header-caption="Действия из контента"
-         data-xpopup-header-icon-class="fas fa-cog"
+         data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_settings"
          data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Wikipedia","iconClass":"b-xpopup-ico b-xpopup-ico_question"},{"type":"separator"},{"url":"https://google.com","title":"Google"}]'>
         <p>Меню действий в шапке задано через data-атрибут контента.</p>
         <p>Нажмите на три точки в шапке, чтобы увидеть меню.</p>
@@ -408,7 +408,7 @@ ob_start();
                 <tr>
                     <td><code>headerIconClass</code></td>
                     <td><code>data-xpopup-header-icon-class</code></td>
-                    <td><code>"fas fa-cog"</code></td>
+                    <td><code>"b-xpopup-ico b-xpopup-ico_settings"</code></td>
                 </tr>
                 <tr>
                     <td><code>headerActions</code></td>
@@ -500,7 +500,7 @@ ob_start();
     <div id="dc-content-3" style="display:none;">
         <div class="b-xpopup-data-container"
             data-xpopup-header-caption="Действия из контента"
-            data-xpopup-header-icon-class="fas fa-cog"
+            data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_settings"
             data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Wikipedia","iconClass":"b-xpopup-ico b-xpopup-ico_question"},{"type":"separator"},{"url":"https://google.com","title":"Google"}]'>
             <div style="padding:10px;">
                 <p>Меню действий в шапке задано через data-атрибут контента.</p>

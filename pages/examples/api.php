@@ -405,7 +405,7 @@ XPopup.updateHeaderActions([
 // Обновить один пункт по id: заголовок, иконка, ajax-настройки...
 XPopup.updateHeaderAction('block', {
     title: 'Разблокировать',
-    iconClass: 'fas fa-unlock'
+    iconClass: 'b-xpopup-ico b-xpopup-ico_unlock'
 });
 
 // Патч-функция получает копию текущего пункта; null удаляет пункт
@@ -422,11 +422,11 @@ headerActions: [
     {
         id: 'moderation',
         title: 'Заблокировать',
-        iconClass: 'fas fa-ban',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
         url: 'data/header-action.php',
         ajax: { method: 'POST', dataType: 'json', data: { user: 'demo', action: 'block' } },
         onSuccess(response, status, xhr, ctx) {
-            ctx.updateAction({ title: 'Разблокировать', iconClass: 'fas fa-unlock' });
+            ctx.updateAction({ title: 'Разблокировать', iconClass: 'b-xpopup-ico b-xpopup-ico_unlock' });
         },
         onError(xhr, status, error, ctx) {
             console.error('Ошибка действия:', error);

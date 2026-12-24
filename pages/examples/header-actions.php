@@ -51,8 +51,9 @@ ob_start();
 							</tr>
 							<tr>
 								<td><code>iconClass</code> / <code>icon</code></td>
-								<td>CSS-класс иконки, например <code>fas fa-ban</code> или
-									<code>b-xpopup-ico b-xpopup-ico_question</code>.</td>
+								<td>CSS-класс иконки, например <code>b-xpopup-ico b-xpopup-ico_check</code>.
+									Встроенный набор иконок — на странице <a href="<?= pageUrl('examples/icons') ?>">«Система
+									иконок»</a>; можно использовать и свои классы/Font Awesome.</td>
 							</tr>
 							<tr>
 								<td><code>hint</code></td>
@@ -131,7 +132,7 @@ ob_start();
 								{
 									id: 'counter',
 									title: 'Нажать (0)',
-									iconClass: 'fas fa-bolt',
+									iconClass: 'b-xpopup-ico b-xpopup-ico_star',
 									url: '#counter',
 									action(ctx, event) {
 										ha1Clicks++;
@@ -146,14 +147,14 @@ ob_start();
 								{
 									id: 'wiki',
 									title: 'Перейти на Wikipedia',
-									iconClass: 'fas fa-external-link-alt',
+									iconClass: 'b-xpopup-ico b-xpopup-ico_share',
 									url: 'https://ru.wikipedia.org/'
 								},
 								{
 									id: 'disabled',
 									title: 'Недоступный пункт',
 									hint: 'disabled: true',
-									iconClass: 'fas fa-lock',
+									iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
 									url: '#disabled',
 									disabled: true,
 									action() {
@@ -176,7 +177,7 @@ XPopup.open({
         {
             id: 'counter',
             title: 'Нажать (0)',
-            iconClass: 'fas fa-bolt',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_star',
             url: '#counter',
             // this — элемент ссылки, ctx — контекст действия
             action(ctx, event) {
@@ -192,14 +193,14 @@ XPopup.open({
         {
             id: 'wiki',
             title: 'Перейти на Wikipedia',
-            iconClass: 'fas fa-external-link-alt',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_share',
             url: 'https://ru.wikipedia.org/'
         },
         {
             id: 'disabled',
             title: 'Недоступный пункт',
             hint: 'disabled: true',
-            iconClass: 'fas fa-lock',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
             url: '#disabled',
             disabled: true,
             action() { return false; } // не вызывается
@@ -231,7 +232,7 @@ XPopup.open({
 					return {
 						id: 'moderation',
 						title: blocked ? 'Разблокировать' : 'Заблокировать',
-						iconClass: blocked ? 'fas fa-unlock' : 'fas fa-ban',
+						iconClass: blocked ? 'b-xpopup-ico b-xpopup-ico_unlock' : 'b-xpopup-ico b-xpopup-ico_lock',
 						url: 'data/header-action.php',
 						ajax: {
 							method: 'POST',
@@ -275,7 +276,7 @@ XPopup.open({
 								{
 									id: 'profile',
 									title: 'Открыть профиль',
-									iconClass: 'fas fa-user',
+									iconClass: 'b-xpopup-ico b-xpopup-ico_user',
 									url: 'https://example.com/'
 								}
 							]
@@ -290,7 +291,7 @@ function createModerationHeaderAction(blocked) {
     return {
         id: 'moderation',
         title: blocked ? 'Разблокировать' : 'Заблокировать',
-        iconClass: blocked ? 'fas fa-unlock' : 'fas fa-ban',
+        iconClass: blocked ? 'b-xpopup-ico b-xpopup-ico_unlock' : 'b-xpopup-ico b-xpopup-ico_lock',
         url: 'data/header-action.php',
         ajax: {
             method: 'POST',
@@ -354,7 +355,7 @@ XPopup.open({
 					return {
 						id: 'retry',
 						title: 'Запросить сервер',
-						iconClass: 'fas fa-cloud',
+						iconClass: 'b-xpopup-ico b-xpopup-ico_refresh',
 						url: 'data/header-action.php',
 						ajax: {
 							method: 'POST',
@@ -373,7 +374,7 @@ XPopup.open({
 							}
 							ctx.updateAction({
 								title: 'Повторить запрос',
-								iconClass: 'fas fa-redo'
+								iconClass: 'b-xpopup-ico b-xpopup-ico_refresh'
 							});
 							ctx.$box.find('.ha3-status').text('Ошибка 503: ' + message);
 						}
@@ -384,7 +385,7 @@ XPopup.open({
 					return {
 						id: 'extra',
 						title: 'Добавленный пункт',
-						iconClass: 'fas fa-plus',
+						iconClass: 'b-xpopup-ico b-xpopup-ico_plus',
 						url: '#extra',
 						action(ctx) {
 							ctx.$box.find('.ha3-status').text('Нажат добавленный пункт');
@@ -424,7 +425,7 @@ XPopup.open({
 						const updated = XPopup.updateHeaderAction('retry', function(item) {
 							return {
 								title: item.title + ' (проверено)',
-								iconClass: 'fas fa-check'
+								iconClass: 'b-xpopup-ico b-xpopup-ico_check'
 							};
 						});
 						$status.text(updated
@@ -471,7 +472,7 @@ XPopup.updateHeaderActions([
 //    Патч-объект объединяется с текущим пунктом.
 XPopup.updateHeaderAction('retry', {
     title: 'Повторить запрос',
-    iconClass: 'fas fa-redo'
+    iconClass: 'b-xpopup-ico b-xpopup-ico_refresh'
 });
 
 // 3. Патч-функция получает копию текущего пункта и его индекс.
@@ -544,28 +545,28 @@ ctx.closeMenu()           // закрыть выпадающее меню
 
 					return [
 						{ type: 'header', title: 'Файл' },
-						make('new', 'Создать документ', 'fas fa-file'),
-						make('open', 'Открыть…', 'fas fa-folder-open'),
-						make('save', 'Сохранить', 'fas fa-save'),
-						make('save-as', 'Сохранить как…', 'fas fa-copy'),
+						make('new', 'Создать документ', 'b-xpopup-ico b-xpopup-ico_plus'),
+						make('open', 'Открыть…', 'b-xpopup-ico b-xpopup-ico_folder'),
+						make('save', 'Сохранить', 'b-xpopup-ico b-xpopup-ico_download'),
+						make('save-as', 'Сохранить как…', 'b-xpopup-ico b-xpopup-ico_copy'),
 						{ type: 'separator' },
 						{ type: 'header', title: 'Правка' },
-						make('undo', 'Отменить', 'fas fa-undo'),
-						make('redo', 'Повторить', 'fas fa-redo'),
-						make('cut', 'Вырезать', 'fas fa-cut'),
-						make('copy', 'Копировать', 'fas fa-copy'),
-						make('paste', 'Вставить', 'fas fa-paste'),
+						make('undo', 'Отменить', 'b-xpopup-ico b-xpopup-ico_arrow-left'),
+						make('redo', 'Повторить', 'b-xpopup-ico b-xpopup-ico_refresh'),
+						make('cut', 'Вырезать', 'b-xpopup-ico b-xpopup-ico_edit'),
+						make('copy', 'Копировать', 'b-xpopup-ico b-xpopup-ico_copy'),
+						make('paste', 'Вставить', 'b-xpopup-ico b-xpopup-ico_file'),
 						{ type: 'separator' },
 						{ type: 'header', title: 'Вид' },
-						make('normal', 'Обычный режим', 'fas fa-columns'),
-						make('wide', 'Широкий экран', 'fas fa-arrows-alt-h'),
-						make('full', 'Полноэкранный режим', 'fas fa-expand'),
+						make('normal', 'Обычный режим', 'b-xpopup-ico b-xpopup-ico_file'),
+						make('wide', 'Широкий экран', 'b-xpopup-ico b-xpopup-ico_eye'),
+						make('full', 'Полноэкранный режим', 'b-xpopup-ico b-xpopup-ico_eye'),
 						{ type: 'separator' },
 						{ type: 'header', title: 'Экспорт' },
-						make('pdf', 'В PDF', 'fas fa-file-pdf'),
-						make('docx', 'В DOCX', 'fas fa-file-word'),
-						make('html', 'В HTML', 'fas fa-file-code'),
-						make('print', 'Отправить на печать', 'fas fa-print')
+						make('pdf', 'В PDF', 'b-xpopup-ico b-xpopup-ico_file'),
+						make('docx', 'В DOCX', 'b-xpopup-ico b-xpopup-ico_file'),
+						make('html', 'В HTML', 'b-xpopup-ico b-xpopup-ico_link'),
+						make('print', 'Отправить на печать', 'b-xpopup-ico b-xpopup-ico_file')
 					];
 				}
 
@@ -601,28 +602,28 @@ function createDocumentActions() {
 
     return [
         { type: 'header', title: 'Файл' },
-        make('new', 'Создать документ', 'fas fa-file'),
-        make('open', 'Открыть…', 'fas fa-folder-open'),
-        make('save', 'Сохранить', 'fas fa-save'),
-        make('save-as', 'Сохранить как…', 'fas fa-copy'),
+        make('new', 'Создать документ', 'b-xpopup-ico b-xpopup-ico_plus'),
+        make('open', 'Открыть…', 'b-xpopup-ico b-xpopup-ico_folder'),
+        make('save', 'Сохранить', 'b-xpopup-ico b-xpopup-ico_download'),
+        make('save-as', 'Сохранить как…', 'b-xpopup-ico b-xpopup-ico_copy'),
         { type: 'separator' },
         { type: 'header', title: 'Правка' },
-        make('undo', 'Отменить', 'fas fa-undo'),
-        make('redo', 'Повторить', 'fas fa-redo'),
-        make('cut', 'Вырезать', 'fas fa-cut'),
-        make('copy', 'Копировать', 'fas fa-copy'),
-        make('paste', 'Вставить', 'fas fa-paste'),
+        make('undo', 'Отменить', 'b-xpopup-ico b-xpopup-ico_arrow-left'),
+        make('redo', 'Повторить', 'b-xpopup-ico b-xpopup-ico_refresh'),
+        make('cut', 'Вырезать', 'b-xpopup-ico b-xpopup-ico_edit'),
+        make('copy', 'Копировать', 'b-xpopup-ico b-xpopup-ico_copy'),
+        make('paste', 'Вставить', 'b-xpopup-ico b-xpopup-ico_file'),
         { type: 'separator' },
         { type: 'header', title: 'Вид' },
-        make('normal', 'Обычный режим', 'fas fa-columns'),
-        make('wide', 'Широкий экран', 'fas fa-arrows-alt-h'),
-        make('full', 'Полноэкранный режим', 'fas fa-expand'),
+        make('normal', 'Обычный режим', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('wide', 'Широкий экран', 'b-xpopup-ico b-xpopup-ico_eye'),
+        make('full', 'Полноэкранный режим', 'b-xpopup-ico b-xpopup-ico_eye'),
         { type: 'separator' },
         { type: 'header', title: 'Экспорт' },
-        make('pdf', 'В PDF', 'fas fa-file-pdf'),
-        make('docx', 'В DOCX', 'fas fa-file-word'),
-        make('html', 'В HTML', 'fas fa-file-code'),
-        make('print', 'Отправить на печать', 'fas fa-print')
+        make('pdf', 'В PDF', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('docx', 'В DOCX', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('html', 'В HTML', 'b-xpopup-ico b-xpopup-ico_link'),
+        make('print', 'Отправить на печать', 'b-xpopup-ico b-xpopup-ico_file')
     ];
 }
 
@@ -668,12 +669,12 @@ XPopup.open({
 
 					return [
 						{ type: 'header', title: 'Аккаунт' },
-						make('profile', 'Открыть публичный профиль и портфолио', 'fas fa-user'),
+						make('profile', 'Открыть публичный профиль и портфолио', 'b-xpopup-ico b-xpopup-ico_user'),
 						{
 							id: 'notify',
 							title: 'Настроить уведомления и способы связи',
 							hint: 'Email, push-уведомления и SMS',
-							iconClass: 'fas fa-bell',
+							iconClass: 'b-xpopup-ico b-xpopup-ico_bell',
 							url: '#',
 							action(ctx) {
 								ctx.$box.find('.ha5-status').text('Настройка уведомлений');
@@ -681,15 +682,15 @@ XPopup.open({
 								return false;
 							}
 						},
-						make('archive', 'Скачать архив персональных данных', 'fas fa-download'),
+						make('archive', 'Скачать архив персональных данных', 'b-xpopup-ico b-xpopup-ico_download'),
 						{ type: 'separator' },
 						{ type: 'header', title: 'Безопасность' },
-						make('password', 'Сменить пароль и завершить активные сеансы на других устройствах', 'fas fa-key'),
+						make('password', 'Сменить пароль и завершить активные сеансы на других устройствах', 'b-xpopup-ico b-xpopup-ico_lock'),
 						{
 							id: '2fa',
 							title: 'Двухфакторная аутентификация недоступна в демо-режиме',
 							hint: 'disabled: true',
-							iconClass: 'fas fa-shield-alt',
+							iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
 							url: '#',
 							disabled: true,
 							action() {
@@ -697,7 +698,7 @@ XPopup.open({
 							}
 						},
 						{ type: 'separator' },
-						make('logout', 'Выйти из аккаунта на всех устройствах', 'fas fa-sign-out-alt')
+						make('logout', 'Выйти из аккаунта на всех устройствах', 'b-xpopup-ico b-xpopup-ico_arrow-right')
 					];
 				}
 
@@ -723,7 +724,7 @@ const actions = [
     {
         id: 'profile',
         title: 'Открыть публичный профиль и портфолио',
-        iconClass: 'fas fa-user',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_user',
         url: '#',
         action(ctx) {
             ctx.closeMenu();
@@ -734,7 +735,7 @@ const actions = [
         id: 'notify',
         title: 'Настроить уведомления и способы связи',
         hint: 'Email, push-уведомления и SMS',
-        iconClass: 'fas fa-bell',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_bell',
         url: '#',
         action(ctx) { return false; }
     },
@@ -743,7 +744,7 @@ const actions = [
         id: '2fa',
         title: 'Двухфакторная аутентификация недоступна в демо-режиме',
         hint: 'disabled: true',
-        iconClass: 'fas fa-shield-alt',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
         url: '#',
         disabled: true
     }
@@ -810,7 +811,7 @@ XPopup.open({
 						return {
 							id: city.id,
 							title: city.title,
-							iconClass: selected ? 'fas fa-check' : 'fas fa-map-marker-alt',
+							iconClass: selected ? 'b-xpopup-ico b-xpopup-ico_check' : 'b-xpopup-ico b-xpopup-ico_circle',
 							url: '#',
 							action(ctx) {
 								const previous = ha6Selected;
@@ -819,10 +820,10 @@ XPopup.open({
 								ctx.closeMenu();
 								if (previous && previous !== city.id) {
 									XPopup.updateHeaderAction(previous, {
-										iconClass: 'fas fa-map-marker-alt'
+										iconClass: 'b-xpopup-ico b-xpopup-ico_circle'
 									});
 								}
-								ctx.updateAction({ iconClass: 'fas fa-check' });
+								ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
 								return false;
 							}
 						};
@@ -859,8 +860,8 @@ function createCityActions() {
             id: city.id,
             title: city.title,
             iconClass: city.id === selected
-                ? 'fas fa-check'
-                : 'fas fa-map-marker-alt',
+                ? 'b-xpopup-ico b-xpopup-ico_check'
+                : 'b-xpopup-ico b-xpopup-ico_circle',
             url: '#',
             action(ctx) {
                 const previous = selected;
@@ -869,10 +870,10 @@ function createCityActions() {
                 ctx.closeMenu();
                 if (previous && previous !== city.id) {
                     XPopup.updateHeaderAction(previous, {
-                        iconClass: 'fas fa-map-marker-alt'
+                        iconClass: 'b-xpopup-ico b-xpopup-ico_circle'
                     });
                 }
-                ctx.updateAction({ iconClass: 'fas fa-check' });
+                ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
                 return false;
             }
         };
@@ -907,15 +908,15 @@ XPopup.open({
 			</div>
 			<script>
 				const ha7Statuses = [
-					{ id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'fas fa-list' },
-					{ id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'fas fa-spinner' },
-					{ id: 'status-review', value: 'review', title: 'На проверке', iconClass: 'fas fa-search' },
-					{ id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'fas fa-check-circle' }
+					{ id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+					{ id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+					{ id: 'status-review', value: 'review', title: 'На проверке', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+					{ id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' }
 				];
 				const ha7Priorities = [
-					{ id: 'priority-low', value: 'low', title: 'Низкий', iconClass: 'fas fa-angle-down' },
-					{ id: 'priority-normal', value: 'normal', title: 'Обычный', iconClass: 'fas fa-minus' },
-					{ id: 'priority-high', value: 'high', title: 'Высокий', iconClass: 'fas fa-angle-up' }
+					{ id: 'priority-low', value: 'low', title: 'Низкий', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+					{ id: 'priority-normal', value: 'normal', title: 'Обычный', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+					{ id: 'priority-high', value: 'high', title: 'Высокий', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' }
 				];
 				let ha7Status = 'progress';
 				let ha7Priority = 'normal';
@@ -924,7 +925,7 @@ XPopup.open({
 					const make = (item, selected, kind) => ({
 						id: item.id,
 						title: item.title,
-						iconClass: selected ? 'fas fa-check' : item.iconClass,
+						iconClass: selected ? 'b-xpopup-ico b-xpopup-ico_check' : item.iconClass,
 						url: '#',
 						action(ctx) {
 							if (!selected) {
@@ -946,7 +947,7 @@ XPopup.open({
 										iconClass: previous.iconClass
 									});
 								}
-								ctx.updateAction({ iconClass: 'fas fa-check' });
+								ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
 							}
 							return false;
 						}
@@ -983,9 +984,9 @@ XPopup.open({
 				<script>
 					printCodeSnippet('javascript', 'Переключение статуса и приоритета', `
 const statuses = [
-    { id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'fas fa-list' },
-    { id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'fas fa-spinner' },
-    { id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'fas fa-check-circle' }
+    { id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+    { id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+    { id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' }
 ];
 let currentStatus = 'progress';
 
@@ -997,7 +998,7 @@ function createTaskActions() {
             return {
                 id: item.id,
                 title: item.title,
-                iconClass: selected ? 'fas fa-check' : item.iconClass,
+                iconClass: selected ? 'b-xpopup-ico b-xpopup-ico_check' : item.iconClass,
                 url: '#',
                 action(ctx) {
                     if (!selected) {
@@ -1012,7 +1013,7 @@ function createTaskActions() {
                             });
                         }
                         // Меню остаётся открытым, фокус — на обновлённом пункте
-                        ctx.updateAction({ iconClass: 'fas fa-check' });
+                        ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
                     }
                     return false;
                 }
@@ -1053,6 +1054,10 @@ function createTaskActions() {
 						а внутренний <code>ul.b-xpopup__header-actions-list</code> прокручивается — так
 						<code>overflow</code> не обрезает стрелку. Поэтому <code>ctx.$menu</code> указывает на
 						внешний контейнер меню.</li>
+					<li>Если хотя бы у одного пункта меню есть иконка, колонка иконки резервируется у всех
+						пунктов (список получает класс <code>_has-icons</code>): пункты без иконки остаются
+						с пустым слотом, и их подписи выравниваются по тексту пунктов с иконками, а не
+						съезжают «лесенкой».</li>
 					<li>Для <code>data-xpopup-header-actions</code> и <code>headerActionsSelector</code>
 						поддерживаются те же поля (без функций, так как это JSON/HTML-атрибуты).</li>
 				</ul>

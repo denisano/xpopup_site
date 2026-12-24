@@ -154,7 +154,7 @@ ob_start();
 						data-xpopup-skin="vk"
 						data-xpopup-header-caption="Окно из HTML-ссылки"
 						data-xpopup-header-subcaption="Открыто без JavaScript"
-						data-xpopup-header-icon-class="fas fa-code"
+						data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_file"
 						data-xpopup-width="520">
 						Открыть inline-окно
 					</a>
@@ -168,7 +168,7 @@ ob_start();
    data-xpopup-skin="vk"
    data-xpopup-header-caption="Окно из HTML-ссылки"
    data-xpopup-header-subcaption="Открыто без JavaScript"
-   data-xpopup-header-icon-class="fas fa-code"
+   data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_file"
    data-xpopup-width="520">
    Открыть inline-окно
 </a>
@@ -228,9 +228,9 @@ ob_start();
 <div class="b-xpopup-data-container"
      data-xpopup-header-subcaption="Загружено по AJAX · HTML без JavaScript"
      data-xpopup-header-actions='[
-       {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"fas fa-external-link-alt"},
+       {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"b-xpopup-ico b-xpopup-ico_share"},
        {"type":"separator"},
-       {"title":"Google","url":"https://google.com/","iconClass":"fas fa-search"}
+       {"title":"Google","url":"https://google.com/","iconClass":"b-xpopup-ico b-xpopup-ico_search"}
      ]'>
 
    <!-- Ссылка открывает вложенное inline-окно -->
@@ -311,9 +311,9 @@ ob_start();
         data-xpopup-header-subcaption=".b-xpopup-data-container"
         data-xpopup-width="560"
         data-xpopup-header-actions='[
-          {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"fas fa-external-link-alt"},
+          {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"b-xpopup-ico b-xpopup-ico_share"},
           {"type":"separator"},
-          {"title":"Google","url":"https://google.com/","iconClass":"fas fa-search"}
+          {"title":"Google","url":"https://google.com/","iconClass":"b-xpopup-ico b-xpopup-ico_search"}
         ]'
         data-xpopup-footer-actions='[
           {"xtype":"close","text":"Закрыть","classes":"btn btn-secondary","position":"right"}
@@ -523,7 +523,7 @@ ob_start();
 			data-xpopup-header-caption="Заголовок из контента"
 			data-xpopup-header-subcaption=".b-xpopup-data-container"
 			data-xpopup-width="560"
-			data-xpopup-header-actions='[{"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"fas fa-external-link-alt"},{"type":"separator"},{"title":"Google","url":"https://google.com/","iconClass":"fas fa-search"}]'
+			data-xpopup-header-actions='[{"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"b-xpopup-ico b-xpopup-ico_share"},{"type":"separator"},{"title":"Google","url":"https://google.com/","iconClass":"b-xpopup-ico b-xpopup-ico_search"}]'
 			data-xpopup-footer-actions='[{"xtype":"close","text":"Закрыть","classes":"btn btn-secondary","position":"right"}]'>
 			<p>
 				Скин <code>strong</code>, заголовок и действия в шапке/подвале заданы этим
