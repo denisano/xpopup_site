@@ -69,6 +69,7 @@ $isHome = $page === 'home' || empty($page);
                         <li><a href="<?= pageUrl('examples/responsive') ?>" class="<?= strpos($page, 'responsive') !== false ? 'active' : '' ?>">Адаптивный режим</a></li>
                         <li><a href="<?= pageUrl('examples/history-api') ?>" class="<?= strpos($page, 'history-api') !== false ? 'active' : '' ?>">History API</a></li>
                         <li><a href="<?= pageUrl('examples/data-container') ?>" class="<?= strpos($page, 'data-container') !== false ? 'active' : '' ?>">Управление из контента</a></li>
+                        <li><a href="<?= pageUrl('examples/data-attributes') ?>" class="<?= $page === 'examples/data-attributes' ? 'active' : '' ?>">Без JS: data-атрибуты</a></li>
                         <li><a href="<?= pageUrl('examples/i18n') ?>" class="<?= strpos($page, 'i18n') !== false ? 'active' : '' ?>">Интернационализация (i18n)</a></li>
                     </ul>
                 </div>

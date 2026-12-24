@@ -373,6 +373,7 @@ $.xpopup.open({
             <li><a href="<?= pageUrl('examples/skins') ?>">Скины и тёмный режим</a></li>
             <li><a href="<?= pageUrl('examples/custom-skins') ?>">Свои скины и модификаторы</a> — руководство</li>
             <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
+            <li><a href="<?= pageUrl('examples/data-attributes') ?>">Без JavaScript: data-атрибуты</a></li>
             <li><a href="<?= pageUrl('examples/header-actions') ?>">Действия в шапке: action, AJAX</a></li>
             <li><a href="<?= pageUrl('examples/i18n') ?>">Интернационализация (i18n)</a></li>
             <li><a href="<?= pageUrl('examples/accessibility') ?>">Доступность: ARIA и фокус</a></li>

@@ -64,6 +64,8 @@ xpopup_site/
 │       ├── responsive.php
 │       ├── history-api.php
 │       ├── data-container.php
+│       ├── data-attributes.php
+│       ├── header-actions.php
 │       ├── i18n.php
 │       ├── api.php
 │       ├── events.php
