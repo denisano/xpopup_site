@@ -33,6 +33,7 @@ ob_start();
 	<script>
 		printCodeSnippet('html', 'Подключение XPopup', `
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css">
+<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-icons.css">
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css">
 
 <script src="vendor/jquery/jquery.min.js"><\/script>

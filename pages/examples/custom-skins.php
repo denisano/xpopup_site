@@ -697,6 +697,7 @@ ob_start();
     <script>
         printCodeSnippet('html', 'Порядок подключения CSS', `
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css">
+<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-icons.css">
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css">
 <link rel="stylesheet" href="css/xpopup-mybrand.css"> <!-- ваш скин -->
         `);

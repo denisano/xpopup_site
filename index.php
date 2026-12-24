@@ -56,6 +56,7 @@ $pageFooter ??= '';
 
 	<!-- Xpopup CSS -->
 	<link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css" />
+	<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-icons.css" />
 	<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css" />
 
 	<!-- Examples CSS -->

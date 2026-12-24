@@ -789,6 +789,7 @@ git submodule add https://github.com/denisano/xpopup.git assets/xpopup
 
 <!-- XPopup: стили -->
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup.css">
+<link rel="stylesheet" href="assets/xpopup/src/css/xpopup-icons.css">
 <link rel="stylesheet" href="assets/xpopup/src/css/xpopup-skins.css">
 
 <!-- XPopup: скрипты (порядок важен!) -->
