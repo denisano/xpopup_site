@@ -10,6 +10,8 @@ ob_start();
 		обычными ссылками, выполнять JavaScript-обработчик <code>action</code>, отправлять AJAX-запросы
 		и обновляться программно — через контекст обработчика или публичные методы
 		<code>XPopup.updateHeaderAction()</code> / <code>XPopup.updateHeaderActions()</code>.
+		Меню автоматически переворачивается вверх при нехватке места снизу, сдвигается в пределах
+		экрана и ограничивает высоту с внутренней прокруткой для длинных списков.
 	</p>
 
 	<div class="cards">
@@ -497,7 +499,7 @@ ctx.windowId      // id окна
 ctx.winData       // данные окна
 ctx.$link         // jQuery-ссылка пункта
 ctx.$item         // jQuery-li пункта
-ctx.$menu         // jQuery-ul выпадающего меню
+ctx.$menu         // jQuery-контейнер выпадающего меню (внутри ul.b-xpopup__header-actions-list)
 ctx.$box          // jQuery-бокс окна
 ctx.event         // событие click (в action)
 ctx.request       // jqXHR запроса (в AJAX-колбэках)
@@ -505,6 +507,519 @@ ctx.updateAction(patch)   // обновить текущий пункт
 ctx.updateActions(array)  // заменить все действия
 ctx.setBusy(bool)         // вручную включить/выключить состояние загрузки
 ctx.closeMenu()           // закрыть выпадающее меню
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Пример 4: большое меню документа -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Пример 4. Большое меню документа: группы и прокрутка <a class="anchor-link"
+						href="#example-4">#</a></h3>
+				<p class="card-text">
+					Задача: меню из 16 пунктов, сгруппированных как в редакторе документа. Заголовки групп
+					(<code>type: 'header'</code>) и разделители (<code>type: 'separator'</code>) помогают
+					ориентироваться. Длинное меню автоматически ограничивает высоту и прокручивается, не
+					выходит за экран и переворачивается вверх, если снизу не хватает места. Проверьте на
+					невысоком окне браузера.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-4">Открыть документ</button>
+				</div>
+			</div>
+			<script>
+				function createDocumentActions() {
+					const make = (id, title, iconClass) => ({
+						id,
+						title,
+						iconClass,
+						url: '#',
+						action(ctx) {
+							ctx.$box.find('.ha4-status').text(title);
+							ctx.closeMenu();
+							return false;
+						}
+					});
+
+					return [
+						{ type: 'header', title: 'Файл' },
+						make('new', 'Создать документ', 'fas fa-file'),
+						make('open', 'Открыть…', 'fas fa-folder-open'),
+						make('save', 'Сохранить', 'fas fa-save'),
+						make('save-as', 'Сохранить как…', 'fas fa-copy'),
+						{ type: 'separator' },
+						{ type: 'header', title: 'Правка' },
+						make('undo', 'Отменить', 'fas fa-undo'),
+						make('redo', 'Повторить', 'fas fa-redo'),
+						make('cut', 'Вырезать', 'fas fa-cut'),
+						make('copy', 'Копировать', 'fas fa-copy'),
+						make('paste', 'Вставить', 'fas fa-paste'),
+						{ type: 'separator' },
+						{ type: 'header', title: 'Вид' },
+						make('normal', 'Обычный режим', 'fas fa-columns'),
+						make('wide', 'Широкий экран', 'fas fa-arrows-alt-h'),
+						make('full', 'Полноэкранный режим', 'fas fa-expand'),
+						{ type: 'separator' },
+						{ type: 'header', title: 'Экспорт' },
+						make('pdf', 'В PDF', 'fas fa-file-pdf'),
+						make('docx', 'В DOCX', 'fas fa-file-word'),
+						make('html', 'В HTML', 'fas fa-file-code'),
+						make('print', 'Отправить на печать', 'fas fa-print')
+					];
+				}
+
+				$(document).ready(function() {
+					$('.b-xpopup-trigger-ha-4').click(function() {
+						XPopup.open({
+							type: 'inline',
+							content: '#ha-content-4',
+							headerCaption: 'Документ «Квартальный отчёт»',
+							width: 640,
+							boxAnimation: false,
+							bgAnimation: false,
+							headerActions: createDocumentActions()
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Большое меню с группами и разделителями', `
+function createDocumentActions() {
+    const make = (id, title, iconClass) => ({
+        id,
+        title,
+        iconClass,
+        url: '#',
+        action(ctx) {
+            ctx.$box.find('.ha4-status').text(title);
+            ctx.closeMenu();
+            return false;
+        }
+    });
+
+    return [
+        { type: 'header', title: 'Файл' },
+        make('new', 'Создать документ', 'fas fa-file'),
+        make('open', 'Открыть…', 'fas fa-folder-open'),
+        make('save', 'Сохранить', 'fas fa-save'),
+        make('save-as', 'Сохранить как…', 'fas fa-copy'),
+        { type: 'separator' },
+        { type: 'header', title: 'Правка' },
+        make('undo', 'Отменить', 'fas fa-undo'),
+        make('redo', 'Повторить', 'fas fa-redo'),
+        make('cut', 'Вырезать', 'fas fa-cut'),
+        make('copy', 'Копировать', 'fas fa-copy'),
+        make('paste', 'Вставить', 'fas fa-paste'),
+        { type: 'separator' },
+        { type: 'header', title: 'Вид' },
+        make('normal', 'Обычный режим', 'fas fa-columns'),
+        make('wide', 'Широкий экран', 'fas fa-arrows-alt-h'),
+        make('full', 'Полноэкранный режим', 'fas fa-expand'),
+        { type: 'separator' },
+        { type: 'header', title: 'Экспорт' },
+        make('pdf', 'В PDF', 'fas fa-file-pdf'),
+        make('docx', 'В DOCX', 'fas fa-file-word'),
+        make('html', 'В HTML', 'fas fa-file-code'),
+        make('print', 'Отправить на печать', 'fas fa-print')
+    ];
+}
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-4',
+    headerCaption: 'Документ «Квартальный отчёт»',
+    headerActions: createDocumentActions()
+}, this);
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Пример 5: длинные подписи и профиль -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Пример 5. Меню профиля: длинные подписи, подсказки и disabled <a
+						class="anchor-link" href="#example-5">#</a></h3>
+				<p class="card-text">
+					Задача: длинные названия пунктов и пояснения не должны ломать меню или выталкивать его
+					за пределы экрана. Подписи переносятся по строкам, ширина ограничена (до 360px и не шире
+					viewport), а меню сдвигается по горизонтали. Недоступный пункт с <code>disabled: true</code>
+					не реагирует на клики и показывает подсказку.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-5">Открыть профиль</button>
+				</div>
+			</div>
+			<script>
+				function createProfileActions() {
+					const make = (id, title, iconClass) => ({
+						id,
+						title,
+						iconClass,
+						url: '#',
+						action(ctx) {
+							ctx.$box.find('.ha5-status').text(title);
+							ctx.closeMenu();
+							return false;
+						}
+					});
+
+					return [
+						{ type: 'header', title: 'Аккаунт' },
+						make('profile', 'Открыть публичный профиль и портфолио', 'fas fa-user'),
+						{
+							id: 'notify',
+							title: 'Настроить уведомления и способы связи',
+							hint: 'Email, push-уведомления и SMS',
+							iconClass: 'fas fa-bell',
+							url: '#',
+							action(ctx) {
+								ctx.$box.find('.ha5-status').text('Настройка уведомлений');
+								ctx.closeMenu();
+								return false;
+							}
+						},
+						make('archive', 'Скачать архив персональных данных', 'fas fa-download'),
+						{ type: 'separator' },
+						{ type: 'header', title: 'Безопасность' },
+						make('password', 'Сменить пароль и завершить активные сеансы на других устройствах', 'fas fa-key'),
+						{
+							id: '2fa',
+							title: 'Двухфакторная аутентификация недоступна в демо-режиме',
+							hint: 'disabled: true',
+							iconClass: 'fas fa-shield-alt',
+							url: '#',
+							disabled: true,
+							action() {
+								return false;
+							}
+						},
+						{ type: 'separator' },
+						make('logout', 'Выйти из аккаунта на всех устройствах', 'fas fa-sign-out-alt')
+					];
+				}
+
+				$(document).ready(function() {
+					$('.b-xpopup-trigger-ha-5').click(function() {
+						XPopup.open({
+							type: 'inline',
+							content: '#ha-content-5',
+							headerCaption: 'Профиль пользователя',
+							width: 540,
+							boxAnimation: false,
+							bgAnimation: false,
+							headerActions: createProfileActions()
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Длинные пункты и disabled', `
+const actions = [
+    { type: 'header', title: 'Аккаунт' },
+    {
+        id: 'profile',
+        title: 'Открыть публичный профиль и портфолио',
+        iconClass: 'fas fa-user',
+        url: '#',
+        action(ctx) {
+            ctx.closeMenu();
+            return false;
+        }
+    },
+    {
+        id: 'notify',
+        title: 'Настроить уведомления и способы связи',
+        hint: 'Email, push-уведомления и SMS',
+        iconClass: 'fas fa-bell',
+        url: '#',
+        action(ctx) { return false; }
+    },
+    { type: 'separator' },
+    {
+        id: '2fa',
+        title: 'Двухфакторная аутентификация недоступна в демо-режиме',
+        hint: 'disabled: true',
+        iconClass: 'fas fa-shield-alt',
+        url: '#',
+        disabled: true
+    }
+];
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-5',
+    headerCaption: 'Профиль пользователя',
+    headerActions: actions
+}, this);
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Пример 6: длинный список выбора -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Пример 6. Длинный список выбора: 22 города <a class="anchor-link"
+						href="#example-6">#</a></h3>
+				<p class="card-text">
+					Задача: часто выбирать значение из длинного списка. Пункты строятся из массива, а
+					выбранный город отмечается галочкой. После выбора обновляются подпись в окне и иконка
+					пункта через <code>ctx.updateAction()</code> (и сбрасывается галочка у предыдущего
+					пункта). Список из 22 пунктов автоматически получает ограничение высоты и внутреннюю
+					прокрутку.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-6">Выбрать город</button>
+				</div>
+			</div>
+			<script>
+				const ha6City = (id, title) => ({ id, title });
+				const ha6Cities = [
+					ha6City('moscow', 'Москва'),
+					ha6City('spb', 'Санкт-Петербург'),
+					ha6City('novosibirsk', 'Новосибирск'),
+					ha6City('ekaterinburg', 'Екатеринбург'),
+					ha6City('kazan', 'Казань'),
+					ha6City('nnovgorod', 'Нижний Новгород'),
+					ha6City('chelyabinsk', 'Челябинск'),
+					ha6City('samara', 'Самара'),
+					ha6City('omsk', 'Омск'),
+					ha6City('rostov', 'Ростов-на-Дону'),
+					ha6City('ufa', 'Уфа'),
+					ha6City('krasnoyarsk', 'Красноярск'),
+					ha6City('voronezh', 'Воронеж'),
+					ha6City('perm', 'Пермь'),
+					ha6City('volgograd', 'Волгоград'),
+					ha6City('krasnodar', 'Краснодар'),
+					ha6City('saratov', 'Саратов'),
+					ha6City('tyumen', 'Тюмень'),
+					ha6City('tolyatti', 'Тольятти'),
+					ha6City('izhevsk', 'Ижевск'),
+					ha6City('barnaul', 'Барнаул'),
+					ha6City('ulyanovsk', 'Ульяновск')
+				];
+				let ha6Selected = 'moscow';
+
+				function createCityActions() {
+					return ha6Cities.map(function(city) {
+						const selected = city.id === ha6Selected;
+						return {
+							id: city.id,
+							title: city.title,
+							iconClass: selected ? 'fas fa-check' : 'fas fa-map-marker-alt',
+							url: '#',
+							action(ctx) {
+								const previous = ha6Selected;
+								ha6Selected = city.id;
+								ctx.$box.find('.ha6-current').text(city.title);
+								ctx.closeMenu();
+								if (previous && previous !== city.id) {
+									XPopup.updateHeaderAction(previous, {
+										iconClass: 'fas fa-map-marker-alt'
+									});
+								}
+								ctx.updateAction({ iconClass: 'fas fa-check' });
+								return false;
+							}
+						};
+					});
+				}
+
+				$(document).ready(function() {
+					$('.b-xpopup-trigger-ha-6').click(function() {
+						XPopup.open({
+							type: 'inline',
+							content: '#ha-content-6',
+							headerCaption: 'Выбор города доставки',
+							width: 500,
+							boxAnimation: false,
+							bgAnimation: false,
+							headerActions: createCityActions()
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Длинный список выбора', `
+const cities = [
+    { id: 'moscow', title: 'Москва' },
+    { id: 'spb', title: 'Санкт-Петербург' },
+    // ... всего 22 города
+];
+let selected = 'moscow';
+
+function createCityActions() {
+    return cities.map(function(city) {
+        return {
+            id: city.id,
+            title: city.title,
+            iconClass: city.id === selected
+                ? 'fas fa-check'
+                : 'fas fa-map-marker-alt',
+            url: '#',
+            action(ctx) {
+                const previous = selected;
+                selected = city.id;
+                ctx.$box.find('.ha6-current').text(city.title);
+                ctx.closeMenu();
+                if (previous && previous !== city.id) {
+                    XPopup.updateHeaderAction(previous, {
+                        iconClass: 'fas fa-map-marker-alt'
+                    });
+                }
+                ctx.updateAction({ iconClass: 'fas fa-check' });
+                return false;
+            }
+        };
+    });
+}
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-6',
+    headerCaption: 'Выбор города доставки',
+    headerActions: createCityActions()
+}, this);
+					`);
+				</script>
+			</div>
+		</div>
+
+		<!-- Пример 7: меню статусов задачи -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Пример 7. Меню статусов задачи: переключение из шапки <a
+						class="anchor-link" href="#example-7">#</a></h3>
+				<p class="card-text">
+					Задача: меню в шапке работает как компактный переключатель состояния. Текущие статус и
+					приоритет отмечены галочкой; выбор обновляет текст в окне и иконку пункта через
+					<code>ctx.updateAction()</code>. Меню при этом остаётся открытым, чтобы можно было сразу
+					поменять и статус, и приоритет.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-7">Открыть задачу</button>
+				</div>
+			</div>
+			<script>
+				const ha7Statuses = [
+					{ id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'fas fa-list' },
+					{ id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'fas fa-spinner' },
+					{ id: 'status-review', value: 'review', title: 'На проверке', iconClass: 'fas fa-search' },
+					{ id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'fas fa-check-circle' }
+				];
+				const ha7Priorities = [
+					{ id: 'priority-low', value: 'low', title: 'Низкий', iconClass: 'fas fa-angle-down' },
+					{ id: 'priority-normal', value: 'normal', title: 'Обычный', iconClass: 'fas fa-minus' },
+					{ id: 'priority-high', value: 'high', title: 'Высокий', iconClass: 'fas fa-angle-up' }
+				];
+				let ha7Status = 'progress';
+				let ha7Priority = 'normal';
+
+				function createTaskActions() {
+					const make = (item, selected, kind) => ({
+						id: item.id,
+						title: item.title,
+						iconClass: selected ? 'fas fa-check' : item.iconClass,
+						url: '#',
+						action(ctx) {
+							if (!selected) {
+								const list = kind === 'status' ? ha7Statuses : ha7Priorities;
+								const currentValue = kind === 'status' ? ha7Status : ha7Priority;
+								const previous = list.find(function(entry) {
+									return entry.value === currentValue;
+								});
+								if (kind === 'status') {
+									ha7Status = item.value;
+								} else {
+									ha7Priority = item.value;
+								}
+								ctx.$box
+									.find(kind === 'status' ? '.ha7-status' : '.ha7-priority')
+									.text(item.title);
+								if (previous && previous.id !== item.id) {
+									XPopup.updateHeaderAction(previous.id, {
+										iconClass: previous.iconClass
+									});
+								}
+								ctx.updateAction({ iconClass: 'fas fa-check' });
+							}
+							return false;
+						}
+					});
+
+					return [
+						{ type: 'header', title: 'Статус' },
+						...ha7Statuses.map(function(item) {
+							return make(item, item.value === ha7Status, 'status');
+						}),
+						{ type: 'separator' },
+						{ type: 'header', title: 'Приоритет' },
+						...ha7Priorities.map(function(item) {
+							return make(item, item.value === ha7Priority, 'priority');
+						})
+					];
+				}
+
+				$(document).ready(function() {
+					$('.b-xpopup-trigger-ha-7').click(function() {
+						XPopup.open({
+							type: 'inline',
+							content: '#ha-content-7',
+							headerCaption: 'Задача №142 «Подготовить релиз 2.4»',
+							width: 540,
+							boxAnimation: false,
+							bgAnimation: false,
+							headerActions: createTaskActions()
+						}, this);
+					});
+				});
+			</script>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Переключение статуса и приоритета', `
+const statuses = [
+    { id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'fas fa-list' },
+    { id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'fas fa-spinner' },
+    { id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'fas fa-check-circle' }
+];
+let currentStatus = 'progress';
+
+function createTaskActions() {
+    return [
+        { type: 'header', title: 'Статус' },
+        ...statuses.map(function(item) {
+            const selected = item.value === currentStatus;
+            return {
+                id: item.id,
+                title: item.title,
+                iconClass: selected ? 'fas fa-check' : item.iconClass,
+                url: '#',
+                action(ctx) {
+                    if (!selected) {
+                        const previous = statuses.find(function(entry) {
+                            return entry.value === currentStatus;
+                        });
+                        currentStatus = item.value;
+                        ctx.$box.find('.ha7-status').text(item.title);
+                        if (previous && previous.id !== item.id) {
+                            XPopup.updateHeaderAction(previous.id, {
+                                iconClass: previous.iconClass
+                            });
+                        }
+                        // Меню остаётся открытым, фокус — на обновлённом пункте
+                        ctx.updateAction({ iconClass: 'fas fa-check' });
+                    }
+                    return false;
+                }
+            };
+        })
+    ];
+}
 					`);
 				</script>
 			</div>
@@ -525,6 +1040,16 @@ ctx.closeMenu()           // закрыть выпадающее меню
 					<li>Пункты с <code>action</code> или <code>ajax</code> получают <code>role="button"</code>;
 						переключатель меню и пункты доступны с клавиатуры (Enter/Space), меню закрывается
 						кликом вне него, но клики внутри меню окно не закрывают.</li>
+					<li>Меню само позиционируется в пределах экрана: при нехватке места снизу
+						переворачивается вверх, по горизонтали сдвигается с отступом 8px от краёв viewport,
+						по ширине ограничивается 360px (и шириной экрана), а при нехватке высоты список
+						получает <code>max-height</code> и внутреннюю прокрутку. Стрелка остаётся напротив
+						переключателя и не выходит за края меню. Позиция пересчитывается при открытии,
+						изменении размеров окна, прокрутке и <code>update()</code> с открытым меню.</li>
+					<li>Внешний блок <code>.b-xpopup__header-actions-items</code> держит фон, тень и стрелку,
+						а внутренний <code>ul.b-xpopup__header-actions-list</code> прокручивается — так
+						<code>overflow</code> не обрезает стрелку. Поэтому <code>ctx.$menu</code> указывает на
+						внешний контейнер меню.</li>
 					<li>Для <code>data-xpopup-header-actions</code> и <code>headerActionsSelector</code>
 						поддерживаются те же поля (без функций, так как это JSON/HTML-атрибуты).</li>
 				</ul>
@@ -579,6 +1104,56 @@ ctx.closeMenu()           // закрыть выпадающее меню
 					<button type="button" class="btn btn-xs btn-outline-secondary js-ha3-show">Показать меню</button>
 				</div>
 				<p>Статус: <strong class="ha3-status">меню содержит один пункт</strong></p>
+			</div>
+		</div>
+		<div id="ha-content-4" style="display:none;">
+			<div>
+				<p>
+					Это демонстрационный документ. Откройте меню (⋮) в шапке: 16 пунктов разбиты на группы
+					«Файл», «Правка», «Вид» и «Экспорт».
+				</p>
+				<p>Последнее действие: <strong class="ha4-status">не выбрано</strong></p>
+				<p class="text-muted">
+					На невысоком экране список прокручивается внутри меню, а стрелка остаётся у
+					переключателя.
+				</p>
+			</div>
+		</div>
+		<div id="ha-content-5" style="display:none;">
+			<div>
+				<p>
+					Настройки профиля пользователя <strong>demo</strong>. Откройте меню действий в шапке:
+					длинные подписи переносятся на несколько строк, а пункт «Двухфакторная
+					аутентификация…» недоступен.
+				</p>
+				<p>Последнее действие: <strong class="ha5-status">не выбрано</strong></p>
+				<p class="text-muted">
+					Сузьте окно браузера до 360px: меню сдвигается по горизонтали и не выходит за
+					левый или правый край экрана.
+				</p>
+			</div>
+		</div>
+		<div id="ha-content-6" style="display:none;">
+			<div>
+				<p>
+					Выберите город доставки. Сейчас выбран: <strong class="ha6-current">Москва</strong>.
+				</p>
+				<p>
+					В меню шапки 22 пункта — длинный список автоматически ограничивается по высоте и
+					прокручивается внутри меню.
+				</p>
+			</div>
+		</div>
+		<div id="ha-content-7" style="display:none;">
+			<div>
+				<p>
+					Задача №142 «Подготовить релиз 2.4». Меняйте статус и приоритет через меню в шапке —
+					оно остаётся открытым, а выбранные пункты отмечаются галочкой.
+				</p>
+				<p>
+					Статус: <strong class="ha7-status">Выполняется</strong><br>
+					Приоритет: <strong class="ha7-priority">Обычный</strong>
+				</p>
 			</div>
 		</div>
 
