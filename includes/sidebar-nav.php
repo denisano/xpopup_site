@@ -178,7 +178,7 @@ $isHome = $page === 'home' || empty($page);
     .xpopup-sidebar-main {
         overflow-y: auto;
         scrollbar-width: thin;
-        /* max-height: calc(100vh - 100px - 135px); */
+        max-height: calc(100vh - 100px);
     }
 
     .xpopup-sidebar-content::-webkit-scrollbar {
