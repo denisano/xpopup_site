@@ -145,7 +145,7 @@ $.xpopup.open({ id: 'cart-popup' });
                             <li><code>content</code> — новый источник контента: CSS-селектор для inline, URL для ajax/image/iframe</li>
                             <li><code>html</code> — готовый HTML-строка / DOM-элемент / jQuery-объект</li>
                             <li><code>type</code> — сменить тип контента (<code>inline</code>, <code>ajax</code>, <code>iframe</code>, <code>image</code>)</li>
-                            <li>любые другие опции окна: <code>headerCaption</code>, <code>skin</code>, <code>width</code>, <code>footerActions</code>, <code>bodyScrollable</code> и т.д.</li>
+                            <li>любые другие опции окна: <code>headerCaption</code>, <code>skin</code>, <code>width</code>, <code>headerActions</code>, <code>footerActions</code>, <code>bodyScrollable</code> и т.д.</li>
                         </ul>
                     </li>
                     <li><code>windowId</code> — id окна; если не указан, обновляется текущее окно</li>
@@ -338,6 +338,86 @@ $.xpopup.update({
 // Вернуть обновлённые данные окна
 const winData = $.xpopup.update({ headerCaption: 'Ещё раз' }, 'api-parent-window');
 console.log(winData.id, winData.opts.headerCaption);
+                    `);
+                </script>
+            </div>
+        </div>
+
+        <!-- updateHeaderAction / updateHeaderActions -->
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">$.xpopup.updateHeaderAction() и updateHeaderActions() <a class="anchor-link" href="#api-header-actions">#</a></h3>
+                <p class="card-text">
+                    Программное обновление выпадающего меню действий в шапке окна без перерисовки
+                    контента. Если меню было открыто, оно остаётся открытым, а фокус возвращается на
+                    обновлённый пункт.
+                </p>
+                <ul>
+                    <li><code>updateHeaderActions(actions, windowId, boxId)</code> — заменить весь массив
+                        действий. <code>null</code> или <code>[]</code> убирают меню; чтобы вернуть — передайте
+                        новый массив.</li>
+                    <li><code>updateHeaderAction(idOrIndex, patch, windowId, boxId)</code> — обновить один
+                        пункт по его <code>id</code> (или индексу). <code>patch</code> — объект с новыми
+                        полями или функция <code>(item, index) =&gt; изменения</code>; возврат <code>null</code>
+                        из функции удаляет пункт.</li>
+                </ul>
+                <p class="card-text">
+                    Внутри обработчика <code>action(ctx, event)</code> и AJAX-колбэков доступны
+                    <code>ctx.updateAction(patch)</code> и <code>ctx.updateActions(array)</code>.
+                    Пункты поддерживают <code>action</code> (onclick-обработчик) и AJAX-запросы через
+                    <code>ajax</code> + <code>onSuccess</code>/<code>onError</code>/<code>onComplete</code>.
+                    Подробные примеры — на странице
+                    <a href="<?= pageUrl('examples/header-actions') ?>">«Действия в шапке: action, AJAX»</a>.
+                </p>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Обновление действий в шапке', `
+// Заменить меню целиком
+$.xpopup.updateHeaderActions([
+    { id: 'block', title: 'Заблокировать', url: 'data/header-action.php', ajax: { method: 'POST', data: { action: 'block' } } }
+]);
+
+// Обновить один пункт по id: заголовок, иконка, ajax-настройки...
+$.xpopup.updateHeaderAction('block', {
+    title: 'Разблокировать',
+    iconClass: 'fas fa-unlock'
+});
+
+// Патч-функция получает копию текущего пункта; null удаляет пункт
+$.xpopup.updateHeaderAction('block', function(item, index) {
+    return { title: item.title + ' #' + index };
+});
+$.xpopup.updateHeaderAction('block', function() { return null; });
+
+// Фоновое окно по id
+$.xpopup.updateHeaderActions(null, 'my-window-id');
+                    `);
+                    printCodeSnippet('javascript', 'action и AJAX в пункте меню', `
+headerActions: [
+    {
+        id: 'moderation',
+        title: 'Заблокировать',
+        iconClass: 'fas fa-ban',
+        url: 'data/header-action.php',
+        ajax: { method: 'POST', dataType: 'json', data: { user: 'demo', action: 'block' } },
+        onSuccess(response, status, xhr, ctx) {
+            ctx.updateAction({ title: 'Разблокировать', iconClass: 'fas fa-unlock' });
+        },
+        onError(xhr, status, error, ctx) {
+            console.error('Ошибка действия:', error);
+        }
+    },
+    {
+        id: 'custom',
+        title: 'Свой обработчик',
+        url: '#custom',
+        action(ctx, event) {
+            console.log('Клик по пункту', ctx.actionId);
+            return false; // отменить переход по ссылке
+        }
+    }
+]
                     `);
                 </script>
             </div>

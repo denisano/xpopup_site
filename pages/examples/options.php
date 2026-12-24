@@ -331,7 +331,7 @@ ob_start();
 						headerIconLink: 'string',
 						headerHide: 'boolean', //true (скрыть шапку), false (не скрывать шапку)
 						headerActionsSelector: 'string',
-						headerActions: 'object',
+						headerActions: 'object', // массив пунктов: url, action(ctx, event), ajax, onSuccess/onError/onComplete, disabled, iconClass, hint, id
 						headerActionsHide: 'boolean', //true (скрыть действия в шапке), false (не скрывать действия в шапке)
 						footerActions: 'object',
 						footerActionsHide: 'boolean',

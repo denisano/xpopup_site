@@ -373,6 +373,7 @@ $.xpopup.open({
             <li><a href="<?= pageUrl('examples/skins') ?>">Скины и тёмный режим</a></li>
             <li><a href="<?= pageUrl('examples/custom-skins') ?>">Свои скины и модификаторы</a> — руководство</li>
             <li><a href="<?= pageUrl('examples/data-container') ?>">Управление из контента</a></li>
+            <li><a href="<?= pageUrl('examples/header-actions') ?>">Действия в шапке: action, AJAX</a></li>
             <li><a href="<?= pageUrl('examples/i18n') ?>">Интернационализация (i18n)</a></li>
             <li><a href="<?= pageUrl('examples/accessibility') ?>">Доступность: ARIA и фокус</a></li>
         </ul>
@@ -528,7 +529,7 @@ $.xpopup.open({
             <tr>
                 <td>headerActions</td>
                 <td><code>null</code></td>
-                <td>Массив действий в шапке</td>
+                <td>Массив действий в шапке: <code>url</code>, <code>action(ctx, event)</code>, AJAX (<code>ajax</code> + <code>onSuccess</code>/<code>onError</code>), <code>disabled</code>, <code>iconClass</code>. Программное обновление — <code>updateHeaderAction()</code>/<code>updateHeaderActions()</code>. <a href="<?= pageUrl('examples/header-actions') ?>">Подробнее</a></td>
             </tr>
             <tr>
                 <td>headerActionsHide</td>

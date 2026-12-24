@@ -115,6 +115,13 @@ $(document).ready(function () {
 					Задача: добавить выпадающее меню с действиями в шапку окна. Действия переданы через
 					<code>data-</code> атрибут в формате JSON.
 				</p>
+				<p class="card-text">
+					Пункт меню может не только переходить по <code>url</code>, но и вызывать обработчик
+					<code>action</code>, выполнять AJAX-запрос через <code>ajax</code>, а также
+					обновляться программно. Подробное описание формата и примеры —
+					на странице <a href="<?= pageUrl('examples/header-actions') ?>">«Действия в шапке:
+					action, AJAX»</a>.
+				</p>
 				<div>
 					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-3" data-xpopup-type="inline"
 						data-xpopup-header-caption="Окно с действиями"
