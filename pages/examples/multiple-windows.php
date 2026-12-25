@@ -10,6 +10,11 @@ ob_start();
 		окон, где каждое следующее открывается поверх предыдущего. Кнопка «Назад» позволяет
 		вернуться к родительскому окну.
 	</p>
+	<p class="lead">
+		Опция <code>boxId</code> открывает окно в отдельном независимом боксе.
+		Специальное значение <code>boxId: 'next'</code> создаёт новый бокс поверх всех
+		существующих — знать и хранить его числовой id не нужно.
+	</p>
 
 	<div class="cards">
 
@@ -227,6 +232,95 @@ XPopup.open({
     backBtn: true,
     content: '#step-3'
 }, this);
+					`);
+				</script>
+			</div>
+		</div>
+
+
+		<!-- ============================================================ -->
+		<!-- Пример 0-C: Новый бокс поверх активного (boxId: 'next')       -->
+		<!-- ============================================================ -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">
+					Новый бокс поверх текущего (boxId: 'next')
+					<a class="anchor-link" href="#example-0c">#</a>
+				</h3>
+				<p class="card-text">
+					Специальное значение <code>boxId: 'next'</code> открывает окно в новом
+					независимом боксе поверх уже открытых. Числовой id знать не нужно:
+					XPopup выбирает id выше всех существующих — обычно это
+					<code>активный id + 1</code>. Нажмите кнопку несколько раз, чтобы открыть
+					несколько боксов.
+				</p>
+				<p class="card-text">
+					Дочерние окна без <code>boxId</code> остаются в том же боксе:
+					<code>'next'</code> действует только на окно, в опциях которого передан.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-next">
+						Открыть ещё один бокс поверх текущего
+					</button>
+				</div>
+			</div>
+
+			<script>
+				$(document).ready(function() {
+					// Копируем HTML, чтобы у каждого нового бокса был свой контент:
+					// один и тот же inline-селектор нельзя показывать в двух окнах сразу.
+					const nextBoxHtml = $('#multi-content-next').html();
+					const nextChildHtml = $('#multi-content-next-child').html();
+
+					$(".b-xpopup-trigger-multi-next").click(function() {
+						XPopup.open({
+							type: 'inline',
+							boxId: 'next',
+							headerCaption: 'Новый бокс поверх текущего',
+							html: nextBoxHtml
+						}, this);
+					});
+
+					$(document).on('click', '.js-multi-next-child', function() {
+						XPopup.open({
+							type: 'inline',
+							headerCaption: 'Вложенное окно в том же боксе',
+							backBtn: true,
+							html: nextChildHtml
+						}, this);
+					});
+				});
+			</script>
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Новый независимый бокс поверх текущего', `
+// HTML можно брать из скрытого шаблона; копия нужна, чтобы
+// повторное открытие не забирало контент у предыдущего бокса
+const nextBoxHtml = $('#details').html();
+
+XPopup.open({
+    type: 'inline',
+    boxId: 'next', // новый бокс поверх всех существующих
+    headerCaption: 'Новый бокс',
+    html: nextBoxHtml
+});
+					`);
+					printCodeSnippet('javascript', 'Дочернее окно остаётся в том же боксе', `
+// Без boxId — откроется в текущем активном боксе
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Дочернее окно',
+    backBtn: true,
+    content: '#details-step-2'
+}, this);
+					`);
+					printCodeSnippet('text', 'Как выбирается id нового бокса', `
+'next' разрешается один раз при открытии в конкретный числовой boxId:
+максимум из существующих числовых id (и активного) + 1; если боксов нет — 1.
+Обычно это активный + 1, но новый бокс всегда оказывается выше остальных по z-index.
+Дочерние окна без boxId остаются в этом же боксе.
+В update() и методах поиска boxId — точный идентификатор; 'next' там не разрешается.
 					`);
 				</script>
 			</div>
@@ -709,6 +803,24 @@ if (XPopup.isOpen()) {
 		<div>
 			<p><strong>Шаг 3 из 3.</strong> Готово! Настройки сохранены.</p>
 			<p>Нажмите «Назад» для возврата или закройте окно.</p>
+		</div>
+	</div>
+
+	<!-- Пример 0-C: Новый бокс поверх текущего (boxId: 'next') -->
+	<div id="multi-content-next" style="display:none;">
+		<div>
+			<p>Это новый независимый бокс, открытый через <code>boxId: 'next'</code>.</p>
+			<p>Нажмите кнопку на странице ещё раз — откроется следующий бокс поверх этого.</p>
+			<p>Вложенное окно ниже откроется в этом же боксе, потому что у него нет
+				<code>boxId</code>.</p>
+			<button type="button" class="btn btn-sm btn-primary js-multi-next-child">Открыть вложенное окно</button>
+		</div>
+	</div>
+
+	<div id="multi-content-next-child" style="display:none;">
+		<div>
+			<p>Это дочернее окно в том же боксе.</p>
+			<p>Кнопка «Назад» вернёт к родительскому окну, не создавая новый бокс.</p>
 		</div>
 	</div>
 

@@ -331,6 +331,53 @@ ob_start();
 			</div>
 		</div>
 
+		<!-- Пример 4: новый бокс поверх текущего через data-xpopup-box-id="next" -->
+		<div class="card">
+			<div class="card-body">
+				<h3 class="card-title">Пример 4. Новый бокс поверх текущего без JavaScript
+					<a class="anchor-link" href="#example-4">#</a></h3>
+				<p class="card-text">
+					Атрибут <code>data-xpopup-box-id="next"</code> делает то же, что и
+					<code>boxId: 'next'</code> в JavaScript: каждое нажатие открывает новый
+					независимый бокс поверх уже открытых, без знания его числового id.
+					Нажмите несколько раз — появятся несколько боксов.
+				</p>
+				<div>
+					<button type="button" class="btn btn-xs btn-primary"
+						data-xpopup-open
+						data-xpopup-type="inline"
+						data-xpopup-box-id="next"
+						data-xpopup-header-caption="Новый бокс поверх текущего"
+						data-xpopup-html="<div><p>Это новый независимый бокс, открытый через data-xpopup-box-id=&quot;next&quot;.</p><p>Нажмите кнопку на странице ещё раз — появится следующий бокс поверх этого.</p><p>Дочерние окна, открытые без data-xpopup-box-id, останутся в этом же боксе.</p></div>">
+						Открыть ещё один бокс
+					</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('html', 'Кнопка открывает новый бокс поверх текущего', `
+<button type="button"
+        data-xpopup-open
+        data-xpopup-type="inline"
+        data-xpopup-box-id="next"
+        data-xpopup-header-caption="Новый бокс поверх текущего"
+        data-xpopup-html="<div>Содержимое нового бокса</div>">
+   Открыть ещё один бокс
+</button>
+					`);
+					printCodeSnippet('text', 'Как выбирается id нового бокса', `
+'next' — специальное значение boxId. При открытии оно разрешается в конкретный
+числовой id: максимум из существующих числовых id (и активного) + 1;
+если боксов ещё нет — 1. Обычно это активный + 1, но новый бокс всегда
+оказывается выше остальных по z-index.
+
+Дочерние окна, открытые без data-xpopup-box-id, остаются в том же боксе.
+Атрибут действует только на окно, на элементе-триггере которого он указан.
+					`);
+				</script>
+			</div>
+		</div>
+
 	</div><!-- /.cards -->
 
 	<!-- ============================================================ -->
@@ -365,11 +412,23 @@ ob_start();
 					<td>Контент и тип</td>
 					<td>
 						<code>data-xpopup-type</code>,
-						<code>data-xpopup-content</code>
+						<code>data-xpopup-content</code>,
+						<code>data-xpopup-html</code>
 					</td>
 					<td><code>type</code>: <code>inline</code>, <code>ajax</code>,
 						<code>image</code>, <code>iframe</code>. Если не указан —
-						определяется по <code>href</code>/<code>src</code> и содержимому.</td>
+						определяется по <code>href</code>/<code>src</code> и содержимому.
+						<code>html</code> — готовая HTML-строка для немедленного показа
+						(удобно, если одно окно открывается несколько раз).</td>
+				</tr>
+				<tr>
+					<td>Боксы</td>
+					<td>
+						<code>data-xpopup-box-id</code>
+					</td>
+					<td>Явный id бокса. Значение <code>next</code> открывает новый независимый
+						бокс поверх всех существующих (id = максимальный числовой + 1).
+						Дочерние окна без атрибута остаются в том же боксе.</td>
 				</tr>
 				<tr>
 					<td>Шапка</td>

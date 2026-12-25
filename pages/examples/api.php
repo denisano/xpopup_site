@@ -99,6 +99,9 @@ window.XPopup.open({ ... });
                 <p><strong>Параметры:</strong></p>
                 <ul>
                     <li><code>options</code> — объект настроек попапа; можно передать свой <code>id</code></li>
+                    <li><code>options.boxId</code> — id бокса; специальное значение
+                        <code>'next'</code> открывает новый независимый бокс поверх всех
+                        существующих (числовой id знать не нужно)</li>
                     <li><code>options</code> = <code>{ id: '...' }</code> — активировать существующее окно по ID (для кнопки «Назад»)</li>
                     <li><code>triggerEl</code> — элемент-триггер (опционально, для извлечения data-атрибутов)</li>
                 </ul>
@@ -146,6 +149,14 @@ XPopup.open({
     skin: 'vk'
 }, document.querySelector('.my-trigger'));
 
+// Открыть новый независимый бокс поверх всех существующих
+XPopup.open({
+    type: 'inline',
+    boxId: 'next',
+    headerCaption: 'Новый бокс',
+    content: '#my-content'
+});
+
 // Активировать уже существующее окно по ID (например, вернуться к корзине)
 XPopup.open({ id: 'cart-popup' });
                     `);
@@ -173,7 +184,8 @@ XPopup.open({ id: 'cart-popup' });
                         </ul>
                     </li>
                     <li><code>windowId</code> — id окна; если не указан, обновляется текущее окно</li>
-                    <li><code>boxId</code> — необязательно: искать окно только в указанном боксе</li>
+                    <li><code>boxId</code> — необязательно: искать окно только в указанном боксе
+                        (точный id; специальное значение <code>'next'</code> здесь не разрешается)</li>
                 </ul>
                 <p>
                     Также поддерживается вызов <code>update(windowId, options)</code>.
@@ -457,6 +469,9 @@ headerActions: [
                     <code>getWindow(id, boxId)</code>,
                     <code>getWindows(boxId)</code>.
                     Возвращают объект <code>winData</code> (или <code>null</code>) и копию массива окон бокса.
+                    Параметр <code>boxId</code> здесь — точный идентификатор бокса;
+                    специальное значение <code>'next'</code> доступно только при открытии
+                    окна через <code>XPopup.open()</code>.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary js-api-inspect-open">Открыть инспектор окон</button>
