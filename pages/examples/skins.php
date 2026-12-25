@@ -1115,11 +1115,11 @@ XPopup.open({
 				</tr>
 				<tr>
 					<td><code>ios</code></td>
-					<td>Прозрачная, чёрный текст</td>
+					<td>Прозрачная; при прилипании — <code>#f2f2f7</code>, чёрный текст</td>
 					<td>14px</td>
 					<td>Лёгкая + blur</td>
 					<td>20px</td>
-					<td>Размытый фон, системный шрифт</td>
+					<td>Размытый светлый фон, системный шрифт</td>
 				</tr>
 				<tr>
 					<td><code>material3</code></td>
@@ -1190,7 +1190,7 @@ XPopup.open({
 				<tr><td><code>strong</code></td><td><code>strong-dark</code></td><td><code>#1e1e1e</code></td><td><code>#2d2d2d</code></td><td><code>#e0e0e0</code></td></tr>
 				<tr><td><code>vk</code></td><td><code>vk-dark</code></td><td><code>#222</code></td><td><code>#263f5c</code></td><td><code>#e0e0e0</code></td></tr>
 				<tr><td><code>lite</code></td><td><code>lite-dark</code></td><td>прозрачный</td><td>прозрачная</td><td>белый</td></tr>
-				<tr><td><code>ios</code></td><td><code>ios-dark</code></td><td><code>rgba(28,28,30,.95)</code></td><td>прозрачная</td><td>белый</td></tr>
+				<tr><td><code>ios</code></td><td><code>ios-dark</code></td><td><code>rgba(28,28,30,.92)</code></td><td>прозрачная; при прилипании — <code>#1c1c1e</code></td><td>белый</td></tr>
 				<tr><td><code>material3</code></td><td><code>material3-dark</code></td><td><code>#1d1b20</code></td><td><code>#2b2930</code></td><td><code>#e6e1e5</code></td></tr>
 				<tr><td><code>ya</code></td><td><code>ya-dark</code></td><td><code>#1a1a1a</code></td><td><code>#1a1a1a</code></td><td><code>#e0e0e0</code></td></tr>
 				<tr><td><code>gos</code></td><td><code>gos-dark</code></td><td><code>#1a1d23</code></td><td><code>#1a1d23</code></td><td><code>#e8edf2</code></td></tr>
