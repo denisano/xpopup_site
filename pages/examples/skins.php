@@ -25,6 +25,27 @@ ob_start();
 		--xpopup__header_link_hover_color: #c7d2fe;
 		--xpopup__header_sticked_background: #1e1b4b;
 	}
+
+	/* Демо 1: шапка в цвет контента (скин default), без разделительной линии */
+	.b-xpopup.xpopup-flat-header {
+		--xpopup__header_background: var(--xpopup_background);
+		--xpopup__header_border-bottom: none;
+	}
+
+	/* Демо 2: градиентная шапка */
+	.b-xpopup.xpopup-gradient-header {
+		--xpopup__header_background: linear-gradient(
+			90deg,
+			#ed2a8a 0%,
+			#a12a9d 52%,
+			#4c2b98 100%
+		);
+		--xpopup__header_color: #fff;
+		--xpopup__header_icon_color: #fff;
+		--xpopup__header_subcaption_color: rgba(255, 255, 255, 0.8);
+		--xpopup__header_border-bottom: none;
+		--xpopup__header_text_shadow: none;
+	}
 </style>
 <div>
 	<h1>Скины и модификаторы</h1>
@@ -1393,6 +1414,110 @@ XPopup.open({
 					extraClass: 'xpopup-header-theme',
 					headerCaption: $(this).attr('data-caption'),
 					headerSubcaption: 'Без создания нового скина',
+					headerActions: [
+						{
+							title: 'Пункт меню',
+							url: '#',
+							action: function() { return false; }
+						}
+					],
+					content: '#skins-content'
+				}, this);
+			});
+		});
+	</script>
+
+	<h3 id="skin-header-flat">Пример 1. Шапка в цвет контента (скин default)</h3>
+	<p>
+		В скине <code>default</code> фон контента задаёт переменная <code>--xpopup_background</code>.
+		Укажите её же для фона шапки и отключите нижнюю границу — шапка сольётся с контентом.
+		В тёмной теме (<code>default-dark</code>) переменная уже равна тёмному цвету, поэтому
+		правило работает для обеих тем без отдельного условия:
+	</p>
+	<script>
+		printCodeSnippet('css', 'Шапка в цвет контента, без разделительной линии', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-flat-header {
+    /* фон контента скина default: #fff в светлой теме, #1e1e1e в тёмной */
+    --xpopup__header_background: var(--xpopup_background);
+    --xpopup__header_border-bottom: none;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',
+    darkMode: 'auto',          // 'light' | 'dark' | 'auto'
+    extraClass: 'xpopup-flat-header',
+    headerCaption: 'Шапка в цвет контента',
+    headerSubcaption: 'Без разделительной линии',
+    content: '#skins-content'
+});
+		`);
+	</script>
+	<div class="card mb-4">
+		<div class="card-body">
+			<div>
+				<button class="btn btn-xs btn-primary js-skins-header-example" data-extra="xpopup-flat-header" data-skin="default" data-dark="light" data-caption="Шапка в цвет контента" data-subcaption="default, светлая">default + light</button>
+				<button class="btn btn-xs btn-primary js-skins-header-example" data-extra="xpopup-flat-header" data-skin="default" data-dark="dark" data-caption="Шапка в цвет контента" data-subcaption="default, тёмная">default + dark</button>
+			</div>
+		</div>
+	</div>
+
+	<h3 id="skin-header-gradient">Пример 2. Градиентная шапка</h3>
+	<p>
+		Переменная <code>--xpopup__header_background</code> принимает любое значение свойства
+		<code>background</code>, в том числе <code>linear-gradient(...)</code>. Достаточно задать
+		градиент и светлые цвета текста, иконок и подзаголовка:
+	</p>
+	<script>
+		printCodeSnippet('css', 'Градиентная шапка', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-gradient-header {
+    --xpopup__header_background: linear-gradient(
+        90deg,
+        #ed2a8a 0%,
+        #a12a9d 52%,
+        #4c2b98 100%
+    );
+    --xpopup__header_color: #fff;
+    --xpopup__header_icon_color: #fff;
+    --xpopup__header_subcaption_color: rgba(255, 255, 255, 0.8);
+    --xpopup__header_border-bottom: none;
+    --xpopup__header_text_shadow: none;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',          // работает и с другими скинами
+    darkMode: 'auto',
+    extraClass: 'xpopup-gradient-header',
+    headerCaption: 'Градиентная шапка',
+    headerSubcaption: 'Linear-gradient в CSS-переменной',
+    content: '#skins-content'
+});
+		`);
+	</script>
+	<div class="card mb-4">
+		<div class="card-body">
+			<div>
+				<button class="btn btn-xs btn-primary js-skins-header-example" data-extra="xpopup-gradient-header" data-skin="default" data-dark="light" data-caption="Градиентная шапка" data-subcaption="default, светлая">default + light</button>
+				<button class="btn btn-xs btn-primary js-skins-header-example" data-extra="xpopup-gradient-header" data-skin="default" data-dark="dark" data-caption="Градиентная шапка" data-subcaption="default, тёмная">default + dark</button>
+				<button class="btn btn-xs btn-primary js-skins-header-example" data-extra="xpopup-gradient-header" data-skin="vk" data-dark="dark" data-caption="Градиентная шапка" data-subcaption="vk, тёмная">vk + dark</button>
+			</div>
+		</div>
+	</div>
+	<script>
+		$(document).ready(function() {
+			$(".js-skins-header-example").click(function() {
+				XPopup.open({
+					type: 'inline',
+					skin: $(this).attr('data-skin'),
+					darkMode: $(this).attr('data-dark'),
+					extraClass: $(this).attr('data-extra'),
+					headerCaption: $(this).attr('data-caption'),
+					headerSubcaption: $(this).attr('data-subcaption'),
 					headerActions: [
 						{
 							title: 'Пункт меню',
