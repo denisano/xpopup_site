@@ -338,7 +338,7 @@ XPopup.open({
                 <tr>
                     <td><code>screen</code></td>
                     <td>fixed, в углу экрана</td>
-                    <td>Белый</td>
+                    <td>По цвету скина (белый у lite/image)</td>
                     <td>1051</td>
                     <td>Нет</td>
                 </tr>
