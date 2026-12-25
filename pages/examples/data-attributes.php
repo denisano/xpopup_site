@@ -443,9 +443,12 @@ ob_start();
 						<code>data-xpopup-body-scrollable</code>,
 						<code>data-xpopup-change-url</code>,
 						<code>data-xpopup-change-url-history</code>,
-						<code>data-xpopup-extra-class</code>
+						<code>data-xpopup-extra-class</code>,
+						<code>data-xpopup-name</code>
 					</td>
-					<td><code>change-url</code> добавляет <code>#xpopup=...</code> в URL.</td>
+					<td><code>change-url</code> добавляет <code>#xpopup=...</code> в URL;
+						<code>extra-class</code> и <code>name</code> добавляют классы на корневой бокс для
+						переопределения CSS-переменных конкретного окна.</td>
 				</tr>
 			</tbody>
 		</table>

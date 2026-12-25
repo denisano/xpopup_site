@@ -3,6 +3,29 @@ $pageTitle = "XPopup / Примеры / Скины";
 
 ob_start();
 ?>
+<style>
+	/* Демо: тема шапки через CSS-переменные для окна с extraClass: 'xpopup-header-theme'.
+	   Селектор с двумя классами перекрывает переменные скина .b-xpopup_skin_* */
+	.b-xpopup.xpopup-header-theme {
+		--xpopup__header_background: #eef2ff;
+		--xpopup__header_color: #1e1b4b;
+		--xpopup__header_border-bottom: 1px solid #c7d2fe;
+		--xpopup__header_icon_color: #4338ca;
+		--xpopup__header_subcaption_color: rgba(30, 27, 75, 0.72);
+		--xpopup__header_link_hover_color: #4338ca;
+		--xpopup__header_text_shadow: none;
+		--xpopup__header_sticked_background: #eef2ff;
+	}
+	.b-xpopup.xpopup-header-theme.b-xpopup_dark-mode_true {
+		--xpopup__header_background: #1e1b4b;
+		--xpopup__header_color: #e0e7ff;
+		--xpopup__header_border-bottom: 1px solid #3730a3;
+		--xpopup__header_icon_color: #c7d2fe;
+		--xpopup__header_subcaption_color: rgba(224, 231, 255, 0.72);
+		--xpopup__header_link_hover_color: #c7d2fe;
+		--xpopup__header_sticked_background: #1e1b4b;
+	}
+</style>
 <div>
 	<h1>Скины и модификаторы</h1>
 	<p class="lead">
@@ -1201,11 +1224,21 @@ XPopup.open({
 		</table>
 	</div>
 
-	<h2>CSS-переменные скинов</h2>
+	<h2 id="skin-css-variables">CSS-переменные скинов</h2>
 	<p>
 		Скины и модификаторы построены на CSS-переменных <code>--xpopup__*</code> и <code>--xpopup_*</code>.
-		Их можно переопределить в своём CSS (например, в <code>:root</code> или для класса окна через <code>extraClass</code>).
+		Каждый скин задаёт их прямо на корневом боксе окна
+		(<code>.b-xpopup.b-xpopup__box.b-xpopup_skin_*</code>), поэтому переопределять их нужно
+		<strong>на том же боксе</strong> (или на его потомке): в <code>:root</code> значения скина
+		перекроют их. Подключите свой CSS после <code>xpopup-skins.css</code> и используйте селекторы:
 	</p>
+	<ul>
+		<li><code>.b-xpopup.b-xpopup__box</code> — для всех окон;</li>
+		<li><code>.b-xpopup.b-xpopup_name_my-theme</code> — для окон с опцией <code>name: 'my-theme'</code>;</li>
+		<li><code>.b-xpopup.my-theme</code> — для окон с <code>extraClass: 'my-theme'</code>;</li>
+		<li><code>.b-xpopup.b-xpopup_dark-mode_true</code> — тёмный режим
+			(<code>darkMode: 'dark'</code> или <code>'auto'</code> при тёмной системной теме).</li>
+	</ul>
 	<div class="table-responsive">
 		<table class="table table-striped table-bordered">
 			<thead class="thead-light">
@@ -1222,10 +1255,15 @@ XPopup.open({
 				<tr><td><code>--xpopup__box_padding</code></td><td>Отступ вокруг контейнера</td></tr>
 				<tr><td><code>--xpopup__header_height</code></td><td>Высота шапки</td></tr>
 				<tr><td><code>--xpopup__header_background</code></td><td>Фон шапки</td></tr>
-				<tr><td><code>--xpopup__header_color</code></td><td>Цвет текста и иконок шапки</td></tr>
+				<tr><td><code>--xpopup__header_color</code></td><td>Цвет текста шапки (заголовок, ссылки)</td></tr>
 				<tr><td><code>--xpopup__header_border-bottom</code></td><td>Нижняя граница шапки</td></tr>
 				<tr><td><code>--xpopup__header_font-size</code></td><td>Размер шрифта шапки</td></tr>
 				<tr><td><code>--xpopup__header_font-weight</code></td><td>Жирность шрифта шапки</td></tr>
+				<tr><td><code>--xpopup__header_icon_color</code></td><td>Единый цвет иконок шапки: закрытие (inside), «Назад», меню действий, подсказка. Если не задан — используются цвета скина</td></tr>
+				<tr><td><code>--xpopup__header_subcaption_color</code></td><td>Цвет подзаголовка шапки. Если не задан — значение скина</td></tr>
+				<tr><td><code>--xpopup__header_link_hover_color</code></td><td>Цвет ссылок шапки при наведении (скины <code>gos</code> / <code>gos-dark</code>)</td></tr>
+				<tr><td><code>--xpopup__header_text_shadow</code></td><td>Тень текста шапки (скины <code>lite</code> / <code>lite-dark</code>; <code>none</code> — отключить)</td></tr>
+				<tr><td><code>--xpopup__header_sticked_background</code></td><td>Фон залипающей шапки (<code>headerSticked: true</code>, скины <code>ios</code> / <code>ios-dark</code>)</td></tr>
 				<tr><td><code>--xpopup__content_padding</code></td><td>Отступы контента</td></tr>
 				<tr><td><code>--xpopup__content_color</code></td><td>Цвет текста контента</td></tr>
 				<tr><td><code>--xpopup__footer_background</code></td><td>Фон подвала</td></tr>
@@ -1250,19 +1288,122 @@ XPopup.open({
 
 	<script>
 		printCodeSnippet('css', 'Переопределение переменных скина', `
-/* Свои цвета и скругления для всех окон */
-:root {
+/* Файл подключайте после xpopup-skins.css.
+   Переменные скина заданы на корневом боксе, поэтому :root их не перекроет. */
+
+/* Для всех окон */
+.b-xpopup.b-xpopup__box {
     --xpopup_border-radius: 12px;
     --xpopup__header_background: #24292f;
     --xpopup__header_color: #fff;
+    --xpopup__header_icon_color: #fff;
+    --xpopup__header_subcaption_color: rgba(255, 255, 255, .75);
 }
 
-/* Или только для окон с extraClass: 'my-theme' */
-.b-xpopup_name_my-theme {
+/* Только для окон с опцией name: 'my-theme' */
+.b-xpopup.b-xpopup_name_my-theme {
     --xpopup__content_padding: 28px;
     --xpopup__bg_background: rgba(10, 20, 40, 0.75);
 }
+
+/* Или через extraClass: 'my-theme' (классы попадают на корневой бокс) */
+.b-xpopup.my-theme {
+    --xpopup__content_padding: 28px;
+}
 		`);
+	</script>
+
+	<h2 id="skin-header-color">Как изменить цвет шапки без нового скина</h2>
+	<p>
+		Для частого сценария — «своя» шапка у всех или отдельных окон — новый скин не нужен:
+		достаточно переопределить несколько CSS-переменных на корневом боксе. Задайте
+		<code>extraClass</code> (или <code>name</code>) окну и опишите цвета для светлого
+		и тёмного режимов. Тёмный режим включается через <code>darkMode: 'dark'</code>,
+		<code>'auto'</code> или тёмный скин, при этом на боксе появляется класс
+		<code>b-xpopup_dark-mode_true</code>. При <code>darkMode: 'auto'</code> цвета
+		переключаются на лету вместе с системной темой.
+	</p>
+	<p>
+		<code>--xpopup__header_icon_color</code> меняет сразу все иконки шапки (крестик, «Назад»,
+		меню действий, подсказку), а <code>--xpopup__header_subcaption_color</code> — подзаголовок.
+		Для скина <code>ios</code> с залипающей шапкой дополнительно задайте
+		<code>--xpopup__header_sticked_background</code>; для <code>gos</code> —
+		<code>--xpopup__header_link_hover_color</code>; для <code>lite</code> можно убрать
+		текстовую тень через <code>--xpopup__header_text_shadow: none</code>.
+	</p>
+	<p>
+		<strong>Попробуйте:</strong> кнопки ниже открывают обычные окна XPopup с одним и тем же
+		<code>extraClass: 'xpopup-header-theme'</code>, разными скинами и режимами темы.
+	</p>
+	<script>
+		printCodeSnippet('css', 'Тема шапки без нового скина (светлая и тёмная)', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-header-theme {
+    --xpopup__header_background: #eef2ff;
+    --xpopup__header_color: #1e1b4b;
+    --xpopup__header_border-bottom: 1px solid #c7d2fe;
+    --xpopup__header_icon_color: #4338ca;
+    --xpopup__header_subcaption_color: rgba(30, 27, 75, 0.72);
+    --xpopup__header_link_hover_color: #4338ca;
+    --xpopup__header_text_shadow: none;
+    --xpopup__header_sticked_background: #eef2ff;
+}
+
+/* Тёмная тема: darkMode: 'dark', 'auto' + тёмная система */
+.b-xpopup.xpopup-header-theme.b-xpopup_dark-mode_true {
+    --xpopup__header_background: #1e1b4b;
+    --xpopup__header_color: #e0e7ff;
+    --xpopup__header_border-bottom: 1px solid #3730a3;
+    --xpopup__header_icon_color: #c7d2fe;
+    --xpopup__header_subcaption_color: rgba(224, 231, 255, 0.72);
+    --xpopup__header_link_hover_color: #c7d2fe;
+    --xpopup__header_sticked_background: #1e1b4b;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',          // тема шапки работает с любым скином
+    darkMode: 'auto',         // 'light' | 'dark' | 'auto'
+    extraClass: 'xpopup-header-theme',
+    headerCaption: 'Шапка своего цвета',
+    headerSubcaption: 'Без создания нового скина',
+    content: '#skins-content'
+});
+		`);
+	</script>
+	<div class="card mb-4">
+		<div class="card-body">
+			<div>
+				<button class="btn btn-xs btn-primary js-skins-header-theme" data-skin="default" data-dark="light" data-caption="Своя шапка: default, светлая">default + light</button>
+				<button class="btn btn-xs btn-primary js-skins-header-theme" data-skin="vk" data-dark="dark" data-caption="Своя шапка: vk, тёмная">vk + dark</button>
+				<button class="btn btn-xs btn-primary js-skins-header-theme" data-skin="ios" data-dark="auto" data-caption="Своя шапка: ios, авто">ios + auto</button>
+				<button class="btn btn-xs btn-primary js-skins-header-theme" data-skin="lite" data-dark="dark" data-caption="Своя шапка: lite, тёмная">lite + dark</button>
+				<button class="btn btn-xs btn-primary js-skins-header-theme" data-skin="gos" data-dark="light" data-caption="Своя шапка: gos, светлая">gos + light</button>
+			</div>
+		</div>
+	</div>
+	<script>
+		$(document).ready(function() {
+			$(".js-skins-header-theme").click(function() {
+				XPopup.open({
+					type: 'inline',
+					skin: $(this).attr('data-skin'),
+					darkMode: $(this).attr('data-dark'),
+					extraClass: 'xpopup-header-theme',
+					headerCaption: $(this).attr('data-caption'),
+					headerSubcaption: 'Без создания нового скина',
+					headerActions: [
+						{
+							title: 'Пункт меню',
+							url: '#',
+							action: function() { return false; }
+						}
+					],
+					content: '#skins-content'
+				}, this);
+			});
+		});
 	</script>
 
 	<!-- Скрытый контент для примеров -->

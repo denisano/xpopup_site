@@ -332,11 +332,28 @@ ob_start();
                 </tr>
                 <tr>
                     <td><code>extraClass</code></td>
-                    <td><code>'my-extra'</code></td>
-                    <td><code>my-extra</code> (доп. класс для точечных переопределений)</td>
+                    <td><code>'my-extra'</code> (несколько — через пробел)</td>
+                    <td><code>my-extra</code> — доп. классы на корневом боксе для точечных переопределений
+                        (селектор <code>.b-xpopup.my-extra</code>); снимаются при <code>update()</code></td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td><code>'my-theme'</code></td>
+                    <td><code>b-xpopup_name_my-theme</code> — именованный класс окна
+                        (селектор <code>.b-xpopup.b-xpopup_name_my-theme</code>)</td>
                 </tr>
             </tbody>
         </table>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>Не обязательно создавать новый скин ради цвета шапки.</strong>
+        Задайте окну <code>extraClass</code> (или <code>name</code>) и переопределите на корневом
+        боксе переменные <code>--xpopup__header_*</code>: фон, цвет текста, иконок и подзаголовка.
+        Для тёмного режима добавьте правило с <code>.b-xpopup_dark-mode_true</code> — при
+        <code>darkMode: 'auto'</code> оно переключится само. Живой пример и таблица переменных —
+        в разделе
+        <a href="<?= pageUrl('examples/skins') ?>#skin-header-color">«Как изменить цвет шапки без нового скина»</a>.
     </div>
 
     <p><strong>Вложенность элементов окна</strong>, на которую вы будете опираться в CSS:</p>
@@ -1020,6 +1037,17 @@ XPopup.open({
                         <code>skinMod</code> не имеет автоматической пары <code>-dark</code>. Добавьте
                         правило с <code>.b-xpopup_dark-mode_true.b-xpopup_skinmod_имя</code> или
                         <code>.b-xpopup_skin_mybrand-dark.b-xpopup_skinmod_имя</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Нужно поменять только цвет шапки (без нового скина)</td>
+                    <td>
+                        Передайте окну <code>extraClass: 'my-theme'</code> (или <code>name: 'my-theme'</code>)
+                        и переопределите на корневом боксе <code>--xpopup__header_background</code>,
+                        <code>--xpopup__header_color</code>, <code>--xpopup__header_icon_color</code>,
+                        <code>--xpopup__header_subcaption_color</code>. Тёмный режим — отдельное правило
+                        с <code>.b-xpopup_dark-mode_true</code>. Не задавайте эти переменные в
+                        <code>:root</code>: скин объявляет их прямо на боксе и перекроет унаследованное значение.
                     </td>
                 </tr>
                 <tr>

@@ -300,7 +300,8 @@ ob_start();
 
 						skin: 'string',
 						skinMod: 'string',
-						extraClass: 'string', //позволяет добавить любые доп.классы 
+						extraClass: 'string', //позволяет добавить любые доп.классы
+						name: 'string', //добавляет класс b-xpopup_name_<name> на корневой бокс окна
 						preloader: 'boolean',
 						loader: 'string',
 						loaderIn: 'string',
