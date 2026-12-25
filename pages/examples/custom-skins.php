@@ -42,7 +42,7 @@ ob_start();
         --xpopup__ico_arrow_right_color: #6366f1;
     }
 
-    /* --- Тёмная версия: skin: 'mybrand' + darkMode: true / 'auto' --- */
+    /* --- Тёмная версия: skin: 'mybrand' + darkMode: 'dark' / 'auto' --- */
     .b-xpopup_skin_mybrand-dark {
         --xpopup_border-radius: 14px;
         --xpopup_background: #141826;
@@ -271,7 +271,7 @@ ob_start();
         имя модификатора — в <code>.b-xpopup_skinmod_&lt;имя&gt;</code>. Оба класса плагин добавляет
         на корневой бокс окна автоматически по опциям <code>skin</code> и <code>skinMod</code>.
         Для тёмной версии достаточно объявить класс <code>.b-xpopup_skin_&lt;имя&gt;-dark</code> —
-        плагин подставит его сам при <code>darkMode: true</code> или <code>darkMode: 'auto'</code>.
+        плагин подставит его сам при <code>darkMode: 'dark'</code> или <code>darkMode: 'auto'</code>.
     </div>
 
     <p><strong>Содержание:</strong></p>
@@ -316,10 +316,13 @@ ob_start();
                 </tr>
                 <tr>
                     <td><code>darkMode</code></td>
-                    <td><code>true</code> / <code>'true'</code> / <code>'auto'</code></td>
+                    <td><code>'light'</code> / <code>'dark'</code> / <code>'auto'</code></td>
                     <td>
+                        Для <code>'dark'</code> (и <code>'auto'</code> при тёмной системной теме):
                         <code>mybrand</code> → <code>mybrand-dark</code> (если ни один скин ещё не заканчивается
-                        на <code>-dark</code>) + <code>b-xpopup_dark-mode_true</code>
+                        на <code>-dark</code>) + <code>b-xpopup_dark-mode_true</code>;
+                        для <code>'light'</code> — суффикс не добавляется и ставится
+                        <code>b-xpopup_dark-mode_false</code>
                     </td>
                 </tr>
                 <tr>
@@ -525,7 +528,7 @@ ob_start();
     <!-- ============================================================ -->
     <h2 id="add-skin-dark">3. Добавляем тёмную версию скина</h2>
     <p>
-        Ключевой момент: при <code>darkMode: true</code> или <code>darkMode: 'auto'</code> плагин
+        Ключевой момент: при <code>darkMode: 'dark'</code> или <code>darkMode: 'auto'</code> плагин
         <strong>не добавляет</strong> к боксу оба класса одновременно. Он заменяет имя первого скина
         на <code>имя-dark</code> (если ни одно имя в <code>skin</code> ещё не заканчивается на
         <code>-dark</code>). Поэтому тёмной версии нужен отдельный класс
@@ -715,7 +718,7 @@ XPopup.open({
 // Тёмная версия: плагин сам превратит mybrand в mybrand-dark
 XPopup.open({
     skin: 'mybrand',
-    darkMode: true,
+    darkMode: 'dark',
     headerCaption: 'Окно mybrand-dark',
     content: '#my-content'
 });
@@ -734,7 +737,7 @@ XPopup.setGlobalSettings({
 });
 
 // Переключить оформление уже открытого окна
-XPopup.update({ skin: 'mybrand', darkMode: false });
+XPopup.update({ skin: 'mybrand', darkMode: 'light' });
         `);
     </script>
 
@@ -744,7 +747,7 @@ XPopup.update({ skin: 'mybrand', darkMode: false });
    data-xpopup-open
    data-xpopup-type="inline"
    data-xpopup-skin="mybrand"
-   data-xpopup-dark-mode="true"
+   data-xpopup-dark-mode="dark"
    data-xpopup-header-caption="Окно mybrand">
     Открыть своё окно
 </a>
@@ -905,13 +908,14 @@ XPopup.update({ skinMod: 'brand-accent' });
             <div class="card-body">
                 <h3 class="card-title">Скин <code>mybrand</code> и его тёмная версия <a class="anchor-link" href="#demo-skin">#</a></h3>
                 <p class="card-text">
-                    Светлая версия, принудительно тёмная (<code>darkMode: true</code>) и автоматическая по
-                    системной теме (<code>darkMode: 'auto'</code>). Во всех случаях используется один и тот же
+                    Светлая версия (<code>darkMode: 'light'</code>), принудительно тёмная
+                    (<code>darkMode: 'dark'</code>) и автоматическая по системной теме
+                    (<code>darkMode: 'auto'</code>). Во всех случаях используется один и тот же
                     <code>skin: 'mybrand'</code>.
                 </p>
                 <div>
-                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="false" data-caption="mybrand (светлый)">Светлый</button>
-                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="true" data-caption="mybrand + darkMode: true">darkMode: true</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-caption="mybrand + darkMode: 'light'">darkMode: 'light'</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="dark" data-caption="mybrand + darkMode: 'dark'">darkMode: 'dark'</button>
                     <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="auto" data-caption="mybrand + darkMode: 'auto'">darkMode: 'auto'</button>
                 </div>
             </div>
@@ -920,8 +924,8 @@ XPopup.update({ skinMod: 'brand-accent' });
 XPopup.open({
     type: 'inline',
     skin: 'mybrand',
-    darkMode: true,                 // true | false | 'auto'
-    headerCaption: 'mybrand + darkMode: true',
+    darkMode: 'dark',               // 'light' | 'dark' | 'auto'
+    headerCaption: "mybrand + darkMode: 'dark'",
     content: '#custom-skins-demo-content',
     footerActions: [
         { xtype: 'close', text: 'Закрыть', classes: 'btn btn-sm btn-primary' }
@@ -939,9 +943,9 @@ XPopup.open({
                     показывает связку скина, модификаторов и автотемы.
                 </p>
                 <div>
-                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="false" data-skinmod="brand-compact" data-caption="mybrand + brand-compact">brand-compact</button>
-                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="false" data-skinmod="brand-accent" data-caption="mybrand + brand-accent">brand-accent</button>
-                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="false" data-skinmod="brand-compact.brand-accent" data-caption="mybrand + оба модификатора">brand-compact + brand-accent</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-compact" data-caption="mybrand + brand-compact">brand-compact</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-accent" data-caption="mybrand + brand-accent">brand-accent</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-compact.brand-accent" data-caption="mybrand + оба модификатора">brand-compact + brand-accent</button>
                     <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="auto" data-skinmod="brand-compact.brand-accent" data-caption="mybrand + darkMode: 'auto' + моды">Всё вместе + auto</button>
                 </div>
             </div>
@@ -985,7 +989,7 @@ XPopup.open({
                     </td>
                 </tr>
                 <tr>
-                    <td><code>darkMode: true</code> не включает тёмную версию скина</td>
+                    <td><code>darkMode: 'dark'</code> не включает тёмную версию скина</td>
                     <td>
                         Плагин ищет класс с суффиксом <code>-dark</code>: для <code>skin: 'mybrand'</code>
                         нужен <code>.b-xpopup_skin_mybrand-dark</code>. Если в <code>skin</code> уже есть
@@ -997,7 +1001,7 @@ XPopup.open({
                     <td><code>darkMode: 'auto'</code> не реагирует на смену темы</td>
                     <td>
                         Убедитесь, что у окна (или в <code>setGlobalSettings</code>) задано именно
-                        <code>darkMode: 'auto'</code>, а не <code>true</code>/<code>false</code>.
+                        <code>darkMode: 'auto'</code>, а не <code>'light'</code>/<code>'dark'</code>.
                         Плагин слушает <code>prefers-color-scheme: dark</code> через <code>matchMedia</code>;
                         если <code>matchMedia</code> недоступен, используется светлая тема.
                     </td>
@@ -1048,7 +1052,7 @@ XPopup.open({
             </p>
             <p class="mb-0">
                 Проверьте: скругления, цвета, тень, отступы и кнопку закрытия. При
-                <code>darkMode: true</code> или <code>'auto'</code> подставляется класс
+                <code>darkMode: 'dark'</code> или <code>'auto'</code> подставляется класс
                 <code>b-xpopup_skin_mybrand-dark</code>.
             </p>
         </div>
@@ -1059,17 +1063,10 @@ XPopup.open({
     $(document).ready(function() {
         $(".js-custom-skin-demo").click(function() {
             var $btn = $(this);
-            var dark = $btn.data("dark");
-            if (dark === "true") {
-                dark = true;
-            } else if (dark === "false") {
-                dark = false;
-            }
-
             XPopup.open({
                 type: 'inline',
                 skin: 'mybrand',
-                darkMode: dark,
+                darkMode: $btn.attr("data-dark"),
                 skinMod: $btn.data("skinmod") || "",
                 headerCaption: $btn.data("caption"),
                 headerSubcaption: 'Скин mybrand из руководства',

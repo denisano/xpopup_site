@@ -410,7 +410,8 @@ ob_start();
 						<code>data-xpopup-max-width</code>,
 						<code>data-xpopup-size-mode</code>
 					</td>
-					<td>Размеры: числа или проценты, например <code>"600"</code>,
+					<td><code>data-xpopup-dark-mode</code>: <code>light</code>, <code>dark</code>
+						или <code>auto</code>. Размеры: числа или проценты, например <code>"600"</code>,
 						<code>"80%"</code>.</td>
 				</tr>
 				<tr>

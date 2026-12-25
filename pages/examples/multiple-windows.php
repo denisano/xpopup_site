@@ -123,7 +123,7 @@ XPopup.open({
 							type: 'inline',
 							boxId: 3,
 							skin: 'ios',
-							darkMode: true,
+							darkMode: 'dark',
 							headerCaption: 'Бокс 3 — iOS Dark',
 							content: '#multi-content-box3'
 						}, this);
@@ -156,7 +156,7 @@ XPopup.open({
     type: 'inline',
     boxId: 3,
     skin: 'ios',
-    darkMode: true,
+    darkMode: 'dark',
     headerCaption: 'Бокс 3 — iOS Dark',
     content: '#content-box3'
 });

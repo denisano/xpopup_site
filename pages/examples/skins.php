@@ -8,9 +8,10 @@ ob_start();
 	<p class="lead">
 		XPopup поставляется с 11 светлыми скинами и их 11 тёмными версиями (всего 22), а также
 		модификаторами, которые можно комбинировать. Скины управляются через опцию <code>skin</code>
-		(включая <code>'auto'</code> — выбор под платформу), тёмная версия — через
-		<code>darkMode: true</code>, <code>darkMode: 'auto'</code> (по системной теме с живым переключением)
-		или суффикс <code>-dark</code> в имени скина, модификаторы — через <code>skinMod</code>.
+		(включая <code>'auto'</code> — выбор под платформу), тема — через
+		<code>darkMode: 'light'</code> / <code>darkMode: 'dark'</code> / <code>darkMode: 'auto'</code>
+		(по системной теме с живым переключением) или суффикс <code>-dark</code> в имени скина,
+		модификаторы — через <code>skinMod</code>.
 	</p>
 	<p>
 		Хотите добавить собственный скин (светлую и тёмную версию) или свой модификатор?
@@ -466,28 +467,30 @@ XPopup.open({
 		<code>vk-dark</code>, <code>lite-dark</code>, <code>ios-dark</code>, <code>material3-dark</code>,
 		<code>ya-dark</code>, <code>gos-dark</code>, <code>windows-dark</code>,
 		<code>linux-gnome-dark</code>, <code>macos-dark</code>. Включить её можно явно (имя скина
-		с суффиксом <code>-dark</code>), флагом <code>darkMode: true</code> — плагин добавит
+		с суффиксом <code>-dark</code>), значением <code>darkMode: 'dark'</code> — плагин добавит
 		<code>-dark</code> к имени скина, если он ещё не тёмный, — или режимом <code>darkMode: 'auto'</code>.
+		Опция <code>darkMode</code> принимает строки <code>'light'</code> (по умолчанию), <code>'dark'</code>
+		и <code>'auto'</code>.
 	</p>
 	<div class="alert alert-info">
 		<strong><code>darkMode: 'auto'</code></strong> — плагин сам выбирает тему по системной настройке
 		<code>prefers-color-scheme: dark</code> и переключает уже открытые окна в реальном времени
 		при смене темы в ОС (без перезагрузки контента). Если <code>matchMedia</code> недоступен,
-		используется светлая тема. Явные <code>true</code> / <code>false</code> — как и раньше,
+		используется светлая тема. Явные <code>'light'</code> / <code>'dark'</code>
 		фиксируют режим.
 	</div>
 
 	<div class="cards">
 		<div class="card">
 			<div class="card-body">
-				<h3 class="card-title" id="skinmod-darkmode"><code>darkMode: true</code> <a class="anchor-link" href="#skinmod-darkmode">#</a></h3>
+				<h3 class="card-title" id="skinmod-darkmode"><code>darkMode: 'dark'</code> <a class="anchor-link" href="#skinmod-darkmode">#</a></h3>
 				<p class="card-text">
 					Один и тот же скин в светлом и тёмном варианте, а также явное указание тёмного скина.
 				</p>
 				<div>
 					<button class="btn btn-xs btn-primary js-skins-light-default">default (светлый)</button>
-					<button class="btn btn-xs btn-primary js-skins-darkmode-default">default + darkMode: true</button>
-					<button class="btn btn-xs btn-primary js-skins-darkmode-vk">vk + darkMode: true</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-default">default + darkMode: 'dark'</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-vk">vk + darkMode: 'dark'</button>
 					<button class="btn btn-xs btn-primary js-skins-darkmode-auto">darkMode: 'auto' (по системной теме)</button>
 					<button class="btn btn-xs btn-primary js-skins-explicit-vk-dark">skin: 'vk-dark'</button>
 				</div>
@@ -512,9 +515,9 @@ XPopup.open({
 						XPopup.open({
 							type: 'inline',
 							skin: 'default',
-							darkMode: false,
+							darkMode: 'light',
 							headerCaption: 'default (светлый)',
-							headerSubcaption: 'darkMode: false',
+							headerSubcaption: "darkMode: 'light'",
 							content: '#skins-content'
 						}, this);
 					});
@@ -522,9 +525,9 @@ XPopup.open({
 						XPopup.open({
 							type: 'inline',
 							skin: 'default',
-							darkMode: true,
+							darkMode: 'dark',
 							headerCaption: 'default-dark',
-							headerSubcaption: 'скин default + darkMode: true',
+							headerSubcaption: "скин default + darkMode: 'dark'",
 							content: '#skins-content'
 						}, this);
 					});
@@ -532,9 +535,9 @@ XPopup.open({
 						XPopup.open({
 							type: 'inline',
 							skin: 'vk',
-							darkMode: true,
+							darkMode: 'dark',
 							headerCaption: 'vk-dark',
-							headerSubcaption: 'скин vk + darkMode: true',
+							headerSubcaption: "скин vk + darkMode: 'dark'",
 							content: '#skins-content'
 						}, this);
 					});
@@ -579,10 +582,10 @@ XPopup.open({
     content: '#skins-content'
 });
 
-// Флаг darkMode добавляет -dark к имени скина
+// Значение darkMode: 'dark' добавляет -dark к имени скина
 XPopup.open({
     skin: 'vk',
-    darkMode: true,          // -> vk-dark
+    darkMode: 'dark',        // -> vk-dark
     headerCaption: 'VK Dark',
     content: '#skins-content'
 });
@@ -591,7 +594,7 @@ XPopup.open({
 // (уже открытые окна переключаются в реальном времени)
 XPopup.open({
     skin: 'vk',
-    darkMode: 'auto',        // "auto" | true | false
+    darkMode: 'auto',        // 'light' | 'dark' | 'auto'
     headerCaption: 'VK Auto',
     content: '#skins-content'
 });
@@ -661,7 +664,7 @@ XPopup.open({
 						XPopup.open({
 							type: 'inline',
 							skin: 'auto',
-							darkMode: false,
+							darkMode: 'light',
 							headerCaption: 'skin: auto',
 							headerSubcaption: 'Системный скин, светлая тема',
 							content: '#skins-content'

@@ -41,8 +41,8 @@
             <div class="xpopup-setting-row">
                 <label for="xpopup-global-darkMode">🌙 Dark Mode:</label>
                 <select id="xpopup-global-darkMode" class="xpopup-setting-select">
-                    <option value="false">Выключен</option>
-                    <option value="true">Включен</option>
+                    <option value="light">Светлый</option>
+                    <option value="dark">Тёмный</option>
                     <option value="auto">Auto (по системе)</option>
                 </select>
             </div>
@@ -410,7 +410,7 @@
         /** Значения по умолчанию */
         const DEFAULT_SETTINGS = {
             lang: 'ru',
-            darkMode: 'false',
+            darkMode: 'light',
             skin: 'default',
             loader: 'default',
             minLoadingTimeout: 0,
@@ -428,6 +428,17 @@
         // ============================================================
 
         /**
+         * Приводит сохранённое значение darkMode к строковому API:
+         * 'light' | 'dark' | 'auto'. Старые 'false'/'true' из localStorage
+         * поддерживаются для миграции.
+         */
+        function normalizeDarkMode(value) {
+            if (value === 'auto') return 'auto';
+            if (value === 'dark' || value === 'true' || value === true) return 'dark';
+            return 'light';
+        }
+
+        /**
          * Загрузка настроек из localStorage
          * @returns {Object} Объект с настройками
          */
@@ -437,10 +448,12 @@
                 try {
                     const parsed = JSON.parse(saved);
                     // Мержим с DEFAULT_SETTINGS на случай добавления новых полей
-                    return {
+                    const merged = {
                         ...DEFAULT_SETTINGS,
                         ...parsed
                     };
+                    merged.darkMode = normalizeDarkMode(merged.darkMode);
+                    return merged;
                 } catch (e) {
                     console.warn('[XPopup Settings] Failed to parse saved settings:', e);
                     return {
@@ -475,14 +488,11 @@
                 globalConfig.common.lang = settings.lang;
             }
 
-            // Тёмный режим: 'auto' передаём как есть — плагин сам следит
-            // за prefers-color-scheme и переключает открытые окна
+            // Тёмный режим: строка 'light' | 'dark' | 'auto'.
+            // 'auto' передаём как есть — плагин сам следит за prefers-color-scheme
+            // и переключает открытые окна
             if (settings.darkMode !== undefined) {
-                if (settings.darkMode === 'auto') {
-                    globalConfig.common.darkMode = 'auto';
-                } else {
-                    globalConfig.common.darkMode = settings.darkMode === 'true';
-                }
+                globalConfig.common.darkMode = normalizeDarkMode(settings.darkMode);
             }
 
             // Скин
@@ -564,7 +574,7 @@
          */
         function updateUI(settings) {
             $('#xpopup-global-lang').val(settings.lang);
-            $('#xpopup-global-darkMode').val(settings.darkMode);
+            $('#xpopup-global-darkMode').val(normalizeDarkMode(settings.darkMode));
             $('#xpopup-global-skin').val(settings.skin);
             $('#xpopup-global-loader').val(settings.loader);
             $('#xpopup-global-minLoadingTimeout').val(settings.minLoadingTimeout);

@@ -93,7 +93,7 @@ $pageFooter ??= '';
 					'common': {
 						'debug': true,
 						// 'lang': 'en',
-						// 'darkMode': true,
+						// 'darkMode': 'dark',
 					}
 				});
 			}

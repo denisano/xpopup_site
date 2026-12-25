@@ -196,8 +196,8 @@ ob_start();
 							<div class="col form-group">
 								<label>darkMode</label>
 								<select id="example2_darkMode" class="form-control">
-									<option value="false">false</option>
-									<option value="true">true (тёмная версия скина)</option>
+									<option value="light">light (светлая версия скина)</option>
+									<option value="dark">dark (тёмная версия скина)</option>
 									<option value="auto">auto (по системной теме)</option>
 								</select>
 							</div>
@@ -295,7 +295,7 @@ ob_start();
 						bodyScrollable: 'boolean', //разрешить ли прокрутку контента страницы (содержимое body) при открытом popop-окне
 
 						lang: 'string',
-						darkMode: 'boolean|string', // true | false | 'auto'
+						darkMode: 'string', // 'light' | 'dark' | 'auto'
 						debug: 'boolean',
 
 						skin: 'string',
@@ -370,13 +370,6 @@ ob_start();
 									options[key] = true;
 								else if (val == 'false')
 									options[key] = false;
-							} else if (type == 'boolean|string') {
-								if (val == 'true')
-									options[key] = true;
-								else if (val == 'false')
-									options[key] = false;
-								else
-									options[key] = val;
 							} else if (type == 'integer') {
 								options[key] = parseInt(val);
 							} else {
