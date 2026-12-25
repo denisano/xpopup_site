@@ -51,7 +51,6 @@ xpopup_site/
 │       ├── ajax-placeholder.php
 │       ├── iframe.php
 │       ├── media.php
-│       ├── image-gallery-advanced.php
 │       ├── skins.php
 │       ├── headers-footers-actions.php
 │       ├── icons.php

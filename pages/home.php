@@ -396,7 +396,7 @@ XPopup.open({
         <ul>
             <li><a href="<?= pageUrl('examples/inline-content') ?>">Inline и формы</a></li>
             <li><a href="<?= pageUrl('examples/ajax') ?>">AJAX-загрузка</a></li>
-            <li><a href="<?= pageUrl('examples/media') ?>">Фото и галереи</a></li>
+            <li><a href="<?= pageUrl('examples/media') ?>">Фото, галереи и действия</a></li>
         </ul>
     </div>
 </div>

@@ -33,8 +33,7 @@ $isHome = $page === 'home' || empty($page);
                         <li><a href="<?= pageUrl('examples/ajax-advanced') ?>" class="<?= strpos($page, 'ajax-advanced') !== false ? 'active' : '' ?>">AJAX (продвинутый)</a></li>
                         <li><a href="<?= pageUrl('examples/ajax-placeholder') ?>" class="<?= strpos($page, 'ajax-placeholder') !== false ? 'active' : '' ?>">AJAX со скелетоном</a></li>
                         <li><a href="<?= pageUrl('examples/iframe') ?>" class="<?= strpos($page, 'iframe') !== false ? 'active' : '' ?>">Iframe</a></li>
-                        <li><a href="<?= pageUrl('examples/media') ?>" class="<?= strpos($page, 'media') !== false ? 'active' : '' ?>">Фото и галереи</a></li>
-                        <li><a href="<?= pageUrl('examples/image-gallery-advanced') ?>" class="<?= strpos($page, 'image-gallery-advanced') !== false ? 'active' : '' ?>">Галерея: Zoom, Свайпы</a></li>
+                        <li><a href="<?= pageUrl('examples/media') ?>" class="<?= strpos($page, 'media') !== false ? 'active' : '' ?>">Фото, галереи и действия</a></li>
                     </ul>
                 </div>
 

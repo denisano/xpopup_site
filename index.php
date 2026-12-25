@@ -9,6 +9,15 @@ $page = $_GET['page'] ?? 'home';
 $page = preg_replace('/[^a-z0-9_\-\/]/i', '', (string) $page);
 $page = trim($page, '/');
 
+// Старые адреса объединённых страниц ведут на актуальную страницу.
+$pageAliases = [
+	'examples/image-gallery-advanced' => 'examples/media',
+];
+if (isset($pageAliases[$page])) {
+	header('Location: index.php?page=' . $pageAliases[$page], true, 302);
+	exit;
+}
+
 $pagePath = "pages/$page.php";
 
 // Неизвестная/несуществующая страница — показываем главную,
