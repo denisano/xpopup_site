@@ -26,13 +26,6 @@ ob_start();
                         href="#example1-form-content">Показать форму входа</a>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-forms-1").xpopup({
-                        maxWidth: 350
-                    });
-                });
-            </script>
             <div class="card-code" id="example1_code">
                 <script>
                     printCodeSnippet('html', 'Код триггера', `
@@ -82,11 +75,6 @@ $(".b-xpopup-trigger-forms-1").xpopup({
                         data-xpopup-back-btn="true" href="#example2-step1-content">Открыть первый шаг</a>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-forms-2").xpopup();
-                });
-            </script>
             <div class="card-code" id="example2_code">
                 <script>
                     printCodeSnippet('html', 'Код триггера', `
@@ -149,11 +137,6 @@ $(document).ready(function () {
                     историей всплывающих окон.
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-forms-3").xpopup();
-                });
-            </script>
             <div class="card-code" id="example3_code">
                 <script>
                     printCodeSnippet('html', 'Код триггера', `
@@ -216,5 +199,7 @@ $(document).ready(function () {
     </div>
 
 </div>
+<script src="assets/js/pages/forms-modal-chains.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

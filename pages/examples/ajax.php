@@ -23,15 +23,6 @@ ob_start();
 				</div>
 			</div>
 
-			<script>
-				XPopup.setGlobalSettings({
-					common: {
-						skin: 'vk',
-						headerCaption: 'Hello!'
-					}
-				})
-				$(".b-xpopup-trigger-1").xpopup();
-			</script>
 
 			<div class="card-code" id="example1_code">
 				<script>
@@ -73,11 +64,6 @@ ob_start();
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-3").xpopup();
-				});
-			</script>
 
 			<div class="card-code" id="example3_code">
 				<script>
@@ -107,5 +93,7 @@ ob_start();
 	</div><!-- /.cards -->
 
 </div>
+<script src="assets/js/pages/ajax.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

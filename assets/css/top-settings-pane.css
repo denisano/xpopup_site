@@ -1,0 +1,168 @@
+/*----------------------------------------------
+ * ПЛАВАЮЩАЯ ИКОНКА НАСТРОЕК
+ *----------------------------------------------*/
+.xpopup-settings-trigger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    cursor: pointer;
+    background: #2c3e50;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.xpopup-settings-trigger:hover {
+    transform: scale(1.05);
+    background: #34495e;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.xpopup-settings-trigger:hover .xpopup-settings-icon {
+    transform: rotate(30deg);
+}
+
+.xpopup-settings-icon {
+    font-size: 24px;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+/*----------------------------------------------
+ * СТИЛИ ДЛЯ КОНТЕНТА ВНУТРИ ПОПАПА
+ * (минимальные, остальное делает XPopup в тёмном режиме)
+ *----------------------------------------------*/
+.xpopup-settings-inner {
+    padding: 5px 0;
+    min-width: 280px;
+}
+
+/* Группы настроек */
+.xpopup-settings-group {
+    margin-bottom: 5px;
+}
+
+.xpopup-settings-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+    margin-bottom: 12px;
+    padding-left: 2px;
+}
+
+/* Строка настройки */
+.xpopup-setting-row {
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.xpopup-setting-row label {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 100px;
+    cursor: pointer;
+}
+
+/* Поля ввода (select) */
+.xpopup-setting-select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 12px;
+    flex: 1;
+    cursor: pointer;
+    background: #f8f9fa;
+    transition: all 0.2s ease;
+}
+
+.xpopup-setting-select:hover {
+    border-color: #667eea;
+}
+
+.xpopup-setting-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* Разделитель */
+.xpopup-setting-divider {
+    height: 1px;
+    background: #e9ecef;
+    margin: 16px 0;
+}
+
+/* Статус применения */
+.xpopup-settings-status {
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 14px;
+    padding: 4px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.xpopup-settings-status.show {
+    opacity: 1;
+}
+
+/* Кнопка сброса */
+.xpopup-settings-reset {
+    width: 100%;
+    padding: 9px 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.xpopup-settings-reset:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+.xpopup-settings-reset:active {
+    transform: translateY(0);
+}
+
+/*----------------------------------------------
+ * АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+ *----------------------------------------------*/
+@media (max-width: 768px) {
+    .xpopup-settings-trigger {
+        top: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .xpopup-settings-icon {
+        font-size: 20px;
+    }
+
+    .xpopup-settings-inner {
+        min-width: 260px;
+    }
+
+    .xpopup-setting-row label {
+        min-width: 85px;
+        font-size: 12px;
+    }
+}

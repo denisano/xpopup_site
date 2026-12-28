@@ -28,11 +28,6 @@ ob_start();
 						заголовком</a>
 				</div>
 			</div>
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-header-1").xpopup();
-				});
-			</script>
 			<div class="card-code" id="example1_code">
 				<script>
 					printCodeSnippet('html', 'Код триггера', `
@@ -67,11 +62,6 @@ $(document).ready(function () {
 						href="javascript:void(0);">Открыть первое окно</a>
 				</div>
 			</div>
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-header-2").xpopup();
-				});
-			</script>
 			<div class="card-code" id="example2_code">
 				<script>
 					printCodeSnippet('html', 'Код триггера', `
@@ -131,11 +121,6 @@ $(document).ready(function () {
 						href="#example3-content">Показать окно</a>
 				</div>
 			</div>
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-header-3").xpopup();
-				});
-			</script>
 			<div class="card-code" id="example3_code">
 				<script>
 					printCodeSnippet('html', 'Код триггера', `
@@ -170,11 +155,6 @@ $(document).ready(function () {
 						href="#example4-content">Показать окно</a>
 				</div>
 			</div>
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-header-4").xpopup();
-				});
-			</script>
 			<div class="card-code" id="example4_code">
 				<script>
 					printCodeSnippet('html', 'Код триггера', `
@@ -244,5 +224,7 @@ $(document).ready(function () {
 
 	</div>
 </div>
+<script src="assets/js/pages/headers-footers-actions.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

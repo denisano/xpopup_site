@@ -1,0 +1,311 @@
+/* Скелетон для диалога */
+.dialog-skeleton {
+    padding: 0;
+    background: #fff;
+    width: 600px;
+}
+
+.dialog-header-skeleton {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+    gap: 12px;
+}
+
+.avatar-skeleton {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.info-skeleton {
+    flex: 1;
+}
+
+.name-skeleton {
+    width: 150px;
+    height: 18px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.status-skeleton {
+    width: 80px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.messages-skeleton {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 350px;
+}
+
+.message-skeleton {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.message-skeleton.left {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: #e9ecef;
+}
+
+.message-skeleton.right {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: linear-gradient(90deg, #cfe2ff 25%, #dfebff 50%, #cfe2ff 75%);
+    background-size: 200% 100%;
+    width: 55%;
+}
+
+.message-skeleton.short {
+    width: 40%;
+}
+
+.message-skeleton.medium {
+    width: 60%;
+}
+
+.message-skeleton.long {
+    width: 75%;
+}
+
+.input-skeleton {
+    margin: 16px 20px 20px;
+    height: 42px;
+    border-radius: 21px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Скелетон для карточки товара */
+.product-skeleton {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-image-skeleton {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.product-details-skeleton {
+    flex: 1;
+}
+
+.product-title-skeleton {
+    height: 24px;
+    width: 70%;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.product-price-skeleton {
+    height: 28px;
+    width: 40%;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.product-desc-skeleton {
+    height: 14px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.product-desc-skeleton:last-child {
+    width: 80%;
+}
+
+/* Стили для реального диалога (AJAX-контент) */
+.real-dialog {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.real-dialog-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+    gap: 12px;
+}
+
+.real-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #6c757d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.real-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.real-status {
+    font-size: 12px;
+    color: #28a745;
+}
+
+.real-messages {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 350px;
+}
+
+.real-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 75%;
+}
+
+.real-message.received {
+    align-self: flex-start;
+}
+
+.real-message.sent {
+    align-self: flex-end;
+}
+
+.real-message-bubble {
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: #f0f0f0;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+
+.real-message.sent .real-message-bubble {
+    background: #007bff;
+    color: white;
+}
+
+.real-message-time {
+    font-size: 10px;
+    color: #6c757d;
+    margin-top: 4px;
+    margin-left: 8px;
+}
+
+.real-dialog-input {
+    padding: 16px 20px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 12px;
+}
+
+.real-dialog-input input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 24px;
+    outline: none;
+}
+
+.real-dialog-input button {
+    padding: 10px 20px;
+    border-radius: 24px;
+}
+
+/* Реальный контент для карточки товара */
+.real-product {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+}
+
+.real-product-image {
+    width: 180px;
+    height: 180px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    flex-shrink: 0;
+}
+
+.real-product-details {
+    flex: 1;
+}
+
+.real-product-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.real-product-price {
+    font-size: 28px;
+    color: #dc3545;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.real-product-desc {
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+.real-product-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+}

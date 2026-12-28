@@ -1,5 +1,6 @@
 <?php
 $pageTitle = "Xpopup — лёгкие всплывающие окна для любого контента";
+$pageStyles = ['assets/css/pages/home.css'];
 
 ob_start();
 ?>
@@ -1009,157 +1010,9 @@ XPopup.close();
     <a class="b-xpopup-gallery" data-xpopup-gallery-id="quick" href="assets/images/example1/3.jpg" title="Цветок 3"></a>
 </div>
 
-<script>
-    // Функция для открытия галереи: кадры собираются из группы триггеров
-    function openQuickGallery() {
-        var triggerEl = document.querySelector('#quick-gallery-content .b-xpopup-gallery');
-        if (!triggerEl) return;
-        XPopup.open({
-            type: 'image'
-        }, triggerEl);
-    }
-</script>
-
-<style>
-    /* Стили для главной страницы */
-    .xpopup-hero {
-        display: inline-grid;
-        grid-template-columns: 3fr 2fr;
-        gap: 60px;
-        margin-bottom: 20px;
-    }
-
-    .xpopup-hero__logo {
-        margin-top: 55px;
-        margin-bottom: 35px;
-    }
-
-    .xpopup-hero__right {
-        background: url(assets/resources/header.svg) right no-repeat;
-    }
+<script src="assets/js/pages/home.js"></script>
 
 
-    .xpopup-hero__title {
-        margin-bottom: 2rem;
-        font-weight: 700;
-        font-size: 3.6rem;
-        line-height: 1;
-        color: #3c3c43;
-    }
-
-    .xpopup-hero__lead {
-        font-size: 2.4rem;
-        color: #67686e;
-        margin-bottom: 65px;
-    }
-
-    @media (max-width: 768px) {
-        .xpopup-hero {
-            display: block;
-        }
-
-        .xpopup-hero__logo {
-            margin-top: 0;
-        }
-
-        .xpopup-hero__right {
-            display: none;
-        }
-
-        .xpopup-hero__title {
-            margin-top: 20px;
-            font-size: 2.2rem;
-        }
-
-        .xpopup-hero__lead {
-            font-size: 1.6rem;
-
-        }
-
-    }
-
-    /* Быстрые примеры */
-    .quick-examples {
-        background: #f8f9fa;
-        border-radius: 12px;
-        padding: 20px;
-        margin-top: 10px;
-    }
-
-    .quick-example-item {
-        margin-bottom: 15px;
-    }
-
-    .quick-example-btn {
-        width: 140px;
-        margin-right: 10px;
-    }
-
-    .quick-example-desc {
-        font-size: 12px;
-        color: #6c757d;
-    }
-
-    /* Секции документации */
-    .doc-section {
-        background: #ffffff;
-        border: 1px solid #e9ecef;
-        border-radius: 12px;
-        padding: 20px;
-        margin-bottom: 25px;
-        transition: box-shadow 0.2s ease;
-    }
-
-    .doc-section:hover {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .doc-section h3 {
-        margin-top: 0;
-        margin-bottom: 15px;
-        font-size: 1.25rem;
-    }
-
-    .doc-demo {
-        margin: 15px 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-    }
-
-    .doc-links ul {
-        padding-left: 20px;
-        margin-bottom: 20px;
-    }
-
-    .doc-links li {
-        margin-bottom: 5px;
-    }
-
-    /* Адаптивность */
-    @media (max-width: 768px) {
-        .quick-example-btn {
-            width: 100%;
-            margin-right: 0;
-            margin-bottom: 5px;
-        }
-
-        .quick-example-desc {
-            display: block;
-            margin-top: 5px;
-        }
-
-        .doc-demo {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        .doc-demo .btn {
-            width: 100%;
-        }
-    }
-</style>
 
 <?php
 $pageBody = ob_get_clean();

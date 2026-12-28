@@ -20,18 +20,30 @@ ob_start();
     </p>
     <script>
         printCodeSnippet('javascript', 'Базовая подписка на событие', `
-$(document).on('xpopup_box_open_after', function (e, api, data) {
-    console.log('Попап открыт!', data);
+$(document).on('xpopup_box_open_after', function (e, api, data, context) {
+    console.log('Попап открыт!', data, context);
 });
             `);
     </script>
     <p>
-        Большинство событий передают два аргумента в обработчик:
+        Обработчик получает аргументы <code>(e, api, data, context)</code>:
     </p>
     <ul>
         <li><code>api</code> — ссылка на объект <code>XPopup</code> (XpopupApi)</li>
         <li><code>data</code> — объект с дополнительными данными события (опционально)</li>
+        <li><code>context</code> — контекст события (опционально): ядро передаёт
+            <code>{ winData, elements }</code> для событий, привязанных к окну/боксу.
+            <code>XPopup.emit(eventName, data, context)</code> передаёт свой контекст
+            тем же третьим аргументом; плагины получают его в <code>ctx</code> с явным
+            <code>boxId</code>.</li>
     </ul>
+    <p>
+        Хуки плагинов получают явный контекст <code>ctx</code> с полями <code>hook</code>,
+        <code>data</code>, <code>options</code>, <code>boxId</code>, <code>winData</code>,
+        <code>elements</code>; DOM-событие получает переданный <code>context</code> (а ядро
+        передаёт <code>{ winData, elements }</code>). Благодаря этому события и плагины
+        не зависят от общего активного бокса.
+    </p>
 
     <!-- ============================================================ -->
     <h2>События жизненного цикла бокса (Box)</h2>
@@ -111,7 +123,7 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
                 <tr>
                     <td><code>xpopup_window_settings_alter</code></td>
                     <td>Изменение настроек окна плагинами. <strong>Только хук плагинов</strong>
-                        (<code>pluginInvokeAll("window_settings_alter", opts)</code>); DOM-событие
+                        (<code>pluginInvokeAll("window_settings_alter", opts, context?)</code>); DOM-событие
                         ядром не генерируется, константа <code>EVENT_WINDOW_SETTINGS_ALTER</code>
                         объявлена, но <code>emit()</code> для неё не вызывается</td>
                     <td>—</td>
@@ -165,8 +177,9 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
         константа <code>EVENT_WINDOW_SETTINGS_ALTER</code> есть в API, но
         <code>$(document).on('xpopup_window_settings_alter', ...)</code> не сработает —
         ядро вызывает плагины напрямую через
-        <code>pluginInvokeAll("window_settings_alter", opts)</code> (хук
-        <code>onWindowSettingsAlter(ctx)</code>, изменяемые опции — в <code>ctx.options</code>).
+        <code>pluginInvokeAll("window_settings_alter", opts, context?)</code> (хук
+        <code>onWindowSettingsAlter(ctx)</code>, изменяемые опции — в <code>ctx.options</code>,
+        <code>ctx.boxId</code> — id собираемого бокса).
         Подробнее — в разделе
         <a href="<?= pageUrl('examples/plugins') ?>">Плагины</a>.
     </div>
@@ -222,33 +235,6 @@ $(document).on('xpopup_box_open_after', function (e, api, data) {
                     <pre id="events-log-1-content" style="margin:5px 0; font-size:12px;"></pre>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    // Подписка на события
-                    $(document).on('xpopup_box_open_after', function(e, api) {
-                        logEvent('events-log-1', '✅ box_open_after — попап открыт');
-                    });
-                    $(document).on('xpopup_box_closed', function(e, api) {
-                        logEvent('events-log-1', '❌ box_closed — попап закрыт');
-                    });
-
-                    $(".b-xpopup-trigger-events-1").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'События открытия/закрытия',
-                            content: '#events-content-1'
-                        }, this);
-                    });
-                });
-
-                function logEvent(containerId, message) {
-                    const $container = $('#' + containerId);
-                    const $content = $('#' + containerId + '-content');
-                    $container.show();
-                    const time = new Date().toLocaleTimeString();
-                    $content.append('[' + time + '] ' + message + '\n');
-                }
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Подписка на открытие/закрытие', `
@@ -280,27 +266,6 @@ $(document).on('xpopup_box_closed', function (e, api) {
                     <pre id="events-log-2-content" style="margin:5px 0; font-size:12px;"></pre>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(document).on('xpopup_window_new_status', function(e, api, data) {
-                        logEvent('events-log-2', '🔄 Статус: ' + data.oldStatus + ' → ' + data.newStatus);
-                    });
-                    $(document).on('xpopup_window_ready', function(e, api) {
-                        logEvent('events-log-2', '✅ window_ready — контент загружен');
-                    });
-
-                    $(".b-xpopup-trigger-events-2").click(function() {
-                        // Очищаем лог
-                        $('#events-log-2-content').text('');
-                        $('#events-log-2').show();
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Статусы окна',
-                            content: '#events-content-2'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Отслеживание статусов', `
@@ -334,26 +299,6 @@ $(document).on('xpopup_window_ready', function (e, api) {
                     <pre id="events-log-3-content" style="margin:5px 0; font-size:12px;"></pre>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(document).on('xpopup_window_ajax_request_before', function(e, api, ajaxOpts) {
-                        logEvent('events-log-3', '📤 Запрос: ' + ajaxOpts.url);
-                    });
-                    $(document).on('xpopup_window_ajax_success', function(e, api, data) {
-                        logEvent('events-log-3', '📥 Ответ получен, статус: ' + data.xhr.status);
-                    });
-
-                    $(".b-xpopup-trigger-events-3").click(function() {
-                        $('#events-log-3-content').text('');
-                        $('#events-log-3').show();
-                        XPopup.open({
-                            type: 'ajax',
-                            headerCaption: 'AJAX события',
-                            content: 'data/ajax-content-1.php'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Перехват AJAX', `
@@ -393,49 +338,6 @@ $(document).on('xpopup_window_ajax_success', function (e, api, data) {
                     <pre id="events-log-4-content" style="margin:5px 0; font-size:12px; max-height:300px; overflow-y:auto;"></pre>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    const events = [
-                        'xpopup_box_open_before',
-                        'xpopup_box_new_status',
-                        'xpopup_window_new_status',
-                        'xpopup_window_loading',
-                        'xpopup_window_render_content_before',
-                        'xpopup_window_change_before',
-                        'xpopup_window_change_after',
-                        'xpopup_box_open_after',
-                        'xpopup_window_ready',
-                        'xpopup_box_close_before',
-                        'xpopup_box_closing',
-                        'xpopup_window_dispose_before',
-                        'xpopup_window_dispose_after',
-                        'xpopup_box_close_after',
-                        'xpopup_box_closed',
-                        'xpopup_popup_closed'
-                    ];
-
-                    events.forEach(function(eventName) {
-                        $(document).on(eventName, function(e, api, data) {
-                            const shortName = eventName.replace('xpopup_', '');
-                            let extra = '';
-                            if (data && data.newStatus) {
-                                extra = ' (' + data.oldStatus + ' → ' + data.newStatus + ')';
-                            }
-                            logEvent('events-log-4', '📌 ' + shortName + extra);
-                        });
-                    });
-
-                    $(".b-xpopup-trigger-events-4").click(function() {
-                        $('#events-log-4-content').text('');
-                        $('#events-log-4').show();
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Полный цикл',
-                            content: '#events-content-4'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Подписка на все события', `
@@ -472,6 +374,12 @@ events.forEach(function (eventName) {
                 <p class="card-text">
                     Опция <code>eventsCommands</code> позволяет назначить команды, которые выполнятся
                     при наступлении определённых событий (например, перезагрузка страницы после закрытия).
+                </p>
+                <p class="card-text">
+                    Для каждого окна подписки создаются отдельно: они привязаны к
+                    <code>boxId</code> и <code>id</code> окна, не срабатывают для чужих окон/боксов
+                    и автоматически снимаются при закрытии, <code>dispose</code>, <code>update()</code>
+                    и переносе окна в другой бокс.
                 </p>
                 <p class="card-text">
                     <strong>Внимание:</strong> для работы требуется XSyst. В данном примере
@@ -663,5 +571,7 @@ XPopup.open({
     </div>
 
 </div>
+<script src="assets/js/pages/events.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

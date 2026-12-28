@@ -81,25 +81,6 @@ ob_start();
                     <button class="btn btn-xs btn-secondary b-xpopup-trigger-close-inside-noheader">inside (без header)</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-inside").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Кнопка inside',
-                            closeBtnType: 'inside',
-                            content: '#close-content'
-                        }, this);
-                    });
-                    $(".b-xpopup-trigger-close-inside-noheader").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            closeBtnType: 'inside',
-                            content: '#close-content-noheader'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'inside', `
@@ -131,18 +112,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-close-outside">outside (маленькое окно)</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-outside").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            closeBtnType: 'outside',
-                            width: 400,
-                            content: '#close-content-outside'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'outside', `
@@ -179,19 +148,6 @@ XPopup.open({
                     и уменьшайте высоту браузера — кнопка переместится внутрь контейнера.
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-outside-adaptive").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            closeBtnType: 'outside',
-                            width: '90%',
-                            height: '80%',
-                            content: '#close-content-adaptive'
-                        }, this);
-                    });
-                });
-            </script>
         </div>
 
         <!-- Режим screen -->
@@ -207,19 +163,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-close-screen">screen (sizeMode='screen')</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-screen").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Кнопка screen',
-                            closeBtnType: 'screen',
-                            sizeMode: 'screen',
-                            content: '#close-content-screen'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'screen', `
@@ -249,11 +192,6 @@ XPopup.open({
                     </a>
                 </p>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-image").xpopup();
-                });
-            </script>
         </div>
 
         <!-- Режим none -->
@@ -268,24 +206,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-close-none">none (без кнопки)</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-close-none").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Без кнопки закрытия',
-                            closeBtnType: 'none',
-                            footerActions: [{
-                                xtype: 'close',
-                                text: 'Закрыть',
-                                classes: 'btn btn-primary',
-                                position: 'center'
-                            }],
-                            content: '#close-content-none'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'none', `
@@ -393,5 +313,7 @@ XPopup.open({
     </div>
 
 </div>
+<script src="assets/js/pages/close-button.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

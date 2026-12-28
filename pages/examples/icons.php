@@ -184,33 +184,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-icons-default">Показать</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-icons-default").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            skin: 'default',
-                            headerCaption: 'Default скин',
-                            headerSubcaption: 'Иконки наследуют цвет шапки',
-                            backBtn: true,
-                            headerActions: [{
-                                    url: '#',
-                                    title: 'Действие 1',
-                                    iconClass: 'b-xpopup-ico b-xpopup-ico_question'
-                                },
-                                {
-                                    type: 'separator'
-                                },
-                                {
-                                    url: '#',
-                                    title: 'Действие 2'
-                                }
-                            ],
-                            content: '#icons-content'
-                        }, this);
-                    });
-                });
-            </script>
         </div>
 
         <!-- Скин: vk -->
@@ -224,33 +197,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-icons-vk">Показать</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-icons-vk").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            skin: 'vk',
-                            headerCaption: 'VK скин',
-                            headerSubcaption: 'Белые иконки на синей шапке',
-                            backBtn: true,
-                            headerActions: [{
-                                    url: '#',
-                                    title: 'Действие 1',
-                                    iconClass: 'b-xpopup-ico b-xpopup-ico_question'
-                                },
-                                {
-                                    type: 'separator'
-                                },
-                                {
-                                    url: '#',
-                                    title: 'Действие 2'
-                                }
-                            ],
-                            content: '#icons-content'
-                        }, this);
-                    });
-                });
-            </script>
         </div>
 
         <!-- Скин: strong -->
@@ -264,33 +210,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-icons-strong">Показать</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-icons-strong").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            skin: 'strong',
-                            headerCaption: 'Strong скин',
-                            headerSubcaption: 'Чёрные иконки, строгий стиль',
-                            backBtn: true,
-                            headerActions: [{
-                                    url: '#',
-                                    title: 'Действие 1',
-                                    iconClass: 'b-xpopup-ico b-xpopup-ico_question'
-                                },
-                                {
-                                    type: 'separator'
-                                },
-                                {
-                                    url: '#',
-                                    title: 'Действие 2'
-                                }
-                            ],
-                            content: '#icons-content'
-                        }, this);
-                    });
-                });
-            </script>
         </div>
 
         <!-- Скин: lite -->
@@ -304,20 +223,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-icons-lite">Показать</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-icons-lite").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            skin: 'lite',
-                            headerCaption: 'Lite скин',
-                            headerSubcaption: 'Белые иконки для тёмного фона',
-                            backBtn: true,
-                            content: '#icons-content'
-                        }, this);
-                    });
-                });
-            </script>
         </div>
 
     </div><!-- /.cards -->
@@ -397,5 +302,7 @@ XPopup.open({
     </div>
 
 </div>
+<script src="assets/js/pages/icons.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

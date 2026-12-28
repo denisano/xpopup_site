@@ -77,16 +77,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-1">Загрузить через AJAX</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-1").click(function() {
-                        XPopup.open({
-                            type: 'ajax',
-                            content: 'data/ajax-content-2.php' // содержит .b-xpopup-data-container
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'data/ajax-content-2.php (фрагмент)', `
@@ -115,16 +105,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-2">Открыть inline</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-2").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-2'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Inline-контент с data-container', `
@@ -156,16 +136,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-3">Открыть с действиями</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-3").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-3'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Контент с headerActions', `
@@ -194,16 +164,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-4">Открыть с анимацией</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-4").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-4'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Контент с анимациями', `
@@ -236,16 +196,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-5" data-xpopup-skin="vk" data-xpopup-header-caption="Триггер: VK">Открыть (триггер: VK)</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-5").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-5'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Триггер с data-атрибутами', `
@@ -280,16 +230,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-6">Открыть с футером</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-6").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-6'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Контент с footerActions', `
@@ -318,16 +258,6 @@ ob_start();
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-7">Открыть полный пример</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-dc-7").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#dc-content-7'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Полный пример data-container', `
@@ -568,5 +498,7 @@ ob_start();
     </div>
 
 </div>
+<script src="assets/js/pages/data-container.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

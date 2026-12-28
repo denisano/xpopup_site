@@ -110,20 +110,6 @@ window.XPopup.open({ ... });
                     <span class="js-api-open-result" style="margin-left:10px; font-weight:bold;"></span>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-open").click(function() {
-                        const id = XPopup.open({
-                            id: 'api-demo-open',
-                            type: 'inline',
-                            headerCaption: 'Открыто через API',
-                            content: '#api-content-basic',
-                            width: 520
-                        }, this);
-                        $(".js-api-open-result").text('open() вернул id: ' + id);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'open()', `
@@ -197,141 +183,6 @@ XPopup.open({ id: 'cart-popup' });
                     <button class="btn btn-xs btn-primary js-api-update-parent">Цепочка: обновить родителя по id</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    let apiLiveStep = 0;
-
-                    // --- Демо 1: обновление опций без потери состояния DOM ---
-                    $(".js-api-update-live").click(function() {
-                        apiLiveStep = 0;
-                        XPopup.open({
-                            id: 'api-live-window',
-                            type: 'inline',
-                            headerCaption: 'Живое окно',
-                            content: '#api-content-update-live',
-                            width: 560,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-live-caption', function() {
-                        apiLiveStep++;
-                        XPopup.update({
-                            headerCaption: 'Заголовок обновлён — раз ' + apiLiveStep
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-live-skin', function() {
-                        const win = XPopup.getCurrentWindow();
-                        const nextSkin = win && win.opts.skin === 'vk' ? 'default' : 'vk';
-                        XPopup.update({ skin: nextSkin });
-                    });
-
-                    $(document).on('click', '.js-api-live-size', function() {
-                        const win = XPopup.getCurrentWindow();
-                        const nextWidth = win && Number(win.opts.width) === 640 ? 560 : 640;
-                        XPopup.update({ width: nextWidth });
-                    });
-
-                    $(document).on('click', '.js-api-live-footer', function() {
-                        XPopup.update({
-                            footerActions: [
-                                { xtype: 'close', text: 'Закрыть', classes: 'btn btn-secondary', position: 'right' }
-                            ]
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-live-reset', function() {
-                        XPopup.update({
-                            headerCaption: 'Живое окно',
-                            skin: 'default',
-                            width: 560,
-                            footerActions: null
-                        });
-                    });
-
-                    // --- Демо 2: замена контента (inline / html) ---
-                    $(".js-api-update-content").click(function() {
-                        XPopup.open({
-                            id: 'api-content-window',
-                            type: 'inline',
-                            headerCaption: 'Замена контента',
-                            content: '#api-content-update-content-1',
-                            width: 560,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-content-inline', function() {
-                        XPopup.update({
-                            content: '#api-content-update-content-2',
-                            headerCaption: 'Второй inline-блок'
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-content-html', function() {
-                        XPopup.update({
-                            html: '<div style="padding:10px;">' +
-                                '<p>Этот контент сформирован как HTML-строка и передан в <code>update({ html })</code>.</p>' +
-                                '<button type="button" class="btn btn-xs btn-primary js-api-content-reset">Вернуть исходный inline-блок</button>' +
-                                '</div>',
-                            headerCaption: 'HTML из JavaScript'
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-content-reset', function() {
-                        XPopup.update({
-                            content: '#api-content-update-content-1',
-                            headerCaption: 'Замена контента'
-                        });
-                    });
-
-                    // --- Демо 3: обновление фонового окна по id ---
-                    $(".js-api-update-parent").click(function() {
-                        XPopup.open({
-                            id: 'api-parent-window',
-                            type: 'inline',
-                            headerCaption: 'Родитель (исходный)',
-                            content: '#api-content-parent',
-                            width: 540,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        });
-                        setTimeout(function() {
-                            const current = XPopup.getCurrentWindow();
-                            if (current && current.id === 'api-parent-window') {
-                                XPopup.open({
-                                    type: 'inline',
-                                    headerCaption: 'Дочернее окно',
-                                    content: '#api-content-child',
-                                    backBtn: true,
-                                    width: 540,
-                                    boxAnimation: false,
-                                    bgAnimation: false
-                                });
-                            }
-                        }, 300);
-                    });
-
-                    $(document).on('click', '.js-api-child-update-parent', function() {
-                        const updated = XPopup.update({
-                            headerCaption: 'Родитель обновлён по id',
-                            content: '#api-content-parent-updated'
-                        }, 'api-parent-window');
-                        $('.js-api-child-status')
-                            .show()
-                            .text(updated
-                                ? 'Фоновое окно обновлено: ' + updated.id + '. Нажмите «Назад», чтобы увидеть изменения.'
-                                : 'Родительское окно не найдено.');
-                    });
-
-                    $(document).on('click', '.js-api-child-back', function() {
-                        XPopup.back();
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'update(): опции без потери DOM', `
@@ -477,62 +328,6 @@ headerActions: [
                     <button class="btn btn-xs btn-primary js-api-inspect-open">Открыть инспектор окон</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    function apiDescribeWindows() {
-                        const current = XPopup.getCurrentWindow();
-                        const windows = XPopup.getWindows();
-                        const byId = current ? XPopup.getWindow(current.id) : null;
-                        const list = windows.map(function(w) {
-                            return {
-                                id: w.id,
-                                type: w.opts.type,
-                                caption: w.opts.headerCaption,
-                                parentId: w.parentId || null
-                            };
-                        });
-                        return 'getCurrentWindow(): ' +
-                            (current ? current.id + ' (type: ' + current.opts.type + ')' : 'null') +
-                            '\n' +
-                            'getWindows() — окон в боксе: ' + windows.length + '\n' +
-                            JSON.stringify(list, null, 2) + '\n' +
-                            'getWindow(current.id): ' + (byId ? byId.id : 'null');
-                    }
-
-                    $(".js-api-inspect-open").click(function() {
-                        XPopup.open({
-                            id: 'api-inspect-window',
-                            type: 'inline',
-                            headerCaption: 'Инспектор окон',
-                            content: '#api-content-inspect',
-                            width: 580,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-inspect-refresh', function() {
-                        const $out = $(this).closest('.b-xpopup__content').find('.js-api-inspect-output');
-                        $out.text(apiDescribeWindows());
-                    });
-
-                    $(document).on('click', '.js-api-inspect-child', function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Дочернее окно',
-                            content: '#api-content-inspect-child',
-                            backBtn: true,
-                            width: 580,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-inspect-back', function() {
-                        XPopup.back();
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Чтение данных окон', `
@@ -578,63 +373,6 @@ const updated = XPopup.update({ headerCaption: 'Новый' }, id);
                     <button class="btn btn-xs btn-primary js-api-ajax-switch">Заменить inline на AJAX</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    let apiAjaxTimer = null;
-
-                    $(".js-api-ajax-auto").click(function() {
-                        clearTimeout(apiAjaxTimer);
-                        const id = XPopup.open({
-                            id: 'api-ajax-window',
-                            type: 'ajax',
-                            headerCaption: 'AJAX №1 — откроется и обновится',
-                            content: 'data/ajax-content-1.php',
-                            width: 640,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-
-                        apiAjaxTimer = setTimeout(function() {
-                            if (!XPopup.getWindow(id)) return;
-                            XPopup.update({
-                                headerCaption: 'AJAX №2 — обновлено через update()',
-                                content: 'data/ajax-content-3.php',
-                                minLoadingTimeout: 400
-                            }, id);
-                        }, 2000);
-                    });
-
-                    $(".js-api-ajax-switch").click(function() {
-                        XPopup.open({
-                            id: 'api-ajax-switch-window',
-                            type: 'inline',
-                            headerCaption: 'Inline → AJAX',
-                            content: '#api-content-ajax-launcher',
-                            width: 580,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-load-ajax-1', function() {
-                        XPopup.update({
-                            type: 'ajax',
-                            content: 'data/ajax-content-1.php',
-                            headerCaption: 'AJAX №1 из inline',
-                            minLoadingTimeout: 300
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-load-ajax-3', function() {
-                        XPopup.update({
-                            type: 'ajax',
-                            content: 'data/ajax-content-3.php',
-                            headerCaption: 'AJAX №3 из inline',
-                            minLoadingTimeout: 300
-                        });
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Обновление AJAX-окна', `
@@ -682,75 +420,6 @@ XPopup.update({ type: 'inline', content: '#another-block' });
                     <button class="btn btn-xs btn-primary js-api-events-open">Открыть окно с логом событий</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    let apiEventLines = [];
-
-                    function apiRenderEvents() {
-                        const text = apiEventLines.join('\n');
-                        $('.b-xpopup__content .api-events-sink').each(function() {
-                            this.textContent = text;
-                            this.scrollTop = this.scrollHeight;
-                        });
-                    }
-
-                    $(".js-api-events-open").click(function() {
-                        apiEventLines = [];
-                        XPopup.open({
-                            id: 'api-events-window',
-                            type: 'inline',
-                            headerCaption: 'События update()',
-                            content: '#api-content-events-1',
-                            width: 580,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-events-options', function() {
-                        XPopup.update({
-                            headerCaption: 'События update() — ' + new Date().toLocaleTimeString()
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-events-content', function() {
-                        XPopup.update({
-                            content: '#api-content-events-2'
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-events-reset', function() {
-                        XPopup.update({
-                            content: '#api-content-events-1'
-                        });
-                    });
-
-                    $(document).on(
-                        [
-                            'xpopup_window_change_before.apiPage',
-                            'xpopup_window_change_after.apiPage',
-                            'xpopup_window_loading.apiPage',
-                            'xpopup_window_ready.apiPage',
-                            'xpopup_window_new_status.apiPage'
-                        ].join(' '),
-                        function(e, api, data) {
-                            if (!XPopup.getWindow('api-events-window')) return;
-
-                            let line = new Date().toLocaleTimeString() + ' — ' +
-                                e.type.replace(/^xpopup_/, '');
-                            if (data && data.newStatus) {
-                                line += ' (' + data.oldStatus + ' → ' + data.newStatus + ')';
-                            }
-
-                            apiEventLines.push(line);
-                            if (apiEventLines.length > 12) {
-                                apiEventLines.shift();
-                            }
-                            apiRenderEvents();
-                        }
-                    );
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Подписка на события update()', `
@@ -806,23 +475,6 @@ $(document).on('xpopup_window_new_status', function (e, api, data) {
                     <button class="btn btn-xs btn-primary js-api-close">Открыть и закрыть через 2 сек</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-close").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Автозакрытие',
-                            content: '#api-content-close',
-                            width: 480,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                        setTimeout(function() {
-                            XPopup.close('win');
-                        }, 2000);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'close()', `
@@ -860,49 +512,27 @@ if (XPopup.isCloseAllRequested()) {
             <div class="card-body">
                 <h3 class="card-title">XPopup.back(options, triggerEl) <a class="anchor-link" href="#api-back">#</a></h3>
                 <p class="card-text">
-                    Возвращает к родительскому окну. Используется кнопкой «Назад» в шапке,
-                    а также доступен для программного вызова.
+                    Возвращает к родительскому окну в том же боксе (открывает уже существующее
+                    родительское окно из стека). Используется кнопкой «Назад» в шапке, а также
+                    доступен для программного вызова. Бокс выбирается по <code>options.boxId</code>,
+                    затем по DOM-элементу <code>triggerEl</code> (если он находится внутри бокса),
+                    иначе берётся активный бокс. Если в выбранном боксе у текущего окна нет
+                    родителя в стеке, возвращает <code>false</code> и не переключает активный бокс;
+                    при успехе возвращает <code>true</code>.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary js-api-back">Цепочка с back()</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-back").click(function() {
-                        XPopup.open({
-                            id: 'api-back-parent',
-                            type: 'inline',
-                            headerCaption: 'Родитель',
-                            content: '#api-content-back-parent',
-                            width: 520,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-
-                    $(document).on('click', '.js-api-open-back-child', function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Дочернее',
-                            backBtn: true,
-                            content: '#api-content-back-child',
-                            width: 520,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        });
-                    });
-
-                    $(document).on('click', '.js-api-back-programmatic', function() {
-                        XPopup.back();
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'back()', `
-// Программный возврат к родительскому окну
+// Программный возврат к родительскому окну текущего бокса
 XPopup.back();
+
+// Явно указать бокс или элемент-триггер (например, из другого бокса)
+XPopup.back({ boxId: 2 });
+XPopup.back({}, triggerEl);
 
 // Проверить родителя текущего окна
 const current = XPopup.getCurrentWindow();
@@ -931,24 +561,6 @@ if (current && current.parentId) {
                     <span class="js-api-isopen-result" style="margin-left:10px; font-weight:bold;"></span>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-isopen").click(function() {
-                        const isOpen = XPopup.isOpen();
-                        $('.js-api-isopen-result').text('isOpen() = ' + isOpen);
-                        if (!isOpen) {
-                            XPopup.open({
-                                type: 'inline',
-                                headerCaption: 'isOpen() demo',
-                                content: '#api-content-isopen',
-                                width: 460,
-                                boxAnimation: false,
-                                bgAnimation: false
-                            }, this);
-                        }
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'isOpen()', `
@@ -993,25 +605,6 @@ if (XPopup.isOpen()) {
                     <button class="btn btn-xs btn-primary js-api-settings">После глобальных настроек</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-settings").click(function() {
-                        XPopup.setGlobalSettings({
-                            'common': {
-                                skin: 'vk',
-                                headerCaption: 'Глобальный заголовок'
-                            }
-                        });
-                        XPopup.open({
-                            type: 'inline',
-                            content: '#api-content-settings',
-                            width: 480,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'setGlobalSettings()', `
@@ -1051,41 +644,35 @@ XPopup.setGlobalSettings({
         <!-- emit() -->
         <div class="card">
             <div class="card-body">
-                <h3 class="card-title">XPopup.emit(eventName, data) <a class="anchor-link" href="#api-emit">#</a></h3>
+                <h3 class="card-title">XPopup.emit(eventName, data, context) <a class="anchor-link" href="#api-emit">#</a></h3>
                 <p class="card-text">
-                    Генерирует кастомное событие XPopup. Плагины и пользовательский код
-                    могут подписываться на события через <code>$(document).on()</code>.
+                    Генерирует кастомное событие XPopup: вызывает одноимённый хук плагинов
+                    (<code>xpopup_my_custom_event</code> → <code>my_custom_event</code> →
+                    <code>onMyCustomEvent(ctx)</code>) и генерирует DOM-событие на
+                    <code>document</code>. Пользовательский код может подписываться через
+                    <code>$(document).on()</code>; обработчик получает
+                    <code>(e, api, data, context)</code>.
+                </p>
+                <p class="card-text">
+                    Необязательный <code>context</code> — объект <code>{ boxId, winData, elements }</code>
+                    (можно передавать свои поля). Он передаётся плагинам в <code>ctx</code>
+                    (с явным <code>boxId</code>) и DOM-обработчику третьим аргументом после
+                    <code>api</code> и <code>data</code>, не завися от активного бокса.
                 </p>
                 <div>
                     <button class="btn btn-xs btn-primary js-api-emit">Сгенерировать событие</button>
                     <span class="js-api-emit-result" style="margin-left:10px; font-weight:bold;"></span>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(document).on('xpopup_my_custom_event.apiPage', function(e, api, data) {
-                        $('.js-api-emit-result').text(
-                            'Получено событие: ' + JSON.stringify(data)
-                        );
-                    });
-
-                    $(".js-api-emit").click(function() {
-                        XPopup.emit('xpopup_my_custom_event', {
-                            source: 'api-page',
-                            time: new Date().toLocaleTimeString()
-                        });
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'emit()', `
-// Генерация события
-XPopup.emit('xpopup_my_custom_event', { key: 'value' });
+// Генерация события с контекстом целевого бокса/окна
+XPopup.emit('xpopup_my_custom_event', { key: 'value' }, { boxId: 1 });
 
 // Подписка на событие
-$(document).on('xpopup_my_custom_event', function (e, api, data) {
-    console.log('Событие получено:', data.key);
+$(document).on('xpopup_my_custom_event', function (e, api, data, context) {
+    console.log('Событие получено:', data.key, context && context.boxId);
 });
                     `);
                 </script>
@@ -1106,6 +693,12 @@ $(document).on('xpopup_my_custom_event', function (e, api, data) {
                     <code>gallery</code>, <code>window_ctrl</code>.
                 </p>
                 <p class="card-text">
+                    <code>pluginInvokeAll(hookName, data, context?)</code> передаёт каждому
+                    плагину явный контекст
+                    <code>ctx = { hook, data, options, boxId, winData, elements }</code>.
+                    Необязательный <code>context</code> с полями
+                    <code>{ boxId, winData, elements, type }</code> адресует хук конкретному
+                    боксу или фоновому окну, не переключая активный бокс.
                     Живые примеры своих типов контента и хуков —
                     в разделе <a href="<?= pageUrl('examples/plugins') ?>">Плагины и свой контент</a>.
                 </p>
@@ -1115,31 +708,6 @@ $(document).on('xpopup_my_custom_event', function (e, api, data) {
                     <span class="js-api-plugin-result" style="margin-left:10px; font-weight:bold;"></span>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $('.js-api-plugin-register').click(function() {
-                        if (XPopup.pluginGet('custom.api_demo')) {
-                            $('.js-api-plugin-result').text('custom.api_demo уже зарегистрирован');
-                            return;
-                        }
-                        XPopup.registerPlugin('custom.api_demo', {
-                            echo(text) {
-                                return 'echo: ' + text;
-                            }
-                        });
-                        $('.js-api-plugin-result').text('custom.api_demo зарегистрирован');
-                    });
-
-                    $('.js-api-plugin-invoke').click(function() {
-                        const res = XPopup.pluginInvoke('custom.api_demo', 'echo', 'привет');
-                        $('.js-api-plugin-result').text(
-                            res === null
-                                ? 'pluginInvoke() вернул null (сначала зарегистрируйте плагин)'
-                                : String(res)
-                        );
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Плагины: получение и вызов', `
@@ -1158,7 +726,8 @@ const ajax = XPopup.pluginGetContentTypePlugin('ajax'); // content_type.ajax
 const res = XPopup.pluginInvoke('custom.api_demo', 'echo', 'привет'); // 'echo: привет'
 
 // Вызвать хук у всех плагинов вручную
-XPopup.pluginInvokeAll('window_settings_alter', opts);
+// context необязателен и позволяет явно указать целевой бокс/окно
+XPopup.pluginInvokeAll('window_settings_alter', opts, { boxId: 1 });
 
 // Плагин типа контента для open({ type: '...' }) должен иметь
 // fetchAndBuildContent(successCallback, errorCallback)
@@ -1171,20 +740,42 @@ XPopup.pluginInvokeAll('window_settings_alter', opts);
         <!-- addEventCommands() -->
         <div class="card">
             <div class="card-body">
-                <h3 class="card-title">XPopup.addEventCommands(eventName, commands) <a class="anchor-link" href="#api-event-commands">#</a></h3>
+                <h3 class="card-title">XPopup.addEventCommands(eventName, commandsData, owner?, scopeBoxId?, scopeWindowId?) <a class="anchor-link" href="#api-event-commands">#</a></h3>
                 <p class="card-text">
-                    Привязывает набор команд <code>XSyst.execCommands</code> к событию XPopup.
-                    Используется при интеграции с XSyst и декларативными настройками
-                    <code>eventsCommands</code> в опциях окна.
+                    Привязывает набор команд <code>XSyst.execCommands(commandsData)</code> к событию
+                    XPopup. Используется при интеграции с XSyst и декларативными настройками
+                    <code>eventsCommands</code> в опциях окна. Несколько подписок не затирают друг
+                    друга; метод возвращает функцию отписки.
+                </p>
+                <p class="card-text">
+                    Необязательные параметры: <code>owner</code> группирует подписки под уникальным
+                    namespace (их можно снять через <code>removeEventCommands(owner)</code>);
+                    <code>scopeBoxId</code> и <code>scopeWindowId</code> ограничивают срабатывание
+                    обработчика событиями указанного бокса/окна. Для декларативной опции
+                    <code>eventsCommands</code> владельцем считается конкретное окно: её обработчики
+                    привязаны к <code>boxId</code> и <code>id</code> окна (включая события
+                    <code>xpopup_window_*</code>), не срабатывают для чужих окон/боксов и
+                    очищаются при закрытии, <code>dispose</code>, <code>update()</code> и переносе
+                    окна в другой бокс. Вызов с двумя аргументами полностью совместим с прежним API.
                 </p>
             </div>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'addEventCommands()', `
-// При закрытии окна выполнить команды XSyst
-XPopup.addEventCommands('xpopup_box_closed', [
+// При закрытии бокса выполнить команды XSyst
+const unsubscribe = XPopup.addEventCommands('xpopup_box_closed', [
     { command: 'FlashMessage', text: 'Попап закрыт' }
 ]);
+// Позже: unsubscribe();
+
+// Ограничить подписку конкретным боксом/окном
+XPopup.addEventCommands(
+    'xpopup_window_ready',
+    [{ command: 'FlashMessage', text: 'Окно готово' }],
+    null,
+    1,
+    'my-window'
+);
 
 // Эквивалентная декларативная запись в опциях окна
 XPopup.open({
@@ -1213,14 +804,6 @@ XPopup.open({
                     <a class="btn btn-xs btn-primary js-api-jquery" data-xpopup-header-caption="jQuery плагин" href="#api-content-jquery">Кликни меня</a>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-jquery").xpopup({
-                        boxAnimation: false,
-                        bgAnimation: false
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'jQuery плагин', `
@@ -1264,59 +847,6 @@ $('.photos').xbox();
                     <pre class="js-api-full-log-content" style="margin:5px 0; font-size:12px;"></pre>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".js-api-full").click(function() {
-                        const $log = $('.js-api-full-log-content');
-                        const $wrap = $('.js-api-full-log');
-                        $log.text('');
-                        $wrap.show();
-
-                        function log(message) {
-                            $log.append(message + '\n');
-                        }
-
-                        log('0. isOpen() до открытия = ' + XPopup.isOpen());
-
-                        const fullId = XPopup.open({
-                            id: 'api-full-window',
-                            type: 'inline',
-                            headerCaption: 'Полный сценарий: шаг 1',
-                            content: '#api-content-full',
-                            width: 540,
-                            boxAnimation: false,
-                            bgAnimation: false
-                        });
-                        log('1. open() вернул id: ' + fullId);
-
-                        const current = XPopup.getCurrentWindow();
-                        log('2. getCurrentWindow(): ' + (current ? current.id + ', type=' + current.opts.type : 'null'));
-
-                        $(document).off('xpopup_box_closed.apiFull').one('xpopup_box_closed.apiFull', function() {
-                            log('6. box_closed, isOpen() = ' + XPopup.isOpen());
-                        });
-
-                        setTimeout(function() {
-                            if (!XPopup.getWindow(fullId)) return;
-                            XPopup.update({
-                                headerCaption: 'Полный сценарий: шаг 2',
-                                html: '<div style="padding:10px;">' +
-                                    'Контент заменён через <code>update({ html })</code>.' +
-                                    '</div>'
-                            }, fullId);
-                            const win = XPopup.getWindow(fullId);
-                            log('3. update() выполнен для id: ' + fullId);
-                            log('4. getWindow(id).opts.headerCaption = ' + win.opts.headerCaption);
-                        }, 700);
-
-                        setTimeout(function() {
-                            if (!XPopup.getWindow(fullId)) return;
-                            XPopup.close('win');
-                            log('5. close("win") вызван');
-                        }, 1700);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Комплексный сценарий', `
@@ -1369,7 +899,7 @@ XPopup.close('win');
                 </tr>
                 <tr>
                     <td><code>XPopup.update(options, windowId, boxId)</code></td>
-                    <td>Обновить опции и/или контент текущего окна или окна по id; возвращает <code>winData</code> или <code>null</code></td>
+                    <td>Обновить опции и/или контент текущего окна или окна по id; для фонового окна данные сохраняются до следующего показа. Возвращает <code>winData</code> или <code>null</code></td>
                 </tr>
                 <tr>
                     <td><code>XPopup.getCurrentWindow(boxId)</code></td>
@@ -1405,7 +935,7 @@ XPopup.close('win');
                 </tr>
                 <tr>
                     <td><code>XPopup.back(options, triggerEl)</code></td>
-                    <td>Вернуться к родительскому окну</td>
+                    <td>Вернуться к родительскому окну в выбранном боксе (<code>options.boxId</code>, <code>triggerEl</code> или активный бокс); <code>false</code>, если родителя нет</td>
                 </tr>
                 <tr>
                     <td><code>XPopup.isOpen()</code></td>
@@ -1416,12 +946,12 @@ XPopup.close('win');
                     <td>Установить глобальные настройки для <code>common</code> и/или плагинов (поверхностное объединение)</td>
                 </tr>
                 <tr>
-                    <td><code>XPopup.emit(eventName, data)</code></td>
-                    <td>Сгенерировать событие</td>
+                    <td><code>XPopup.emit(eventName, data, context)</code></td>
+                    <td>Сгенерировать событие и вызвать хук плагинов; <code>context</code> получают плагины и DOM-обработчик</td>
                 </tr>
                 <tr>
-                    <td><code>XPopup.addEventCommands(eventName, commands)</code></td>
-                    <td>Добавить команды XSyst на событие</td>
+                    <td><code>XPopup.addEventCommands(eventName, commandsData, owner?, scopeBoxId?, scopeWindowId?)</code></td>
+                    <td>Добавить команды XSyst на событие; возвращает функцию отписки, необязательные параметры группируют и ограничивают подписку</td>
                 </tr>
                 <tr>
                     <td><code>XPopup.setBoxStatus(newStatus)</code></td>
@@ -1470,10 +1000,11 @@ XPopup.close('win');
                 <tr>
                     <td><code>XPopup.pluginInvokeAll(hookName, data, context?)</code></td>
                     <td>Вызвать хук у всех плагинов (сначала у плагина текущего типа контента).
-                        Обработчик получает <code>ctx = { hook, data, options, winData, elements }</code>;
-                        <code>context</code> позволяет явно передать <code>winData</code>, <code>type</code>
-                        и <code>elements</code> (для <code>window_settings_alter</code> в
-                        <code>ctx.options</code> лежат изменяемые опции нового окна)</td>
+                        Обработчик получает <code>ctx = { hook, data, options, boxId, winData, elements }</code>;
+                        <code>context</code> позволяет явно передать <code>boxId</code>, <code>winData</code>,
+                        <code>type</code> и <code>elements</code> для целевого/фонового окна
+                        (для <code>window_settings_alter</code> в <code>ctx.options</code> лежат
+                        изменяемые опции нового окна)</td>
                 </tr>
                 <tr>
                     <td><code>$('.selector').xpopup(options)</code></td>
@@ -1677,5 +1208,7 @@ XPopup.close('win');
     </div>
 
 </div>
+<script src="assets/js/pages/api.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

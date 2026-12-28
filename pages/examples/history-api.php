@@ -33,26 +33,6 @@ ob_start();
                     <strong>Сравните:</strong> первая кнопка меняет URL, вторая — нет.
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-history-1").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'С changeUrl',
-                            changeUrl: true,
-                            content: '#history-content-1'
-                        }, this);
-                    });
-                    $(".b-xpopup-trigger-history-1b").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Без changeUrl',
-                            changeUrl: false,
-                            content: '#history-content-1'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'changeUrl: true', `
@@ -86,19 +66,6 @@ https://example.com/page#xpopup=type:inline,content:%23history-content-1,headerC
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-history-2">Открыть окно 1</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-history-2").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Окно с историей',
-                            changeUrl: true,
-                            changeUrlHistory: true,
-                            content: '#history-content-2-step1'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'changeUrlHistory: true', `
@@ -140,19 +107,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-history-3">Начать цепочку</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-history-3").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Шаг 1: Начало',
-                            changeUrl: true,
-                            changeUrlHistory: true,
-                            content: '#history-content-3-step1'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Цепочка с историей', `
@@ -197,15 +151,6 @@ XPopup.open({
                     <a class="btn btn-xs btn-primary" id="direct-link-btn" href="#">Открыть по прямой ссылке</a>
                 </p>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $("#direct-link-btn").click(function(e) {
-                        e.preventDefault();
-                        // Эмулируем переход по прямой ссылке
-                        window.location.hash = 'xpopup=type:inline,content:%23direct-link-content,headerCaption:Прямая ссылка';
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('html', 'Прямая ссылка', `
@@ -351,5 +296,7 @@ window.location.hash = '';
     </div>
 
 </div>
+<script src="assets/js/pages/history-api.js"></script>
+
 <?php
 $pageBody = ob_get_clean();

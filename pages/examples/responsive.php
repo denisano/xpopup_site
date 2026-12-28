@@ -92,26 +92,6 @@ ob_start();
                     <button class="btn btn-xs btn-secondary b-xpopup-trigger-resp-1b">Responsive: false</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-resp-1a").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Адаптивное окно',
-                            responsive: true,
-                            content: '#resp-content-long'
-                        }, this);
-                    });
-                    $(".b-xpopup-trigger-resp-1b").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Обычное окно',
-                            responsive: false,
-                            content: '#resp-content-long'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive: true', `
@@ -138,19 +118,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-2">Открыть форму</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-resp-2").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Вход в систему',
-                            responsive: true,
-                            maxWidth: 400,
-                            content: '#resp-content-form'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Форма с адаптивным режимом', `
@@ -178,20 +145,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-3">Открыть</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-resp-3").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Длинный контент',
-                            headerSubcaption: 'Шапка залипает',
-                            responsive: true,
-                            headerSticked: true,
-                            content: '#resp-content-long'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'responsive + headerSticked', `
@@ -219,32 +172,6 @@ XPopup.open({
                     <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-4">Открыть</button>
                 </div>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-resp-4").click(function() {
-                        XPopup.open({
-                            type: 'inline',
-                            headerCaption: 'Подтверждение',
-                            responsive: true,
-                            modal: true,
-                            footerActions: [{
-                                    xtype: 'close',
-                                    text: 'Отмена',
-                                    classes: 'btn btn-secondary',
-                                    position: 'right'
-                                },
-                                {
-                                    text: 'OK',
-                                    href: '#',
-                                    classes: 'btn btn-primary',
-                                    position: 'right'
-                                }
-                            ],
-                            content: '#resp-content-modal'
-                        }, this);
-                    });
-                });
-            </script>
             <div class="card-code">
                 <script>
                     printCodeSnippet('javascript', 'Модальное адаптивное окно', `
@@ -282,11 +209,6 @@ XPopup.open({
                     </a>
                 </p>
             </div>
-            <script>
-                $(document).ready(function() {
-                    $(".b-xpopup-trigger-resp-5").xpopup();
-                });
-            </script>
         </div>
 
     </div><!-- /.cards -->
@@ -395,6 +317,7 @@ XPopup.open({
     </div>
 
 </div>
-<?php
+<script src="assets/js/pages/responsive.js"></script>
 
+<?php
 $pageBody = ob_get_clean();

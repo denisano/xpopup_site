@@ -1,9 +1,6 @@
 body {
 	padding-top: 20px;
 }
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 { 
-	/* margin-bottom: .5em; */
-}
 .btn {
 	margin-bottom: .2em;
 }
@@ -49,14 +46,6 @@ body {
 	font-size: 10px;
 	padding: 15px;
 }
-/*
-@media(max-width: 991px){
-	.cards{
-		grid-template-columns: auto;
-	}
-}
-*/
-
 pre.code label {
     /* border-bottom: 1px solid; */
     color: #9C27B0;

@@ -70,6 +70,11 @@ $pageFooter ??= '';
 
 	<!-- Examples CSS -->
 	<link rel="stylesheet" href="assets/css/common.css" />
+	<link rel="stylesheet" href="assets/css/top-settings-pane.css" />
+	<link rel="stylesheet" href="assets/css/sidebar-nav.css" />
+	<?php foreach ($pageStyles ?? [] as $style): ?>
+	<link rel="stylesheet" href="<?php print htmlspecialchars($style, ENT_QUOTES, 'UTF-8'); ?>" />
+	<?php endforeach; ?>
 
 	<!-- jQuery -->
 	<script src="vendor/jquery/jquery.min.js"></script>
@@ -91,23 +96,8 @@ $pageFooter ??= '';
 
 	<!-- Examples JS -->
 	<script src="assets/js/common.js"></script>
+	<script src="assets/js/site-init.js"></script>
 
-	<script>
-		onReady(function() {
-			$('.b-xpopup-trigger').xpopup();
-			if (typeof Prism !== 'undefined') {
-				Prism.highlightAll();
-
-				XPopup.setGlobalSettings({
-					'common': {
-						'debug': true,
-						// 'lang': 'en',
-						// 'darkMode': 'dark',
-					}
-				});
-			}
-		});
-	</script>
 </head>
 
 <body style="padding-top: 0;">

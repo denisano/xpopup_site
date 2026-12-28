@@ -56,11 +56,6 @@ ob_start();
 				</p>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-photos1").xpopup();
-				});
-			</script>
 
 			<div class='card-code' id="example1_code">
 				<script>
@@ -118,11 +113,6 @@ ob_start();
 				</p>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-photos2").xpopup();
-				});
-			</script>
 
 			<div class='card-code' id="example2_code">
 				<script>
@@ -257,11 +247,6 @@ ob_start();
 				</p>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-actions-single, .b-xpopup-trigger-actions-gallery").xpopup();
-				});
-			</script>
 
 			<div class="card-code" id="example3_code">
 				<script>
@@ -330,53 +315,6 @@ XPopup.open({
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					var img = "assets/images/example1/1.jpg";
-
-					$(".js-action-download-only").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: img,
-							headerCaption: 'Только «Скачать»',
-							downloadUrl: img
-						}, this);
-					});
-
-					$(".js-action-share-only").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: img,
-							headerCaption: 'Только «Поделиться»',
-							share: true
-						}, this);
-					});
-
-					$(".js-action-always").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: img,
-							headerCaption: 'Кнопки всегда (always)',
-							imageShareAction: 'always',
-							imageDownloadAction: 'always'
-						}, this);
-					});
-
-					$(".js-action-none").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: img,
-							headerCaption: 'Без кнопок действий (none)',
-							share: true,
-							downloadUrl: img,
-							imageShareAction: 'none',
-							imageDownloadAction: 'none',
-							imageZoomAction: 'none',
-							imageZoomTrigger: 'none'
-						}, this);
-					});
-				});
-			</script>
 
 			<div class="card-code" id="example4_code">
 				<script>
@@ -482,14 +420,6 @@ XPopup.open({
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-zoom").xpopup({
-						imageZoomScale: 3, // кратность зума; по умолчанию 2, false — отключить
-						imageZoomTrigger: "click" // 'click' (по умолчанию) | 'dblclick' | 'none'
-					});
-				});
-			</script>
 
 			<div class="card-code" id="example5_code">
 				<script>
@@ -546,11 +476,6 @@ $(document).ready(function () {
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-gallery-2").xpopup();
-				});
-			</script>
 
 			<div class="card-code" id="example6_code">
 				<script>
@@ -606,21 +531,6 @@ $(document).ready(function () {
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-gallery-errors").xpopup({
-						imageZoomScale: 2
-					});
-
-					$(".js-gallery-error-single").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: 'assets/images/example1/missing.jpg',
-							headerCaption: 'Недоступное изображение'
-						}, this);
-					});
-				});
-			</script>
 
 			<div class="card-code" id="example7_code">
 				<script>
@@ -695,27 +605,6 @@ XPopup.open({
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".js-gallery-close-bg-off").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: 'assets/images/example1/1.jpg',
-							headerCaption: 'Вертикальный свайп не закроет',
-							closeOnBgClick: false
-						}, this);
-					});
-
-					$(".js-gallery-close-bg-on").click(function() {
-						XPopup.open({
-							type: 'image',
-							content: 'assets/images/example1/1.jpg',
-							headerCaption: 'Вертикальный свайп закроет',
-							closeOnBgClick: true
-						}, this);
-					});
-				});
-			</script>
 
 			<div class="card-code" id="example8_code">
 				<script>
@@ -760,13 +649,6 @@ XPopup.open({
 				</p>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-gallery-3").xpopup({
-						galleryLoop: false
-					});
-				});
-			</script>
 
 			<div class="card-code" id="example9_code">
 				<script>
@@ -836,6 +718,7 @@ $(".b-xpopup-gallery").xpopup({
 	</div><!-- /.cards -->
 
 </div>
-<?php
+<script src="assets/js/pages/media.js"></script>
 
+<?php
 $pageBody = ob_get_clean();

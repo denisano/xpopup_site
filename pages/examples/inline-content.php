@@ -29,11 +29,6 @@ ob_start();
 			</div>
 
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-example1").xpopup();
-				});
-			</script>
 
 			<div class="card-code" id="example1_code">
 				<script>
@@ -74,11 +69,6 @@ ob_start();
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					$(".b-xpopup-trigger-example2").xpopup();
-				});
-			</script>
 
 			<div class='card-code' id="example2_code">
 				<script>
@@ -118,14 +108,6 @@ ob_start();
 				</div>
 			</div>
 
-			<script>
-				$(document).ready(function() {
-					//Передадим в опциях настройки размеров окна
-					$(".b-xpopup-trigger-example3").xpopup({
-						maxWidth: 350,
-					});
-				});
-			</script>
 
 			<div class='card-code' id="example2_code">
 				<script>
@@ -345,6 +327,7 @@ ob_start();
 </div>
 
 </div>
-<?php
+<script src="assets/js/pages/inline-content.js"></script>
 
+<?php
 $pageBody = ob_get_clean();
