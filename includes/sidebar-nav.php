@@ -11,7 +11,7 @@ $isHome = $page === 'home' || empty($page);
     <button class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle">Меню</button>
 
     <div class="xpopup-sidebar-content" id="xpopup-sidebar-content">
-        <div class="xpopup-sidebar-inner">
+        <div class="xpopup-sidebar-inner" <?php print $isHome ? 'style="margin-top: 290px;"' : ''; ?>>
 
             <!-- Логотип и версия -->
             <?php if (!$isHome): ?>
