@@ -106,3 +106,29 @@ $(document).ready(function() {
 		galleryLoop: false
 	});
 });
+
+$(document).ready(function() {
+	// Демо «бокс 30 → галерея 20 → закрытие галереи»
+	$(".b-xpopup-trigger-box20-gallery").xpopup();
+
+	$(".js-open-box30").click(function() {
+		XPopup.open({
+			type: 'inline',
+			boxId: 30,
+			headerCaption: 'Бокс 30 (z-index 2300)',
+			width: 460,
+			html: '<div>' +
+				'<p>Это окно открыто в <code>boxId: 30</code> и сейчас активно — его z-index равен <code>2300</code>.</p>' +
+				'<p>Нажмите кнопку ниже: откроется галерея в зарезервированном боксе <code>20</code> (тип <code>image</code> определится автоматически по расширению <code>.jpg</code>).</p>' +
+				'<button type="button" class="btn btn-sm btn-primary js-open-gallery-box20">Открыть галерею (бокс 20)</button>' +
+				'</div>'
+		}, this);
+	});
+
+	$(document).on("click", ".js-open-gallery-box20", function() {
+		var trigger = document.querySelector(".b-xpopup-trigger-box20-gallery");
+		if (trigger) {
+			XPopup.open({}, trigger);
+		}
+	});
+});
