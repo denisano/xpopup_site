@@ -1,0 +1,81 @@
+/* ============================================================
+   Переключатель языка сайта (RU/EN) на базе Google Translate
+   ============================================================ */
+.xpopup-lang-switch {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 3px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    user-select: none;
+}
+
+.xpopup-lang-btn {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 19px;
+    background: transparent;
+    color: #495057;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.xpopup-lang-btn:hover {
+    color: #007bff;
+}
+
+.xpopup-lang-btn.is-active {
+    background: #007bff;
+    color: #fff;
+}
+
+.xpopup-lang-btn.is-active:hover {
+    color: #fff;
+}
+
+/* ============================================================
+   Скрываем служебные элементы Google Translate:
+   контейнер виджета, верхний баннер/фрейм и всплывающую подсказку.
+   ============================================================ */
+#google_translate_element {
+    position: absolute !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+iframe.skiptranslate {
+    display: none !important;
+}
+
+#goog-gt-tt,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+.goog-text-highlight {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+/* Google поднимает body, когда показывает баннер — возвращаем на место. */
+body {
+    top: 0 !important;
+}

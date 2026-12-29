@@ -71,6 +71,7 @@ $pageFooter ??= '';
 	<link rel="stylesheet" href="assets/css/common.css" />
 	<link rel="stylesheet" href="assets/css/top-settings-pane.css" />
 	<link rel="stylesheet" href="assets/css/sidebar-nav.css" />
+	<link rel="stylesheet" href="assets/css/lang-switch.css" />
 	<?php foreach ($pageStyles ?? [] as $style): ?>
 	<link rel="stylesheet" href="<?php print htmlspecialchars($style, ENT_QUOTES, 'UTF-8'); ?>" />
 	<?php endforeach; ?>
@@ -96,12 +97,14 @@ $pageFooter ??= '';
 	<!-- Examples JS -->
 	<script src="assets/js/common.js"></script>
 	<script src="assets/js/site-init.js"></script>
+	<script src="assets/js/lang-switch.js"></script>
 
 </head>
 
 <body style="padding-top: 0;">
 
 	<?php include_once "includes/top-settings-pane.php"; ?>
+	<?php include_once "includes/lang-switch.php"; ?>
 
 	<br />
 	<?php if (!empty($pageHeader)): ?>
