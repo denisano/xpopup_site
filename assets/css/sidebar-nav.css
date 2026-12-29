@@ -214,8 +214,17 @@
 }
 
 @media (min-width: 992px) {
+    /* На десктопе панель навигации залипает при прокрутке страницы. */
     .xpopup-sidebar {
-        /* position: sticky; */
-        /* top: 20px; */
+        position: sticky;
+        top: 16px;
+        align-self: flex-start;
+    }
+
+    .xpopup-sidebar-content {
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
     }
 }

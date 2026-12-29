@@ -49,7 +49,7 @@ function buildLink(string $page, string $text): string
  */
 function getVersion(): string
 {
-    $fallback = 'v4.3.0';
+    $fallback = 'v4.3.1';
     $packageFile = __DIR__ . '/assets/xpopup/package.json';
 
     $json = @file_get_contents($packageFile);
@@ -63,20 +63,4 @@ function getVersion(): string
     }
 
     return 'v' . $data['version'];
-}
-
-function buildContentHeader(bool $isHome = false): string
-{
-    $v = getVersion();
-    $hTag = $isHome ? 'h1': 'h2';
-    ob_start();
-    ?>
-<div style="position: relative;">
-    <<?php print $hTag; ?> class="header">
-        <?php print buildLink("", "XPOPUP"); ?> — лёгкие всплывающие окна для любого контента
-    </<?php print $hTag; ?>>
-    <span style="position: absolute; top: -8px; right: 0; font-size: 0.7rem; background: #e9ecef; color: #495057; padding: 2px 8px; border-radius: 20px; font-family: monospace;"><?php print $v; ?></span>
-</div>
-    <?php
-    return ob_get_clean();
 }
