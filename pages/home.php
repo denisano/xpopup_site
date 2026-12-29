@@ -39,7 +39,7 @@ ob_start();
         <!-- Группа 1: Основное -->
         <h4 style="margin-top: 20px;">🚀 Основные возможности</h4>
         <ul>
-            <li>⚡ Быстрый, лёгкий (~25 KB gzip), простой в использовании</li>
+            <li>⚡ Быстрый, лёгкий (~40 KB gzip JS + ~16 KB gzip CSS), простой в использовании</li>
             <li>📦 Не требует внешних зависимостей (кроме jQuery)</li>
             <li>🔄 Поддержка типов контента: inline, iframe, image, ajax, а также галерея изображений</li>
             <li>🎯 Автоопределение типа контента по URL</li>
@@ -550,7 +550,7 @@ XPopup.open({
             <tr>
                 <td>footerHide</td>
                 <td><code>false</code></td>
-                <td>Не рендерить подвал с действиями (в defaults также объявлен <code>footerActionsHide</code>, но рендер проверяет <code>footerHide</code>)</td>
+                <td>Не рендерить подвал с действиями; синоним — <code>footerActionsHide</code> (симметрично <code>headerActionsHide</code>)</td>
             </tr>
             <tr>
                 <td>backBtn</td>

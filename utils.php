@@ -18,25 +18,14 @@ function printCodeSnippet($lang, $label, $code) {
         'php'        => 'language-php',
         'text'       => 'language-none',
     ];
-    
+
     $langClass = isset($langMap[$lang]) ? $langMap[$lang] : 'language-none';
     $labelHtml = $label ? "<label>".htmlspecialchars($label)."</label>\n" : "";
     $codeEscaped = htmlspecialchars(trim($code), ENT_QUOTES, 'UTF-8');
-    
+
     echo <<<HTML
     <pre class="code">{$labelHtml}<code class="{$langClass}">{$codeEscaped}</code></pre>
     HTML;
-}
-
-
-function dataContentUrl(string $relPath): string
-{
-    return "data/$relPath";
-}
-
-function assetUrl(string $relPath): string
-{
-    return "assets/$relPath";
 }
 
 function pageUrl(string $page = ''): string
@@ -53,9 +42,27 @@ function buildLink(string $page, string $text): string
     return "<a href='$url'>$text</a>";
 }
 
-function getVersion(): string 
+/**
+ * Возвращает версию плагина, читая её из package.json подмодуля assets/xpopup.
+ * Единый источник версии — package.json плагина, поэтому сайт документации не
+ * нужно править при каждом релизе. Если файл недоступен — фолбэк-значение.
+ */
+function getVersion(): string
 {
-    return  "v4.2.2";
+    $fallback = 'v4.3.0';
+    $packageFile = __DIR__ . '/assets/xpopup/package.json';
+
+    $json = @file_get_contents($packageFile);
+    if ($json === false) {
+        return $fallback;
+    }
+
+    $data = json_decode($json, true);
+    if (!is_array($data) || empty($data['version'])) {
+        return $fallback;
+    }
+
+    return 'v' . $data['version'];
 }
 
 function buildContentHeader(bool $isHome = false): string
@@ -72,24 +79,4 @@ function buildContentHeader(bool $isHome = false): string
 </div>
     <?php
     return ob_get_clean();
-}
-
-function buildContentBreadcrumb(): string
-{
-    $homeLink =  buildLink('home', 'Главная');
-    return
-        "		
-        <nav aria-label='breadcrumb'>
-			<ol class='breadcrumb'>
-				<li class='breadcrumb-item'>$homeLink</li>
-				<li class='breadcrumb-item active' aria-current='page'>Примеры</li>
-			</ol>
-		</nav>
-";
-}
-
-
-function builFooter(string $page): string
-{
-    return '';
 }
