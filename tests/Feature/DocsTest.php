@@ -289,7 +289,7 @@ class DocsTest extends TestCase
         }
     }
 
-    public function test_auto_toc_is_generated_for_long_pages_and_manual_toc_is_kept(): void
+    public function test_auto_toc_is_generated_for_long_pages(): void
     {
         $this->get('/examples/media')
             ->assertOk()
@@ -302,11 +302,21 @@ class DocsTest extends TestCase
             ->assertSee('<details class="docs-toc" open>', false)
             ->assertSee('href="#example-1"', false);
 
-        // На custom-skins уже есть ручное содержание — автоматическое не дублируем.
+        // На custom-skins теперь то же автоматическое содержание, что и везде.
         $this->get('/examples/custom-skins')
             ->assertOk()
-            ->assertDontSee('<details class="docs-toc"', false)
-            ->assertSee('href="#how-skins-work"', false);
+            ->assertSee('<details class="docs-toc" open>', false)
+            ->assertSee('href="#how-skins-work"', false)
+            ->assertSee('href="#faq"', false)
+            ->assertDontSee('<strong>Содержание:</strong>', false);
+
+        // accessibility: заголовки получили id, оглавление строится автоматически.
+        $html = $this->get('/examples/accessibility')->assertOk()->getContent();
+        $this->assertStringContainsString('<details class="docs-toc" open>', $html);
+        $this->assertStringContainsString('href="#aria-markup"', $html);
+        $this->assertStringContainsString('href="#focus-management"', $html);
+        $this->assertStringContainsString('href="#keyboard"', $html);
+        $this->assertStringContainsString('id="aria-markup"', $html);
     }
 
     public function test_pager_links_follow_sidebar_order(): void

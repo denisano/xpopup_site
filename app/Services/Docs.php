@@ -41,10 +41,7 @@ class Docs
         $html = Assets::versionHtml($html);
 
         if (! $isHome) {
-            $tocHtml = '';
-            if (! str_contains($markdown, '**Содержание:**')) {
-                $tocHtml = $this->buildTocHtml($html);
-            }
+            $tocHtml = $this->buildTocHtml($html);
             $html = '<h1>'.e($meta['title']).'</h1>'."\n".$tocHtml.$html;
         }
 
