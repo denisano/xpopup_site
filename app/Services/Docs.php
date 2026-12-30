@@ -232,6 +232,20 @@ class Docs
     private function renderMarkdown(string $markdown): string
     {
         $partials = [];
+        $sections = [];
+
+        // Контейнеры :::section ... ::: — оборачивают фрагмент Markdown в
+        // <div class="doc-section"> (заголовок, текст, демо и скрипты секции).
+        $markdown = preg_replace_callback(
+            "/^:::section[ \t]*\n([\s\S]*?)^:::[ \t]*$/m",
+            function ($m) use (&$sections) {
+                $inner = $this->renderMarkdown($m[1]);
+                $token = 'XPOPUPSECTION' . count($sections) . 'X';
+                $sections[] = '<div class="doc-section">' . $inner . '</div>';
+                return "\n\n" . $token . "\n\n";
+            },
+            $markdown
+        );
 
         $replaceDirective = function (string $type, string $key) use (&$partials): string {
             if (!preg_match('#^[a-z0-9-]+/[a-z0-9-]+$#', $key)) {
@@ -277,6 +291,12 @@ class Docs
             $token = 'XPOPUPDIRECTIVE' . $index . 'X';
             $html = str_replace("<p>{$token}</p>", $partialHtml, $html);
             $html = str_replace($token, $partialHtml, $html);
+        }
+
+        foreach ($sections as $index => $sectionHtml) {
+            $token = 'XPOPUPSECTION' . $index . 'X';
+            $html = str_replace("<p>{$token}</p>", $sectionHtml, $html);
+            $html = str_replace($token, $sectionHtml, $html);
         }
 
         return $html;

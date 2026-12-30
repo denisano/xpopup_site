@@ -20,6 +20,8 @@ class DocsTest extends TestCase
             ->assertSee('col-md-8', false)
             ->assertSee('col-md-4', false)
             ->assertSee('quick-examples', false)
+            ->assertSee('class="doc-section"', false)
+            ->assertSee('<h2>📐 Настройка размера окна</h2>', false)
             ->assertSee('/assets/js/pages/home.js', false)
             ->assertDontSee('@demo(', false)
             ->assertDontSee('@partial(', false);
