@@ -21,3 +21,37 @@
 .docs-content h4[id] {
     scroll-margin-top: 16px;
 }
+
+/* Страница 404 */
+.error-404 {
+    margin-top: 40px;
+}
+
+.error-404__title {
+    margin-bottom: 15px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.error-404__text {
+    max-width: 640px;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    color: #5c636a;
+}
+
+.error-404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.error-404__links {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.error-404__links li {
+    margin-bottom: 6px;
+}

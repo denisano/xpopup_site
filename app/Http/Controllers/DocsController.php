@@ -13,7 +13,7 @@ class DocsController extends Controller
 
     public function show(Docs $docs, string $slug)
     {
-        return $this->renderPage($docs, 'examples/' . $slug);
+        return $this->renderPage($docs, 'examples/'.$slug);
     }
 
     private function renderPage(Docs $docs, string $pageKey)
@@ -23,11 +23,14 @@ class DocsController extends Controller
         return response()->view('docs.page', [
             'title' => $page['title'],
             'metaTitle' => $page['metaTitle'],
+            'metaDescription' => $page['description'],
+            'canonical' => $page['isHome'] ? url('/') : url('/'.$pageKey),
             'content' => $page['html'],
             'pageKey' => $pageKey,
             'isHome' => $page['isHome'],
             'sidebar' => config('docs.sidebar', []),
             'version' => $docs->version(),
+            'pageStyles' => config('docs.page_styles.'.$pageKey, []),
         ]);
     }
 }

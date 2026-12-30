@@ -1,6 +1,15 @@
 <?php
 
 return [
+    // Стили конкретных страниц: подключаются только на нужной странице.
+    'page_styles' => [
+        'home' => ['/assets/css/pages/home.css'],
+        'examples/skins' => ['/assets/css/pages/skins.css'],
+        'examples/custom-skins' => ['/assets/css/pages/custom-skins.css'],
+        'examples/loading' => ['/assets/css/pages/loading.css'],
+        'examples/ajax-placeholder' => ['/assets/css/pages/ajax-placeholder.css'],
+    ],
+
     'sidebar' => [
         [
             'title' => '📦 Типы контента',

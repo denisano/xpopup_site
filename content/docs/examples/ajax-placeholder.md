@@ -1,6 +1,7 @@
 ---
 title: "AJAX с Placeholder'ом (скелетон-загрузка)"
 metaTitle: "XPopup \/ Примеры \/ AJAX с Placeholder'ом (скелетон)"
+description: "AJAX-загрузка в XPopup со скелетон-заглушкой: показ placeholder до получения ответа и сравнение с обычным спиннером."
 ---
 
 @partial('ajax-placeholder/raw-2')

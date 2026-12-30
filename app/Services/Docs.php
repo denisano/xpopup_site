@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\Assets;
 use Illuminate\Support\Str;
 use League\CommonMark\Extension\Attributes\AttributesExtension;
 
@@ -27,24 +28,31 @@ class Docs
     {
         $isHome = $slug === 'home';
         $file = $isHome
-            ? $this->contentPath . '/docs/index.md'
-            : $this->contentPath . '/docs/' . $slug . '.md';
+            ? $this->contentPath.'/docs/index.md'
+            : $this->contentPath.'/docs/'.$slug.'.md';
 
-        if (!is_file($file)) {
+        if (! is_file($file)) {
             abort(404);
         }
 
         [$meta, $markdown] = $this->parseFile($file);
         $html = $this->renderMarkdown($markdown);
         $html = str_replace('{{xpopup_version}}', e($this->version()), $html);
+        $html = Assets::versionHtml($html);
 
-        if (!$isHome) {
-            $html = '<h1>' . e($meta['title']) . '</h1>' . "\n" . $html;
+        if (! $isHome) {
+            $html = '<h1>'.e($meta['title']).'</h1>'."\n".$html;
+        }
+
+        $description = trim((string) ($meta['description'] ?? ''));
+        if ($description === '') {
+            $description = $this->extractDescription($markdown);
         }
 
         return [
             'title' => $meta['title'] ?? '',
             'metaTitle' => ($meta['metaTitle'] ?? '') !== '' ? $meta['metaTitle'] : ($meta['title'] ?? ''),
+            'description' => $description,
             'html' => $html,
             'isHome' => $isHome,
         ];
@@ -55,10 +63,11 @@ class Docs
         $file = public_path('assets/xpopup/package.json');
         if (is_file($file)) {
             $json = json_decode((string) file_get_contents($file), true);
-            if (is_array($json) && !empty($json['version'])) {
-                return 'v' . $json['version'];
+            if (is_array($json) && ! empty($json['version'])) {
+                return 'v'.$json['version'];
             }
         }
+
         return '';
     }
 
@@ -68,13 +77,14 @@ class Docs
     public function sourceFiles(): array
     {
         $files = [];
-        $index = $this->contentPath . '/docs/index.md';
+        $index = $this->contentPath.'/docs/index.md';
         if (is_file($index)) {
             $files['home'] = $index;
         }
-        foreach (glob($this->contentPath . '/docs/examples/*.md') ?: [] as $file) {
-            $files['examples/' . basename($file, '.md')] = $file;
+        foreach (glob($this->contentPath.'/docs/examples/*.md') ?: [] as $file) {
+            $files['examples/'.basename($file, '.md')] = $file;
         }
+
         return $files;
     }
 
@@ -82,9 +92,10 @@ class Docs
     {
         $files = $this->sourceFiles();
         $file = $files[$slug] ?? null;
-        if (!$file || !is_file($file)) {
+        if (! $file || ! is_file($file)) {
             return ['meta' => [], 'markdown' => ''];
         }
+
         return $this->parseFile($file);
     }
 
@@ -100,9 +111,58 @@ class Docs
             return (string) file_get_contents($cacheFile);
         }
 
-        $json = json_encode($this->buildSearchIndex(), JSON_UNESCAPED_UNICODE);
-        @file_put_contents($cacheFile, $json);
+        $json = $this->buildSearchIndexJson();
+        $this->storeSearchIndex($json);
+
         return $json;
+    }
+
+    /**
+     * Пересобирает поисковый индекс и атомарно записывает его на диск.
+     * Используется командой docs:warm на этапе деплоя.
+     */
+    public function warmSearchIndex(): string
+    {
+        $cacheFile = storage_path('app/docs-search.json');
+        $json = $this->buildSearchIndexJson();
+        $this->storeSearchIndex($json);
+
+        return $cacheFile;
+    }
+
+    public function buildSearchIndexJson(): string
+    {
+        return (string) json_encode(
+            $this->buildSearchIndex(),
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
+    }
+
+    private function storeSearchIndex(string $json): void
+    {
+        $cacheFile = storage_path('app/docs-search.json');
+        $dir = dirname($cacheFile);
+
+        if (! is_dir($dir) && ! @mkdir($dir, 0775, true) && ! is_dir($dir)) {
+            return;
+        }
+
+        $tmp = @tempnam($dir, 'docs-search-');
+        if ($tmp === false) {
+            return;
+        }
+
+        if (@file_put_contents($tmp, $json) === false) {
+            @unlink($tmp);
+
+            return;
+        }
+
+        @chmod($tmp, 0644);
+
+        if (! @rename($tmp, $cacheFile)) {
+            @unlink($tmp);
+        }
     }
 
     private function contentMaxMtime(): int
@@ -116,6 +176,7 @@ class Docs
                 $max = max($max, $item->getMTime());
             }
         }
+
         return $max;
     }
 
@@ -125,15 +186,18 @@ class Docs
 
         foreach ($this->sourceFiles() as $slug => $file) {
             $page = $this->render($slug);
+            // Тела скриптов не нужны для индекса и могут содержать HTML-шаблоны,
+            // которые libxml парсит как разметку.
+            $html = preg_replace('#(<script\b[^>]*>).*?</script>#is', '$1</script>', $page['html']) ?? $page['html'];
             $dom = new \DOMDocument('1.0', 'UTF-8');
             libxml_use_internal_errors(true);
             $dom->loadHTML(
-                '<?xml encoding="UTF-8"><div id="__search_root__">' . $page['html'] . '</div>',
+                '<?xml encoding="UTF-8"><div id="__search_root__">'.$html.'</div>',
                 LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
             );
             libxml_clear_errors();
             $root = $dom->getElementById('__search_root__');
-            if (!$root) {
+            if (! $root) {
                 continue;
             }
 
@@ -163,13 +227,14 @@ class Docs
                                     'text' => '',
                                 ];
                             }
+
                             continue;
                         }
                         $walk($child);
                     } elseif ($child->nodeType === XML_TEXT_NODE) {
                         $text = trim((string) preg_replace('/\s+/u', ' ', $child->textContent));
                         if ($text !== '') {
-                            $current['text'] .= ' ' . $text;
+                            $current['text'] .= ' '.$text;
                         }
                     }
                 }
@@ -194,13 +259,40 @@ class Docs
             }
 
             $pages[] = [
-                'url' => $slug === 'home' ? '/' : '/' . $slug,
+                'url' => $slug === 'home' ? '/' : '/'.$slug,
                 'title' => $page['title'],
                 'sections' => $clean,
             ];
         }
 
         return ['version' => 1, 'pages' => $pages];
+    }
+
+    /**
+     * Запасное описание страницы для meta description, если его нет во frontmatter.
+     */
+    private function extractDescription(string $markdown): string
+    {
+        $text = preg_replace('/^:::section\s*$|^:::\s*$/m', '', $markdown) ?? $markdown;
+        $text = preg_replace('/^@(demo|partial)\([^)]*\)\s*$/m', '', $text) ?? $text;
+        $text = preg_replace('/```.*?```/s', ' ', $text) ?? $text;
+        $text = preg_replace('/`([^`]*)`/', '$1', $text) ?? $text;
+        $text = preg_replace('/\[([^\]]+)\]\([^)]*\)/', '$1', $text) ?? $text;
+        $text = preg_replace('/^#{1,6}\s*/m', '', $text) ?? $text;
+        $text = preg_replace('/^[=\-]{3,}\s*$/m', '', $text) ?? $text;
+        $text = strip_tags($text);
+        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
+
+        if ($text === '') {
+            return '';
+        }
+
+        // Берём первое предложение, но не длиннее ~180 символов.
+        if (preg_match('/^.{40,180}?[.!?](?=\s|$)/u', $text, $m)) {
+            return trim($m[0]);
+        }
+
+        return rtrim(mb_substr($text, 0, 180)).(mb_strlen($text) > 180 ? '…' : '');
     }
 
     private function parseFile(string $file): array
@@ -210,7 +302,7 @@ class Docs
 
         if (preg_match('/^---\s*\n(.*?)\n---\s*\n/s', $raw, $m)) {
             foreach (explode("\n", $m[1]) as $line) {
-                if (!preg_match('/^([a-zA-Z0-9_]+):\s*(.*)$/', trim($line), $kv)) {
+                if (! preg_match('/^([a-zA-Z0-9_]+):\s*(.*)$/', trim($line), $kv)) {
                     continue;
                 }
                 $key = $kv[1];
@@ -240,22 +332,24 @@ class Docs
             "/^:::section[ \t]*\n([\s\S]*?)^:::[ \t]*$/m",
             function ($m) use (&$sections) {
                 $inner = $this->renderMarkdown($m[1]);
-                $token = 'XPOPUPSECTION' . count($sections) . 'X';
-                $sections[] = '<div class="doc-section">' . $inner . '</div>';
-                return "\n\n" . $token . "\n\n";
+                $token = 'XPOPUPSECTION'.count($sections).'X';
+                $sections[] = '<div class="doc-section">'.$inner.'</div>';
+
+                return "\n\n".$token."\n\n";
             },
             $markdown
         );
 
         $replaceDirective = function (string $type, string $key) use (&$partials): string {
-            if (!preg_match('#^[a-z0-9-]+/[a-z0-9-]+$#', $key)) {
+            if (! preg_match('#^[a-z0-9-]+/[a-z0-9-]+$#', $key)) {
                 return '';
             }
             $dir = $type === 'demo' ? 'demos' : 'raw';
-            $file = $this->contentPath . '/' . $dir . '/' . $key . '.html';
+            $file = $this->contentPath.'/'.$dir.'/'.$key.'.html';
             $html = is_file($file) ? (string) file_get_contents($file) : '';
-            $token = 'XPOPUPDIRECTIVE' . count($partials) . 'X';
+            $token = 'XPOPUPDIRECTIVE'.count($partials).'X';
             $partials[] = $html;
+
             return $token;
         };
 
@@ -263,7 +357,7 @@ class Docs
         $markdown = preg_replace_callback(
             "/^[ \t]*@(demo|partial)\(\s*'([^']+)'\s*\)[ \t]*$/m",
             static function ($m) use ($replaceDirective) {
-                return "\n\n" . $replaceDirective($m[1], $m[2]) . "\n\n";
+                return "\n\n".$replaceDirective($m[1], $m[2])."\n\n";
             },
             $markdown
         );
@@ -283,18 +377,18 @@ class Docs
                 'html_input' => 'allow',
                 'allow_unsafe_links' => false,
             ],
-            [new AttributesExtension()]
+            [new AttributesExtension]
         );
 
         // Токены, обёрнутые Markdown в <p>...</p>, заменяем на блок целиком.
         foreach ($partials as $index => $partialHtml) {
-            $token = 'XPOPUPDIRECTIVE' . $index . 'X';
+            $token = 'XPOPUPDIRECTIVE'.$index.'X';
             $html = str_replace("<p>{$token}</p>", $partialHtml, $html);
             $html = str_replace($token, $partialHtml, $html);
         }
 
         foreach ($sections as $index => $sectionHtml) {
-            $token = 'XPOPUPSECTION' . $index . 'X';
+            $token = 'XPOPUPSECTION'.$index.'X';
             $html = str_replace("<p>{$token}</p>", $sectionHtml, $html);
             $html = str_replace($token, $sectionHtml, $html);
         }

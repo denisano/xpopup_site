@@ -33,4 +33,4 @@
     </div>
 </div>
 
-<script src="/assets/js/sidebar-nav.js"></script>
+<script src="{{ \App\Support\Assets::url('/assets/js/sidebar-nav.js') }}"></script>

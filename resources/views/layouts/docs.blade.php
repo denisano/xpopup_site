@@ -2,10 +2,26 @@
 <html lang="ru">
 
 <head>
-    <title>{{ $metaTitle }}</title>
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
+    @if (!empty($canonical))
+        <link rel="canonical" href="{{ $canonical }}">
+    @endif
+
+    <meta property="og:site_name" content="XPopup">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:type" content="{{ $isHome ? 'website' : 'article' }}">
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    @if (!empty($canonical))
+        <meta property="og:url" content="{{ $canonical }}">
+    @endif
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
 
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96" />
@@ -21,44 +37,31 @@
     <link rel="stylesheet" href="/vendor/prism/prism.css">
     <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
 
-    <!-- Xpopup CSS -->
-    <link rel="stylesheet" href="/assets/xpopup/src/css/xpopup.css">
-    <link rel="stylesheet" href="/assets/xpopup/src/css/xpopup-icons.css">
-    <link rel="stylesheet" href="/assets/xpopup/src/css/xpopup-skins.css">
+    <!-- Xpopup CSS (dist-сборка плагина) -->
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/xpopup/dist/css/xpopup.min.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/xpopup/dist/css/xpopup-icons.min.css') }}">
 
     <!-- Стили сайта -->
-    <link rel="stylesheet" href="/assets/css/common.css">
-    <link rel="stylesheet" href="/css/site.css">
-    <link rel="stylesheet" href="/assets/css/top-settings-pane.css">
-    <link rel="stylesheet" href="/assets/css/sidebar-nav.css">
-    <link rel="stylesheet" href="/assets/css/lang-switch.css">
-    <link rel="stylesheet" href="/css/site-search.css">
-    <link rel="stylesheet" href="/assets/css/pages/home.css">
-    <link rel="stylesheet" href="/assets/css/pages/skins.css">
-    <link rel="stylesheet" href="/assets/css/pages/custom-skins.css">
-    <link rel="stylesheet" href="/assets/css/pages/loading.css">
-    <link rel="stylesheet" href="/assets/css/pages/ajax-placeholder.css">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/css/common.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/css/site.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/css/top-settings-pane.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/css/sidebar-nav.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/assets/css/lang-switch.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Assets::url('/css/site-search.css') }}">
+    @foreach ($pageStyles as $style)
+        <link rel="stylesheet" href="{{ \App\Support\Assets::url($style) }}">
+    @endforeach
 
     <script src="/vendor/jquery/jquery.min.js"></script>
     <script src="/vendor/bootstrap/bootstrap.min.js"></script>
     <script src="/vendor/prism/prism.js"></script>
 
-    <!-- Xpopup JS -->
-    <script src="/assets/xpopup/src/js/jquery.xpopup.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_utils.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_storage.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_window_image.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_window_ui.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_window_size.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_window_anim.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_window_ctrl.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_gallery.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_types.js"></script>
-    <script src="/assets/xpopup/src/js/xpopup_autorun.js"></script>
+    <!-- Xpopup JS (dist-сборка плагина) -->
+    <script src="{{ \App\Support\Assets::url('/assets/xpopup/dist/js/jquery.xpopup.min.js') }}"></script>
 
-    <script src="/assets/js/common.js"></script>
-    <script src="/assets/js/site-init.js"></script>
-    <script src="/assets/js/lang-switch.js"></script>
+    <script src="{{ \App\Support\Assets::url('/assets/js/common.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('/assets/js/site-init.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('/assets/js/lang-switch.js') }}"></script>
 </head>
 
 <body style="padding-top: 0;">
@@ -79,8 +82,8 @@
         </div>
     </main>
 
-    <script src="/assets/js/top-settings-pane.js"></script>
-    <script src="/js/site-search.js"></script>
+    <script src="{{ \App\Support\Assets::url('/assets/js/top-settings-pane.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('/js/site-search.js') }}"></script>
 </body>
 
 </html>

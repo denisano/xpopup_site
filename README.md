@@ -10,7 +10,8 @@
 - **Markdown** для текстов страниц (`content/docs`) + HTML-партиалы для демо и сырых блоков
 - **Bootstrap 4 / Prism / XPopup** для оформления и живых примеров
 - **PHP-only**: без Node.js/Vite и без базы данных; клиентский поиск с индексом на PHP
-- Плагин XPopup подключён как git submodule в `public/assets/xpopup`
+- **SEO**: meta description, canonical, Open Graph, `sitemap.xml`, `robots.txt`, оформленная 404
+- Плагин XPopup подключён как git submodule в `public/assets/xpopup` и подключается из dist-сборки
 
 ## Структура
 
@@ -40,6 +41,7 @@ cd xpopup_site
 composer install
 cp .env.example .env
 php artisan key:generate
+php artisan docs:warm
 php artisan serve
 ```
 
@@ -68,12 +70,22 @@ Markdown-страницы подключают интерактивные и с�
 @demo('media/card-1')
 ```
 
+У каждой страницы можно задать `description` во frontmatter — он попадает в
+`meta description` и Open Graph (если не задан, берётся первый абзац текста).
 Заголовки с якорями используют атрибуты CommonMark: `## Раздел {#anchor}`.
-Поисковый индекс (`/search-index.json`) кэшируется в `storage/app/docs-search.json`
-и пересобирается автоматически при изменении файлов в `content/`.
 
-## Тесты
+Поисковый индекс (`/search-index.json`) кэшируется в `storage/app/docs-search.json`
+и пересобирается автоматически при изменении файлов в `content/`. Для сборки на
+этапе деплоя есть команда `php artisan docs:warm` (пишет индекс атомарно).
+Статические ассеты подключаются с параметром `?v=...` для сброса кэша браузера;
+стили конкретных страниц подключаются только на нужных страницах
+(`config/docs.php` → `page_styles`).
+
+## Тесты и стиль кода
 
 ```bash
 php artisan test
+vendor/bin/pint --test
 ```
+
+GitHub Actions (`.github/workflows/tests.yml`) запускает тесты и Pint на PHP 8.2 и 8.3.
