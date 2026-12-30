@@ -1,0 +1,4 @@
+[submodule "public/assets/xpopup"]
+	path = public/assets/xpopup
+	url = https://github.com/denisano/xpopup.git
+	branch = master

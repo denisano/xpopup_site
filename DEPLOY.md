@@ -1,28 +1,32 @@
 # Развёртывание XPopup Docs (Laravel) на рабочем сервере
 
-Ниже — инструкция для production-сервера (Linux, PHP 8.2+, Nginx или Apache).
-Сайт полностью самодостаточен: Node.js, Vite и база данных не нужны.
+Инструкция для production-сервера (Linux, PHP 8.2+, Nginx или Apache).
+Сайт самодостаточен: Node.js, Vite и база данных не нужны, кроме PHP-эндпоинтов
+демо (`public/data/*.php`).
 
 ## 1. Требования к серверу
 
 - **PHP 8.2+** (CLI и PHP-FPM/Apache-модуль одной версии)
 - Расширения PHP: `ctype`, `curl`, `dom`, `fileinfo`, `json`, `mbstring`, `openssl`,
-  `pcre`, `session`, `tokenizer`, `xml`, `pdo` (стандартный набор Laravel)
+  `pcre`, `session`, `tokenizer`, `xml`, `pdo`
 - **Composer 2** (можно выполнить сборку локально/в CI и загрузить `vendor/` на сервер —
   тогда Composer на сервере не обязателен)
 - Веб-сервер с передачей `.php` в PHP (Nginx + PHP-FPM или Apache + `mod_php`/PHP-FPM)
-- Корень сайта (DocumentRoot) должен указывать на каталог **`laravel/public`**,
-  а не на корень проекта
+- Корень сайта (DocumentRoot) должен указывать на каталог **`public`**
+  внутри проекта, а не на корень проекта
 - Права на запись для пользователя веб-сервера (`www-data`, `nginx`, `apache` и т.п.)
-  на каталоги `laravel/storage/` и `laravel/bootstrap/cache/`
+  на каталоги `storage/` и `bootstrap/cache/`
+- Git (для получения submodule плагина `public/assets/xpopup`)
 
 ## 2. Загрузка и подготовка файлов
 
-Скопируйте/склонируйте проект на сервер, например в `/var/www/xpopup` (внутри будет
-каталог `laravel/`). Затем:
+Скопируйте/склонируйте проект на сервер, например в `/var/www/xpopup`. Затем:
 
 ```bash
-cd /var/www/xpopup/laravel
+cd /var/www/xpopup
+
+# Если клонировали без submodule — подтянуть плагин XPopup
+git submodule update --init --recursive
 
 # Если Composer доступен на сервере (иначе см. примечание ниже)
 composer install --no-dev --optimize-autoloader --no-interaction
@@ -60,7 +64,7 @@ sudo chmod -R ug+rwX storage bootstrap/cache
 
 > **Если Composer недоступен на сервере:** выполните
 > `composer install --no-dev --optimize-autoloader` локально (или в CI), затем загрузите
-> каталог `laravel/` вместе с `vendor/` на сервер и всё равно выполните `key:generate`
+> проект вместе с `vendor/` на сервер и всё равно выполните `key:generate`
 > и настройку прав. Каталог `vendor/` в git не хранится.
 
 Опционально (ускоряет работу на production):
@@ -82,7 +86,7 @@ php artisan view:cache
 server {
     listen 80;
     server_name xpopup.site;
-    root /var/www/xpopup/laravel/public;
+    root /var/www/xpopup/public;
     index index.php;
     charset utf-8;
 
@@ -110,11 +114,11 @@ server {
 ### Apache
 
 1. Включите `mod_rewrite` и обработчик PHP.
-2. `DocumentRoot` (или `VirtualHost`) должен указывать на `/var/www/xpopup/laravel/public`.
+2. `DocumentRoot` (или `VirtualHost`) должен указывать на `/var/www/xpopup/public`.
 3. Разрешите `.htaccess`:
 
 ```apache
-<Directory /var/www/xpopup/laravel/public>
+<Directory /var/www/xpopup/public>
     AllowOverride All
     Require all granted
 </Directory>
@@ -143,7 +147,7 @@ curl -I https://xpopup.site/data/ajax-content-1.php  # 200 (PHP-эндпоинт
 - панель настроек (шестерёнка в правом верхнем углу);
 - консоль браузера без ошибок.
 
-Если что-то не работает, смотрите лог: `laravel/storage/logs/laravel.log`.
+Если что-то не работает, смотрите лог: `storage/logs/laravel.log`.
 
 ## 5. Обновление контента и плагина
 
@@ -152,9 +156,12 @@ curl -I https://xpopup.site/data/ajax-content-1.php  # 200 (PHP-эндпоинт
   На Markdown-страницах они подключаются директивами `@demo('page/id')` и `@partial('page/id')`.
 - **Поисковый индекс** пересобирается автоматически при изменении файлов в `content/`
   (кэш лежит в `storage/app/docs-search.json`). При необходимости просто удалите этот файл.
-- **Ассеты плагина XPopup:** лежат в `public/assets/xpopup/{src,dist}`.
-  Версия в бейдже рядом с логотипом берётся из `public/assets/xpopup/package.json`
-  (поле `version`) — обновляйте его вместе с плагином.
+- **Плагин XPopup:** подключён как git submodule `public/assets/xpopup`. Обновление:
+  ```bash
+  git submodule update --remote public/assets/xpopup
+  ```
+  (или зафиксировать нужный коммит в submodule). Версия в бейдже рядом с логотипом
+  берётся из `public/assets/xpopup/package.json` (поле `version`).
 - **Настройки сайта:** структура меню — `config/docs.php`; шаблоны — `resources/views/`;
   стили — `public/css/site.css`, `public/css/site-search.css`.
 - После обновления шаблонов/конфигов при включённых кэшах выполните
@@ -165,7 +172,8 @@ curl -I https://xpopup.site/data/ajax-content-1.php  # 200 (PHP-эндпоинт
 | Симптом | Причина / решение |
 |---|---|
 | 500 на всех страницах | нет `.env`/`APP_KEY`, нет прав на `storage/` и `bootstrap/cache/`, смотрите `storage/logs/laravel.log` |
-| 404 на `/assets/...` или стили не грузятся | DocumentRoot указывает не на `laravel/public` или не включён `mod_rewrite`/`try_files` |
+| 404 на `/assets/...` или стили не грузятся | DocumentRoot указывает не на `public/` или не включён `mod_rewrite`/`try_files` |
+| Не грузятся стили/скрипты XPopup | не инициализирован submodule: `git submodule update --init --recursive` |
 | Страница открывается, но демо не работают | проверьте, что `/data/ajax-content-1.php` отдаёт 200 и PHP исполняется для `public/data/*.php` |
 | Поиск пишет «Не удалось загрузить индекс» | проверьте `/search-index.json`; убедитесь, что `storage/app` доступен для записи (или хотя бы читается) |
 | После смены `.env` настройки не применились | выполните `php artisan optimize:clear` и снова закэшируйте конфиг |
