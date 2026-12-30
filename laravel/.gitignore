@@ -22,12 +22,3 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
-
-# Генерируется scripts/sync-assets.php из ресурсов старого сайта
-/public/assets
-/public/vendor
-/public/data
-/public/favicons
-/public/favicon.ico
-/public/logo.svg
-/public/site.webmanifest

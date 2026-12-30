@@ -63,9 +63,7 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
-        ],
-        "sync-assets": "@php scripts/sync-assets.php",
-        "convert-docs": "@php scripts/convert-legacy.php"
+        ]
     },
     "extra": {
         "laravel": {

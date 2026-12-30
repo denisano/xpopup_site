@@ -51,7 +51,7 @@ class Docs
 
     public function version(): string
     {
-        $file = base_path('../assets/xpopup/package.json');
+        $file = public_path('assets/xpopup/package.json');
         if (is_file($file)) {
             $json = json_decode((string) file_get_contents($file), true);
             if (is_array($json) && !empty($json['version'])) {

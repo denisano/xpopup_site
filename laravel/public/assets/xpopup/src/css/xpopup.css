@@ -1,0 +1,1383 @@
+/* ============================================================
+   XPOPUP — Основные стили
+   ============================================================
+   Содержит:
+   1. Блокировка прокрутки body/html
+   2. Подложка (фон)
+   3. Бокс и контейнеры
+   4. Лоадеры (спиннеры)
+   5. Кнопка закрытия
+   6. Заголовок (header)
+   7. Кнопка "Назад"
+   8. Типы контента: iframe, image и галерея
+   9. Zoom изображения
+   10. Индикатор загрузки
+   11. Отображение ошибок
+   12. Clearfix, sticky-панель, ожидание CSS
+   ============================================================ */
+
+.b-xpopup {
+  /* --- Переменные --- */
+  /* Общие */
+  --xpopup_border-radius: 16px;
+  --xpopup_background: #fff;
+  --xpopup_box-shadow: 0px 2px 20px -5px rgba(0, 0, 0, 0.5);
+  --xpopup_padding_base: 20px;
+
+  --xpopup__bg_background: #000000aa;
+  --xpopup__bg_blur: 6px;
+
+  /* Бокс */
+  --xpopup__box_padding: 10px;
+  /* Минимальные боковые отступы компактных окон на смартфоне */
+  --xpopup__box_side_padding: 8px;
+
+  /* Шапка */
+  --xpopup__header_height: 56px;
+  --xpopup__header_background: #fafafa;
+  --xpopup__header_color: #000;
+  --xpopup__header_border-bottom: 1px solid transparent;
+  --xpopup__header_font-size: 18px;
+  --xpopup__header_font-weight: normal;
+
+  /* Контент */
+  --xpopup__content_padding: var(--xpopup_padding_base);
+  --xpopup__content_color: #212529;
+
+  /* Подвал */
+  --xpopup__footer_background: #fafafa;
+  --xpopup__footer_border-top: 1px solid #eee;
+  --xpopup__footer_color: #212529;
+
+  /* Кнопка закрытия */
+  --xpopup__close_type_inside: #000;
+
+  /* Видимый фокус при навигации с клавиатуры (:focus-visible) */
+  --xpopup_focus_ring: #2563eb;
+
+  /* Иконки */
+  --xpopup__ico_close_color: var(--xpopup__header_color);
+  --xpopup__ico_close_color_outside: #fff;
+  --xpopup__ico_back_color: var(--xpopup__header_color);
+  --xpopup__ico_actions_color: var(--xpopup__header_color);
+  --xpopup__ico_question_color: var(--xpopup__header_color);
+  --xpopup__ico_arrow_left_color: var(--xpopup__header_color);
+  --xpopup__ico_arrow_right_color: var(--xpopup__header_color);
+
+  /* Необязательные переопределения шапки (если не заданы — берутся значения скина):
+     --xpopup__header_icon_color          — единый цвет иконок шапки
+     --xpopup__header_subcaption_color    — цвет подзаголовка шапки
+     --xpopup__header_link_hover_color    — цвет ссылок шапки при наведении
+     --xpopup__header_text_shadow         — тень текста шапки (lite)
+     --xpopup__header_sticked_background  — фон залипающей шапки (ios) */
+}
+
+/* ============================================================
+   1. БЛОКИРОВКА ПРОКРУТКИ BODY/HTML
+   ============================================================ */
+html.b-html-xpopup,
+body.b-body-xpopup {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+html.b-html-xpopup.b-html-xpopup_scrollable,
+html.b-html-xpopup.b-html-xpopup_scrollable body.b-body-xpopup {
+  overflow: auto;
+}
+
+/* ============================================================
+   2. ПОДЛОЖКА (ФОН)
+      Фон всегда существует, видимость управляется через opacity
+      элемента .b-xpopup__bg-inner.
+      Анимация фона — в xpopup-animations.css.
+   ============================================================ */
+.b-xpopup__bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--xpopup__bg_background, #00000075);
+
+  z-index: 1040;
+}
+.b-xpopup__bg.b-xpopup__bg--blur_true {
+  backdrop-filter: blur(var(--xpopup__bg_blur, 6px));
+  -webkit-backdrop-filter: blur(var(--xpopup__bg_blur, 6px));
+}
+
+/* .b-xpopup__bg-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(11, 11, 11, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.b-xpopup__bg.b-xpopup_type_image .b-xpopup__bg-inner {
+  background: rgba(0, 0, 0, 0.95);
+} */
+
+/* ============================================================
+   3. БОКС И КОНТЕЙНЕРЫ
+      $box           — полноэкранная обёртка со скроллом
+      $container     — само окно (для не-image типов)
+      $content       — область контента
+   ============================================================ */
+.b-xpopup__box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%; /* 100vh некорректно в iOS */
+  outline: none !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  z-index: 1041;
+  visibility: hidden;
+}
+/* .b-xpopup__box.b-xpopup_status_loading {
+    opacity: .95 !important;
+} */
+.b-xpopup__box.b-xpopup_fullheight_true {
+  --xpopup_border-radius: 0px !important;
+}
+
+/* sizeMode: 'screen' — окно на весь экран.
+   Обнуляем переменные скина, чтобы у бокса не было вертикальных отступов,
+   а у контейнера, шапки и подвала — скруглений. Специфичность селектора
+   выше, чем у правил скинов, поэтому !important не нужен. */
+.b-xpopup__box.b-xpopup_screen_true {
+  --xpopup_border-radius: 0px;
+  /* calc(0px), а не 0px: минификатор убирает единицу у 0px, и calc(0px - var(...)) становится невалидным */
+  --xpopup__box_padding: calc(0px);
+}
+
+.b-xpopup__content-container {
+  position: relative;
+  top: 0;
+  text-align: left;
+  z-index: 1045;
+  width: auto;
+  min-width: 200px;
+  margin: 0 auto;
+  transform: none;
+  box-sizing: border-box;
+  transition: none; /* управляется через JS для галереи */
+
+  /* flex-растяжка контента на всю доступную высоту */
+  display: flex;
+  flex-direction: column;
+}
+
+.b-xpopup__content {
+  overflow: hidden;
+  border-bottom-left-radius: var(--xpopup_border-radius);
+  border-bottom-right-radius: var(--xpopup_border-radius);
+  flex: 1;
+  min-height: 0; /* чтобы flex-элемент мог быть меньше своего содержимого */
+}
+
+/* === Тёмный режим для контента === */
+.b-xpopup_dark-mode_true {
+  /* Переменные для контента */
+  --xpopup-content-bg: #1a1a2e;
+  --xpopup-content-text: #eee;
+  --xpopup-content-border: #333;
+  --xpopup-input-bg: #2d2d44;
+  --xpopup-input-text: #eee;
+  --xpopup-input-border: #444;
+}
+
+/* Применяем стили к контенту */
+.b-xpopup_dark-mode_true .b-xpopup__content,
+.b-xpopup_dark-mode_true
+  .b-xpopup__content
+  *:not(.b-xpopup-*):not(.btn):not(.form-control) {
+  color: var(--xpopup-content-text);
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content {
+  background: var(--xpopup-content-bg);
+}
+
+/* Стили для базовых HTML элементов внутри контента */
+.b-xpopup_dark-mode_true .b-xpopup__content h1,
+.b-xpopup_dark-mode_true .b-xpopup__content h2,
+.b-xpopup_dark-mode_true .b-xpopup__content h3,
+.b-xpopup_dark-mode_true .b-xpopup__content h4,
+.b-xpopup_dark-mode_true .b-xpopup__content h5,
+.b-xpopup_dark-mode_true .b-xpopup__content h6 {
+  color: #fff;
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content p,
+.b-xpopup_dark-mode_true .b-xpopup__content li,
+.b-xpopup_dark-mode_true .b-xpopup__content span:not(.badge):not(.btn-text) {
+  color: var(--xpopup-content-text);
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content a:not(.btn) {
+  color: #8ab4f8;
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content a:not(.btn):hover {
+  color: #aec9ff;
+}
+
+/* Стили для форм и полей ввода */
+.b-xpopup_dark-mode_true .b-xpopup__content label {
+  color: #ccc;
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content input,
+.b-xpopup_dark-mode_true .b-xpopup__content select,
+.b-xpopup_dark-mode_true .b-xpopup__content textarea {
+  background: var(--xpopup-input-bg);
+  color: var(--xpopup-input-text);
+  border-color: var(--xpopup-input-border);
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content input:focus,
+.b-xpopup_dark-mode_true .b-xpopup__content select:focus,
+.b-xpopup_dark-mode_true .b-xpopup__content textarea:focus {
+  border-color: #8ab4f8;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.2);
+}
+
+/* Стили для таблиц */
+.b-xpopup_dark-mode_true .b-xpopup__content table {
+  color: var(--xpopup-content-text);
+  border-color: var(--xpopup-content-border);
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content th,
+.b-xpopup_dark-mode_true .b-xpopup__content td {
+  border-color: var(--xpopup-content-border);
+}
+
+/* Стили для кнопок (не Bootstrap) */
+.b-xpopup_dark-mode_true .b-xpopup__content button:not(.btn) {
+  background: #2d2d44;
+  color: #eee;
+  border: 1px solid #444;
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content button:not(.btn):hover {
+  background: #3d3d5c;
+}
+
+/* Стили для превью кода */
+.b-xpopup_dark-mode_true .b-xpopup__content pre,
+.b-xpopup_dark-mode_true .b-xpopup__content code {
+  background: #2d2d44;
+  color: #e06c75;
+  border-color: #444;
+}
+
+/* Стили для карточек и панелей */
+.b-xpopup_dark-mode_true .b-xpopup__content .card,
+.b-xpopup_dark-mode_true .b-xpopup__content .panel,
+.b-xpopup_dark-mode_true .b-xpopup__content .alert {
+  background: #2d2d44;
+  border-color: #444;
+  color: var(--xpopup-content-text);
+}
+
+.b-xpopup_dark-mode_true .b-xpopup__content .alert-info {
+  background: #1a3a4a;
+  border-color: #2a5a6a;
+  color: #8dd0ff;
+}
+
+/* ============================================================
+   СТИЛИ ДЛЯ ФУТЕРА
+   ============================================================ */
+
+/* По умолчанию футер не имеет скруглений (они у контента) */
+.b-xpopup__footer-container {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  overflow: hidden; /* чтобы контент футера не вылезал за границы */
+}
+
+/* Когда футер присутствует, убираем скругления снизу у контента */
+.b-xpopup_has-footer_true .b-xpopup__content {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Добавляем скругления снизу для футера, если он есть */
+.b-xpopup_has-footer_true .b-xpopup__footer-container {
+  border-bottom-left-radius: var(--xpopup_border-radius);
+  border-bottom-right-radius: var(--xpopup_border-radius);
+}
+
+/* Для совместимости с шапкой: если есть и шапка и футер */
+.b-xpopup_has-header_true.b-xpopup_has-footer_true .b-xpopup__content {
+  border-radius: 0 !important; /* Нигде нет скруглений у контента */
+}
+
+.b-xpopup__box.b-xpopup_mobile-inset {
+  padding-left: var(--xpopup__box_side_padding, 8px);
+  padding-right: var(--xpopup__box_side_padding, 8px);
+}
+
+/* Responsive: убираем скругления */
+.b-xpopup.b-xpopup_responsive {
+  --xpopup_border-radius: 0px;
+  /* calc(0px), а не 0px: минификатор убирает единицу у 0px, и calc(0px - var(...)) становится невалидным */
+  --xpopup__box_padding: calc(0px);
+}
+
+/* ============================================================
+   ПОДВАЛ (FOOTER)
+   ============================================================ */
+
+/* Сам подвал — flex-контейнер с тремя зонами */
+.b-xpopup__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between; /* раскидываем группы по краям */
+  gap: 8px; /* промежуток между группами при переносе */
+  padding: var(--xpopup_padding_base, 20px);
+  background: var(--xpopup__footer_background, #fafafa);
+}
+
+/* Группа кнопок */
+.b-xpopup__footer-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px; /* промежуток между кнопками внутри группы */
+}
+
+/* Группа слева */
+.b-xpopup__footer-group_left {
+  justify-content: flex-start;
+  margin-right: auto; /* прижимаем к левому краю */
+}
+
+/* Группа по центру */
+.b-xpopup__footer-group_center {
+  justify-content: center;
+  /* центрируется автоматически из-за space-between на родителе */
+}
+
+/* Группа справа */
+.b-xpopup__footer-group_right {
+  justify-content: flex-end;
+  margin-left: auto; /* прижимаем к правому краю */
+}
+
+/* Кнопка действия в подвале */
+.b-xpopup__footer-action {
+  margin: 0; /* убираем стандартные отступы, gap всё сделает */
+  white-space: nowrap; /* предотвращаем перенос текста внутри кнопки */
+}
+
+/* Опции закрытия по клику */
+.b-xpopup-option_close_on {
+  cursor: pointer;
+}
+.b-xpopup-option_close_off {
+  cursor: default;
+}
+
+/* ============================================================
+   4. ЛОАДЕРЫ (СПИННЕРЫ)
+      loader_out — при первом открытии (на весь экран)
+      loader_in  — при загрузке внутри уже открытого окна
+
+      Типы лоадеров задаются через CSS-класс на .b-xpopup-loader__spinner:
+      - b-xpopup-loader-spinner_default  — стандартный (через background-image)
+      - b-xpopup-loader-spinner_circle   — вращающийся круг
+      - b-xpopup-loader-spinner_dots     — три прыгающие точки
+      - b-xpopup-loader-spinner_line     — бегущая полоса
+      - b-xpopup-loader-spinner_pulse    — пульсирующая точка
+      - Любой другой класс               — кастомный лоадер пользователя
+   ============================================================ */
+
+.b-xpopup-loader {
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.b-xpopup-loader_type_in {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Лоадер показывается и при opening, и при opened */
+.b-xpopup_box-status_opening.b-xpopup_status_loading .b-xpopup-loader_type_out,
+.b-xpopup_box-status_opened.b-xpopup_status_loading .b-xpopup-loader_type_out {
+  display: block;
+}
+
+.b-xpopup_box-status_opened.b-xpopup_status_loading .b-xpopup-loader_type_in {
+  display: block;
+}
+
+/* Общие стили для контейнера спиннера */
+.b-xpopup-loader__spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* чтобы анимация не обрезалась */
+}
+
+/* ============================================================
+   4.1. DEFAULT — стандартный спиннер (через SVG-фон)
+   ============================================================ */
+.b-xpopup-loader-spinner_default {
+  width: 64px;
+  height: 64px;
+  background: url(images/loader-out.svg) center center no-repeat;
+  background-size: contain;
+}
+
+/* Для внутреннего лоадера — другой цвет */
+.b-xpopup-loader_type_in .b-xpopup-loader-spinner_default {
+  background-image: url(images/loader-in.svg);
+}
+
+/* ============================================================
+   4.2. CIRCLE — вращающийся круг (CSS-анимация)
+   ============================================================ */
+.b-xpopup-loader-spinner_circle {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: xpopup-loader-circle 0.8s linear infinite;
+}
+
+.b-xpopup-loader_type_out .b-xpopup-loader-spinner_circle {
+  width: 56px;
+  height: 56px;
+  border-width: 4px;
+}
+
+@keyframes xpopup-loader-circle {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* ============================================================
+   4.4. LINE — бегущая полоса
+   ============================================================ */
+.b-xpopup-loader-spinner_line {
+  width: 120px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.b-xpopup-loader-spinner_line::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: currentColor;
+  border-radius: 2px;
+  animation: xpopup-loader-line 1.2s ease-in-out infinite;
+}
+
+@keyframes xpopup-loader-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* ============================================================
+   4.5. PULSE — пульсирующая точка
+   ============================================================ */
+.b-xpopup-loader-spinner_pulse {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: xpopup-loader-pulse 1.2s ease-in-out infinite;
+}
+
+.b-xpopup-loader_type_out .b-xpopup-loader-spinner_pulse {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes xpopup-loader-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   4.6. LOADER-OUT: скрываем на мобильных и делаем фон темнее
+   ============================================================ */
+.b-xpopup-loader_type_out .b-xpopup-loader__spinner {
+  color: #fff; /* для circle/dots/pulse — белый цвет */
+}
+
+/* ============================================================
+   4.7. PLACEHOLDER — заглушка вместо лоадера
+   ============================================================ */
+.b-xpopup-loader-placeholder {
+  /* Не скрываем — видимостью управляет родительский лоадер */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b-xpopup_box-status_opening.b-xpopup_status_loading
+  .b-xpopup-loader-placeholder,
+.b-xpopup_box-status_opened.b-xpopup_status_loading
+  .b-xpopup-loader-placeholder {
+  display: flex;
+}
+
+/* ============================================================
+   5. КНОПКА ЗАКРЫТИЯ
+      Три режима позиционирования:
+      - inside  — внутри контейнера (в header или content)
+      - outside — снаружи контейнера, рядом с верхним правым углом
+      - screen  — фиксированно в углу экрана (для image/screen)
+   ============================================================ */
+
+/* Базовые стили кнопки закрытия (общие для всех режимов) */
+.b-xpopup__close {
+  overflow: visible;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  box-shadow: none;
+  text-decoration: none;
+  padding: 0;
+}
+.b-xpopup_status_closing .b-xpopup__close.b-xpopup__close_type_outside {
+  display: none !important;
+}
+.b-xpopup__close:hover,
+.b-xpopup__close:focus {
+  opacity: 1;
+}
+.b-xpopup_status_loading .b-xpopup__close {
+  display: none;
+}
+
+/* ============================================================
+   5.1 INSIDE — внутри контейнера
+   Позиционируется абсолютно в правом верхнем углу
+   шапки (если есть) или контента
+   ============================================================ */
+.b-xpopup__close_type_inside {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--xpopup__header_height, 56px);
+  height: var(--xpopup__header_height, 56px);
+  z-index: 2000;
+  opacity: 0.7;
+  color: currentColor;
+}
+.b-xpopup__close_type_inside .b-xpopup-ico {
+  font-size: 22px;
+}
+
+/* Кнопка закрытия внутри контента (шапки нет): фон контента может быть
+   светлым (iframe, HTML), поэтому берём цвет текста контента скина, а не
+   цвет шапки (у некоторых скинов он белый — крестик терялся на белом). */
+.b-xpopup .b-xpopup__close_type_inside.b-xpopup__close_on-content {
+  color: var(--xpopup__content_color, #212529);
+}
+.b-xpopup
+  .b-xpopup__close_type_inside.b-xpopup__close_on-content
+  .b-xpopup-ico_close {
+  background-color: var(--xpopup__content_color, #212529);
+}
+
+/* ============================================================
+   5.2 OUTSIDE — адаптивная кнопка закрытия
+   Позиционируется рядом с верхним правым углом контейнера.
+   Алгоритм выбора позиции (в JS):
+     1) Места хватает сверху и справа → обе координаты снаружи (белый)
+     2) Места хватает сверху, нет справа → X внутри, Y снаружи
+     3) Места нет сверху, хватает справа → X снаружи, Y внутри
+     4) Места нет ни сверху, ни справа → обе внутри
+   Внутренние позиции используют цвет текста шапки.
+   ============================================================ */
+.b-xpopup__close_type_outside {
+  position: absolute;
+  /* Координаты задаются через CSS-переменные из JS */
+  top: var(--xpopup__close_outside_top, 0px);
+  left: var(--xpopup__close_outside_left, 0px);
+  width: 30px;
+  height: 30px;
+  z-index: 1047;
+  opacity: 0.85;
+  /* По умолчанию — белый цвет для внешних позиций */
+  color: #fff;
+}
+.b-xpopup__close_type_outside .b-xpopup-ico {
+  font-size: 22px;
+}
+.b-xpopup__close_type_outside .b-xpopup-ico_close {
+  background-color: currentColor;
+}
+.b-xpopup__close_type_outside:hover {
+  opacity: 1;
+}
+
+/* Когда кнопка (частично) внутри — цвет как у текста шапки */
+.b-xpopup__close_type_outside._inside-corner {
+  color: var(--xpopup__header_icon_color, var(--xpopup__ico_close_color, #000));
+}
+.b-xpopup__close_type_outside._inside-corner .b-xpopup-ico_close {
+  background-color: var(
+    --xpopup__header_icon_color,
+    var(--xpopup__ico_close_color, currentColor)
+  );
+}
+
+/* ============================================================
+   5.3 SCREEN — фиксированная в углу экрана
+   Используется для image-типа и полноэкранных режимов.
+   Цвет иконки берётся из скина (у lite/image — белый),
+   чтобы кнопка была видна и на светлой шапке, и на тёмной.
+   НЕ зависит от CSS-переменных outside-позиционирования.
+   ============================================================ */
+.b-xpopup__close_type_screen {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: none;
+  /* border-radius: 6px; */
+  z-index: 1051;
+  opacity: 0.75;
+  color: var(--xpopup__ico_close_color, #fff);
+  /* Сбрасываем outside-переменные */
+  --xpopup__close_outside_top: auto;
+  --xpopup__close_outside_left: auto;
+}
+.b-xpopup__close_type_screen .b-xpopup-ico {
+  font-size: 24px;
+}
+.b-xpopup__close_type_screen .b-xpopup-ico_close {
+  background-color: var(--xpopup__ico_close_color, #fff);
+}
+.b-xpopup__close_type_screen:hover {
+  opacity: 1;
+  /* background: rgba(0, 0, 0, 0.7); */
+}
+/* Убираем _inside-corner для screen (если случайно добавился) */
+.b-xpopup__close_type_screen._inside-corner {
+  color: var(--xpopup__ico_close_color, #fff);
+}
+.b-xpopup__close_type_screen._inside-corner .b-xpopup-ico_close {
+  background-color: var(--xpopup__ico_close_color, #fff);
+}
+
+/* ============================================================
+   6. ЗАГОЛОВОК (HEADER)
+      Шапка окна с заголовком, иконкой, кнопкой "назад"
+      и выпадающим меню действий.
+   ============================================================ */
+.b-xpopup__header-container {
+  position: relative;
+}
+
+/* Меню действий в шапке */
+.b-xpopup__header-actions {
+  position: absolute;
+  height: var(--xpopup__header_height, 56px);
+  line-height: var(--xpopup__header_height, 56px);
+  right: 60px;
+  top: 0;
+  z-index: 10;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.b-xpopup__header-actions-toggler {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: var(--xpopup__header_height, 56px);
+  cursor: pointer;
+  outline: none;
+  opacity: 0.7;
+  /* vertical-align: middle; */
+  position: relative;
+}
+
+.b-xpopup__header-actions-toggler .b-xpopup-ico {
+  font-size: 20px;
+}
+
+.b-xpopup__header-actions-toggler:hover {
+  opacity: 1;
+}
+
+/* Скрываем только текст, но не иконку */
+.b-xpopup__header-actions-toggler-text {
+  display: none;
+}
+
+/* Пока меню действий открыто, контейнер окна не должен обрезать его по
+   overflow: hidden (скины ставят его для скруглений/тени). Меню может
+   выходить за нижнюю или боковую границу окна, оставаясь в пределах экрана. */
+.b-xpopup__box.b-xpopup_has-header-actions-open .b-xpopup__content-container {
+  overflow: visible !important;
+}
+
+/* Выпадающий список действий.
+   Внешний блок держит фон, тень и стрелку, а внутренний список
+   прокручивается при ограничении высоты (overflow на внешнем обрезал бы
+   псевдоэлемент-стрелку). Позицию top/left и максимум высоты задаёт JS. */
+.b-xpopup__header-actions-items {
+  border: 0;
+  background: #fff;
+  display: none;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  position: absolute;
+  top: 45px;
+  right: 2px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: 14px;
+  white-space: normal;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 16px));
+  box-sizing: border-box;
+  --xpopup-header-actions-arrow-x: calc(100% - 16px);
+}
+
+.b-xpopup__header-actions-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Стрелка выпадающего меню */
+.b-xpopup__header-actions-items:after,
+.b-xpopup__header-actions-items:before {
+  position: absolute;
+  pointer-events: none;
+  border: solid transparent;
+  content: "";
+  height: 0;
+  width: 0;
+  bottom: 100%;
+  top: auto;
+  left: calc(var(--xpopup-header-actions-arrow-x) - 6px);
+  right: auto;
+  margin: 0;
+}
+.b-xpopup__header-actions-items:before {
+  border-width: 6px;
+  border-bottom-color: #e6e6e6;
+}
+.b-xpopup__header-actions-items:after {
+  left: calc(var(--xpopup-header-actions-arrow-x) - 5px);
+  border-width: 5px;
+  border-bottom-color: #fff;
+}
+
+/* Меню над переключателем (flip вверх) */
+.b-xpopup__header-actions-items._above:after,
+.b-xpopup__header-actions-items._above:before {
+  bottom: auto;
+  top: 100%;
+}
+.b-xpopup__header-actions-items._above:before {
+  border-bottom-color: transparent;
+  border-top-color: #e6e6e6;
+}
+.b-xpopup__header-actions-items._above:after {
+  border-bottom-color: transparent;
+  border-top-color: #fff;
+}
+
+.b-xpopup__header-action {
+  padding: 0;
+}
+
+/* Ссылка действия */
+.b-xpopup__header-action-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  position: relative;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-decoration: none !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #333 !important;
+  white-space: normal;
+  overflow-wrap: break-word;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.b-xpopup__header-action-link:hover {
+  background: #f2f2f2;
+  color: #111 !important;
+}
+.b-xpopup__header-action-link._disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.b-xpopup__header-action-link._disabled:hover {
+  background: transparent;
+  color: #333 !important;
+}
+.b-xpopup__header-action-link._loading {
+  cursor: progress;
+  opacity: 0.7;
+}
+.b-xpopup__header-action-link._loading::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: xpopup-header-action-spin 0.8s linear infinite;
+}
+@keyframes xpopup-header-action-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-xpopup__header-action-link._loading::after {
+    animation: none;
+  }
+}
+.b-xpopup__header-action-link i {
+  font-style: normal;
+  line-height: 1;
+}
+
+/* Колонка иконки резервируется для всех пунктов меню, если хотя бы
+   у одного пункта есть иконка: иначе подписи съезжают «лесенкой». */
+.b-xpopup__header-action-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #5f6368;
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+.b-xpopup__header-actions-list._has-icons .b-xpopup__header-action-icon {
+  display: inline-flex;
+}
+.b-xpopup__header-action-link:hover .b-xpopup__header-action-icon {
+  color: #333;
+}
+.b-xpopup__header-action-icon .b-xpopup-ico {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  color: currentColor;
+}
+.b-xpopup__header-action-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.b-xpopup__header-action-link .b-xpopup-ico {
+  background-color: currentColor;
+}
+.b-xpopup__header-action-link .__hint-icon {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  font-size: 15px;
+  margin-left: auto;
+  color: #8a8f98;
+  opacity: 0.9;
+}
+.b-xpopup__header-action-link._has-icons .b-ico {
+  color: var(--global-text-muted, #777);
+  font-size: var(--global-font-size-small, small);
+}
+
+/* Разделитель и заголовок в меню */
+.b-xpopup__header-actions-divider {
+  height: 1px;
+  margin: 4px 6px;
+  overflow: hidden;
+  background-color: #ececec;
+}
+.b-xpopup__header-actions-header {
+  display: block;
+  padding: 4px 10px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: #8a8f98;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   7. КНОПКА "НАЗАД"
+   ============================================================ */
+.b-xpopup-action {
+  cursor: pointer;
+}
+
+/* Кнопка "Назад" */
+.b-xpopup-action_type_back {
+  height: var(--xpopup__header_height, 56px);
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -5px;
+  opacity: 0.5;
+  cursor: pointer;
+  float: left;
+}
+
+.b-xpopup-action_type_back .b-xpopup-ico {
+  font-size: 18px;
+}
+
+.b-xpopup-action_type_back:hover {
+  opacity: 1;
+}
+
+/* ============================================================
+   8. ТИПЫ КОНТЕНТА
+   ============================================================ */
+
+/* ---- 8.1 IFRAME ---- */
+.b-xpopup_type_iframe .b-xpopup__content {
+  line-height: 0;
+}
+.b-xpopup_type_iframe .b-xpopup__close_type_inside {
+  top: 0 !important;
+}
+
+/* ---- 8.2 IMAGE И ГАЛЕРЕЯ ---- */
+.b-xpopup_type_image .b-xpopup__content {
+  text-align: center;
+}
+
+/*
+   Структура изображения:
+   .b-xpopup-image               — контейнер на весь экран (relative)
+   .b-xpopup-image__anim-layer   — слой для box-анимаций (flex, центрирует)
+   .b-xpopup-image__scene        — сцена карусели (relative, обрезает слайды)
+   .b-xpopup-image__slide        — слайд кадра (absolute, центрирует img)
+   .b-xpopup-image__img          — само изображение
+   .b-xpopup-image__error        — карточка ошибки для битого кадра
+*/
+
+/* Контейнер — на весь экран */
+.b-xpopup-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Слой анимации — цель для box-анимаций, центрирует содержимое */
+.b-xpopup-image__anim-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Сцена галереи: слайды двигаются только через translate3d */
+.b-xpopup-image__scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Слайд кадра; клики по пустому месту проходят на фон */
+.b-xpopup-image__slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Ошибка загрузки кадра: остаётся листаемым слайдом галереи */
+.b-xpopup-image__error {
+  max-width: min(520px, 80%);
+  padding: 24px 28px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.b-xpopup__size-holder {
+  /* Делаем size-holder прозрачным для кликов - иначе может не работать click on bg для image */
+  pointer-events: none;
+}
+
+/* Само изображение */
+.b-xpopup-image__img {
+  display: inline-block;
+  max-width: 100vw;
+  max-height: 100vh;
+  cursor: zoom-in;
+  transform-origin: center center;
+  transition: transform 0.18s ease-out;
+  /* Жесты зума обрабатываются через pointer events, браузерные pan/pinch не нужны */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  /* Но само изображение должно оставаться кликабельным для zoom */
+  pointer-events: auto;
+}
+
+/* Заголовок изображения (внизу) */
+.b-xpopup__image-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  background: linear-gradient(180deg, #00000000, #0000009e);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Счётчик галереи — внизу слева, статичный */
+.b-xpopup__gallery-counter {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 0.9rem;
+  z-index: 1050;
+  pointer-events: none;
+  border-top-right-radius: 4px;
+}
+
+/* Действия изображения — вверху справа, статичные */
+.b-xpopup__image-actions {
+  position: fixed;
+  top: 7px;
+  right: 47px;
+  z-index: 1051;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.b-xpopup__image-action {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  background: transparent;
+  border-radius: 4px;
+  color: var(--xpopup__ico_close_color, #fff);
+  text-decoration: none;
+}
+.b-xpopup__image-action:hover,
+.b-xpopup__image-action:focus,
+.b-xpopup__image-action:active,
+.b-xpopup__image-action:visited {
+  color: var(--xpopup__ico_close_color, #fff);
+  text-decoration: none;
+}
+.b-xpopup__image-action:hover {
+  opacity: 1;
+  /* background-color: rgba(0, 0, 0, 0.6); */
+}
+.b-xpopup__image-action .b-xpopup-ico {
+  font-size: 20px;
+}
+.b-xpopup__image-action_zoom.b-xpopup__image-action_active {
+  opacity: 1;
+}
+
+/* Стрелки навигации (влево/вправо) */
+.b-xpopup__arrow {
+  position: fixed;
+  top: var(
+    --xpopup__header_height,
+    60
+  ); /* чтобы не перекрывать иконку "Закрыть" */
+  bottom: var(--xpopup__header_height, 60);
+  display: flex;
+  /* border-radius: 50%; */
+  width: 64px;
+  /* height: 100%; */
+  cursor: pointer;
+  opacity: 0.4;
+  /* background-color: rgba(0, 0, 0, 0.1); */
+  z-index: 1050;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.3s ease;
+  align-items: center;
+  justify-content: center;
+}
+.b-xpopup__arrow .b-xpopup-ico {
+  font-size: 2rem;
+}
+
+.b-xpopup__arrow_left {
+  left: 0;
+}
+.b-xpopup__arrow_right {
+  right: 0;
+}
+.b-xpopup__arrow:hover {
+  opacity: 1;
+  /* background-color: rgba(0, 0, 0, 0.1); */
+}
+.b-xpopup__arrow:active {
+  transition: none;
+}
+/* .b-xpopup__arrow.b-xpopup__arrow_active {
+    opacity: 1 !important;
+} */
+
+/* Touch-свайпы в галерее */
+.b-xpopup_type_image .b-xpopup__content-container {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.b-xpopup_type_image .b-xpopup__content {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Классы направления листания (обратная совместимость) управляются через JS */
+
+/* ============================================================
+   9. ZOOM ИЗОБРАЖЕНИЯ
+      Класс b-xpopup-option_zoomed_true на боксе — только флаг состояния.
+      Масштаб и панорамирование делаются через transform самой картинки,
+      размеры бокса и layout не меняются (нет пересчёта окна и дёрганья).
+   ============================================================ */
+/* Зум отключён (imageZoomTrigger: 'none' или imageZoomScale <= 1) */
+.b-xpopup-option_zoom_disabled .b-xpopup-image__img {
+  cursor: default;
+}
+.b-xpopup-option_zoomed_true .b-xpopup-image__img {
+  cursor: zoom-out;
+  will-change: transform;
+}
+.b-xpopup-image__img.b-xpopup-image__img_dragging {
+  transition: none;
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-xpopup-image__img {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   10. ИНДИКАТОР ЗАГРУЗКИ В ГАЛЕРЕЕ
+   ============================================================ */
+.b-xpopup__image-loading-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  animation: xpopup-spin 1s linear infinite;
+  z-index: 10;
+  display: none;
+}
+.b-xpopup_status_loading .b-xpopup__image-loading-indicator {
+  display: block;
+}
+
+@keyframes xpopup-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ============================================================
+   11. ОТОБРАЖЕНИЕ ОШИБОК
+   ============================================================ */
+.b-xpopup-error {
+  padding: 40px 20px;
+  text-align: center;
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: var(--xpopup_border-radius, 5px);
+  margin: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.b-xpopup-error a {
+  color: #721c24;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.b-xpopup-error a:hover {
+  color: #491217;
+}
+
+/* ============================================================
+   12. ВСПОМОГАТЕЛЬНЫЕ КЛАССЫ
+   ============================================================ */
+/* Clearfix */
+.b-xpopup-clearfix:after {
+  content: ".";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+.b-xpopup-clearfix {
+  display: inline-block;
+}
+* html .b-xpopup-clearfix {
+  height: 1%;
+}
+.b-xpopup-clearfix {
+  display: block;
+}
+
+/* Залипающая шапка */
+.b-xpopup-stick-top.b-xpopup__header-container {
+  position: -webkit-sticky;
+  position: sticky;
+  z-index: 1000;
+  top: calc(0px - var(--xpopup__box_padding));
+}
+
+.b-xpopup_has-sticked .b-xpopup__content-container {
+  overflow: visible !important;
+}
+
+.b-xpopup_has-sticked .b-xpopup__content-container, 
+.b-xpopup_has-sticked .b-xpopup__header-container,
+.b-xpopup_has-sticked .b-xpopup__header
+{
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* Ожидание загрузки CSS для контента внутри popup */
+.b-xpopup .b-element-waiting-for-css {
+  opacity: 0;
+  transition: 0.1s;
+}
+
+/* ============================================================
+   13. ДОСТУПНОСТЬ: ВИДИМЫЙ ФОКУС (:focus-visible)
+   Показываем кольцо только при клавиатурной/программной
+   навигации, не мешая мышиным кликам.
+   ============================================================ */
+.b-xpopup__close:focus-visible,
+.b-xpopup__arrow:focus-visible,
+.b-xpopup__back:focus-visible,
+.b-xpopup__header-actions-toggler:focus-visible,
+.b-xpopup__image-action:focus-visible,
+.b-xpopup-action:focus-visible,
+.b-xpopup__header-action-link:focus-visible,
+.b-xpopup__footer-action:focus-visible,
+.b-xpopup__content input:focus-visible,
+.b-xpopup__content select:focus-visible,
+.b-xpopup__content textarea:focus-visible {
+  outline: 2px solid var(--xpopup_focus_ring, #2563eb) !important;
+  outline-offset: 2px !important;
+}
