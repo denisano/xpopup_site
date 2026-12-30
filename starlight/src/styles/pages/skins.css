@@ -1,0 +1,42 @@
+/* Демо: тема шапки через CSS-переменные для окна с extraClass: 'xpopup-header-theme'.
+	   Селектор с двумя классами перекрывает переменные скина .b-xpopup_skin_* */
+	.b-xpopup.xpopup-header-theme {
+		--xpopup__header_background: #eef2ff;
+		--xpopup__header_color: #1e1b4b;
+		--xpopup__header_border-bottom: 1px solid #c7d2fe;
+		--xpopup__header_icon_color: #4338ca;
+		--xpopup__header_subcaption_color: rgba(30, 27, 75, 0.72);
+		--xpopup__header_link_hover_color: #4338ca;
+		--xpopup__header_text_shadow: none;
+		--xpopup__header_sticked_background: #eef2ff;
+	}
+	.b-xpopup.xpopup-header-theme.b-xpopup_dark-mode_true {
+		--xpopup__header_background: #1e1b4b;
+		--xpopup__header_color: #e0e7ff;
+		--xpopup__header_border-bottom: 1px solid #3730a3;
+		--xpopup__header_icon_color: #c7d2fe;
+		--xpopup__header_subcaption_color: rgba(224, 231, 255, 0.72);
+		--xpopup__header_link_hover_color: #c7d2fe;
+		--xpopup__header_sticked_background: #1e1b4b;
+	}
+
+	/* Демо 1: шапка в цвет контента (скин default), без разделительной линии */
+	.b-xpopup.xpopup-flat-header {
+		--xpopup__header_background: var(--xpopup_background);
+		--xpopup__header_border-bottom: none;
+	}
+
+	/* Демо 2: градиентная шапка */
+	.b-xpopup.xpopup-gradient-header {
+		--xpopup__header_background: linear-gradient(
+			90deg,
+			#ed2a8a 0%,
+			#a12a9d 52%,
+			#4c2b98 100%
+		);
+		--xpopup__header_color: #fff;
+		--xpopup__header_icon_color: #fff;
+		--xpopup__header_subcaption_color: rgba(255, 255, 255, 0.8);
+		--xpopup__header_border-bottom: none;
+		--xpopup__header_text_shadow: none;
+	}

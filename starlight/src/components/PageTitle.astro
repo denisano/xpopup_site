@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+// На главной заголовок уже есть в hero-блоке, поэтому штатный <h1>
+// Starlight не дублируем.
+const route = Astro.locals.starlightRoute;
+const isHome = route.id === '' || route.id === 'index';
+---
+
+{!isHome && <Default />}
