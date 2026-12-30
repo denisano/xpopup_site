@@ -132,3 +132,9 @@ $(document).ready(function() {
 		}
 	});
 });
+
+$(document).ready(function() {
+	$(".b-xpopup-trigger-thumbs").xpopup({
+		imageThumbnails: true
+	});
+});

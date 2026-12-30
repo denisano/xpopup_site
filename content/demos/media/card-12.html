@@ -1,0 +1,47 @@
+<div class="card">
+	<div class="card-body">
+		<h3 id="example-12" class="card-title">Миниатюры галереи <a class="anchor-link" href="#example-12">#</a></h3>
+		<p class="card-text">
+			Включите <code>imageThumbnails: true</code> — внизу галереи появится полоса превью.
+			Источник миниатюры берётся из <code>data-xpopup-thumb</code>, затем из
+			<code>&lt;img&gt;</code> внутри триггера, а если его нет — из полного <code>href</code>.
+			Опция выключена по умолчанию и не меняет поведение существующих галерей.
+		</p>
+		<p>
+			<a class="b-xpopup-trigger-thumbs b-xpopup-gallery" data-xpopup-gallery-id="thumbs-demo"
+				href="/assets/images/example1/1.jpg" title="Кадр 1">
+				<img src="/assets/images/example1/1_thumb.jpg" alt="Кадр 1">
+			</a>
+			<a class="b-xpopup-trigger-thumbs b-xpopup-gallery" data-xpopup-gallery-id="thumbs-demo"
+				href="/assets/images/example1/2.jpg" title="Кадр 2">
+				<img src="/assets/images/example1/2_thumb.jpg" alt="Кадр 2">
+			</a>
+			<a class="b-xpopup-trigger-thumbs b-xpopup-gallery" data-xpopup-gallery-id="thumbs-demo"
+				href="/assets/images/example1/3.jpg" title="Кадр 3">
+				<img src="/assets/images/example1/3_thumb.jpg" alt="Кадр 3">
+			</a>
+			<a class="b-xpopup-trigger-thumbs b-xpopup-gallery" data-xpopup-gallery-id="thumbs-demo"
+				href="/assets/images/example1/4.jpg" title="Кадр 4">
+				<img src="/assets/images/example1/4_thumb.jpg" alt="Кадр 4">
+			</a>
+		</p>
+	</div>
+	<div class="card-code">
+		<script>
+			printCodeSnippet('html', 'Разметка галереи (превью берётся из <img>)', `
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="photos"
+   href="/images/full-1.jpg" title="Кадр 1">
+    <img src="/images/thumb-1.jpg" alt="Кадр 1">
+</a>
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="photos"
+   href="/images/full-2.jpg" title="Кадр 2"
+   data-xpopup-thumb="/images/thumb-2.jpg">Кадр 2</a>
+			`);
+			printCodeSnippet('javascript', 'Включение миниатюр', `
+$(".b-xpopup-gallery").xpopup({
+    imageThumbnails: true
+});
+			`);
+		</script>
+	</div>
+</div>
