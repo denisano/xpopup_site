@@ -1,0 +1,37 @@
+<script>
+        printCodeSnippet('javascript', 'Минимальный сценарий: open → update → close', `
+// 1. Открываем окно и получаем его id (или задаём свой через id: 'my-window')
+const windowId = XPopup.open({
+    id: 'my-window',
+    type: 'inline',
+    headerCaption: 'Моё окно',
+    content: '#my-content'
+});
+
+// 2. Обновляем заголовок/опции текущего окна (контент и DOM не перерисовываются)
+XPopup.update({
+    headerCaption: 'Моё окно — обновлено',
+    skin: 'vk'
+});
+
+// 3. Заменяем контент текущего окна готовым HTML
+XPopup.update({
+    html: '<div>Новый контент</div>'
+});
+
+// 4. Или загружаем новый источник контента (inline-селектор, URL для ajax/iframe)
+XPopup.update({
+    content: '#another-content'
+});
+
+// 5. Обновляем любое окно по id (например, фоновое родительское окно)
+XPopup.update({
+    headerCaption: 'Родитель обновлён'
+}, 'parent-window-id');
+
+// 6. Читаем данные окон и закрываем
+const current = XPopup.getCurrentWindow();
+const allInActiveBox = XPopup.getWindows();
+XPopup.close('win');
+        `);
+    </script>

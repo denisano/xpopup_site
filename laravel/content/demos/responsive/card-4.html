@@ -1,0 +1,29 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">Модальное адаптивное окно <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Модальное окно с адаптивным режимом и кнопкой в футере.
+                    На мобильном устройстве занимает весь экран.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-4">Открыть</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Модальное адаптивное окно', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Подтверждение',
+    responsive: true,
+    modal: true,
+    footerActions: [
+        { xtype: 'close', text: 'Отмена', classes: 'btn btn-secondary', position: 'right' },
+        { text: 'OK', href: '#', classes: 'btn btn-primary', position: 'right' }
+    ],
+    content: '#resp-content-modal'
+});
+                    `);
+                </script>
+            </div>
+        </div>

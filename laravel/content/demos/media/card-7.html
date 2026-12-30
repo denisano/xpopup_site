@@ -1,0 +1,69 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-7" class="card-title">Битые изображения и error-слайды <a class="anchor-link" href="#example-7">#</a></h3>
+				<p class="card-text">
+					Если изображение не загрузилось, вместо «сломанной» картинки показывается
+					карточка ошибки со слайдом <code>.b-xpopup-image__slide_error</code> и текстом
+					<code>.b-xpopup-image__error</code>. Для одиночного изображения окно получает
+					статус <code>error</code>, для галереи error-кадр остаётся частью ленты — его можно
+					листать дальше.
+				</p>
+				<p class="card-text">
+					Текст ошибки берётся из словаря по ключу
+					<code>Msg__The_image_Xurl_is_not_available</code> (переменная <code>%url</code>
+					экранируется и выделяется <code>&lt;em&gt;</code>), поэтому его можно перевести
+					через <code>i18n</code>/<code>lang</code>.
+				</p>
+				<p>
+					<a class="b-xpopup-trigger-gallery-errors b-xpopup-gallery" data-xpopup-gallery-id="errors" href="/assets/images/example1/1.jpg" title="Кадр 1"><img src="/assets/images/example1/1_thumb.jpg" alt="image 1"></a>
+					<a class="b-xpopup-trigger-gallery-errors b-xpopup-gallery" data-xpopup-gallery-id="errors" href="/assets/images/example1/missing.jpg" title="Битый кадр"><img src="/assets/images/example1/2_thumb.jpg" alt="error slide"></a>
+					<a class="b-xpopup-trigger-gallery-errors b-xpopup-gallery" data-xpopup-gallery-id="errors" href="/assets/images/example1/2.jpg" title="Кадр 3"><img src="/assets/images/example1/3_thumb.jpg" alt="image 3"></a>
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-gallery-error-single">Одиночное битое изображение</button>
+				</div>
+				<div class="alert alert-info mt-2">
+					<strong>Как попробовать:</strong> откройте любой кадр галереи и пролистайте до второго
+					(битого) кадра — появится карточка ошибки. Для error-кадра кнопка зума скрывается,
+					остальные действия и листание работают.
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example7_code">
+				<script>
+					printCodeSnippet('javascript', 'Битый кадр в галерее', `
+// Галерея: один из href ведёт на несуществующий файл.
+// Плагин image вызывает errorCallback, а gallery помечает кадр как error
+// и показывает .b-xpopup-image__slide_error / .b-xpopup-image__error.
+$(".my-gallery .b-xpopup-gallery").xpopup();
+
+// Одиночное битое изображение (без галереи)
+XPopup.open({
+    type: 'image',
+    content: '/images/does-not-exist.jpg',
+    headerCaption: 'Недоступное изображение'
+});
+					`);
+					printCodeSnippet('css', 'Стилизация карточки ошибки', `
+.b-xpopup-image__slide_error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.b-xpopup-image__error {
+    padding: 24px;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+}
+
+.b-xpopup-image__error em {
+    font-style: normal;
+    color: #ffb4b4;
+}
+					`);
+				</script>
+			</div>
+		</div>

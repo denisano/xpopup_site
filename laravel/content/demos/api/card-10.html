@@ -1,0 +1,63 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-settings" class="card-title">XPopup.setGlobalSettings(settings) <a class="anchor-link" href="#api-settings">#</a></h3>
+                <p class="card-text">
+                    Устанавливает глобальные настройки для всех попапов или для определённого типа контента.
+                </p>
+                <p><strong>Ключи верхнего уровня:</strong></p>
+                <ul>
+                    <li><code>'common'</code> — общие настройки для всех попапов</li>
+                    <li><code>'content_type.ajax'</code>, <code>'content_type.inline'</code>,
+                        <code>'content_type.image'</code>, <code>'content_type.iframe'</code> — настройки
+                        плагинов типов контента</li>
+                    <li><code>'custom.fotorama'</code>, <code>'gallery'</code>,
+                        <code>'window_ctrl'</code> — служебные встроенные плагины</li>
+                    <li>имя любого зарегистрированного плагина (например,
+                        <code>'custom.my_plugin'</code>) — объединяется с его <code>defaults</code></li>
+                </ul>
+                <p class="card-text">
+                    Объединение поверхностное (<code>{ ...defaults, ...settings }</code>):
+                    вложенные объекты (например, <code>i18n</code> или <code>markup</code>)
+                    заменяются целиком. Для глубокого объединения используйте
+                    <code>$.extend(true, {}, ...)</code>.
+                    Подробнее — в разделе <a href="/examples/plugins">Плагины</a>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-settings">После глобальных настроек</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'setGlobalSettings()', `
+// Глобальные настройки для всех попапов
+XPopup.setGlobalSettings({
+    'common': {
+        skin: 'vk',
+        closeOnBgClick: false
+    }
+});
+
+// Настройки для конкретного типа контента
+XPopup.setGlobalSettings({
+    'content_type.image': {
+        boxAnimation: true,
+        boxAnimationOpen: 'zoom-in'
+    },
+    'content_type.ajax': {
+        preloader: false
+    },
+    'content_type.inline': {
+        skin: 'default'
+    }
+});
+
+// Настройки своего плагина (сливаются с plugin.defaults)
+XPopup.setGlobalSettings({
+    'custom.my_plugin': {
+        myOption: 'value'
+    }
+});
+                    `);
+                </script>
+            </div>
+        </div>

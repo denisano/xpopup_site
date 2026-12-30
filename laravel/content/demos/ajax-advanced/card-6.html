@@ -1,0 +1,25 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-6" class="card-title">Индикатор загрузки (preloader) <a class="anchor-link" href="#example-6">#</a></h3>
+                <p class="card-text">
+                    Опция <code>preloader: true</code> (по умолчанию) показывает спиннер при загрузке контента.
+                    Для медленных соединений это важный индикатор обратной связи.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-6a">С прелоадером (true)</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-ajax-6b">Без прелоадера (false)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'preloader', `
+XPopup.open({
+    type: 'ajax',
+    preloader: true,   // показывать спиннер при загрузке
+    // preloader: false,  // не показывать спиннер
+    content: '/api/slow-endpoint'
+});
+                    `);
+                </script>
+            </div>
+        </div>

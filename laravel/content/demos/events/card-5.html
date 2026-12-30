@@ -1,0 +1,62 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-5" class="card-title">Команды при событиях (eventsCommands) <a class="anchor-link" href="#example-5">#</a></h3>
+                <p class="card-text">
+                    Опция <code>eventsCommands</code> позволяет назначить команды, которые выполнятся
+                    при наступлении определённых событий (например, перезагрузка страницы после закрытия).
+                </p>
+                <p class="card-text">
+                    Для каждого окна подписки создаются отдельно: они привязаны к
+                    <code>boxId</code> и <code>id</code> окна, не срабатывают для чужих окон/боксов
+                    и автоматически снимаются при закрытии, <code>dispose</code>, <code>update()</code>
+                    и переносе окна в другой бокс.
+                </p>
+                <p class="card-text">
+                    <strong>Внимание:</strong> для работы требуется XSyst. В данном примере
+                    показан формат передачи команд.
+                </p>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'eventsCommands — вариант 1 (строка)', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'С командой',
+    eventsCommands: {
+        box_closed: 'reload'   // после закрытия — перезагрузить страницу
+    },
+    content: '#my-content'
+});
+                    `);
+                    printCodeSnippet('javascript', 'eventsCommands — вариант 2 (объект)', `
+XPopup.open({
+    type: 'inline',
+    eventsCommands: {
+        box_closed: {
+            command: 'FlashMessage',
+            text: 'Окно закрыто!'
+        }
+    },
+    content: '#my-content'
+});
+                    `);
+                    printCodeSnippet('javascript', 'eventsCommands — вариант 3 (массив)', `
+XPopup.open({
+    type: 'inline',
+    eventsCommands: {
+        box_closed: [
+            { command: 'FlashMessage', text: 'Перезагрузка...' },
+            { command: 'reload' }
+        ]
+    },
+    content: '#my-content'
+});
+                    `);
+                    printCodeSnippet('html', 'data-атрибут (JSON)', `
+<a data-xpopup-type="inline"
+   data-xpopup-events-commands='{"box_closed":"reload"}'
+   href="#my-content">Открыть</a>
+                    `);
+                </script>
+            </div>
+        </div>

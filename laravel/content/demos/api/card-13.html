@@ -1,0 +1,53 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-event-commands" class="card-title">XPopup.addEventCommands(eventName, commandsData, owner?, scopeBoxId?, scopeWindowId?) <a class="anchor-link" href="#api-event-commands">#</a></h3>
+                <p class="card-text">
+                    Привязывает набор команд <code>XSyst.execCommands(commandsData)</code> к событию
+                    XPopup. Используется при интеграции с XSyst и декларативными настройками
+                    <code>eventsCommands</code> в опциях окна. Несколько подписок не затирают друг
+                    друга; метод возвращает функцию отписки.
+                </p>
+                <p class="card-text">
+                    Необязательные параметры: <code>owner</code> группирует подписки под уникальным
+                    namespace (их можно снять через <code>removeEventCommands(owner)</code>);
+                    <code>scopeBoxId</code> и <code>scopeWindowId</code> ограничивают срабатывание
+                    обработчика событиями указанного бокса/окна. Для декларативной опции
+                    <code>eventsCommands</code> владельцем считается конкретное окно: её обработчики
+                    привязаны к <code>boxId</code> и <code>id</code> окна (включая события
+                    <code>xpopup_window_*</code>), не срабатывают для чужих окон/боксов и
+                    очищаются при закрытии, <code>dispose</code>, <code>update()</code> и переносе
+                    окна в другой бокс. Вызов с двумя аргументами полностью совместим с прежним API.
+                </p>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'addEventCommands()', `
+// При закрытии бокса выполнить команды XSyst
+const unsubscribe = XPopup.addEventCommands('xpopup_box_closed', [
+    { command: 'FlashMessage', text: 'Попап закрыт' }
+]);
+// Позже: unsubscribe();
+
+// Ограничить подписку конкретным боксом/окном
+XPopup.addEventCommands(
+    'xpopup_window_ready',
+    [{ command: 'FlashMessage', text: 'Окно готово' }],
+    null,
+    1,
+    'my-window'
+);
+
+// Эквивалентная декларативная запись в опциях окна
+XPopup.open({
+    type: 'inline',
+    content: '#my-content',
+    eventsCommands: {
+        box_closed: [
+            { command: 'FlashMessage', text: 'Попап закрыт' }
+        ]
+    }
+});
+                    `);
+                </script>
+            </div>
+        </div>

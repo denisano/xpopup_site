@@ -1,0 +1,41 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-custom" class="card-title">Кастомный лоадер: сердце ❤️ <a class="anchor-link" href="#loader-custom">#</a></h3>
+                <p class="card-text">
+                    Пример полностью кастомного лоадера на CSS. Никаких изображений —
+                    только псевдоэлемент <code>::before</code> с эмодзи и анимация.
+                </p>
+                <div class="card-code">
+                    <script>
+                        printCodeSnippet('css', 'Определение кастомного лоадера', `
+.my-heart-loader {
+    width: 50px; height: 50px;
+    animation: heartbeat 1s ease infinite;
+}
+.my-heart-loader::before {
+    content: '❤️';
+    font-size: 40px; line-height: 1;
+}
+@keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    25% { transform: translate(-50%, -50%) scale(1.3); }
+    50% { transform: translate(-50%, -50%) scale(1); }
+}
+                                `);
+                    </script>
+                    <script>
+                        printCodeSnippet('javascript', 'Использование', `
+XPopup.open({
+    type: 'inline',
+    loader: 'my-heart-loader',
+    minLoadingTimeout: 2500,
+    content: '<div>Контент</div>'
+});
+                                `);
+                    </script>
+                </div>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-heart">Показать с сердечком</button>
+                </div>
+            </div>
+        </div>

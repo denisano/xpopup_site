@@ -1,0 +1,80 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="i18n-t" class="card-title">Перевод строк и подстановка аргументов <a class="anchor-link" href="#i18n-t">#</a></h3>
+				<p class="card-text">
+					<code>XPopup.t(key, args, winData)</code> берёт словарь из
+					<code>winData.opts.i18n</code> (или глобальных настроек), язык — из
+					<code>winData.opts.lang</code> (по умолчанию <code>'ru'</code>).
+					Если передан только <code>key</code> — возвращается строка без подстановок.
+					Если ключ не найден в словаре — возвращается сам ключ.
+				</p>
+				<p class="card-text">
+					Тип подстановки определяется первым символом имени аргумента:
+				</p>
+				<ul>
+					<li><code>!variable</code> — вставляется как есть, <strong>без экранирования</strong> (сырой HTML);</li>
+					<li><code>@variable</code> — экранируется (<code>escapeHtml</code>), безопасно для вывода в HTML;</li>
+					<li><code>%variable</code> — экранируется и оборачивается в <code>&lt;em&gt;...&lt;/em&gt;</code> для акцента.</li>
+				</ul>
+				<p class="card-text">
+					Плейсхолдер в строке перевода должен совпадать с ключом аргумента вместе с префиксом
+					(например, строка содержит <code>%url</code>, значит в <code>args</code> передаётся
+					<code>{ '%url': url }</code>). Можно передать один и тот же текст под разными префиксами,
+					чтобы получить разные варианты экранирования.
+				</p>
+				<div class="mb-2">
+					<button type="button" class="btn btn-xs btn-primary js-i18n-custom-ru">Окно с кастомным словарём (ru)</button>
+					<button type="button" class="btn btn-xs btn-primary js-i18n-custom-en">Custom dictionary window (en)</button>
+				</div>
+				<div class="alert alert-info mb-0">
+					<strong>Результат <code>t()</code> для демо-ключа <code>Demo__Greeting</code> (ru):</strong>
+					<pre class="js-i18n-t-result mb-0 mt-2" style="white-space:pre-wrap;"></pre>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Свой словарь и вызов t()', `
+// Словарь i18n заменяет встроенный целиком,
+// поэтому расширяем его копию, а не перезаписываем.
+const myI18n = $.extend(true, {}, XPopup.defaults.i18n, {
+    ru: {
+        Demo__Greeting: 'Привет, %name! Email: @email. HTML: !html'
+    },
+    en: {
+        Demo__Greeting: 'Hello, %name! Email: @email. HTML: !html'
+    }
+});
+
+// Глобально (все окна):
+// XPopup.setGlobalSettings({ common: { lang: 'en', i18n: myI18n } });
+
+// Для одного окна:
+XPopup.open({
+    type: 'inline',
+    lang: 'en',
+    i18n: myI18n,
+    content: '#my-content'
+});
+
+// Перевод строки:
+// winData можно получить через XPopup.getCurrentWindow()
+const args = {
+    '%name': 'Иван <b>',          // экранирован + <em>
+    '@email': 'a@mail.ru',        // экранирован
+    '!html': '<u>HTML</u>'        // как есть (доверенный HTML!)
+};
+const text = XPopup.t('Demo__Greeting', args, {
+    opts: { lang: 'en', i18n: myI18n }
+});
+
+// Готовый пример со встроенным ключом и плейсхолдером %url:
+const err = XPopup.t(
+    'Msg__Failed_to_load_Xurl',
+    { '%url': '/data/ajax.php' },
+    { opts: { lang: 'en' } }
+);
+// → 'Failed to load: <em>data/ajax.php</em>'
+					`);
+				</script>
+			</div>
+		</div>

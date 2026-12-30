@@ -1,0 +1,30 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="demo-skin" class="card-title">Скин <code>mybrand</code> и его тёмная версия <a class="anchor-link" href="#demo-skin">#</a></h3>
+                <p class="card-text">
+                    Светлая версия (<code>darkMode: 'light'</code>), принудительно тёмная
+                    (<code>darkMode: 'dark'</code>) и автоматическая по системной теме
+                    (<code>darkMode: 'auto'</code>). Во всех случаях используется один и тот же
+                    <code>skin: 'mybrand'</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-caption="mybrand + darkMode: 'light'">darkMode: 'light'</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="dark" data-caption="mybrand + darkMode: 'dark'">darkMode: 'dark'</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="auto" data-caption="mybrand + darkMode: 'auto'">darkMode: 'auto'</button>
+                </div>
+            </div>
+            <script>
+                printCodeSnippet('javascript', 'Демо скина mybrand', `
+XPopup.open({
+    type: 'inline',
+    skin: 'mybrand',
+    darkMode: 'dark',               // 'light' | 'dark' | 'auto'
+    headerCaption: "mybrand + darkMode: 'dark'",
+    content: '#custom-skins-demo-content',
+    footerActions: [
+        { xtype: 'close', text: 'Закрыть', classes: 'btn btn-sm btn-primary' }
+    ]
+});
+                `);
+            </script>
+        </div>

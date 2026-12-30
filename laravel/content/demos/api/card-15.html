@@ -1,0 +1,46 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-full" class="card-title">Полный сценарий: open → getWindow → update → close <a class="anchor-link" href="#api-full">#</a></h3>
+                <p class="card-text">
+                    Демонстрация последовательного использования API: открытие с id,
+                    проверка состояния, чтение данных, обновление контента и закрытие
+                    с логированием событий.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-full">Запустить сценарий</button>
+                </div>
+                <div class="alert alert-info mt-2 js-api-full-log" style="display:none;">
+                    <strong>Лог:</strong>
+                    <pre class="js-api-full-log-content" style="margin:5px 0; font-size:12px;"></pre>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Комплексный сценарий', `
+// 1. Открываем окно с известным id
+const id = XPopup.open({
+    id: 'order-window',
+    type: 'inline',
+    headerCaption: 'Заказ №123',
+    content: '#order-content'
+});
+
+// 2. Читаем данные текущего окна
+const current = XPopup.getCurrentWindow();
+console.log('Открыто окно:', current.id);
+
+// 3. Обновляем заголовок без перерисовки контента
+XPopup.update({ headerCaption: 'Заказ №123 — оплачен' }, id);
+
+// 4. Заменяем контент новым HTML
+XPopup.update({
+    html: '<div class="alert alert-success">Оплата прошла успешно</div>'
+}, id);
+
+// 5. Проверяем результат и закрываем
+console.log(XPopup.getWindow(id).opts.headerCaption);
+XPopup.close('win');
+                    `);
+                </script>
+            </div>
+        </div>

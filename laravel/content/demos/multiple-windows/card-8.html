@@ -1,0 +1,37 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-4" class="card-title">
+					Кнопка «Назад» в разных скинах
+					<a class="anchor-link" href="#example-4">#</a>
+				</h3>
+				<p class="card-text">
+					Кнопка «Назад» автоматически подстраивается под цветовую схему скина.
+					Сравните, как она выглядит в разных скинах.
+				</p>
+				<div style="display:flex;flex-wrap:wrap;gap:8px;">
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-4a">
+						VK скин
+					</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-4b">
+						Strong скин
+					</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-4c">
+						Default скин
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('html', 'Кнопка в контенте (любой скин)', `
+<button class="btn btn-primary" onclick="XPopup.open({
+    type:'inline',
+    headerCaption:'Окно 2',
+    backBtn:true,
+    content:'#multi-content-4-back'
+}, this)">Открыть окно с кнопкой Назад</button>
+					`);
+				</script>
+			</div>
+		</div>

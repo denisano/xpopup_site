@@ -1,0 +1,51 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-6" class="card-title">
+					Программное управление окнами
+					<a class="anchor-link" href="#example-6">#</a>
+				</h3>
+				<p class="card-text">
+					Методы <code>XPopup</code> для программного управления.
+				</p>
+				<ul>
+					<li><code>XPopup.close()</code> — закрыть все боксы</li>
+					<li><code>XPopup.close('win')</code> — закрыть текущее окно (вернуться к родителю)</li>
+					<li><code>XPopup.close('box')</code> — закрыть текущий бокс</li>
+					<li><code>XPopup.close({objType:'win', objCount:2})</code> — закрыть 2 последних окна</li>
+					<li><code>XPopup.back()</code> — программно нажать «Назад»</li>
+					<li><code>XPopup.isOpen()</code> — проверка, открыт ли попап</li>
+				</ul>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-6">
+						Открыть демо управления
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'API управления окнами', `
+// Закрыть всё
+XPopup.close();
+
+// Закрыть текущее окно (вернуться к родителю)
+XPopup.close('win');
+
+// Закрыть текущий бокс со всеми окнами
+XPopup.close('box');
+
+// Закрыть 2 последних окна
+XPopup.close({objType:'win', objCount:2});
+
+// Программно нажать "Назад"
+XPopup.back();
+
+// Проверить, открыт ли попап
+if (XPopup.isOpen()) {
+    console.log('Попап открыт');
+}
+					`);
+				</script>
+			</div>
+		</div>

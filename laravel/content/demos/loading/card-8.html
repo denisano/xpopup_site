@@ -1,0 +1,63 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-placeholder" class="card-title">Skeleton screen (заглушка диалога) <a class="anchor-link" href="#loader-placeholder">#</a></h3>
+                <p class="card-text">
+                    <strong>Сценарий:</strong> пользователь нажимает кнопку «Открыть диалог».
+                    Вместо спиннера он сразу видит структуру диалога (серые полоски-скелетоны).
+                    Через 3 секунды контент подгружается и заменяет заглушку — никакого спиннера!
+                </p>
+                <p class="card-text">
+                    <strong>Как это работает:</strong>
+                </p>
+                <ol>
+                    <li>Создаётся скрытый элемент <code>#skeleton-placeholder</code> с вёрсткой заглушки</li>
+                    <li>В опциях передаётся <code>loaderPlaceholder: '#skeleton-placeholder'</code> и <code>minLoadingTimeout: 3000</code></li>
+                    <li>XPopup показывает содержимое заглушки вместо лоадера на 3 секунды</li>
+                    <li>По истечении времени заглушка заменяется реальным контентом</li>
+                </ol>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-placeholder">Показать с заглушкой</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Placeholder', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Диалог',
+    loaderPlaceholder: '#skeleton-placeholder',
+    minLoadingTimeout: 3000,   // 3 секунды показываем skeleton
+    content: '<div>Реальный контент диалога</div>'
+});
+                            `);
+                    printCodeSnippet('html', 'Элемент-заглушка (скрыт на странице)', `
+<div id="skeleton-placeholder" style="display:none;">
+    <div class="skeleton-dialog">
+        <div class="skeleton-header"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+    </div>
+</div>
+                            `);
+                    printCodeSnippet('css', 'CSS для skeleton-анимации', `
+.skeleton-header {
+    height: 24px; width: 60%;
+    background: #e0e0e0; border-radius: 4px;
+    margin-bottom: 20px;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+.skeleton-line {
+    height: 14px;
+    background: #e0e0e0; border-radius: 4px;
+    margin-bottom: 10px;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+                            `);
+                </script>
+            </div>
+        </div>

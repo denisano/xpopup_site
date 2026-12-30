@@ -1,0 +1,39 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-back" class="card-title">XPopup.back(options, triggerEl) <a class="anchor-link" href="#api-back">#</a></h3>
+                <p class="card-text">
+                    Возвращает к родительскому окну в том же боксе (открывает уже существующее
+                    родительское окно из стека). Используется кнопкой «Назад» в шапке, а также
+                    доступен для программного вызова. Бокс выбирается по <code>options.boxId</code>,
+                    затем по DOM-элементу <code>triggerEl</code> (если он находится внутри бокса),
+                    иначе берётся активный бокс. Если в выбранном боксе у текущего окна нет
+                    родителя в стеке, возвращает <code>false</code> и не переключает активный бокс;
+                    при успехе возвращает <code>true</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-back">Цепочка с back()</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'back()', `
+// Программный возврат к родительскому окну текущего бокса
+XPopup.back();
+
+// Явно указать бокс или элемент-триггер (например, из другого бокса)
+XPopup.back({ boxId: 2 });
+XPopup.back({}, triggerEl);
+
+// Проверить родителя текущего окна
+const current = XPopup.getCurrentWindow();
+if (current && current.parentId) {
+    console.log('Родитель:', current.parentId);
+    XPopup.back();
+}
+
+// Используется в кнопке «Назад»:
+// <span class="b-xpopup-action b-xpopup-action_type_back">Назад</span>
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skin-macos" class="card-title">macOS <a class="anchor-link" href="#skin-macos">#</a></h3>
+				<p class="card-text">
+					Стиль macOS (Big Sur и новее): системный шрифт San Francisco,
+					скругления 12px, синий акцент <code>#007aff</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="macos">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'macos', `
+XPopup.open({
+    skin: 'macos',
+    headerCaption: 'macOS скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

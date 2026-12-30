@@ -1,0 +1,25 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-separate" class="card-title">Разные лоадеры для открытия и обновления <a class="anchor-link" href="#loader-separate">#</a></h3>
+                <p class="card-text">
+                    Первое открытие — <code>loader: 'circle'</code> (круг).<br>
+                    Обновление контента — <code>loaderIn: 'line'</code> (полоса).
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-separate">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Раздельные лоадеры', `
+XPopup.open({
+    type: 'inline',
+    loader: 'circle',
+    loaderIn: 'line',
+    minLoadingTimeout: 2000,
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

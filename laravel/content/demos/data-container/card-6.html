@@ -1,0 +1,25 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-6" class="card-title">Футер из контента <a class="anchor-link" href="#example-6">#</a></h3>
+                <p class="card-text">
+                    Контент задаёт футер с кнопками, сгруппированными по позициям.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-6">Открыть с футером</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'Контент с footerActions', `
+<div id="dc-content-6" style="display:none;">
+    <div class="b-xpopup-data-container"
+         data-xpopup-header-caption="Футер из контента"
+         data-xpopup-footer-actions='[{"href":"https://example.com","text":"Узнать больше","classes":"btn btn-outline-primary","position":"left"},{"xtype":"close","text":"Закрыть","classes":"btn btn-secondary","position":"right"}]'>
+        <p>Футер с кнопками задан через data-атрибут контента.</p>
+        <p>Обратите внимание на группировку кнопок по позициям.</p>
+    </div>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,192 @@
+/* Поиск по документации: кнопка и модальное окно */
+.site-search-trigger {
+    position: fixed;
+    top: 20px;
+    right: 180px;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #495057;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-search-trigger:hover {
+    color: #007bff;
+}
+
+.site-search-trigger__icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.site-search-trigger__kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    color: #6c757d;
+    background: #f1f3f5;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    line-height: 1.2;
+}
+
+.site-search-trigger:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.site-search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 16px 16px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.site-search-overlay[hidden] {
+    display: none;
+}
+
+.site-search-dialog {
+    width: 100%;
+    max-width: 680px;
+    max-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    color: #212529;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.site-search-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.site-search-head__icon {
+    font-size: 16px;
+}
+
+.site-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #212529;
+    background: transparent;
+}
+
+.site-search-close {
+    border: 1px solid #dee2e6;
+    background: #f8f9fa;
+    color: #6c757d;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.site-search-results {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.site-search-status {
+    padding: 18px 12px;
+    color: #6c757d;
+    font-size: 14px;
+    text-align: center;
+}
+
+.site-search-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #212529;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.site-search-item:hover,
+.site-search-item.is-selected {
+    background: #f1f5ff;
+}
+
+.site-search-item__crumbs {
+    font-size: 11px;
+    color: #6c757d;
+    margin-bottom: 2px;
+}
+
+.site-search-item__title {
+    font-weight: 600;
+    color: #0b3d91;
+    margin-bottom: 2px;
+}
+
+.site-search-item__snippet {
+    color: #495057;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.site-search-item mark {
+    padding: 0 1px;
+    background: #ffe066;
+    color: inherit;
+    border-radius: 2px;
+}
+
+.site-search-hint {
+    border-top: 1px solid #e9ecef;
+    padding: 8px 14px;
+    font-size: 11px;
+    color: #6c757d;
+    background: #f8f9fa;
+}
+
+@media (max-width: 575px) {
+    .site-search-trigger {
+        right: 136px;
+        padding: 0 11px;
+    }
+    .site-search-trigger__label,
+    .site-search-trigger__kbd {
+        display: none;
+    }
+    .site-search-overlay {
+        padding-top: 48px;
+    }
+    .site-search-dialog {
+        max-height: 85vh;
+    }
+}

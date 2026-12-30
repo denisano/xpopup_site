@@ -1,0 +1,14 @@
+<div id="history-content-2-step1" style="display:none;">
+        <div>
+            <p><strong>Окно 1.</strong> Это окно добавлено в историю браузера.</p>
+            <p>Теперь у вас работает кнопка «Назад» в браузере.</p>
+            <button class="btn btn-primary" onclick="XPopup.open({
+                    type:'inline',
+                    headerCaption:'Окно 2',
+                    changeUrl:true,
+                    changeUrlHistory:true,
+                    backBtn:true,
+                    content:'#history-content-2-step2'
+                }, this)">Открыть окно 2</button>
+        </div>
+    </div>

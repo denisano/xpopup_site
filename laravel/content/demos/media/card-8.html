@@ -1,0 +1,54 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-8" class="card-title">Клавиатура, вертикальный свайп и reduced-motion <a class="anchor-link" href="#example-8">#</a></h3>
+				<p class="card-text">
+					При просмотре изображений и в галерее работают клавиши и жесты:
+				</p>
+				<ul>
+					<li><strong>← / →</strong> — предыдущее/следующее изображение (если фокус не в
+						<code>input</code>/<code>textarea</code>/<code>select</code>/<code>contenteditable</code>);</li>
+					<li><strong>Стрелки-кнопки</strong> — <code>role="button"</code>,
+						<code>tabindex="0"</code> и <code>aria-label</code>
+						(<code>Label__Previous</code>/<code>Label__Next</code>); активируются
+						<code>Enter</code>/<code>Space</code> с клавиатуры;</li>
+					<li><strong>Esc</strong> — если изображение увеличено, сначала сбрасывает зум;
+						иначе закрывает окно, если включено <code>closeOnEsc</code> (по умолчанию
+						<code>true</code>);</li>
+					<li><strong>Вертикальный свайп</strong> на изображении/галерее (вниз или вверх)
+						закрывает окно, если жест достаточно длинный (&gt; 50px и по вертикали заметно
+						больше, чем по горизонтали), окно не увеличено и включено
+						<code>closeOnBgClick</code>;</li>
+					<li><strong>Горизонтальный свайп</strong> (палец или два пальца на трекпаде)
+						листает кадры, в том числе при активном зуме: на сенсорном экране сначала
+						панорамирует увеличенное изображение до края, затем продолжает жест к соседнему
+						кадру, а горизонтальный жест трекпадом листает сразу и сбрасывает зум;</li>
+					<li><strong>prefers-reduced-motion: reduce</strong> — плавные переходы слайдов
+						отключаются (кадры меняются без анимации), системная настройка учитывается
+						автоматически.</li>
+				</ul>
+				<div>
+					<button class="btn btn-xs btn-primary js-gallery-close-bg-off">Открыть с closeOnBgClick: false</button>
+					<button class="btn btn-xs btn-primary js-gallery-close-bg-on">Открыть с closeOnBgClick: true</button>
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example8_code">
+				<script>
+					printCodeSnippet('javascript', 'Закрытие свайпом и клавиатура', `
+XPopup.open({
+    type: 'image',
+    content: '/images/photo.jpg',
+    closeOnBgClick: true,   // разрешает закрытие вертикальным свайпом и кликом по фону
+    closeOnEsc: true        // Esc: сброс зума, затем закрытие окна
+});
+
+// Клавиатура галереи обрабатывается автоматически:
+// ArrowLeft / ArrowRight — листание (кроме фокуса в полях ввода),
+// Esc — снять зум или закрыть окно.
+// Сами стрелки создаются и обрабатываются в плагине xpopup_gallery.js,
+// контроллер окна только делегирует им синхронизацию и клавиши.
+					`);
+				</script>
+			</div>
+		</div>

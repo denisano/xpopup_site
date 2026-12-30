@@ -1,0 +1,71 @@
+<table class="table table-striped table-bordered">
+			<thead class="thead-light">
+				<tr>
+					<th>Событие / хук</th>
+					<th>Метод плагина</th>
+					<th>Когда вызывается</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><code>window_settings_alter</code></td>
+					<td><code>onWindowSettingsAlter</code></td>
+					<td>При сборке итоговых опций окна; <code>ctx.options</code> (и <code>getWindowData(true)</code>) — изменяемые опции нового окна</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_loading</code></td>
+					<td><code>onWindowLoading</code></td>
+					<td>Началась загрузка контента окна</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_render_content_before</code></td>
+					<td><code>onWindowRenderContentBefore</code></td>
+					<td>Перед фактическим рендером контента (<code>_performRender</code>)</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_ready</code></td>
+					<td><code>onWindowReady</code></td>
+					<td>Контент окна загружен и отображён</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_change_before</code> / <code>_after</code></td>
+					<td><code>onWindowChangeBefore</code> / <code>onWindowChangeAfter</code></td>
+					<td>Перед и после обновления опций или замены контента</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_dispose_before</code> / <code>_after</code></td>
+					<td><code>onWindowDisposeBefore</code> / <code>onWindowDisposeAfter</code></td>
+					<td>Перед и после уничтожения окна</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_new_status</code></td>
+					<td><code>onWindowNewStatus</code></td>
+					<td>Смена статуса окна (fetching → loading → ready / error / closed)</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_ajax_request_before</code></td>
+					<td><code>onWindowAjaxRequestBefore</code></td>
+					<td>Перед AJAX-запросом (можно изменить объект настроек <code>$.ajax</code>)</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_window_ajax_success</code></td>
+					<td><code>onWindowAjaxSuccess</code></td>
+					<td>После успешного AJAX-ответа (можно задать <code>ajaxResponseOptions</code>)</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_box_open_before</code> / <code>_after</code></td>
+					<td><code>onBoxOpenBefore</code> / <code>onBoxOpenAfter</code></td>
+					<td>Перед открытием и после открытия бокса</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_box_close_before</code>, <code>_closing</code>, <code>_close_after</code>, <code>_closed</code></td>
+					<td><code>onBoxCloseBefore</code>, <code>onBoxClosing</code>, <code>onBoxCloseAfter</code>, <code>onBoxClosed</code></td>
+					<td>Этапы закрытия бокса</td>
+				</tr>
+				<tr>
+					<td><code>xpopup_popup_closed</code></td>
+					<td><code>onPopupClosed</code></td>
+					<td>Все боксы закрыты</td>
+				</tr>
+			</tbody>
+		</table>

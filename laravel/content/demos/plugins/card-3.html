@@ -1,0 +1,40 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Хук <code>onWindowSettingsAlter</code> — правка опций до открытия <a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Хук <code>window_settings_alter</code> вызывается для каждого окна в конце сборки
+					его итоговых опций. В обработчике <code>ctx.options</code> — изменяемый объект
+					опций нового окна (также доступен через <code>this.getWindowData(true)</code>).
+					Плагин ниже добавляет подвал и подзаголовок, если передан флаг <code>demoFooter: true</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-plugin-settings-open">Открыть окно с demoFooter: true</button>
+					<button class="btn btn-xs btn-primary js-plugin-settings-plain">Открыть обычное окно</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Правка опций нового окна', `
+XPopup.registerPlugin('custom.demo_footer', {
+    onWindowSettingsAlter(ctx) {
+        // ctx.options — опции собираемого окна (getWindowData(true) тоже работает)
+        const o = ctx.options;
+        if (!o || !o.demoFooter) return;
+
+        o.headerSubcaption = 'Добавлено плагином';
+        o.footerActions = [
+            { xtype: 'close', text: 'Закрыть', classes: 'btn btn-secondary' }
+        ];
+    }
+});
+
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Заголовок',
+    demoFooter: true,       // наш флаг
+    content: '#my-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

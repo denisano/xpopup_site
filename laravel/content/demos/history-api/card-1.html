@@ -1,0 +1,35 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">Изменение URL при открытии (changeUrl) <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    Опция <code>changeUrl: true</code> добавляет хэш в адресную строку при открытии попапа.
+                    Формат хэша: <code>#xpopup=type:inline,content:...,skin:...</code>.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте попап и посмотрите на адресную строку браузера.
+                    Скопируйте URL и откройте в новой вкладке — попап откроется автоматически.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-history-1">Открыть (changeUrl: true)</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-history-1b">Открыть (changeUrl: false)</button>
+                </div>
+                <div class="alert alert-info mt-2">
+                    <strong>Сравните:</strong> первая кнопка меняет URL, вторая — нет.
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'changeUrl: true', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'С changeUrl',
+    changeUrl: true,          // меняет URL при открытии
+    content: '#history-content-1'
+});
+                    `);
+                    printCodeSnippet('text', 'Пример URL в браузере', `
+https://example.com/page#xpopup=type:inline,content:%23history-content-1,headerCaption:Заголовок
+                    `);
+                </script>
+            </div>
+        </div>

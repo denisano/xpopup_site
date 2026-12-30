@@ -1,0 +1,30 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="demo-skinmod" class="card-title">Свои модификаторы <code>skinMod</code> <a class="anchor-link" href="#demo-skinmod">#</a></h3>
+                <p class="card-text">
+                    Модификаторы накладываются поверх скина и комбинируются через точку. Последняя кнопка
+                    показывает связку скина, модификаторов и автотемы.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-compact" data-caption="mybrand + brand-compact">brand-compact</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-accent" data-caption="mybrand + brand-accent">brand-accent</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="light" data-skinmod="brand-compact.brand-accent" data-caption="mybrand + оба модификатора">brand-compact + brand-accent</button>
+                    <button class="btn btn-xs btn-primary js-custom-skin-demo" data-dark="auto" data-skinmod="brand-compact.brand-accent" data-caption="mybrand + darkMode: 'auto' + моды">Всё вместе + auto</button>
+                </div>
+            </div>
+            <script>
+                printCodeSnippet('javascript', 'Демо skinMod', `
+XPopup.open({
+    type: 'inline',
+    skin: 'mybrand',
+    darkMode: 'auto',
+    skinMod: 'brand-compact.brand-accent',
+    headerCaption: "mybrand + darkMode: 'auto' + моды",
+    content: '#custom-skins-demo-content',
+    footerActions: [
+        { xtype: 'close', text: 'Закрыть', classes: 'btn btn-sm btn-primary' }
+    ]
+});
+                `);
+            </script>
+        </div>

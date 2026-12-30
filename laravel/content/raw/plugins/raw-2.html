@@ -1,0 +1,6 @@
+<div class="alert alert-warning">
+		<strong>Тонкость:</strong> <code>onWindowSettingsAlter</code> вызывается напрямую через
+		<code>pluginInvokeAll("window_settings_alter", opts, context?)</code>, а не через <code>emit()</code>.
+		Константа <code>EVENT_WINDOW_SETTINGS_ALTER</code> объявлена в API, но DOM-событие
+		<code>xpopup_window_settings_alter</code> ядром не генерируется.
+	</div>

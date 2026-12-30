@@ -1,0 +1,37 @@
+<script>
+		printCodeSnippet('css', 'Тема шапки без нового скина (светлая и тёмная)', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-header-theme {
+    --xpopup__header_background: #eef2ff;
+    --xpopup__header_color: #1e1b4b;
+    --xpopup__header_border-bottom: 1px solid #c7d2fe;
+    --xpopup__header_icon_color: #4338ca;
+    --xpopup__header_subcaption_color: rgba(30, 27, 75, 0.72);
+    --xpopup__header_link_hover_color: #4338ca;
+    --xpopup__header_text_shadow: none;
+    --xpopup__header_sticked_background: #eef2ff;
+}
+
+/* Тёмная тема: darkMode: 'dark', 'auto' + тёмная система */
+.b-xpopup.xpopup-header-theme.b-xpopup_dark-mode_true {
+    --xpopup__header_background: #1e1b4b;
+    --xpopup__header_color: #e0e7ff;
+    --xpopup__header_border-bottom: 1px solid #3730a3;
+    --xpopup__header_icon_color: #c7d2fe;
+    --xpopup__header_subcaption_color: rgba(224, 231, 255, 0.72);
+    --xpopup__header_link_hover_color: #c7d2fe;
+    --xpopup__header_sticked_background: #1e1b4b;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',          // тема шапки работает с любым скином
+    darkMode: 'auto',         // 'light' | 'dark' | 'auto'
+    extraClass: 'xpopup-header-theme',
+    headerCaption: 'Шапка своего цвета',
+    headerSubcaption: 'Без создания нового скина',
+    content: '#skins-content'
+});
+		`);
+	</script>

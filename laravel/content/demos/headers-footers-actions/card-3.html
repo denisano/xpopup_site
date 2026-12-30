@@ -1,0 +1,37 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Меню действий в шапке <a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Задача: добавить выпадающее меню с действиями в шапку окна. Действия переданы через
+					<code>data-</code> атрибут в формате JSON.
+				</p>
+				<p class="card-text">
+					Пункт меню может не только переходить по <code>url</code>, но и вызывать обработчик
+					<code>action</code>, выполнять AJAX-запрос через <code>ajax</code>, а также
+					обновляться программно. Меню автоматически переворачивается вверх при нехватке места
+					снизу, сдвигается в пределах экрана и ограничивает высоту с внутренней прокруткой для
+					длинного списка. Подробное описание формата и примеры —
+					на странице <a href="/examples/header-actions">«Действия в шапке:
+					action, AJAX»</a>.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-3" data-xpopup-type="inline" data-xpopup-header-caption="Окно с действиями" data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"b-xpopup-ico b-xpopup-ico_share"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"b-xpopup-ico b-xpopup-ico_search"}]' href="#example3-content">Показать окно</a>
+				</div>
+			</div>
+			<div class="card-code" id="example3_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-header-3" 
+   data-xpopup-type="inline" 
+   data-xpopup-header-caption="Окно с действиями"
+   data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Перейти на Wikipedia","icon":"b-xpopup-ico b-xpopup-ico_share"},{"type":"separator"},{"url":"https://google.com","title":"Открыть Google","hint":"Поиск в интернете","icon":"b-xpopup-ico b-xpopup-ico_search"}]'
+   href="#example3-content" >Показать окно</a>
+					`);
+					printCodeSnippet('html', 'Содержимое окна', `
+<div id="example3-content" style="display:none;">
+	<p>Обратите внимание на кнопку «⋮» в правом верхнем углу шапки. Нажмите на неё, чтобы увидеть выпадающее меню действий.</p>
+</div>
+					`);
+				</script>
+			</div>
+		</div>

@@ -1,0 +1,47 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-get-window" class="card-title">Чтение состояния окон <a class="anchor-link" href="#api-get-window">#</a></h3>
+                <p class="card-text">
+                    Публичные методы чтения данных окон:
+                    <code>getCurrentWindow(boxId)</code>,
+                    <code>getWindow(id, boxId)</code>,
+                    <code>getWindows(boxId)</code>.
+                    Возвращают объект <code>winData</code> (или <code>null</code>) и копию массива окон бокса.
+                    Параметр <code>boxId</code> здесь — точный идентификатор бокса;
+                    специальное значение <code>'next'</code> доступно только при открытии
+                    окна через <code>XPopup.open()</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-inspect-open">Открыть инспектор окон</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Чтение данных окон', `
+// Текущее окно активного бокса (или null)
+const current = XPopup.getCurrentWindow();
+if (current) {
+    console.log(current.id, current.opts.type, current.opts.headerCaption);
+}
+
+// Окно по id: ищется в активном боксе, затем в остальных
+const win = XPopup.getWindow('cart-popup');
+if (win) {
+    console.log('Родитель:', win.parentId);
+    console.log('Опции:', win.opts);
+}
+
+// Все окна активного бокса (или указанного boxId)
+const windows = XPopup.getWindows();
+const box2Windows = XPopup.getWindows(2);
+
+// Можно ограничить поиск конкретным боксом
+const onlyInBox2 = XPopup.getWindow('cart-popup', 2);
+
+// Данные окна, возвращённые open()/update()
+const id = XPopup.open({ ... });
+const updated = XPopup.update({ headerCaption: 'Новый' }, id);
+                    `);
+                </script>
+            </div>
+        </div>

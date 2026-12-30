@@ -1,0 +1,41 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-5" class="card-title">Все параметры History API <a class="anchor-link" href="#example-5">#</a></h3>
+                <p class="card-text">
+                    Обзор всех опций, связанных с History API.
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Опция</th>
+                                <th>Тип</th>
+                                <th>По умолчанию</th>
+                                <th>Описание</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>changeUrl</code></td>
+                                <td>boolean</td>
+                                <td><code>false</code></td>
+                                <td>Менять URL при открытии попапа. Добавляет хэш <code>#xpopup=...</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>changeUrlHistory</code></td>
+                                <td>boolean</td>
+                                <td><code>false</code></td>
+                                <td>Сохранять изменения URL в истории браузера.
+                                    Требует <code>changeUrl: true</code>.
+                                    Включает поддержку кнопок «Назад»/«Вперёд» браузера.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-warning mt-2">
+                    <strong>Важно:</strong> при использовании <code>changeUrlHistory: true</code>
+                    URL каждого попапа сохраняется в истории браузера. При большом количестве
+                    открытий это может засорить историю.
+                </div>
+            </div>
+        </div>

@@ -1,0 +1,44 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-0" class="card-title">
+					Второе окно поверх первого (boxId)
+					<a class="anchor-link" href="#example-0">#</a>
+				</h3>
+				<p class="card-text">
+					Опция <code>boxId</code> открывает окно в <strong>отдельном боксе</strong>.
+					Два бокса существуют параллельно — закройте верхний, нижний останется.
+					Окна в разных боксах не связаны цепочкой, кнопка «Назад» отсутствует.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-0">
+						Открыть первое окно
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Открытие первого окна (без boxId)', `
+XPopup.open({
+    headerCaption: 'Окно 0: Выбор действия',
+    content: '#multi-content-0-1'
+});
+					`);
+					printCodeSnippet('html', 'Кнопка в контенте первого окна', `
+<button class="btn btn-primary" onclick="XPopup.open({
+    type:'inline',
+    headerCaption:'Окно 1: Выбор действия',
+    backBtn:false,
+    boxId: 2,
+    content:'#multi-content-0-2'
+}, this)">Показать детали!</button>
+					`);
+					printCodeSnippet('text', 'Пояснение', `
+Первый вызов XPopup.open() — без boxId → бокс создаётся автоматически (boxId=1).
+Второй вызов — с boxId: 2 → создаётся новый бокс поверх первого.
+Кнопка «Назад» скрыта (backBtn:false), так как боксы не связаны.
+					`);
+				</script>
+			</div>
+		</div>

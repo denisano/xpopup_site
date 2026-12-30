@@ -1,0 +1,38 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="i18n-rules" class="card-title">Правила и приоритеты <a class="anchor-link" href="#i18n-rules">#</a></h3>
+				<ul class="mb-0">
+					<li>
+						<strong>Язык окна:</strong> <code>winData.opts.lang</code>, по умолчанию
+						<code>'ru'</code>. Задаётся опцией <code>lang</code> при <code>open()</code> или
+						глобально <code>setGlobalSettings({ common: { lang } })</code>.
+					</li>
+					<li>
+						<strong>Словарь окна:</strong> <code>winData.opts.i18n</code>, иначе глобальный
+						<code>defaults.i18n</code>.
+					</li>
+					<li>
+						<strong>Fallback языка:</strong> если для <code>lang</code> нет словаря, берётся
+						<code>i18n.ru</code>, иначе пустой объект <code>{}</code> (и тогда вернётся сам ключ).
+					</li>
+					<li>
+						<strong>Замена словаря:</strong> <code>i18n</code> в опцияx окна и в
+						<code>setGlobalSettings({ common: { i18n } })</code> заменяет словарь целиком
+						(верхнеуровневый shallow-merge). Для добавления своих строк копируйте
+						<code>XPopup.defaults.i18n</code> через <code>$.extend(true, {}, ...)</code>.
+					</li>
+					<li>
+						<strong>Неизвестный ключ:</strong> <code>t()</code> вернёт сам ключ — это удобно для
+						отладки недостающих переводов.
+					</li>
+					<li>
+						<strong>Данные из контента и триггера:</strong> язык можно переопределить
+						через <code>.b-xpopup-data-container</code> (атрибут <code>data-xpopup-lang</code>,
+						см. <a href="/examples/data-container">Управление из контента</a>)
+						или <code>data-xpopup-lang</code> на триггере. Словарь <code>i18n</code>
+						передавайте опцией окна или глобально — в виде JSON-атрибута его хранить
+						неудобно.
+					</li>
+				</ul>
+			</div>
+		</div>

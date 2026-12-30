@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-big-padding" class="card-title">big-padding <a class="anchor-link" href="#skinmod-big-padding">#</a></h3>
+				<p class="card-text">
+					Увеличенные отступы на десктопе (<code>min-width: 768px</code>): контент <code>40px</code>,
+					шапка и подвал просторнее. На мобильных остаются обычные отступы.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-big-padding">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'big-padding', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'big-padding',      // на >=768px контент 40px
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

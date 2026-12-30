@@ -1,0 +1,53 @@
+<script>
+        printCodeSnippet('css', 'Примеры своих модификаторов', `
+/* Файл: css/xpopup-mymods.css — подключайте после xpopup-skins.css */
+
+/* Вариант 1: компактные отступы и невысокая шапка.
+   Можно менять переменные скина — они унаследуются контентом и шапкой. */
+.b-xpopup_skinmod_brand-compact {
+    --xpopup_padding_base: 14px;
+}
+.b-xpopup_skinmod_brand-compact .b-xpopup__content {
+    padding: 12px 16px !important;
+}
+.b-xpopup_skinmod_brand-compact .b-xpopup__header {
+    height: 42px;
+    padding-right: 44px;
+}
+.b-xpopup_skinmod_brand-compact .b-xpopup__footer {
+    padding: 12px 16px;
+}
+
+/* Вариант 2: акцентная рамка и градиентная шапка. */
+.b-xpopup_skinmod_brand-accent {
+    --xpopup__header_color: #ffffff;
+    --xpopup__close_type_inside: #ffffff;
+    --xpopup__ico_close_color: #ffffff;
+    --xpopup__ico_back_color: #ffffff;
+    --xpopup__ico_actions_color: #ffffff;
+    --xpopup__ico_question_color: #ffffff;
+}
+.b-xpopup_skinmod_brand-accent .b-xpopup__content-container {
+    box-shadow: 0 0 0 2px #6366f1, 0 14px 36px rgba(79, 70, 229, .35);
+}
+.b-xpopup_skinmod_brand-accent .b-xpopup__header {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    border-bottom-color: transparent;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.b-xpopup_skinmod_brand-accent .b-xpopup__header a,
+.b-xpopup_skinmod_brand-accent .b-xpopup__header-caption,
+.b-xpopup_skinmod_brand-accent .b-xpopup__header-subcaption {
+    color: #ffffff;
+}
+
+/* Вариант 2 в тёмной теме — отдельное правило по классу darkMode */
+.b-xpopup_dark-mode_true.b-xpopup_skinmod_brand-accent .b-xpopup__footer {
+    background: #1e1b4b;
+    border-top-color: #3730a3;
+    color: #e0e7ff;
+}
+        `);
+    </script>

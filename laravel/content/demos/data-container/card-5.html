@@ -1,0 +1,34 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-5" class="card-title">Переопределение настроек триггера <a class="anchor-link" href="#example-5">#</a></h3>
+                <p class="card-text">
+                    Триггер задаёт скин <code>vk</code>, но контент переопределяет его на <code>strong</code>.
+                    Так как <code>.b-xpopup-data-container</code> имеет высший приоритет,
+                    результирующий скин будет <code>strong</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-5" data-xpopup-skin="vk" data-xpopup-header-caption="Триггер: VK">Открыть (триггер: VK)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'Триггер с data-атрибутами', `
+<button class="btn btn-primary"
+        data-xpopup-skin="vk"
+        data-xpopup-header-caption="Триггер: VK">
+    Открыть
+</button>
+                    `);
+                    printCodeSnippet('html', 'Контент переопределяет скин', `
+<div id="dc-content-5" style="display:none;">
+    <div class="b-xpopup-data-container"
+         data-xpopup-skin="strong"
+         data-xpopup-header-caption="Контент: Strong">
+        <p>Триггер хотел VK, но контент установил Strong.</p>
+        <p><code>.b-xpopup-data-container</code> имеет высший приоритет.</p>
+    </div>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

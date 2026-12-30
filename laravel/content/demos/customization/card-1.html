@@ -1,0 +1,33 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">prependTo — выбор контейнера <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    По умолчанию XPopup вставляет разметку в <code>&lt;body&gt;</code>.
+                    Опция <code>prependTo</code> позволяет указать другой контейнер.
+                    Это полезно, если у вас есть модальный режим на整个 странице или особые требования к z-index.
+                </p>
+                <div id="custom-container" style="position:relative; border:2px dashed #007bff; padding:20px; margin:10px 0; border-radius:5px;">
+                    <p style="margin:0; color:#007bff;"><strong>↳ Контейнер для попапа</strong></p>
+                </div>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-1">Открыть в #custom-container</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'prependTo', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'В кастомном контейнере',
+    prependTo: '#custom-container',  // CSS-селектор контейнера
+    content: '#custom-content-1'
+});
+                    `);
+                    printCodeSnippet('html', 'data-атрибут', `
+<a data-xpopup-type="inline"
+   data-xpopup-prepend-to="#my-container"
+   href="#my-content">Открыть в #my-container</a>
+                    `);
+                </script>
+            </div>
+        </div>

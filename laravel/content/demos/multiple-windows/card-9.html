@@ -1,0 +1,46 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-5" class="card-title">
+					Запрет родительства: canBeParent
+					<a class="anchor-link" href="#example-5">#</a>
+				</h3>
+				<p class="card-text">
+					Опция <code>canBeParent: false</code> запрещает окну становиться родителем.
+					Окно, открытое из такого окна, не будет иметь кнопки «Назад».
+				</p>
+				<p class="card-text">
+					<strong>Сравните:</strong> первая кнопка — обычная цепочка,
+					вторая — родительство запрещено.
+				</p>
+				<div style="display:flex;flex-wrap:wrap;gap:8px;">
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-5a">
+						Обычная цепочка
+					</button>
+					<button class="btn btn-xs btn-warning b-xpopup-trigger-multi-5b">
+						canBeParent: false
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'canBeParent: true (по умолчанию)', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Обычное родительское окно',
+    canBeParent: true,
+    content: '#multi-content-5a'
+});
+					`);
+					printCodeSnippet('javascript', 'canBeParent: false', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Окно без родительства',
+    canBeParent: false,
+    content: '#multi-content-5b'
+});
+					`);
+				</script>
+			</div>
+		</div>

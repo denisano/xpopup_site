@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-header-bold" class="card-title">header-bold <a class="anchor-link" href="#skinmod-header-bold">#</a></h3>
+				<p class="card-text">
+					Делает заголовок жирным.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skinmod-header-bold">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'header-bold', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'header-bold',
+    headerCaption: 'Жирный заголовок',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

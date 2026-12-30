@@ -1,0 +1,15 @@
+<div id="multi-content-3-step1" style="display:none;">
+		<div>
+			<p>Вы уверены, что хотите удалить запись?</p>
+			<p>Это действие нельзя отменить.</p>
+			<button class="btn btn-danger" onclick="XPopup.open({
+					type:'inline',
+					modal:true,
+					headerCaption:'Действие выполнено',
+					backBtn:true,
+					footerActions:[{xtype:'close', text:'OK', classes:'btn btn-success'}],
+					content:'#multi-content-3-step2'
+				}, this)">Да, удалить</button>
+			<button class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
+		</div>
+	</div>

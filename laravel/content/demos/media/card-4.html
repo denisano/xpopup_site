@@ -1,0 +1,68 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-4" class="card-title">Режимы действий при программном открытии <a class="anchor-link" href="#example-4">#</a></h3>
+				<p class="card-text">
+					Опции <code>imageShareAction</code> и <code>imageDownloadAction</code> позволяют управлять
+					кнопками независимо от метаданных кадра. Нажмите кнопку, чтобы открыть одно и то же
+					изображение с разными настройками панели действий:
+				</p>
+				<p>
+					<button class="btn btn-sm btn-primary js-action-download-only">Только «Скачать» (downloadUrl)</button>
+					<button class="btn btn-sm btn-primary js-action-share-only">Только «Поделиться» (share: true)</button>
+					<button class="btn btn-sm btn-primary js-action-always">Обе кнопки (always)</button>
+					<button class="btn btn-sm btn-primary js-action-none">Без кнопок действий (none)</button>
+				</p>
+				<div class="alert alert-info">
+					<strong>Обратите внимание:</strong> в режиме <code>'always'</code> для скачивания без
+					<code>downloadUrl</code> используется URL показанного изображения
+					(<code>content</code>), а «Поделиться» по-прежнему опирается на Web Share API браузера.
+					Режим <code>'none'</code> скрывает кнопки панели, но не меняет остальные возможности
+					просмотра.
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example4_code">
+				<script>
+					printCodeSnippet('javascript', 'Разные наборы действий', `
+var img = '/assets/images/photo.jpg';
+
+// Только «Скачать»: downloadUrl есть, share не задан
+XPopup.open({
+    type: 'image',
+    content: img,
+    headerCaption: 'Только скачать',
+    downloadUrl: img
+}, this);
+
+// Только «Поделиться»: share: true, downloadUrl не задан
+XPopup.open({
+    type: 'image',
+    content: img,
+    headerCaption: 'Только поделиться',
+    share: true
+}, this);
+
+// Обе кнопки всегда, даже без share и downloadUrl
+XPopup.open({
+    type: 'image',
+    content: img,
+    headerCaption: 'Кнопки всегда',
+    imageShareAction: 'always',
+    imageDownloadAction: 'always'
+}, this);
+
+// Скрыть все кнопки действий и отключить зум
+XPopup.open({
+    type: 'image',
+    content: img,
+    headerCaption: 'Без действий',
+    imageShareAction: 'none',
+    imageDownloadAction: 'none',
+    imageZoomAction: 'none',
+    imageZoomTrigger: 'none'
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

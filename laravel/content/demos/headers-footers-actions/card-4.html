@@ -1,0 +1,44 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-4" class="card-title">Подвал с кнопками действий <a class="anchor-link" href="#example-4">#</a>
+				</h3>
+				<p class="card-text">
+					Задача: добавить в нижнюю часть окна подвал с кастомными кнопками. Кнопки можно группировать
+					по позициям: <code>left</code>, <code>center</code>, <code>right</code>.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-4" data-xpopup-type="inline" data-xpopup-header-caption="Окно с футером" data-xpopup-footer-actions='[{"href":"https://getbootstrap.com","text":"Помощь","classes":"btn btn-link","position":"left"},{"href":"https://github.com","text":"GitHub","classes":"btn btn-outline-secondary","position":"left"},{"xtype":"close","text":"Закрыть окно","classes":"btn btn-secondary","position":"right"},{"href":"https://example.com","text":"Применить","classes":"btn btn-primary","position":"right"}]' href="#example4-content">Показать окно</a>
+				</div>
+			</div>
+			<div class="card-code" id="example4_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-header-4" 
+   data-xpopup-type="inline" 
+   data-xpopup-header-caption="Окно с футером"
+   data-xpopup-footer-actions='[
+     {"href":"https://getbootstrap.com","text":"Помощь","classes":"btn btn-link","position":"left"},
+     {"href":"https://github.com","text":"GitHub","classes":"btn btn-outline-secondary","position":"left"},
+     {"xtype":"close","text":"Закрыть окно","classes":"btn btn-secondary","position":"right"},
+     {"href":"https://example.com","text":"Применить","classes":"btn btn-primary","position":"right"}
+   ]'
+   href="#example4-content" >Показать окно</a>
+        `);
+					printCodeSnippet('html', 'Содержимое окна', `
+<div id="example4-content" style="display:none;">
+    <p>Внизу этого окна есть футер с четырьмя кнопками, сгруппированными по позициям:</p>
+    <ul>
+        <li><strong>Слева:</strong> «Помощь» и «GitHub»</li>
+        <li><strong>Справа:</strong> «Закрыть окно» и «Применить»</li>
+    </ul>
+    <p>За это отвечает опция <code>footerActions</code>, которая принимает JSON-массив объектов кнопок. Каждая кнопка может иметь параметр <code>position</code> со значениями <code>left</code>, <code>center</code> или <code>right</code> (по умолчанию).</p>
+</div>
+        `);
+					printCodeSnippet('javascript', 'Активация триггера', `
+$(document).ready(function () {
+    $(".b-xpopup-trigger-header-4").xpopup();
+});
+        `);
+				</script>
+			</div>
+		</div>

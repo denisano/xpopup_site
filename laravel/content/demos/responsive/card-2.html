@@ -1,0 +1,25 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-2" class="card-title">Форма с адаптивным режимом <a class="anchor-link" href="#example-2">#</a></h3>
+                <p class="card-text">
+                    Форма входа с адаптивным режимом. На мобильном устройстве форма
+                    занимает весь экран, что удобно для заполнения полей.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-2">Открыть форму</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Форма с адаптивным режимом', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Вход в систему',
+    responsive: true,
+    maxWidth: 400,
+    content: '#resp-content-form'
+});
+                    `);
+                </script>
+            </div>
+        </div>

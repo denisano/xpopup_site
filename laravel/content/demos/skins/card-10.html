@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skin-windows" class="card-title">Windows 11 <a class="anchor-link" href="#skin-windows">#</a></h3>
+				<p class="card-text">
+					Стиль Windows 11 (Fluent Design): шрифт Segoe UI, скругления 8px,
+					полупрозрачная шапка и системный синий акцент <code>#0067c0</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="windows">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'windows', `
+XPopup.open({
+    skin: 'windows',
+    headerCaption: 'Windows 11 скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

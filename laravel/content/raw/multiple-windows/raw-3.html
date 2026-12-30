@@ -1,0 +1,12 @@
+<div id="multi-content-box1" style="display:none;">
+		<div>
+			<p>Это <strong>Бокс 1</strong> со скином default.</p>
+			<p>Откройте другие боксы кнопками на странице — они не закроют этот.</p>
+			<button class="btn btn-sm btn-primary" onclick="XPopup.open({
+				type:'inline',
+				headerCaption:'Вложенное окно в Боксе 1',
+				backBtn:true,
+				content:'#multi-content-box1-inner'
+			}, this)">Открыть вложенное окно</button>
+		</div>
+	</div>

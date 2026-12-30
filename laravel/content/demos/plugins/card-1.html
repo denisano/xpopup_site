@@ -1,0 +1,63 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Свой тип контента: <code>content_type.hello</code> <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Плагин регистрирует тип <code>hello</code>: получает строку <code>content</code>,
+					имитирует асинхронную загрузку и собирает HTML через <code>renderTemplate()</code>.
+					Успех и ошибка передаются через <code>successCallback</code> и <code>errorCallback</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-plugin-hello">Открыть type: 'hello'</button>
+					<button class="btn btn-xs btn-primary js-plugin-hello-delay">С задержкой 900 мс</button>
+					<button class="btn btn-xs btn-warning js-plugin-hello-error">Показать ошибку плагина</button>
+					<button class="btn btn-xs btn-secondary js-plugin-hello-update">Открыть inline → update() в hello</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Минимальный плагин типа контента', `
+XPopup.registerPlugin('content_type.hello', {
+    defaults: {
+        headerCaption: 'Привет',
+        width: 520,
+        helloMarkup: '<div style="padding:20px;"><strong>{text}</strong></div>'
+    },
+
+    // successCallback(winData) / errorCallback(winData, errMsg)
+    fetchAndBuildContent(successCallback, errorCallback) {
+        const winData = this.getStorage().getBoxNewWindow();
+        const text = String(winData.opts.content || '');
+
+        if (!text) {
+            const msg = 'Пустой content';
+            winData.opts.html = '<div class="b-xpopup-error">' + msg + '</div>';
+            errorCallback(winData, msg);
+            return;
+        }
+
+        // renderTemplate() подставляет {text} в markup
+        winData.opts.html = $(XPopup.getUtils().renderTemplate(
+            winData.opts.helloMarkup,
+            { text: XPopup.escapeHtml(text) }
+        ));
+        successCallback(winData);
+    },
+
+    disposeContent(activeWinData, elements) {
+        // Освобождаем свои ресурсы (таймеры, запросы, DOM)
+        if (elements.$content) {
+            elements.$content.remove();
+            elements.$content = null;
+        }
+    }
+});
+
+// Использование
+XPopup.open({
+    type: 'hello',
+    content: 'Привет, мир!'
+});
+					`);
+				</script>
+			</div>
+		</div>

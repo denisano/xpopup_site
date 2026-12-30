@@ -1,0 +1,21 @@
+<script>
+		printCodeSnippet('css', 'Шапка в цвет контента, без разделительной линии', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-flat-header {
+    /* фон контента скина default: #fff в светлой теме, #1e1e1e в тёмной */
+    --xpopup__header_background: var(--xpopup_background);
+    --xpopup__header_border-bottom: none;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',
+    darkMode: 'auto',          // 'light' | 'dark' | 'auto'
+    extraClass: 'xpopup-flat-header',
+    headerCaption: 'Шапка в цвет контента',
+    headerSubcaption: 'Без разделительной линии',
+    content: '#skins-content'
+});
+		`);
+	</script>

@@ -1,0 +1,25 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-3" class="card-title">Длинный контент + залипающая шапка <a class="anchor-link" href="#example-3">#</a></h3>
+                <p class="card-text">
+                    Комбинация адаптивного режима и залипающей шапки. На мобильном
+                    устройстве шапка остаётся видимой при прокрутке длинного контента.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-3">Открыть</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + headerSticked', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Длинный контент',
+    responsive: true,
+    headerSticked: true,
+    content: '#resp-content-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>

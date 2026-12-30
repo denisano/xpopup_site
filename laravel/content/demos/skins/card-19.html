@@ -1,0 +1,24 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-with-border" class="card-title">with-border <a class="anchor-link" href="#skinmod-with-border">#</a></h3>
+				<p class="card-text">
+					Принудительно задаёт внутренние отступы контента <code>20px</code> даже у скина/состояния,
+					где они были убраны. Полезно вместе с <code>no-border</code> или <code>lite</code>, когда нужен
+					контент с полями.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-with-border">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'with-border', `
+XPopup.open({
+    skin: 'lite',
+    skinMod: 'with-border',      // padding: 20px !important
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

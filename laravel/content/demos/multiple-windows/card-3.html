@@ -1,0 +1,49 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-0b" class="card-title">
+					Изолированный бокс с цепочкой окон
+					<a class="anchor-link" href="#example-0b">#</a>
+				</h3>
+				<p class="card-text">
+					В отдельном боксе (<code>boxId: 10</code>) открывается цепочка из трёх окон.
+					Кнопка «Назад» работает внутри бокса. Основной бокс (без boxId) не затрагивается.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-box-chain">
+						Открыть мастер настройки
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Цепочка в отдельном боксе', `
+// Шаг 1 — открываем бокс
+XPopup.open({
+    type: 'inline',
+    boxId: 10,
+    skin: 'material3',
+    headerCaption: 'Мастер настройки (1/3)',
+    content: '#step-1'
+});
+
+// Шаг 2 — вложенное окно (в контенте шага 1)
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Мастер настройки (2/3)',
+    backBtn: true,
+    content: '#step-2'
+}, this);
+
+// Шаг 3 — ещё одно вложенное окно
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Мастер настройки (3/3)',
+    backBtn: true,
+    content: '#step-3'
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

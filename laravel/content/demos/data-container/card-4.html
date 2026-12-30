@@ -1,0 +1,28 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">Анимации из контента <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Контент задаёт параметры анимации появления и исчезновения.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-4">Открыть с анимацией</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'Контент с анимациями', `
+<div id="dc-content-4" style="display:none;">
+    <div class="b-xpopup-data-container"
+         data-xpopup-header-caption="Анимированное окно"
+         data-xpopup-box-animation="true"
+         data-xpopup-box-animation-open="slide-down"
+         data-xpopup-box-animation-close="fade-out"
+         data-xpopup-bg-animation="true">
+        <p>Это окно появляется с анимацией slide-down.</p>
+        <p>Закройте его — увидите fade-out.</p>
+    </div>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

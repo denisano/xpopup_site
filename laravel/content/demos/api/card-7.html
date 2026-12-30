@@ -1,0 +1,59 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-close" class="card-title">XPopup.close(options) <a class="anchor-link" href="#api-close">#</a></h3>
+                <p class="card-text">
+                    Закрывает окна или боксы. Без параметров закрывает все открытые боксы.
+                </p>
+                <p><strong>Параметры:</strong></p>
+                <ul>
+                    <li><code>'win'</code> или <code>{ objType: 'win' }</code> — закрыть текущее окно (с возвратом к родителю)</li>
+                    <li><code>'box'</code> или <code>{ objType: 'box' }</code> — закрыть текущий бокс</li>
+                    <li><code>objCount: N</code> — закрыть не менее N окон/боксов последовательно
+                        (<code>{ objType: 'win', objCount: 2 }</code>, <code>{ objType: 'box', objCount: 2 }</code>)</li>
+                    <li>Без параметров — закрыть все открытые боксы; используется флаг
+                        <code>requestCloseAll()</code> / проверка <code>isCloseAllRequested()</code></li>
+                </ul>
+                <p class="card-text">
+                    Алиасы: <code>closeWindow()</code> = <code>close('win')</code>,
+                    <code>closeBox()</code> = <code>close('box')</code>.
+                    Для <code>objType: 'win'</code> корневое окно закрывает бокс целиком;
+                    для <code>close()</code> без параметров следующие боксы закрываются
+                    по очереди после завершения анимации текущего. Закрытие без параметров
+                    идёт через <code>requestCloseAll()</code> — флаг
+                    <code>isCloseAllRequested()</code> продолжает цепочку.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-close">Открыть и закрыть через 2 сек</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'close()', `
+// Закрыть текущее окно
+XPopup.close('win');
+// или
+XPopup.closeWindow();
+
+// Закрыть текущий бокс (все окна в нём)
+XPopup.close('box');
+// или
+XPopup.closeBox();
+
+// Закрыть всё
+XPopup.close();
+
+// Закрыть 2 окна последовательно
+XPopup.close({ objType: 'win', objCount: 2 });
+
+// Закрыть 2 бокса последовательно
+XPopup.close({ objType: 'box', objCount: 2 });
+
+// Запросить закрытие всех боксов и проверить флаг
+XPopup.requestCloseAll();
+if (XPopup.isCloseAllRequested()) {
+    console.log('Закрытие всех боксов запрошено');
+}
+                    `);
+                </script>
+            </div>
+        </div>

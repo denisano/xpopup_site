@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-content-background-transparent" class="card-title">content-background-transparent <a class="anchor-link" href="#skinmod-content-background-transparent">#</a></h3>
+				<p class="card-text">
+					Делает прозрачным фон контейнера и контента (<code>background: unset</code>) —
+					полезно, если фон хотите задать сами или использовать эффекты подложки.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-content-bg-transparent">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'content-background-transparent', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'content-background-transparent',
+    content: '#skins-content-transparent'
+});
+					`);
+				</script>
+			</div>
+		</div>

@@ -1,0 +1,48 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="i18n-lang" class="card-title">Перевод встроенных подписей <a class="anchor-link" href="#i18n-lang">#</a></h3>
+				<p class="card-text">
+					Откройте окно с <code>lang: 'ru'</code> и <code>lang: 'en'</code> и сравните
+					подпись кнопки «Закрыть/Close» в подвале, а также подсказки кнопок панели действий
+					изображения.
+				</p>
+				<div class="mb-2">
+					<button type="button" class="btn btn-xs btn-primary js-i18n-open-ru">Окно с lang: ru</button>
+					<button type="button" class="btn btn-xs btn-primary js-i18n-open-en">Window with lang: en</button>
+					<button type="button" class="btn btn-xs btn-outline-secondary js-i18n-image-ru">Изображение (ru)</button>
+					<button type="button" class="btn btn-xs btn-outline-secondary js-i18n-image-en">Image (en)</button>
+				</div>
+				<p class="card-text mb-0">
+					Ошибки загрузки тоже локализуются:
+					<button type="button" class="btn btn-xs btn-outline-danger js-i18n-error-ru">Нет контента (ru)</button>
+					<button type="button" class="btn btn-xs btn-outline-danger js-i18n-error-en">Missing content (en)</button>
+				</p>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Язык для отдельного окна', `
+XPopup.open({
+    type: 'inline',
+    lang: 'en',                       // 'ru' (по умолчанию) или 'en'
+    headerCaption: 'Interface language: en',
+    content: '#i18n-content-en',
+    footerActions: [{ xtype: 'close' }] // подпись кнопки станет "Close"
+});
+
+// Подсказки кнопок действий изображения тоже переводятся
+XPopup.open({
+    type: 'image',
+    lang: 'en',
+    content: 'photo.jpg',
+    imageShareAction: 'always',       // title="Share"
+    imageDownloadAction: 'always'     // title="Download"
+});
+					`);
+					printCodeSnippet('javascript', 'Глобальный язык для всех окон', `
+XPopup.setGlobalSettings({
+    common: { lang: 'en' }
+});
+					`);
+				</script>
+			</div>
+		</div>

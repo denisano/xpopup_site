@@ -1,0 +1,34 @@
+<script>
+        printCodeSnippet('javascript', 'Использование в JS', `
+// Светлая версия
+XPopup.open({
+    skin: 'mybrand',
+    headerCaption: 'Окно mybrand',
+    content: '#my-content'
+});
+
+// Тёмная версия: плагин сам превратит mybrand в mybrand-dark
+XPopup.open({
+    skin: 'mybrand',
+    darkMode: 'dark',
+    headerCaption: 'Окно mybrand-dark',
+    content: '#my-content'
+});
+
+// Следует системной теме и переключает уже открытые окна на лету
+XPopup.open({
+    skin: 'mybrand',
+    darkMode: 'auto',
+    headerCaption: 'Окно mybrand auto',
+    content: '#my-content'
+});
+
+// Скин по умолчанию для всех новых окон
+XPopup.setGlobalSettings({
+    common: { skin: 'mybrand', darkMode: 'auto' }
+});
+
+// Переключить оформление уже открытого окна
+XPopup.update({ skin: 'mybrand', darkMode: 'light' });
+        `);
+    </script>

@@ -1,0 +1,29 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">Отслеживание открытия и закрытия <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    Подписка на <code>xpopup_box_open_after</code> и <code>xpopup_box_closed</code>.
+                    Откройте попап — в консоли появится сообщение. Закройте — ещё одно.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-events-1">Открыть попап</button>
+                </div>
+                <div class="alert alert-info mt-2" id="events-log-1" style="display:none;">
+                    <strong>Лог событий:</strong>
+                    <pre id="events-log-1-content" style="margin:5px 0; font-size:12px;"></pre>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Подписка на открытие/закрытие', `
+$(document).on('xpopup_box_open_after', function (e, api) {
+    console.log('Попап открыт!');
+});
+
+$(document).on('xpopup_box_closed', function (e, api) {
+    console.log('Попап закрыт!');
+});
+                    `);
+                </script>
+            </div>
+        </div>

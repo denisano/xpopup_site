@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-no-animation" class="card-title">Без анимации замены <a class="anchor-link" href="#example-no-animation">#</a></h3>
+                <p class="card-text">
+                    Если не нужна плавная замена, можно отключить анимацию опцией
+                    <code>replaceAnimation: false</code>. Контент заменится мгновенно.
+                </p>
+                <div>
+                    <button class="btn btn-primary b-xpopup-trigger-no-animation">
+                        🔄 Без анимации замены
+                    </button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'replaceAnimation: false', `
+XPopup.open({
+    type: 'ajax',
+    content: '/data/ajax-dialog-content.php',
+    placeholder: '#dialog-skeleton',
+    replaceAnimation: false,   // мгновенная замена
+    headerCaption: 'Диалог'
+});
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,67 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-4" class="card-title">Пример 4. Большое меню документа: группы и прокрутка <a class="anchor-link" href="#example-4">#</a></h3>
+				<p class="card-text">
+					Задача: меню из 16 пунктов, сгруппированных как в редакторе документа. Заголовки групп
+					(<code>type: 'header'</code>) и разделители (<code>type: 'separator'</code>) помогают
+					ориентироваться. Длинное меню автоматически ограничивает высоту и прокручивается, не
+					выходит за экран и переворачивается вверх, если снизу не хватает места. Проверьте на
+					невысоком окне браузера.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-4">Открыть документ</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Большое меню с группами и разделителями', `
+function createDocumentActions() {
+    const make = (id, title, iconClass) => ({
+        id,
+        title,
+        iconClass,
+        url: '#',
+        action(ctx) {
+            ctx.$box.find('.ha4-status').text(title);
+            ctx.closeMenu();
+            return false;
+        }
+    });
+
+    return [
+        { type: 'header', title: 'Файл' },
+        make('new', 'Создать документ', 'b-xpopup-ico b-xpopup-ico_plus'),
+        make('open', 'Открыть…', 'b-xpopup-ico b-xpopup-ico_folder'),
+        make('save', 'Сохранить', 'b-xpopup-ico b-xpopup-ico_download'),
+        make('save-as', 'Сохранить как…', 'b-xpopup-ico b-xpopup-ico_copy'),
+        { type: 'separator' },
+        { type: 'header', title: 'Правка' },
+        make('undo', 'Отменить', 'b-xpopup-ico b-xpopup-ico_arrow-left'),
+        make('redo', 'Повторить', 'b-xpopup-ico b-xpopup-ico_refresh'),
+        make('cut', 'Вырезать', 'b-xpopup-ico b-xpopup-ico_edit'),
+        make('copy', 'Копировать', 'b-xpopup-ico b-xpopup-ico_copy'),
+        make('paste', 'Вставить', 'b-xpopup-ico b-xpopup-ico_file'),
+        { type: 'separator' },
+        { type: 'header', title: 'Вид' },
+        make('normal', 'Обычный режим', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('wide', 'Широкий экран', 'b-xpopup-ico b-xpopup-ico_eye'),
+        make('full', 'Полноэкранный режим', 'b-xpopup-ico b-xpopup-ico_eye'),
+        { type: 'separator' },
+        { type: 'header', title: 'Экспорт' },
+        make('pdf', 'В PDF', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('docx', 'В DOCX', 'b-xpopup-ico b-xpopup-ico_file'),
+        make('html', 'В HTML', 'b-xpopup-ico b-xpopup-ico_link'),
+        make('print', 'Отправить на печать', 'b-xpopup-ico b-xpopup-ico_file')
+    ];
+}
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-4',
+    headerCaption: 'Документ «Квартальный отчёт»',
+    headerActions: createDocumentActions()
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

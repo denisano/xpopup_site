@@ -1,0 +1,25 @@
+<div class="card">
+			<div class="card-body">
+				<h3 class="card-title" id="skin-auto-demo"><code>skin: 'auto'</code> <a class="anchor-link" href="#skin-auto-demo">#</a></h3>
+				<p class="card-text">
+					Системный скин под текущую платформу. В связке с <code>darkMode: 'auto'</code>
+					окно следует системной теме и переключается на лету.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-auto">skin: 'auto' + darkMode: 'auto'</button>
+					<button class="btn btn-xs btn-primary js-skins-auto-light">skin: 'auto' (светлый)</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', "skin: 'auto' и darkMode: 'auto'", `
+XPopup.open({
+    skin: 'auto',          // ios | material3 | windows | linux-gnome | macos | default
+    darkMode: 'auto',      // светлая/тёмная по prefers-color-scheme
+    headerCaption: 'Системное окно',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

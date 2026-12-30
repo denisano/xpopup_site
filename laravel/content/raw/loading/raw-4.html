@@ -1,0 +1,55 @@
+<table class="table table-striped table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Опция</th>
+                    <th>Тип</th>
+                    <th>По умолчанию</th>
+                    <th>Описание</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>loader</code></td>
+                    <td>string|null</td>
+                    <td><code>null</code></td>
+                    <td>
+                        Тип внешнего лоадера (при первом открытии).<br>
+                        Встроенные: <code>'default'</code>, <code>'circle'</code>,
+                        <code>'line'</code>, <code>'pulse'</code>, <code>'none'</code>.<br>
+                        Произвольная строка — CSS-класс кастомного лоадера.<br>
+                        <code>null</code> — используется <code>'default'</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>loaderIn</code></td>
+                    <td>string|null</td>
+                    <td><code>null</code></td>
+                    <td>
+                        Тип внутреннего лоадера (при обновлении контента).<br>
+                        Формат такой же как у <code>loader</code>.<br>
+                        <code>null</code> — используется значение <code>loader</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>loaderPlaceholder</code></td>
+                    <td>string|null</td>
+                    <td><code>null</code></td>
+                    <td>
+                        CSS-селектор скрытого элемента-заглушки.<br>
+                        Если указан, вместо лоадера показывается содержимое этого элемента.<br>
+                        После загрузки контента заглушка автоматически заменяется.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>minLoadingTimeout</code></td>
+                    <td>number|null</td>
+                    <td><code>null</code></td>
+                    <td>
+                        Минимальное время (мс), которое попап проведёт в состоянии загрузки.<br>
+                        Если контент загрузился быстрее, статус <code>ready</code> будет отложен.<br>
+                        <code>null</code> — без задержки (определяется скоростью загрузки).<br>
+                        Полезно для демонстрации лоадеров и skeleton screens.
+                    </td>
+                </tr>
+            </tbody>
+        </table>

@@ -1,0 +1,18 @@
+<div class="card border-primary">
+                <div class="card-body">
+                    <h4>AJAX с Placeholder'ом</h4>
+                    <ul>
+                        <li>Окно открывается <strong>мгновенно</strong> с заглушкой</li>
+                        <li>AJAX-контент загружается в фоне</li>
+                        <li>После загрузки — <strong>плавная замена</strong></li>
+                    </ul>
+                    <pre style="font-size:12px; background:#f5f5f5; padding:10px; border-radius:5px;">
+XPopup.open({
+    type: 'ajax',
+    content: '/api/data',
+    placeholder: '#mySkeleton',   // ← главное отличие
+    replaceAnimation: true
+});
+                        </pre>
+                </div>
+            </div>

@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">Комбинирование GET и POST <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Можно комбинировать GET-параметры в URL и POST-параметры через <code>reqParams</code>.
+                    GET-параметры добавляются к URL, POST — отправляются в теле запроса.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-4">Комбинированный запрос</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'GET + POST', `
+XPopup.open({
+    type: 'ajax',
+    headerCaption: 'GET + POST',
+    content: '/data/ajax-content-1.php?format=html',  // GET-параметры
+    reqParams: {                                   // POST-параметры
+        userId: 42,
+        token: 'abc123'
+    }
+});
+                    `);
+                </script>
+            </div>
+        </div>

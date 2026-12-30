@@ -1,0 +1,72 @@
+<table class="table table-striped table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Симптом</th>
+                    <th>Причина и решение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Скин не применяется</td>
+                    <td>
+                        Проверьте точное имя класса <code>.b-xpopup_skin_имя</code> (регистр важен),
+                        отсутствие точек в имени и что ваш CSS подключён после
+                        <code>xpopup-skins.css</code>. В DevTools на корневом боксе окна должен быть
+                        класс <code>b-xpopup_skin_имя</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>darkMode: 'dark'</code> не включает тёмную версию скина</td>
+                    <td>
+                        Плагин ищет класс с суффиксом <code>-dark</code>: для <code>skin: 'mybrand'</code>
+                        нужен <code>.b-xpopup_skin_mybrand-dark</code>. Если в <code>skin</code> уже есть
+                        имя, заканчивающееся на <code>-dark</code>, суффикс не добавляется. При нескольких
+                        скинах <code>-dark</code> добавляется к первому.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>darkMode: 'auto'</code> не реагирует на смену темы</td>
+                    <td>
+                        Убедитесь, что у окна (или в <code>setGlobalSettings</code>) задано именно
+                        <code>darkMode: 'auto'</code>, а не <code>'light'</code>/<code>'dark'</code>.
+                        Плагин слушает <code>prefers-color-scheme: dark</code> через <code>matchMedia</code>;
+                        если <code>matchMedia</code> недоступен, используется светлая тема.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Модификатор не переопределяет стиль скина</td>
+                    <td>
+                        Равенство специфичности решает порядок подключения CSS. Подключите свои правила
+                        после <code>xpopup-skins.css</code> или усильте селектор
+                        (<code>.b-xpopup.b-xpopup_skinmod_имя ...</code>) / используйте <code>!important</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Модификатор не меняется в тёмной теме</td>
+                    <td>
+                        <code>skinMod</code> не имеет автоматической пары <code>-dark</code>. Добавьте
+                        правило с <code>.b-xpopup_dark-mode_true.b-xpopup_skinmod_имя</code> или
+                        <code>.b-xpopup_skin_mybrand-dark.b-xpopup_skinmod_имя</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Нужно поменять только цвет шапки (без нового скина)</td>
+                    <td>
+                        Передайте окну <code>extraClass: 'my-theme'</code> (или <code>name: 'my-theme'</code>)
+                        и переопределите на корневом боксе <code>--xpopup__header_background</code>,
+                        <code>--xpopup__header_color</code>, <code>--xpopup__header_icon_color</code>,
+                        <code>--xpopup__header_subcaption_color</code>. Тёмный режим — отдельное правило
+                        с <code>.b-xpopup_dark-mode_true</code>. Не задавайте эти переменные в
+                        <code>:root</code>: скин объявляет их прямо на боксе и перекроет унаследованное значение.
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>skin: 'auto'</code> не выбирает мой скин</td>
+                    <td>
+                        <code>'auto'</code> — встроенная карта платформ. Указывайте свой скин явно:
+                        <code>skin: 'mybrand'</code>, либо сделайте его скином по умолчанию через
+                        <code>XPopup.setGlobalSettings({ common: { skin: 'mybrand' } })</code>.
+                    </td>
+                </tr>
+            </tbody>
+        </table>

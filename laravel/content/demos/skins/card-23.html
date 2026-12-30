@@ -1,0 +1,35 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-combo" class="card-title">Комбинация модификаторов <a class="anchor-link" href="#skinmod-combo">#</a></h3>
+				<p class="card-text">
+					Модификаторы можно комбинировать через точку: <code>skinMod: 'header-center.header-uppercase.header-bold'</code>.
+				</p>
+				<p class="card-text">
+					А также комбинировать с любым скином, например <code>skin: 'vk', skinMod: 'header-center'</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skinmod-combo">Default + 3 модификатора</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skinmod-combo-vk">VK + header-center</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Комбинация модификаторов', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'header-center.header-uppercase.header-bold',
+    headerCaption: 'Все модификаторы',
+    content: '#skins-content'
+});
+					`);
+					printCodeSnippet('javascript', 'VK + модификатор', `
+XPopup.open({
+    skin: 'vk',
+    skinMod: 'header-center',
+    headerCaption: 'VK с центрированным заголовком',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

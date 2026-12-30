@@ -1,0 +1,26 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">GET-параметры в URL <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    Самый простой способ передать параметры — добавить их в URL.
+                    XPopup выполнит GET-запрос по указанному адресу.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-1">Загрузить с параметрами</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'GET-параметры в URL', `
+XPopup.open({
+    type: 'ajax',
+    headerCaption: 'GET-параметры',
+    content: '/data/ajax-content-1.php?section=1&lang=ru'
+});
+                    `);
+                    printCodeSnippet('html', 'data-атрибут', `
+<a data-xpopup-type="ajax" href="/data/ajax-content-1.php?section=1&lang=ru">Открыть</a>
+                    `);
+                </script>
+            </div>
+        </div>

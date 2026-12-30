@@ -1,0 +1,7 @@
+<script>
+        printCodeSnippet('javascript', 'Базовая подписка на событие', `
+$(document).on('xpopup_box_open_after', function (e, api, data, context) {
+    console.log('Попап открыт!', data, context);
+});
+            `);
+    </script>

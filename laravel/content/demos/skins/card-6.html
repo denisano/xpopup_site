@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skin-ios" class="card-title">iOS <a class="anchor-link" href="#skin-ios">#</a></h3>
+				<p class="card-text">
+					Стиль современных iOS-попапов: размытый фон (backdrop-filter), большие скругления,
+					системный шрифт San Francisco.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skin-ios">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'ios', `
+XPopup.open({
+    skin: 'ios',
+    headerCaption: 'iOS скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

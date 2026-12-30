@@ -1,0 +1,39 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-5" class="card-title">maxSize — ограничение размера <a class="anchor-link" href="#example-5">#</a></h3>
+                <p class="card-text">
+                    Опция <code>maxSize: 'screen'</code> гарантирует, что окно никогда не будет
+                    больше размеров экрана (viewport'а). Это предотвращает появление ненужных
+                    отступов и двойного скролла.
+                </p>
+                <p class="card-text">
+                    Автоматически включается, если заданы <code>maxHeight='100%'</code> и
+                    <code>maxWidth='100%'</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-5a">maxSize: 'screen'</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-custom-5b">Без ограничения</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'maxSize', `
+// С ограничением размера
+XPopup.open({
+    type: 'inline',
+    maxSize: 'screen',   // окно не больше экрана
+    maxHeight: '100%',
+    maxWidth: '100%',
+    content: '#custom-content-5'
+});
+
+// Без ограничения (по умолчанию)
+XPopup.open({
+    type: 'inline',
+    // maxSize не задан — окно может быть больше экрана
+    content: '#custom-content-5'
+});
+                    `);
+                </script>
+            </div>
+        </div>

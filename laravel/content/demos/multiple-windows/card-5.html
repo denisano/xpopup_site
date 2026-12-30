@@ -1,0 +1,38 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">
+					Цепочка из двух окон
+					<a class="anchor-link" href="#example-1">#</a>
+				</h3>
+				<p class="card-text">
+					Откройте первое окно. Внутри него нажмите кнопку, чтобы открыть второе окно
+					поверх первого. Во втором окне появится кнопка «Назад» для возврата.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-1">
+						Открыть первое окно
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Открытие первого окна', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Окно 1: Выбор действия',
+    content: '#multi-content-1'
+});
+					`);
+					printCodeSnippet('html', 'Кнопка в контенте первого окна', `
+<button class="btn btn-primary" onclick="XPopup.open({
+    type:'inline',
+    headerCaption:'Окно 2: Детали',
+    backBtn:true,
+    content:'#multi-content-2'
+}, this)">Показать детали</button>
+					`);
+				</script>
+			</div>
+		</div>

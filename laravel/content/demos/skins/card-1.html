@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skin-default" class="card-title">Default (базовый) <a class="anchor-link" href="#skin-default">#</a></h3>
+				<p class="card-text">
+					Базовый скин со светлой шапкой, скруглёнными углами и тенью.
+					Подходит для большинства случаев. Включён по умолчанию.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skin-default">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'default', `
+XPopup.open({
+    skin: 'default',
+    headerCaption: 'Default скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

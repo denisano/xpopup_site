@@ -1,0 +1,78 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-update" class="card-title">XPopup.update(options, windowId, boxId) <a class="anchor-link" href="#api-update">#</a></h3>
+                <p class="card-text">
+                    Обновляет опции и/или контент текущего окна либо любого окна по его id.
+                    Для текущего окна активного бокса изменения применяются сразу; данные
+                    фонового окна сохраняются и используются при следующем показе.
+                </p>
+                <p><strong>Параметры:</strong></p>
+                <ul>
+                    <li><code>options</code> — что изменить:
+                        <ul>
+                            <li><code>content</code> — новый источник контента: CSS-селектор для inline, URL для ajax/image/iframe</li>
+                            <li><code>html</code> — готовый HTML-строка / DOM-элемент / jQuery-объект</li>
+                            <li><code>type</code> — сменить тип контента (<code>inline</code>, <code>ajax</code>, <code>iframe</code>, <code>image</code>)</li>
+                            <li>любые другие опции окна: <code>headerCaption</code>, <code>skin</code>, <code>width</code>, <code>headerActions</code>, <code>footerActions</code>, <code>bodyScrollable</code> и т.д.</li>
+                        </ul>
+                    </li>
+                    <li><code>windowId</code> — id окна; если не указан, обновляется текущее окно</li>
+                    <li><code>boxId</code> — необязательно: искать окно только в указанном боксе
+                        (точный id; специальное значение <code>'next'</code> здесь не разрешается)</li>
+                </ul>
+                <p>
+                    Также поддерживается вызов <code>update(windowId, options)</code>.
+                    Метод возвращает обновлённый объект данных окна (<code>winData</code>) или <code>null</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-update-live">Открыть живое окно (обновление опций)</button>
+                    <button class="btn btn-xs btn-primary js-api-update-content">Открыть окно (замена контента)</button>
+                    <button class="btn btn-xs btn-primary js-api-update-parent">Цепочка: обновить родителя по id</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'update(): опции без потери DOM', `
+// Меняем заголовок, скин, ширину и подвал у текущего окна.
+// Введённые пользователем данные в полях формы сохраняются.
+XPopup.update({
+    headerCaption: 'Новый заголовок',
+    skin: 'vk',
+    width: 640,
+    footerActions: [
+        { xtype: 'close', text: 'Закрыть', classes: 'btn btn-secondary' }
+    ]
+});
+                    `);
+                    printCodeSnippet('javascript', 'update(): замена контента', `
+// Заменить контент другим inline-блоком
+XPopup.update({
+    content: '#another-inline-block',
+    headerCaption: 'Другой блок'
+});
+
+// Заменить контент готовым HTML
+XPopup.update({
+    html: '<div class="ok">Заказ оформлен</div>'
+});
+
+// Сменить тип контента и загрузить URL через AJAX
+XPopup.update({
+    type: 'ajax',
+    content: '/data/ajax-content-1.php',
+    headerCaption: 'Данные с сервера'
+});
+
+// Обновить фоновое (не текущее) родительское окно по id
+XPopup.update({
+    headerCaption: 'Родитель обновлён',
+    content: '#parent-updated'
+}, 'api-parent-window');
+
+// Вернуть обновлённые данные окна
+const winData = XPopup.update({ headerCaption: 'Ещё раз' }, 'api-parent-window');
+console.log(winData.id, winData.opts.headerCaption);
+                    `);
+                </script>
+            </div>
+        </div>

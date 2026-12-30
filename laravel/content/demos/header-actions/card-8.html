@@ -1,0 +1,58 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-7" class="card-title">Пример 7. Меню статусов задачи: переключение из шапки <a class="anchor-link" href="#example-7">#</a></h3>
+				<p class="card-text">
+					Задача: меню в шапке работает как компактный переключатель состояния. Текущие статус и
+					приоритет отмечены галочкой; выбор обновляет текст в окне и иконку пункта через
+					<code>ctx.updateAction()</code>. Меню при этом остаётся открытым, чтобы можно было сразу
+					поменять и статус, и приоритет.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-7">Открыть задачу</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Переключение статуса и приоритета', `
+const statuses = [
+    { id: 'status-todo', value: 'todo', title: 'В работу', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+    { id: 'status-progress', value: 'progress', title: 'Выполняется', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' },
+    { id: 'status-done', value: 'done', title: 'Выполнено', iconClass: 'b-xpopup-ico b-xpopup-ico_circle' }
+];
+let currentStatus = 'progress';
+
+function createTaskActions() {
+    return [
+        { type: 'header', title: 'Статус' },
+        ...statuses.map(function(item) {
+            const selected = item.value === currentStatus;
+            return {
+                id: item.id,
+                title: item.title,
+                iconClass: selected ? 'b-xpopup-ico b-xpopup-ico_check' : item.iconClass,
+                url: '#',
+                action(ctx) {
+                    if (!selected) {
+                        const previous = statuses.find(function(entry) {
+                            return entry.value === currentStatus;
+                        });
+                        currentStatus = item.value;
+                        ctx.$box.find('.ha7-status').text(item.title);
+                        if (previous && previous.id !== item.id) {
+                            XPopup.updateHeaderAction(previous.id, {
+                                iconClass: previous.iconClass
+                            });
+                        }
+                        // Меню остаётся открытым, фокус — на обновлённом пункте
+                        ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
+                    }
+                    return false;
+                }
+            };
+        })
+    ];
+}
+					`);
+				</script>
+			</div>
+		</div>

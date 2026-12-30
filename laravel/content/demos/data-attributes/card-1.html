@@ -1,0 +1,39 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Пример 1. Inline-окно с настройками на ссылке <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Обычная HTML-ссылка с <code>data-xpopup-open</code> открывает скрытый блок
+					<code>#nojs-inline-1</code>. Скин, заголовок, подзаголовок, иконка и ширина
+					заданы прямо на ссылке. Внутри окна — кнопка закрытия с
+					<code>data-xpopup-close</code>.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary" href="#nojs-inline-1" data-xpopup-open data-xpopup-skin="vk" data-xpopup-header-caption="Окно из HTML-ссылки" data-xpopup-header-subcaption="Открыто без JavaScript" data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_file" data-xpopup-width="520">
+						Открыть inline-окно
+					</a>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('html', 'Ссылка-триггер', `
+<a href="#nojs-inline-1"
+   data-xpopup-open
+   data-xpopup-skin="vk"
+   data-xpopup-header-caption="Окно из HTML-ссылки"
+   data-xpopup-header-subcaption="Открыто без JavaScript"
+   data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_file"
+   data-xpopup-width="520">
+   Открыть inline-окно
+</a>
+					`);
+					printCodeSnippet('html', 'Содержимое inline-окна', `
+<div id="nojs-inline-1" style="display:none;">
+   <p>Это содержимое inline-окна. Оно открылось только благодаря data-атрибутам.</p>
+   <button type="button" class="btn btn-primary" data-xpopup-close>
+      Закрыть
+   </button>
+</div>
+					`);
+				</script>
+			</div>
+		</div>

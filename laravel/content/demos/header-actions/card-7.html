@@ -1,0 +1,60 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-6" class="card-title">Пример 6. Длинный список выбора: 22 города <a class="anchor-link" href="#example-6">#</a></h3>
+				<p class="card-text">
+					Задача: часто выбирать значение из длинного списка. Пункты строятся из массива, а
+					выбранный город отмечается галочкой. После выбора обновляются подпись в окне и иконка
+					пункта через <code>ctx.updateAction()</code> (и сбрасывается галочка у предыдущего
+					пункта). Список из 22 пунктов автоматически получает ограничение высоты и внутреннюю
+					прокрутку.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-6">Выбрать город</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Длинный список выбора', `
+const cities = [
+    { id: 'moscow', title: 'Москва' },
+    { id: 'spb', title: 'Санкт-Петербург' },
+    // ... всего 22 города
+];
+let selected = 'moscow';
+
+function createCityActions() {
+    return cities.map(function(city) {
+        return {
+            id: city.id,
+            title: city.title,
+            iconClass: city.id === selected
+                ? 'b-xpopup-ico b-xpopup-ico_check'
+                : 'b-xpopup-ico b-xpopup-ico_circle',
+            url: '#',
+            action(ctx) {
+                const previous = selected;
+                selected = city.id;
+                ctx.$box.find('.ha6-current').text(city.title);
+                ctx.closeMenu();
+                if (previous && previous !== city.id) {
+                    XPopup.updateHeaderAction(previous, {
+                        iconClass: 'b-xpopup-ico b-xpopup-ico_circle'
+                    });
+                }
+                ctx.updateAction({ iconClass: 'b-xpopup-ico b-xpopup-ico_check' });
+                return false;
+            }
+        };
+    });
+}
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-6',
+    headerCaption: 'Выбор города доставки',
+    headerActions: createCityActions()
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

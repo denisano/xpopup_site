@@ -1,0 +1,19 @@
+<script>
+        printCodeSnippet('html', 'Декларативный вызов (data-атрибут)', `
+<!-- Просто добавьте атрибут к ссылке — без JavaScript -->
+<a href="photo.jpg" data-xpopup-open>Открыть фото</a>
+
+<!-- С дополнительными опциями -->
+<a href="#my-content"
+   data-xpopup-open
+   data-xpopup-skin="ios"
+   data-xpopup-dark-mode="dark"
+   data-xpopup-header-caption="Мой заголовок">
+   Открыть окно
+</a>
+
+<!-- Кнопка закрытия и «Назад» в любом месте -->
+<button data-xpopup-close>Закрыть</button>
+<button data-xpopup-back>Назад</button>
+            `);
+    </script>

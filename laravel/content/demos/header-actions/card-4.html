@@ -1,0 +1,67 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Пример 3. Программное обновление пунктов и обработка ошибок <a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Кнопки внутри окна меняют меню шапки публичными методами:
+					<code>updateHeaderActions()</code> заменяет весь массив, а
+					<code>updateHeaderAction(idOrIndex, patch)</code> обновляет один пункт. Пункт «Запросить
+					сервер» намеренно обращается к эндпоинту с <code>action=fail</code> (HTTP 503), чтобы
+					показать <code>onError</code> и обновление текста пункта на «Повторить запрос».
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-3">Открыть окно управления</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Публичные методы обновления пунктов', `
+// 1. Заменить весь массив действий (null или [] — убрать меню)
+XPopup.updateHeaderActions([
+    { id: 'retry', title: 'Запросить сервер', url: '/data/header-action.php', ajax: true },
+    { id: 'extra', title: 'Добавленный пункт', url: '#extra' }
+]);
+
+// 2. Обновить один пункт по id (или индексу в массиве).
+//    Патч-объект объединяется с текущим пунктом.
+XPopup.updateHeaderAction('retry', {
+    title: 'Повторить запрос',
+    iconClass: 'b-xpopup-ico b-xpopup-ico_refresh'
+});
+
+// 3. Патч-функция получает копию текущего пункта и его индекс.
+//    Возврат null удаляет пункт.
+XPopup.updateHeaderAction('extra', function(item, index) {
+    return { title: item.title + ' (' + index + ')' };
+});
+XPopup.updateHeaderAction('extra', function() { return null; });
+
+// 4. Обновить меню фонового окна по его id
+XPopup.updateHeaderActions(newActions, 'window-id');
+
+// 5. Из обработчика пункта доступны ctx.updateAction(patch) и ctx.updateActions(array)
+action(ctx, event) {
+    ctx.updateAction({ title: 'Готово' });
+    ctx.updateActions([...]);
+    return false;
+}
+					`);
+					printCodeSnippet('javascript', 'Контекст ctx в action и AJAX-колбэках', `
+ctx.action        // исходный объект пункта
+ctx.actionId      // action.id (если задан)
+ctx.actionIndex   // индекс пункта в массиве headerActions
+ctx.windowId      // id окна
+ctx.winData       // данные окна
+ctx.$link         // jQuery-ссылка пункта
+ctx.$item         // jQuery-li пункта
+ctx.$menu         // jQuery-контейнер выпадающего меню (внутри ul.b-xpopup__header-actions-list)
+ctx.$box          // jQuery-бокс окна
+ctx.event         // событие click (в action)
+ctx.request       // jqXHR запроса (в AJAX-колбэках)
+ctx.updateAction(patch)   // обновить текущий пункт
+ctx.updateActions(array)  // заменить все действия
+ctx.setBusy(bool)         // вручную включить/выключить состояние загрузки
+ctx.closeMenu()           // закрыть выпадающее меню
+					`);
+				</script>
+			</div>
+		</div>

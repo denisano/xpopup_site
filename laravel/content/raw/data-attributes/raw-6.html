@@ -1,0 +1,121 @@
+<table class="table table-sm table-bordered">
+			<thead>
+				<tr>
+					<th>Группа</th>
+					<th>Атрибуты</th>
+					<th>Примечание</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>Действия</td>
+					<td>
+						<code>data-xpopup-open</code>,
+						<code>data-xpopup-close</code>,
+						<code>data-xpopup-back</code>
+					</td>
+					<td>Работают на любых элементах, в том числе внутри AJAX/inline-контента.</td>
+				</tr>
+				<tr>
+					<td>Контент и тип</td>
+					<td>
+						<code>data-xpopup-type</code>,
+						<code>data-xpopup-content</code>,
+						<code>data-xpopup-html</code>
+					</td>
+					<td><code>type</code>: <code>inline</code>, <code>ajax</code>,
+						<code>image</code>, <code>iframe</code>. Если не указан —
+						определяется по <code>href</code>/<code>src</code> и содержимому.
+						<code>html</code> — готовая HTML-строка для немедленного показа
+						(удобно, если одно окно открывается несколько раз).</td>
+				</tr>
+				<tr>
+					<td>Боксы</td>
+					<td>
+						<code>data-xpopup-box-id</code>
+					</td>
+					<td>Явный id бокса. Значение <code>next</code> открывает новый независимый
+						бокс поверх всех существующих (id = максимальный числовой + 1).
+						Дочерние окна без атрибута остаются в том же боксе.</td>
+				</tr>
+				<tr>
+					<td>Шапка</td>
+					<td>
+						<code>data-xpopup-header-caption</code>,
+						<code>data-xpopup-header-subcaption</code>,
+						<code>data-xpopup-header-icon-class</code>,
+						<code>data-xpopup-header-icon-url</code>,
+						<code>data-xpopup-header-icon-link</code>,
+						<code>data-xpopup-header-hide</code>,
+						<code>data-xpopup-header-sticked</code>,
+						<code>data-xpopup-header-actions</code>,
+						<code>data-xpopup-header-actions-hide</code>,
+						<code>data-xpopup-header-actions-selector</code>
+					</td>
+					<td><code>header-actions</code> — JSON-массив пунктов меню (ссылки, разделители,
+						заголовки).</td>
+				</tr>
+				<tr>
+					<td>Подвал и навигация</td>
+					<td>
+						<code>data-xpopup-footer-actions</code>,
+						<code>data-xpopup-footer-hide</code>,
+						<code>data-xpopup-back-btn</code>
+					</td>
+					<td><code>footer-actions</code> — JSON-массив кнопок; <code>xtype: "close"</code>
+						создаёт кнопку закрытия.</td>
+				</tr>
+				<tr>
+					<td>Скин и размеры</td>
+					<td>
+						<code>data-xpopup-skin</code>,
+						<code>data-xpopup-skin-mod</code>,
+						<code>data-xpopup-dark-mode</code>,
+						<code>data-xpopup-width</code>,
+						<code>data-xpopup-height</code>,
+						<code>data-xpopup-min-width</code>,
+						<code>data-xpopup-max-width</code>,
+						<code>data-xpopup-size-mode</code>
+					</td>
+					<td><code>data-xpopup-dark-mode</code>: <code>light</code>, <code>dark</code>
+						или <code>auto</code>. Размеры: числа или проценты, например <code>"600"</code>,
+						<code>"80%"</code>.</td>
+				</tr>
+				<tr>
+					<td>Закрытие и модальность</td>
+					<td>
+						<code>data-xpopup-modal</code>,
+						<code>data-xpopup-close-on-bg-click</code>,
+						<code>data-xpopup-close-on-content-click</code>,
+						<code>data-xpopup-close-on-esc</code>,
+						<code>data-xpopup-close-btn-type</code>
+					</td>
+					<td><code>close-btn-type</code>: <code>auto</code>, <code>inside</code>,
+						<code>outside</code>, <code>none</code>.</td>
+				</tr>
+				<tr>
+					<td>Анимации</td>
+					<td>
+						<code>data-xpopup-box-animation</code>,
+						<code>data-xpopup-box-animation-open</code>,
+						<code>data-xpopup-box-animation-close</code>,
+						<code>data-xpopup-bg-animation</code>,
+						<code>data-xpopup-resize-animation</code>
+					</td>
+					<td>Например, <code>data-xpopup-box-animation-open="slide-down"</code>.</td>
+				</tr>
+				<tr>
+					<td>Прочее</td>
+					<td>
+						<code>data-xpopup-body-scrollable</code>,
+						<code>data-xpopup-change-url</code>,
+						<code>data-xpopup-change-url-history</code>,
+						<code>data-xpopup-extra-class</code>,
+						<code>data-xpopup-name</code>
+					</td>
+					<td><code>change-url</code> добавляет <code>#xpopup=...</code> в URL;
+						<code>extra-class</code> и <code>name</code> добавляют классы на корневой бокс для
+						переопределения CSS-переменных конкретного окна.</td>
+				</tr>
+			</tbody>
+		</table>

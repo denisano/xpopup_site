@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">Скин и заголовок из контента <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    Контент содержит <code>.b-xpopup-data-container</code> с настройками
+                    <code>data-xpopup-skin="vk"</code> и <code>data-xpopup-header-caption</code>.
+                    При загрузке скин изменится на VK, а заголовок возьмётся из контента.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-1">Загрузить через AJAX</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', '/data/ajax-content-2.php (фрагмент)', `
+<div class="b-xpopup-data-container"
+  data-xpopup-skin="vk"
+  data-xpopup-header-caption="AJAX-контент №2"
+  data-xpopup-header-subcaption="Заголовок из контента"
+  data-xpopup-width="600">
+  <h2>Гладиатор</h2>
+  <p>...</p>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

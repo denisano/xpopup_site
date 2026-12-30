@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="mode-none" class="card-title">none — без кнопки закрытия <a class="anchor-link" href="#mode-none">#</a></h3>
+                <p class="card-text">
+                    Кнопка закрытия скрыта. Пользователь должен закрыть окно другим способом
+                    (например, через кнопку в футере или по Escape).
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-close-none">none (без кнопки)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'none', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Без кнопки закрытия',
+    closeBtnType: 'none',
+    footerActions: [
+        { xtype: 'close', text: 'Закрыть', classes: 'btn btn-primary', position: 'center' }
+    ],
+    content: '#close-content-none'
+});
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,38 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">responsive — адаптивный режим <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Опция <code>responsive: true</code> включает адаптивный режим на смартфонах:
+                    при ширине экрана &lt; 480px и мобильном браузере (mobile UA, touch или coarse pointer —
+                    например, в эмуляции устройства). Опция включена по умолчанию; укажите
+                    <code>responsive: false</code>, чтобы её отключить. В этом режиме окно занимает
+                    всю ширину и высоту экрана, убираются отступы и скругления, а контент
+                    растягивается на доступную высоту за вычетом шапки и футера.
+                    Компактные окна, которые не занимают всю высоту экрана
+                    (например, при <code>responsive: false</code> или <code>sizeMode: 'strict'</code>)
+                    и упираются в боковые края viewport, сохраняют минимальные
+                    боковые отступы <code>8px</code> (<code>--xpopup__box_side_padding</code>)
+                    на смартфонах, планшетах и в узких окнах браузера.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте в инструментах разработчика режим эмуляции смартфона
+                    с шириной экрана меньше 480px. На обычном десктопе и в <code>sizeMode: 'strict'</code>
+                    окно останется обычным.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-4">Адаптивный режим</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Адаптивный режим',
+    responsive: true,      // включить адаптивность (по умолчанию уже true)
+    content: '#custom-content-4'
+});
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,35 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Inline-content, содержащий форму <a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Задача: показать в popup-окне сложный текстовый контент с формой,
+					который содержится в скрытом элементе с <code>id="example3_code-text"</code>.
+				</p>
+				<div>
+					<a class="b-xpopup-trigger-example3 btn btn-primary" data-xpopup-content="#example3_example-text" href="javascript:void(0)" data-xpopup-type="inline">Показать окно</a>
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example2_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+						<a class="b-xpopup-trigger-example3 btn btn-primary"
+								data-xpopup-content="#example3_example-text" href="javascript:void(0)"
+								data-xpopup-type="inline">Показать окно</a>	
+						`);
+					printCodeSnippet('html', 'Код, который нужно показать в xpopup-окне', `
+						<div id="example3_example-text" style="display:none;">
+							<form class="form-signin">
+								...
+							</form>
+						</div>
+						`);
+					printCodeSnippet('javascript', 'Активация триггера', `
+							$(".b-xpopup-trigger-example3").xpopup({
+								maxWidth: 350,
+							});
+						`);
+				</script>
+			</div>
+		</div>

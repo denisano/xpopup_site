@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skin-linux-gnome" class="card-title">Linux GNOME <a class="anchor-link" href="#skin-linux-gnome">#</a></h3>
+				<p class="card-text">
+					Стиль GNOME / Adwaita: шрифт Cantarell, скругления 12px,
+					синий акцент <code>#3584e4</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light" data-skin="linux-gnome">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'linux-gnome', `
+XPopup.open({
+    skin: 'linux-gnome',
+    headerCaption: 'Linux GNOME скин',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

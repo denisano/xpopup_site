@@ -1,0 +1,15 @@
+<script>
+        printCodeSnippet('javascript', 'Смена скина и тёмного режима', `
+// Указать конкретный скин
+XPopup.open({ skin: 'vk', ... });
+
+// Включить тёмную версию скина ('vk' -> 'vk-dark')
+XPopup.open({ darkMode: 'dark', ... });
+
+// Автоматически по системной теме (открытые окна переключаются на лету)
+XPopup.open({ skin: 'vk', darkMode: 'auto', ... });
+
+// Системный скин под платформу + системная тема
+XPopup.open({ skin: 'auto', darkMode: 'auto', ... });
+            `);
+    </script>

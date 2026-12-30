@@ -1,0 +1,52 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Пример 3. Настройка из контента: JSON-действия в шапке и подвале
+					<a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Контент может сам управлять настройками окна через
+					<code>.b-xpopup-data-container</code>. У такого контейнера наивысший приоритет:
+					в примере ссылка задаёт скин <code>vk</code> и заголовок «Триггер», но контейнер
+					переопределяет их на <code>strong</code> и «Заголовок из контента». Здесь же через
+					data-атрибуты заданы JSON-меню действий в шапке и кнопка закрытия в подвале.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary" href="#nojs-content-3" data-xpopup-open data-xpopup-skin="vk" data-xpopup-header-caption="Заголовок триггера">
+						Открыть окно с настройками в контенте
+					</a>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('html', 'Ссылка-триггер и контент с настройками', `
+<a href="#nojs-content-3"
+   data-xpopup-open
+   data-xpopup-skin="vk"
+   data-xpopup-header-caption="Заголовок триггера">
+   Открыть окно
+</a>
+
+<div id="nojs-content-3" style="display:none;">
+   <div class="b-xpopup-data-container"
+        data-xpopup-skin="strong"
+        data-xpopup-header-caption="Заголовок из контента"
+        data-xpopup-header-subcaption=".b-xpopup-data-container"
+        data-xpopup-width="560"
+        data-xpopup-header-actions='[
+          {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"b-xpopup-ico b-xpopup-ico_share"},
+          {"type":"separator"},
+          {"title":"Google","url":"https://google.com/","iconClass":"b-xpopup-ico b-xpopup-ico_search"}
+        ]'
+        data-xpopup-footer-actions='[
+          {"xtype":"close","text":"Закрыть","classes":"btn btn-secondary","position":"right"}
+        ]'>
+
+      <p>Скин и заголовок взяты из этого контейнера, а не из ссылки-триггера.</p>
+      <button type="button" class="btn btn-primary" data-xpopup-close>
+         Закрыть окно
+      </button>
+   </div>
+</div>
+					`);
+				</script>
+			</div>
+		</div>

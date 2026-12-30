@@ -1,0 +1,38 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-events" class="card-title">События при обновлении окна <a class="anchor-link" href="#api-events">#</a></h3>
+                <p class="card-text">
+                    При <code>update()</code> генерируются те же события, что и при обычном
+                    рендере: <code>window_change_before/after</code>, <code>window_loading</code>,
+                    <code>window_ready</code>, <code>window_new_status</code>.
+                    Подробнее — в разделе <a href="/examples/events">События</a>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-events-open">Открыть окно с логом событий</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Подписка на события update()', `
+// Обновление опций (без замены контента):
+// window_change_before → window_change_after
+$(document).on('xpopup_window_change_before', function (e, api) {
+    console.log('Опции/классы окна меняются');
+});
+
+// Замена контента:
+// window_loading → window_change_before → window_change_after → window_ready
+$(document).on('xpopup_window_loading', function (e, api) {
+    console.log('Началась загрузка нового контента');
+});
+$(document).on('xpopup_window_ready', function (e, api) {
+    const win = api.getCurrentWindow();
+    console.log('Окно готово:', win && win.id);
+});
+$(document).on('xpopup_window_new_status', function (e, api, data) {
+    console.log(data.oldStatus, '→', data.newStatus);
+});
+                    `);
+                </script>
+            </div>
+        </div>

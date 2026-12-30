@@ -1,0 +1,51 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Анимации открытия бокса <a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Различные эффекты появления окна: <code>fade-in</code>, <code>slide-down</code>,
+					<code>zoom-in</code>, <code>none</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-2a">fade-in</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-2b">slide-down</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-2c">zoom-in</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-2d">none</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'fade-in', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationOpen: 'fade-in',
+    content: '#anim-content-2'
+});
+					`);
+					printCodeSnippet('javascript', 'slide-down', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationOpen: 'slide-down',
+    content: '#anim-content-2'
+});
+					`);
+					printCodeSnippet('javascript', 'zoom-in', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationOpen: 'zoom-in',
+    content: '#anim-content-2'
+});
+					`);
+					printCodeSnippet('javascript', 'none', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationOpen: 'none',
+    content: '#anim-content-2'
+});
+					`);
+				</script>
+			</div>
+		</div>

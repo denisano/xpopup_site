@@ -1,0 +1,56 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-plugins" class="card-title">Плагинная система <a class="anchor-link" href="#api-plugins">#</a></h3>
+                <p class="card-text">
+                    Методы для работы с плагинами: <code>registerPlugin()</code>,
+                    <code>pluginGet()</code>, <code>pluginGetContentTypePlugin()</code>,
+                    <code>pluginInvoke()</code>, <code>pluginInvokeAll()</code>.
+                    Встроенные плагины: <code>content_type.ajax</code>,
+                    <code>content_type.inline</code>, <code>content_type.image</code>,
+                    <code>content_type.iframe</code>, <code>custom.fotorama</code>,
+                    <code>gallery</code>, <code>window_ctrl</code>.
+                </p>
+                <p class="card-text">
+                    <code>pluginInvokeAll(hookName, data, context?)</code> передаёт каждому
+                    плагину явный контекст
+                    <code>ctx = { hook, data, options, boxId, winData, elements }</code>.
+                    Необязательный <code>context</code> с полями
+                    <code>{ boxId, winData, elements, type }</code> адресует хук конкретному
+                    боксу или фоновому окну, не переключая активный бокс.
+                    Живые примеры своих типов контента и хуков —
+                    в разделе <a href="/examples/plugins">Плагины и свой контент</a>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-plugin-register">Зарегистрировать custom.api_demo</button>
+                    <button class="btn btn-xs btn-primary js-api-plugin-invoke">Вызвать pluginInvoke()</button>
+                    <span class="js-api-plugin-result" style="margin-left:10px; font-weight:bold;"></span>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Плагины: получение и вызов', `
+// Зарегистрировать свой плагин
+XPopup.registerPlugin('custom.api_demo', {
+    echo(text) {
+        return 'echo: ' + text;
+    }
+});
+
+// Получить плагин по имени (или null)
+const plugin = XPopup.pluginGet('custom.api_demo');
+const ajax = XPopup.pluginGetContentTypePlugin('ajax'); // content_type.ajax
+
+// Вызвать метод плагина; аргументы после funcName передаются как есть
+const res = XPopup.pluginInvoke('custom.api_demo', 'echo', 'привет'); // 'echo: привет'
+
+// Вызвать хук у всех плагинов вручную
+// context необязателен и позволяет явно указать целевой бокс/окно
+XPopup.pluginInvokeAll('window_settings_alter', opts, { boxId: 1 });
+
+// Плагин типа контента для open({ type: '...' }) должен иметь
+// fetchAndBuildContent(successCallback, errorCallback)
+// и (опционально) disposeContent(activeWinData, elements).
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,38 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-3" class="card-title">Поддержка History API <a class="anchor-link" href="#example-3">#</a></h3>
+                <p class="card-text">
+                    Задача: включить изменение URL при открытии окна, чтобы можно было делиться ссылкой на
+                    конкретное открытое окно или использовать кнопки браузера «Назад»/«Вперед» для навигации по
+                    истории открытых окон.
+                </p>
+                <div>
+                    <a class="btn btn-xs btn-primary b-xpopup-trigger-forms-3" data-xpopup-type="inline" data-xpopup-change-url="true" data-xpopup-change-url-history="true" data-xpopup-header-caption="Окно с History API" href="#example3-content">Открыть окно и
+                        изменить URL</a>
+                </div>
+                <div class="alert alert-info mt-2">
+                    <strong>Обратите внимание:</strong> После открытия окна URL в адресной строке браузера
+                    изменится. Вы сможете скопировать эту ссылку и, открыв её в новом окне, сразу увидите это же
+                    всплывающее окно. Кнопки «Назад»/«Вперед» в браузере также будут работать для управления
+                    историей всплывающих окон.
+                </div>
+            </div>
+            <div class="card-code" id="example3_code">
+                <script>
+                    printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-forms-3" 
+   data-xpopup-type="inline" 
+   data-xpopup-change-url="true"
+   data-xpopup-change-url-history="true"
+   data-xpopup-header-caption="Окно с History API"
+   href="#example3-content" >Открыть окно и изменить URL</a>
+					`);
+                    printCodeSnippet('html', 'Содержимое окна', `
+<div id="example3-content" style="display:none;">
+	<p>Это окно открыто с уникальным URL. Вы можете скопировать адресную строку и открыть её в новой вкладке — вы увидите это же окно.</p>
+	<p>Нажмите кнопку «Назад» в браузере, чтобы закрыть его, и «Вперед», чтобы открыть снова.</p>
+</div>
+					`);
+                </script>
+            </div>
+        </div>

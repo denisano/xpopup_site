@@ -1,0 +1,50 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-2" class="card-title">Цепочка модальных окон (Boxes in Boxes) <a class="anchor-link" href="#example-2">#</a></h3>
+                <p class="card-text">
+                    Задача: открыть модальное окно, внутри которого есть кнопка для открытия другого модального
+                    окна поверх первого. Демонстрирует концепцию "один бокс, много окон" со вложенностью.
+                </p>
+                <div>
+                    <a class="btn btn-xs btn-primary b-xpopup-trigger-forms-2" data-xpopup-type="inline" data-xpopup-modal="true" data-xpopup-header-caption="Шаг 1: Подтверждение" data-xpopup-back-btn="true" href="#example2-step1-content">Открыть первый шаг</a>
+                </div>
+            </div>
+            <div class="card-code" id="example2_code">
+                <script>
+                    printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-forms-2" 
+   data-xpopup-type="inline" 
+   data-xpopup-modal="true"
+   data-xpopup-header-caption="Шаг 1: Подтверждение"
+   data-xpopup-back-btn="true"
+   href="#example2-step1-content" >Открыть первый шаг</a>
+					`);
+                    printCodeSnippet('html', 'Содержимое шагов', `
+<!-- Шаг 1 -->
+<div id="example2-step1-content" style="display:none;">
+    <div>
+        <p>Вы уверены, что хотите продолжить? Это закроет текущее окно и откроет новое поверх него.</p>
+        <a class="btn btn-danger b-xpopup-action b-xpopup-action_type_open"
+           data-xpopup-type="inline" 
+           data-xpopup-modal="true"
+           data-xpopup-header-caption="Шаг 2: Завершение"
+           href="#example2-step2-content" >Да, продолжить</a>
+    </div>
+</div>
+
+<!-- Шаг 2 -->
+<div id="example2-step2-content" style="display:none;">
+	<div>
+		<p>Действие успешно выполнено! Это новое окно открылось поверх предыдущего. Нажмите кнопку «Назад» в шапке, чтобы вернуться к Шагу 1.</p>
+	</div>
+</div>
+					`);
+                    printCodeSnippet('javascript', 'Активация триггера', `
+$(document).ready(function () {
+	$(".b-xpopup-trigger-forms-2").xpopup();
+	// Кнопка внутри контента активируется автоматически при открытии окна
+});
+					`);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,50 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">
+					Цепочка из трёх окон (пошаговый мастер)
+					<a class="anchor-link" href="#example-2">#</a>
+				</h3>
+				<p class="card-text">
+					Три окна последовательно. Кнопка «Назад» позволяет вернуться на шаг назад.
+					Кнопка «Закрыть» в любом окне закроет всю цепочку.
+				</p>
+				<p class="card-text">
+					<strong>Попробуйте:</strong> откройте все три окна и нажимайте «Назад»
+					для пошагового возврата.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-2">
+						Начать (шаг 1 из 3)
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Шаг 1 (начало мастера)', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Шаг 1: Приветствие',
+    content: '#multi-content-2-step1'
+});
+					`);
+					printCodeSnippet('html', 'Кнопка «Далее» (шаг 1 → шаг 2)', `
+<button onclick="XPopup.open({
+    type:'inline',
+    headerCaption:'Шаг 2: Подтверждение',
+    backBtn:true,
+    content:'#multi-content-2-step2'
+}, this)">Далее</button>
+					`);
+					printCodeSnippet('html', 'Кнопка «Завершить» (шаг 2 → шаг 3)', `
+<button onclick="XPopup.open({
+    type:'inline',
+    headerCaption:'Шаг 3: Завершение',
+    backBtn:true,
+    content:'#multi-content-2-step3'
+}, this)">Завершить</button>
+					`);
+				</script>
+			</div>
+		</div>

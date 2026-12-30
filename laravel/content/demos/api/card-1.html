@@ -1,0 +1,60 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-open" class="card-title">XPopup.open(options, triggerEl) <a class="anchor-link" href="#api-open">#</a></h3>
+                <p class="card-text">
+                    Открывает новое окно или активирует существующее по ID.
+                    Возвращает <code>id</code> окна (или <code>null</code>, если контроллер окна недоступен).
+                </p>
+                <p><strong>Параметры:</strong></p>
+                <ul>
+                    <li><code>options</code> — объект настроек попапа; можно передать свой <code>id</code></li>
+                    <li><code>options.boxId</code> — id бокса; специальное значение
+                        <code>'next'</code> открывает новый независимый бокс поверх всех
+                        существующих (числовой id знать не нужно)</li>
+                    <li><code>options</code> = <code>{ id: '...' }</code> — активировать существующее окно по ID (для кнопки «Назад»)</li>
+                    <li><code>triggerEl</code> — элемент-триггер (опционально, для извлечения data-атрибутов)</li>
+                </ul>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-open">XPopup.open() с id</button>
+                    <span class="js-api-open-result" style="margin-left:10px; font-weight:bold;"></span>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'open()', `
+// Открыть новое окно (id сгенерируется автоматически) и получить его id
+const id = XPopup.open({
+    type: 'inline',
+    headerCaption: 'Заголовок',
+    content: '#my-content'
+});
+
+// Открыть окно с собственным id, чтобы потом обновлять его из других мест
+XPopup.open({
+    id: 'cart-popup',
+    type: 'inline',
+    headerCaption: 'Корзина',
+    content: '#cart-content',
+    width: 560
+});
+
+// Открыть с триггером (извлекаются data-атрибуты)
+XPopup.open({
+    type: 'ajax',
+    skin: 'vk'
+}, document.querySelector('.my-trigger'));
+
+// Открыть новый независимый бокс поверх всех существующих
+XPopup.open({
+    type: 'inline',
+    boxId: 'next',
+    headerCaption: 'Новый бокс',
+    content: '#my-content'
+});
+
+// Активировать уже существующее окно по ID (например, вернуться к корзине)
+XPopup.open({ id: 'cart-popup' });
+                    `);
+                </script>
+            </div>
+        </div>

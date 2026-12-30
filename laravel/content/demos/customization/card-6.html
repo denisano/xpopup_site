@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-sticky-data" class="card-title">Залипающая шапка через data-атрибуты <a class="anchor-link" href="#example-sticky-data">#</a></h3>
+                <p class="card-text">
+                    Опцию можно задать прямо в HTML: <code>data-xpopup-header-sticked="true"</code>.
+                    Ссылка открывает длинное inline-окно со скином <code>ya</code>; шапка ведёт себя так же,
+                    как при открытии через JavaScript.
+                </p>
+                <div>
+                    <a class="btn btn-xs btn-primary" href="#custom-content-sticky-long" data-xpopup-open data-xpopup-type="inline" data-xpopup-skin="ya" data-xpopup-width="600" data-xpopup-header-caption="Инструкция" data-xpopup-header-subcaption="Открыто через data-атрибуты" data-xpopup-header-sticked="true">Открыть по data-атрибутам</a>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'data-атрибуты', `
+<a href="#custom-content-sticky-long"
+   data-xpopup-open
+   data-xpopup-type="inline"
+   data-xpopup-skin="ya"
+   data-xpopup-width="600"
+   data-xpopup-header-caption="Инструкция"
+   data-xpopup-header-subcaption="Открыто через data-атрибуты"
+   data-xpopup-header-sticked="true">Открыть по data-атрибутам</a>
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,52 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-10" class="card-title">Кэш, предзагрузка и группировка галереи <a class="anchor-link" href="#example-10">#</a></h3>
+				<p class="card-text">
+					<strong>Предзагрузка и кэш.</strong> При <code>preloader: true</code> (по умолчанию)
+					при открытии кадра галерея заранее загружает до 5 изображений вперёд и до 2 назад,
+					а остальные — отложенно (через ~500 мс). Загруженные кадры кэшируются по
+					<code>src</code> и переиспользуются при листании без повторной загрузки и декодирования.
+					<code>preloader: false</code> отключает фоновую предзагрузку (текущий кадр всё равно
+					загружается). Кэш и таймеры освобождаются при закрытии окна/замене контента.
+				</p>
+				<p class="card-text">
+					<strong>Группировка.</strong> Галерея собирается тремя способами:
+				</p>
+				<ol>
+					<li>атрибут <code>rel="xbox[...]"</code> — группирует элементы с одинаковым
+						значением <code>rel</code> (имеет приоритет) — <a href="#example-2">пример 2</a>;</li>
+					<li>класс <code>.b-xpopup-gallery</code> + <code>data-xpopup-gallery-id="..."</code> —
+						группирует по id (без id используется <code>"default"</code>) — <a href="#example-3">примеры 3</a>,
+						<a href="#example-5">5</a> и <a href="#example-6">6</a>;</li>
+					<li>опция <code>galleryId</code> — группирует элементы <code>.b-xpopup-gallery</code>
+						по указанному id, если у триггера нет своего <code>data-xpopup-gallery-id</code>.</li>
+				</ol>
+			</div>
+
+			<div class="card-code" id="example10_code">
+				<script>
+					printCodeSnippet('html', 'Группировка через rel="xbox"', `
+<a class="photo" rel="xbox[summer]" href="/images/1.jpg"><img src="/thumbs/1.jpg" alt="1"></a>
+<a class="photo" rel="xbox[summer]" href="/images/2.jpg"><img src="/thumbs/2.jpg" alt="2"></a>
+<a class="photo" rel="xbox[summer]" href="/images/3.jpg"><img src="/thumbs/3.jpg" alt="3"></a>
+
+<script>
+    $(".photo").xpopup();
+<\/script>
+					`);
+					printCodeSnippet('html', 'Группировка через .b-xpopup-gallery и data-xpopup-gallery-id', `
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="product-42"
+   href="/images/a.jpg"><img src="/thumbs/a.jpg" alt="a"></a>
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="product-42"
+   href="/images/b.jpg"><img src="/thumbs/b.jpg" alt="b"></a>
+					`);
+					printCodeSnippet('javascript', 'Настройки галереи', `
+$(".b-xpopup-gallery").xpopup({
+    galleryLoop: false,      // без зацикливания на краях
+    preloader: false,        // отключить фоновую предзагрузку
+    galleryId: 'product-42'  // если у триггеров нет data-xpopup-gallery-id
+});
+					`);
+				</script>
+			</div>
+		</div>

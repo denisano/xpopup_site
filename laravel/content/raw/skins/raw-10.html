@@ -1,0 +1,26 @@
+<script>
+		printCodeSnippet('css', 'Переопределение переменных скина', `
+/* Файл подключайте после xpopup-skins.css.
+   Переменные скина заданы на корневом боксе, поэтому :root их не перекроет. */
+
+/* Для всех окон */
+.b-xpopup.b-xpopup__box {
+    --xpopup_border-radius: 12px;
+    --xpopup__header_background: #24292f;
+    --xpopup__header_color: #fff;
+    --xpopup__header_icon_color: #fff;
+    --xpopup__header_subcaption_color: rgba(255, 255, 255, .75);
+}
+
+/* Только для окон с опцией name: 'my-theme' */
+.b-xpopup.b-xpopup_name_my-theme {
+    --xpopup__content_padding: 28px;
+    --xpopup__bg_background: rgba(10, 20, 40, 0.75);
+}
+
+/* Или через extraClass: 'my-theme' (классы попадают на корневой бокс) */
+.b-xpopup.my-theme {
+    --xpopup__content_padding: 28px;
+}
+		`);
+	</script>

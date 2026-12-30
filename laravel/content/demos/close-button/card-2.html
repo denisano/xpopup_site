@@ -1,0 +1,29 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="mode-outside" class="card-title">outside — адаптивная позиция <a class="anchor-link" href="#mode-outside">#</a></h3>
+                <p class="card-text">
+                    Кнопка позиционируется рядом с верхним правым углом контейнера.
+                    <strong>Адаптивное поведение:</strong> если места сверху или справа недостаточно,
+                    кнопка перемещается внутрь контейнера и меняет цвет.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте окно и измените размер браузера —
+                    кнопка автоматически перестроится.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-close-outside">outside (маленькое окно)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'outside', `
+XPopup.open({
+    type: 'inline',
+    closeBtnType: 'outside',
+    width: 400,
+    content: '#close-content-outside'
+});
+                    `);
+                </script>
+            </div>
+        </div>

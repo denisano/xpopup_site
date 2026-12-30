@@ -1,0 +1,32 @@
+<script>
+		printCodeSnippet('javascript', 'Добавление нового языка без потери встроенных', `
+const i18n = $.extend(true, {}, XPopup.defaults.i18n, {
+    de: {
+        Label__Close: 'Schließen',
+        Label__Share: 'Teilen',
+        Label__Download: 'Herunterladen',
+        Label__ZoomIn: 'Vergrößern',
+        Label__ZoomOut: 'Verkleinern',
+        Msg__Failed_to_load_Xurl: 'Laden fehlgeschlagen: %url'
+    }
+});
+
+XPopup.setGlobalSettings({
+    common: { lang: 'de', i18n: i18n }
+});
+		`);
+		printCodeSnippet('javascript', 'Перевод в своём коде', `
+// Строка из встроенного словаря
+const closeLabel = XPopup.t('Label__Close', null, XPopup.getCurrentWindow());
+
+// Экранирование данных пользователя: используйте @ или %
+const message = XPopup.t(
+    'Msg__The_image_Xurl_is_not_available',
+    { '%url': location.href },
+    XPopup.getCurrentWindow()
+);
+
+// Сырой HTML подставляйте только для доверенных данных (!)
+const custom = XPopup.t('Msg__Custom', { '!details': trustedHtml });
+		`);
+	</script>

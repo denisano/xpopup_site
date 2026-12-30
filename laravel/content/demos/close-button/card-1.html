@@ -1,0 +1,24 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="mode-inside" class="card-title">inside — внутри контейнера <a class="anchor-link" href="#mode-inside">#</a></h3>
+                <p class="card-text">
+                    Кнопка находится в правом верхнем углу шапки. Стандартное поведение для окон с заголовком.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-close-inside">inside (с header)</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-close-inside-noheader">inside (без header)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'inside', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Кнопка inside',
+    closeBtnType: 'inside',
+    content: '#close-content'
+});
+                    `);
+                </script>
+            </div>
+        </div>

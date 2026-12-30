@@ -1,0 +1,39 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-7" class="card-title">События AJAX-запроса <a class="anchor-link" href="#example-7">#</a></h3>
+                <p class="card-text">
+                    XPopup предоставляет события для перехвата AJAX-запросов на разных этапах:
+                    до отправки, после успешного получения, при ошибке.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-7">Показать с перехватом запроса</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'События AJAX', `
+// Перед отправкой запроса
+$(document).on('xpopup_window_ajax_request_before', function (e, api, ajaxOpts) {
+    console.log('URL:', ajaxOpts.url);
+    console.log('Данные:', ajaxOpts.data);
+    // Можно модифицировать запрос
+    ajaxOpts.headers = { 'X-Custom-Header': 'value' };
+});
+
+// После успешной загрузки
+$(document).on('xpopup_window_ajax_success', function (e, api, data) {
+    console.log('Ответ:', data.response);
+    // Можно модифицировать ответ
+    data.ajaxResponseOptions = { html: '<p>Модифицированный ответ</p>' };
+});
+                    `);
+                    printCodeSnippet('text', 'Доступные события', `
+xpopup_window_ajax_request_before — перед отправкой AJAX-запроса
+xpopup_window_ajax_success       — после успешного получения ответа
+xpopup_window_loading            — начало загрузки контента
+xpopup_window_ready              — контент загружен и отображён
+xpopup_window_new_status         — изменение статуса окна
+                    `);
+                </script>
+            </div>
+        </div>

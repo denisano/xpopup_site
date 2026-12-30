@@ -1,0 +1,27 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-3" class="card-title">Действия в шапке из контента <a class="anchor-link" href="#example-3">#</a></h3>
+                <p class="card-text">
+                    Контент задаёт <code>data-xpopup-header-actions</code> с JSON-массивом действий.
+                    Также используется <code>data-xpopup-header-icon-class</code> для иконки.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-dc-3">Открыть с действиями</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'Контент с headerActions', `
+<div id="dc-content-3" style="display:none;">
+    <div class="b-xpopup-data-container"
+         data-xpopup-header-caption="Действия из контента"
+         data-xpopup-header-icon-class="b-xpopup-ico b-xpopup-ico_settings"
+         data-xpopup-header-actions='[{"url":"https://ru.wikipedia.org","title":"Wikipedia","iconClass":"b-xpopup-ico b-xpopup-ico_question"},{"type":"separator"},{"url":"https://google.com","title":"Google"}]'>
+        <p>Меню действий в шапке задано через data-атрибут контента.</p>
+        <p>Нажмите на три точки в шапке, чтобы увидеть меню.</p>
+    </div>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

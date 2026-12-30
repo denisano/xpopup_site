@@ -1,0 +1,23 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-line" class="card-title">line (бегущая полоса) <a class="anchor-link" href="#loader-line">#</a></h3>
+                <p class="card-text">
+                    Горизонтальная полоса, похожая на индикатор загрузки YouTube.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-line">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'line', `
+XPopup.open({
+    type: 'inline',
+    loader: 'line',
+    minLoadingTimeout: 2000,
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

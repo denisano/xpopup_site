@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-content-container-overflow" class="card-title">content-container-overflow <a class="anchor-link" href="#skinmod-content-container-overflow">#</a></h3>
+				<p class="card-text">
+					Принудительно включает <code>overflow: hidden</code> у контейнера контента
+					(<code>!important</code>) — чтобы дочерние элементы не выходили за границы окна.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-mod-content-overflow">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'content-container-overflow', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'content-container-overflow',   // overflow: hidden !important
+    content: '#skins-content-overflow'
+});
+					`);
+				</script>
+			</div>
+		</div>

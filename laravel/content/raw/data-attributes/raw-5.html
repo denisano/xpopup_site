@@ -1,0 +1,30 @@
+<table class="table table-sm table-bordered">
+			<thead>
+				<tr>
+					<th>Атрибут</th>
+					<th>Действие</th>
+					<th>Пример</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><code>data-xpopup-open</code></td>
+					<td>Открыть окно. Источник контента берётся из <code>href</code> /
+						<code>src</code> элемента или из <code>data-xpopup-content</code>.
+						Тип контента определяется автоматически или задаётся через
+						<code>data-xpopup-type</code>.</td>
+					<td><code>&lt;a href="#my-content" data-xpopup-open&gt;Открыть&lt;/a&gt;</code></td>
+				</tr>
+				<tr>
+					<td><code>data-xpopup-close</code></td>
+					<td>Закрыть открытые окна XPopup. Вызывает <code>XPopup.close()</code>.</td>
+					<td><code>&lt;button data-xpopup-close&gt;Закрыть&lt;/button&gt;</code></td>
+				</tr>
+				<tr>
+					<td><code>data-xpopup-back</code></td>
+					<td>Вернуться к родительскому окну в цепочке. Вызывает
+						<code>XPopup.back()</code>; у корневого окна родителя нет.</td>
+					<td><code>&lt;button data-xpopup-back&gt;Назад&lt;/button&gt;</code></td>
+				</tr>
+			</tbody>
+		</table>

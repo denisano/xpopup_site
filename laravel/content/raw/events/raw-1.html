@@ -1,0 +1,11 @@
+<div class="alert alert-warning">
+        <strong>Важно про <code>xpopup_window_settings_alter</code>:</strong>
+        константа <code>EVENT_WINDOW_SETTINGS_ALTER</code> есть в API, но
+        <code>$(document).on('xpopup_window_settings_alter', ...)</code> не сработает —
+        ядро вызывает плагины напрямую через
+        <code>pluginInvokeAll("window_settings_alter", opts, context?)</code> (хук
+        <code>onWindowSettingsAlter(ctx)</code>, изменяемые опции — в <code>ctx.options</code>,
+        <code>ctx.boxId</code> — id собираемого бокса).
+        Подробнее — в разделе
+        <a href="/examples/plugins">Плагины</a>.
+    </div>

@@ -1,0 +1,49 @@
+<table class="table table-striped table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Опция (или data-атрибут)</th>
+                    <th>Пример значения</th>
+                    <th>Классы на корневом боксе</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>skin</code></td>
+                    <td><code>'mybrand'</code></td>
+                    <td><code>b-xpopup_skin_mybrand</code></td>
+                </tr>
+                <tr>
+                    <td><code>skin</code> (несколько скинов)</td>
+                    <td><code>'mybrand.extra'</code> или <code>['mybrand', 'extra']</code></td>
+                    <td><code>b-xpopup_skin_mybrand</code>, <code>b-xpopup_skin_extra</code></td>
+                </tr>
+                <tr>
+                    <td><code>darkMode</code></td>
+                    <td><code>'light'</code> / <code>'dark'</code> / <code>'auto'</code></td>
+                    <td>
+                        Для <code>'dark'</code> (и <code>'auto'</code> при тёмной системной теме):
+                        <code>mybrand</code> → <code>mybrand-dark</code> (если ни один скин ещё не заканчивается
+                        на <code>-dark</code>) + <code>b-xpopup_dark-mode_true</code>;
+                        для <code>'light'</code> — суффикс не добавляется и ставится
+                        <code>b-xpopup_dark-mode_false</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><code>skinMod</code></td>
+                    <td><code>'my-mod'</code>, <code>'my-mod.second'</code> или <code>['my-mod', 'second']</code></td>
+                    <td><code>b-xpopup_skinmod_my-mod</code>, <code>b-xpopup_skinmod_second</code></td>
+                </tr>
+                <tr>
+                    <td><code>extraClass</code></td>
+                    <td><code>'my-extra'</code> (несколько — через пробел)</td>
+                    <td><code>my-extra</code> — доп. классы на корневом боксе для точечных переопределений
+                        (селектор <code>.b-xpopup.my-extra</code>); снимаются при <code>update()</code></td>
+                </tr>
+                <tr>
+                    <td><code>name</code></td>
+                    <td><code>'my-theme'</code></td>
+                    <td><code>b-xpopup_name_my-theme</code> — именованный класс окна
+                        (селектор <code>.b-xpopup.b-xpopup_name_my-theme</code>)</td>
+                </tr>
+            </tbody>
+        </table>

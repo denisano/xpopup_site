@@ -1,0 +1,57 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-5" class="card-title">Пример 5. Меню профиля: длинные подписи, подсказки и disabled <a class="anchor-link" href="#example-5">#</a></h3>
+				<p class="card-text">
+					Задача: длинные названия пунктов и пояснения не должны ломать меню или выталкивать его
+					за пределы экрана. Подписи переносятся по строкам, ширина ограничена (до 360px и не шире
+					viewport), а меню сдвигается по горизонтали. Недоступный пункт с <code>disabled: true</code>
+					не реагирует на клики и показывает подсказку.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-5">Открыть профиль</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Длинные пункты и disabled', `
+const actions = [
+    { type: 'header', title: 'Аккаунт' },
+    {
+        id: 'profile',
+        title: 'Открыть публичный профиль и портфолио',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_user',
+        url: '#',
+        action(ctx) {
+            ctx.closeMenu();
+            return false;
+        }
+    },
+    {
+        id: 'notify',
+        title: 'Настроить уведомления и способы связи',
+        hint: 'Email, push-уведомления и SMS',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_bell',
+        url: '#',
+        action(ctx) { return false; }
+    },
+    { type: 'separator' },
+    {
+        id: '2fa',
+        title: 'Двухфакторная аутентификация недоступна в демо-режиме',
+        hint: 'disabled: true',
+        iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
+        url: '#',
+        disabled: true
+    }
+];
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-5',
+    headerCaption: 'Профиль пользователя',
+    headerActions: actions
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

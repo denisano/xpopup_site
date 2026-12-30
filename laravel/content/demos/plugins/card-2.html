@@ -1,0 +1,54 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">pluginGet(), pluginInvoke() и хук жизненного цикла <a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Наблюдатель <code>custom.observer</code> подписан на хуки <code>onWindowReady</code> и
+					<code>onBoxClosed</code> (вызываются для событий <code>xpopup_window_ready</code> и
+					<code>xpopup_box_closed</code>). Также у него есть собственный метод <code>ping()</code>,
+					который вызывается через <code>pluginInvoke()</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-plugin-observer-open">Открыть окно (сработает onWindowReady)</button>
+					<button class="btn btn-xs btn-primary js-plugin-observer-ping">Вызвать pluginInvoke('custom.observer', 'ping')</button>
+					<button class="btn btn-xs btn-secondary js-plugin-observer-info">Проверить pluginGet()</button>
+				</div>
+				<div class="alert alert-info mt-2 mb-0">
+					<strong>Счётчики наблюдателя:</strong>
+					onWindowReady — <span class="js-plugin-observer-ready">0</span>,
+					onBoxClosed — <span class="js-plugin-observer-closed">0</span>
+					<div><strong>pluginInvoke():</strong> <span class="js-plugin-observer-ping-result">—</span></div>
+					<div><strong>pluginGet():</strong> <span class="js-plugin-observer-info-result">—</span></div>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Наблюдатель и вызов методов плагина', `
+XPopup.registerPlugin('custom.observer', {
+    onWindowReady() {
+        console.log('Окно готово:', this.getStorage().getCurrentWindow().id);
+    },
+    onBoxClosed() {
+        console.log('Бокс закрыт');
+    },
+    ping(message) {
+        return 'pong: ' + message;
+    }
+});
+
+// Получить плагин по имени
+const observer = XPopup.pluginGet('custom.observer');
+console.log(!!observer);
+
+// Получить плагин типа контента
+const ajaxPlugin = XPopup.pluginGetContentTypePlugin('ajax');
+
+// Вызвать метод плагина (args передаются как есть)
+const res = XPopup.pluginInvoke('custom.observer', 'ping', 'привет'); // 'pong: привет'
+
+// Вызвать хук у всех плагинов вручную
+// context необязателен и позволяет явно указать целевой бокс/окно
+XPopup.pluginInvokeAll('window_settings_alter', opts, { boxId: 1 });
+					`);
+				</script>
+			</div>
+		</div>

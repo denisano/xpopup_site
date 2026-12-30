@@ -1,0 +1,35 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-4" class="card-title">Комбинации открытия/закрытия <a class="anchor-link" href="#example-4">#</a></h3>
+				<p class="card-text">
+					Можно комбинировать разные анимации открытия и закрытия. Например:
+					появление <code>slide-down</code>, исчезновение <code>fade-out</code>.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-4a">slide-down + fade-out</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-4b">zoom-in + slide-up</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-4c">Без анимации бокса + анимация фона</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Комбинация 1', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationOpen: 'slide-down',
+    boxAnimationClose: 'fade-out',
+    content: '#anim-content-4'
+});
+					`);
+					printCodeSnippet('javascript', 'Только анимация фона', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: false,       // без анимации бокса
+    bgAnimation: true,         // с плавным фоном
+    content: '#anim-content-4'
+});
+					`);
+				</script>
+			</div>
+		</div>

@@ -1,0 +1,36 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Сложный Inline-content <a class="anchor-link" href="#example-2">#</a>
+				</h3>
+				<p class="card-text">
+					Задача: показать в xpopup-окне сложный текстовый контент,
+					который содержится в скрытом элементе с <code>id="example2_code-text"</code>.
+				</p>
+				<div>
+					<a class="b-xpopup-trigger-example2 btn btn-primary" data-xpopup-content="#example2_example-text" href="javascript:void(0)">Показать
+						xpopup-окно</a>
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example2_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+						<a class="b-xpopup-trigger-example2 btn btn-primary" data-xpopup-content="#example2_example-text" href="javascript:void(0)">Показать xpopup-окно</a>
+						`);
+					printCodeSnippet('html', 'Код, который нужно показать в xpopup-окне', `
+						<div id="example2_example-text" style="display:none;">
+							<div>
+								<h2>История вычислительной техники</h2>
+								...
+							</div>
+						</div>
+						`);
+					printCodeSnippet('javascript', 'Активация триггера', `
+						$(document).ready(function () {
+							$(".b-xpopup-trigger-example2").xpopup();
+						});
+						`);
+				</script>
+			</div>
+		</div>

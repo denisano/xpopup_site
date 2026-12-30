@@ -1,0 +1,24 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-default" class="card-title">default (стандартный) <a class="anchor-link" href="#loader-default">#</a></h3>
+                <p class="card-text">
+                    Стандартный спиннер через SVG-изображение. Используется по умолчанию
+                    (когда <code>loader: null</code>).
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-default">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'default', `
+XPopup.open({
+    type: 'inline',
+    loader: 'default',
+    minLoadingTimeout: 2000,   // минимум 2 сек показываем лоадер
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

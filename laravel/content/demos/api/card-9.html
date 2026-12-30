@@ -1,0 +1,26 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-isopen" class="card-title">XPopup.isOpen() <a class="anchor-link" href="#api-isopen">#</a></h3>
+                <p class="card-text">
+                    Проверяет, открыт ли хотя бы один попап.
+                    Возвращает <code>true</code> или <code>false</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-isopen">Проверить isOpen()</button>
+                    <span class="js-api-isopen-result" style="margin-left:10px; font-weight:bold;"></span>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'isOpen()', `
+if (XPopup.isOpen()) {
+    console.log('Какой-то попап уже открыт');
+    // Например, обновить текущее окно вместо открытия второго
+    XPopup.update({ headerCaption: 'Уже открыто' });
+} else {
+    XPopup.open({ ... });
+}
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,32 @@
+<script>
+		printCodeSnippet('javascript', 'Настройки конкретных плагинов', `
+XPopup.setGlobalSettings({
+    // Общие опции для всех окон
+    common: {
+        skin: 'default',
+        boxAnimation: true
+    },
+    // Тип контента image: свой markup и зум
+    'content_type.image': {
+        imageZoomScale: 3,
+        boxAnimationOpen: 'zoom-in'
+    },
+    // AJAX-окна: без прелоадера по умолчанию
+    'content_type.ajax': {
+        preloader: false
+    },
+    // Наш тип hello: другая задержка и оформление
+    'content_type.hello': {
+        helloDelay: 400
+    },
+    // Вспомогательный плагин
+    'custom.demo_footer': {
+        // свои поля defaults плагина
+    }
+});
+
+// Внимание: поверхностное объединение — вложенные объекты
+// (например, i18n или markup) заменяются целиком.
+// Для глубокого объединения используйте $.extend(true, ...).
+	`);
+	</script>

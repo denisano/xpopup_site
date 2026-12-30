@@ -1,0 +1,14 @@
+<script>
+        printCodeSnippet('javascript', 'Переход со старого алиаса $.xpopup', `
+// Было (deprecated: один console.warn при первом обращении)
+$.xpopup.open({ ... });
+$.xpopup.close();
+
+// Стало
+XPopup.open({ ... });
+XPopup.close();
+
+// Тот же объект доступен как свойство глобального объекта
+window.XPopup.open({ ... });
+        `);
+    </script>

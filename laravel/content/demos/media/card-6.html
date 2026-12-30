@@ -1,0 +1,39 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-6" class="card-title">Свайпы и жесты листания <a class="anchor-link" href="#example-6">#</a>
+				</h3>
+				<p class="card-text">
+					Галерея полностью поддерживает горизонтальные свайпы для листания изображений на сенсорных
+					устройствах. Также работают жесты на трекпадах ноутбуков (например, свайп двумя пальцами).
+					Свайп работает и при увеличенном изображении: сначала он панорамирует картинку до края,
+					а затем продолжает листание к соседнему кадру. Горизонтальный жест трекпадом листает кадры
+					сразу и сбрасывает зум.
+				</p>
+				<p>
+					<a class="b-xpopup-trigger-gallery-2 b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/1.jpg" title="Свайп вправо"><img src="/assets/images/example1/1_thumb.jpg" alt="image 1"></a>
+					<a class="b-xpopup-trigger-gallery-2 b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/2.jpg" title="Свайп влево"><img src="/assets/images/example1/2_thumb.jpg" alt="image 2"></a>
+					<a class="b-xpopup-trigger-gallery-2 b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/3.jpg" title="Изображение 3"><img src="/assets/images/example1/3_thumb.jpg" alt="image 3"></a>
+				</p>
+				<div class="alert alert-info">
+					<strong>Как попробовать:</strong> Откройте любое изображение. На сенсорном экране проведите
+					пальцем влево или вправо. На ноутбуке с трекпадом используйте жест смахивания двумя
+					пальцами. Увеличьте изображение и повторите жест: у края панорамы свайп переключит кадр.
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example6_code">
+				<script>
+					printCodeSnippet('html', 'Код триггеров', `
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/1.jpg" title="Image 1"><img src="/assets/images/example1/1_thumb.jpg" alt="image 1" /></a>
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/2.jpg" title="Image 2"><img src="/assets/images/example1/2_thumb.jpg" alt="image 2" /></a>
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="swipe" href="/assets/images/example1/3.jpg" title="Image 3"><img src="/assets/images/example1/3_thumb.jpg" alt="image 3" /></a>
+					`);
+					printCodeSnippet('javascript', 'Активация', `
+$(document).ready(function () {
+    $(".b-xpopup-gallery").xpopup();
+});
+					`);
+				</script>
+			</div>
+		</div>

@@ -1,0 +1,29 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Настройка заголовка и иконки <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Задача: показать окно с кастомным заголовком, подзаголовком и иконкой (из Font Awesome).
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-1" data-xpopup-type="ajax" data-xpopup-header-caption="Гладиатор" data-xpopup-header-subcaption="Материал из Википедии" data-xpopup-header-icon-class="fa fa-user-circle-o" href="/data/ajax-content-2.php">Показать с
+						заголовком</a>
+				</div>
+			</div>
+			<div class="card-code" id="example1_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-header-1" 
+   data-xpopup-type="ajax" 
+   data-xpopup-header-caption="Гладиатор"
+   data-xpopup-header-subcaption="Материал из Википедии"
+   data-xpopup-header-icon-class="fa fa-user-circle-o"
+   href="ajax-content-2.html" >Показать с заголовком</a>
+					`);
+					printCodeSnippet('javascript', 'Активация триггера', `
+$(document).ready(function () {
+	$(".b-xpopup-trigger-header-1").xpopup();
+});
+					`);
+				</script>
+			</div>
+		</div>

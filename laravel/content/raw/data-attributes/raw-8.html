@@ -1,0 +1,33 @@
+<script>
+		printCodeSnippet('html', 'Базовые примеры', `
+<!-- Inline-контент: href начинается с # -->
+<a href="#my-inline-content"
+   data-xpopup-open
+   data-xpopup-header-caption="Моё окно"
+   data-xpopup-skin="vk"
+   data-xpopup-width="520">
+   Открыть inline-окно
+</a>
+
+<!-- Кнопка без href: контент задаём через data-xpopup-content -->
+<button type="button"
+        data-xpopup-open
+        data-xpopup-type="inline"
+        data-xpopup-content="#my-inline-content"
+        data-xpopup-header-caption="Окно из кнопки">
+   Открыть ещё раз
+</button>
+
+<!-- Относительный путь к файлу: AJAX -->
+<a href="/data/ajax-content-1.php"
+   data-xpopup-open
+   data-xpopup-type="ajax"
+   data-xpopup-header-caption="Контент с сервера">
+   Загрузить по AJAX
+</a>
+
+<!-- Кнопки внутри любого контента -->
+<button type="button" data-xpopup-close>Закрыть</button>
+<button type="button" data-xpopup-back>Назад</button>
+		`);
+	</script>

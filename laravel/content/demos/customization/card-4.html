@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-sticky-skin-footer" class="card-title">Залипающая шапка + скин и футер <a class="anchor-link" href="#example-sticky-skin-footer">#</a></h3>
+                <p class="card-text">
+                    В скине <code>material3</code> у шапки заметные скругления (<code>16px</code>).
+                    Пока окно не прокручено, они видны; при прилипании шапки к верху — исчезают.
+                    Футер с кнопками остаётся внизу окна и доступен после прокрутки до конца.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> прокрутите окно вниз и обратите внимание на скругления шапки
+                    и на кнопки в футере.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-sticky-skin-footer">Скин material3 + футер</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'headerSticked + skin + footerActions', `
+XPopup.open({
+    type: 'inline',
+    skin: 'material3',
+    headerCaption: 'Настройки уведомлений',
+    headerSubcaption: 'Шапка залипает, футер остаётся внизу',
+    headerSticked: true,
+    width: 600,
+    footerActions: [
+        { xtype: 'close', text: 'Отмена', classes: 'btn btn-secondary', position: 'right' },
+        { xtype: 'close', text: 'Понятно', classes: 'btn btn-primary', position: 'right' }
+    ],
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>

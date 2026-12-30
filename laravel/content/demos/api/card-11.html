@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-emit" class="card-title">XPopup.emit(eventName, data, context) <a class="anchor-link" href="#api-emit">#</a></h3>
+                <p class="card-text">
+                    Генерирует кастомное событие XPopup: вызывает одноимённый хук плагинов
+                    (<code>xpopup_my_custom_event</code> → <code>my_custom_event</code> →
+                    <code>onMyCustomEvent(ctx)</code>) и генерирует DOM-событие на
+                    <code>document</code>. Пользовательский код может подписываться через
+                    <code>$(document).on()</code>; обработчик получает
+                    <code>(e, api, data, context)</code>.
+                </p>
+                <p class="card-text">
+                    Необязательный <code>context</code> — объект <code>{ boxId, winData, elements }</code>
+                    (можно передавать свои поля). Он передаётся плагинам в <code>ctx</code>
+                    (с явным <code>boxId</code>) и DOM-обработчику третьим аргументом после
+                    <code>api</code> и <code>data</code>, не завися от активного бокса.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-emit">Сгенерировать событие</button>
+                    <span class="js-api-emit-result" style="margin-left:10px; font-weight:bold;"></span>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'emit()', `
+// Генерация события с контекстом целевого бокса/окна
+XPopup.emit('xpopup_my_custom_event', { key: 'value' }, { boxId: 1 });
+
+// Подписка на событие
+$(document).on('xpopup_my_custom_event', function (e, api, data, context) {
+    console.log('Событие получено:', data.key, context && context.boxId);
+});
+                    `);
+                </script>
+            </div>
+        </div>

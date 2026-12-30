@@ -1,0 +1,30 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-2" class="card-title">Отслеживание статусов окна <a class="anchor-link" href="#example-2">#</a></h3>
+                <p class="card-text">
+                    Подписка на <code>xpopup_window_new_status</code>.
+                    Показывает все изменения статуса: fetching → loading → updating → ready.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-events-2">Открыть попап</button>
+                </div>
+                <div class="alert alert-info mt-2" id="events-log-2" style="display:none;">
+                    <strong>Лог статусов:</strong>
+                    <pre id="events-log-2-content" style="margin:5px 0; font-size:12px;"></pre>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Отслеживание статусов', `
+$(document).on('xpopup_window_new_status', function (e, api, data) {
+    console.log('Статус изменился:', data.oldStatus, '→', data.newStatus);
+    // Возможные статусы: fetching, loading, updating, ready, error, closed
+});
+
+$(document).on('xpopup_window_ready', function (e, api) {
+    console.log('Окно готово к показу!');
+});
+                    `);
+                </script>
+            </div>
+        </div>

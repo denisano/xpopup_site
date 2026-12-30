@@ -1,0 +1,77 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-5" class="card-title">Зум и панорамирование <a class="anchor-link" href="#example-5">#</a></h3>
+				<p class="card-text">
+					По умолчанию одиночный клик (или тап) по изображению и кнопка-лупа увеличивают его
+					в 2 раза. Увеличенное изображение можно перетаскивать мышью или пальцем; при движении
+					курсора оно плавно следует за ним. Колесо мыши или жест pinch на трекпаде/экране плавно
+					меняет масштаб. Повторный клик, кнопка-лупа или <kbd>Esc</kbd> возвращают обычный масштаб.
+					В примере ниже кратность зума задана опцией <code>imageZoomScale: 3</code>.
+				</p>
+				<p>
+					<a class="b-xpopup-trigger-zoom b-xpopup-gallery" data-xpopup-gallery-id="zoom-demo" href="/assets/images/example1/1.jpg" title="Первое изображение"><img src="/assets/images/example1/1_thumb.jpg" alt="image 1"></a>
+					<a class="b-xpopup-trigger-zoom b-xpopup-gallery" data-xpopup-gallery-id="zoom-demo" href="/assets/images/example1/2.jpg" title="Второе изображение"><img src="/assets/images/example1/2_thumb.jpg" alt="image 2"></a>
+					<a class="b-xpopup-trigger-zoom b-xpopup-gallery" data-xpopup-gallery-id="zoom-demo" href="/assets/images/example1/3.jpg" title="Третье изображение"><img src="/assets/images/example1/3_thumb.jpg" alt="image 3"></a>
+				</p>
+				<div class="table-responsive">
+					<table class="table table-sm table-bordered">
+						<thead class="thead-light">
+							<tr>
+								<th>Опция</th>
+								<th>Значения</th>
+								<th>Поведение</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><code>imageZoomScale</code></td>
+								<td>число (по умолчанию <code>2</code>), <code>false</code> / <code>&lt;= 1</code></td>
+								<td>Кратность увеличения; <code>false</code> или <code>&lt;= 1</code> — зум отключён.</td>
+							</tr>
+							<tr>
+								<td><code>imageZoomTrigger</code></td>
+								<td><code>'click'</code> (по умолчанию), <code>'dblclick'</code>, <code>'none'</code></td>
+								<td>Как запускать зум: одиночный клик/тап, двойной клик/тап или полностью
+									отключить (кнопка-лупа тоже скрывается).</td>
+							</tr>
+							<tr>
+								<td><code>imageZoomAction</code></td>
+								<td><code>'auto'</code> (по умолчанию), <code>'none'</code></td>
+								<td><code>none</code> скрывает кнопку-лупу, но не отключает сам зум
+									жестами/кликом, если <code>imageZoomTrigger</code> не <code>'none'</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="alert alert-info mb-0">
+					<strong>Подсказка:</strong> сочетание <code>imageZoomTrigger: 'dblclick'</code>
+					удобно для галерей, где одиночный клик используется для других целей (например, для
+					переключения интерфейса). Кнопка-лупа при этом продолжает работать.
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example5_code">
+				<script>
+					printCodeSnippet('html', 'Код триггеров', `
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="gallery"
+   href="/assets/images/example1/1.jpg" title="Первое изображение">
+    <img src="/assets/images/example1/1_thumb.jpg" alt="image 1" />
+</a>
+<a class="b-xpopup-gallery" data-xpopup-gallery-id="gallery"
+   href="/assets/images/example1/2.jpg" title="Второе изображение">
+    <img src="/assets/images/example1/2_thumb.jpg" alt="image 2" />
+</a>
+					`);
+					printCodeSnippet('javascript', 'Активация', `
+$(document).ready(function () {
+    $(".b-xpopup-gallery").xpopup({
+        imageZoomScale: 3,        // кратность зума; по умолчанию 2, false — отключить
+        imageZoomTrigger: 'click' // 'click' (по умолчанию) | 'dblclick' | 'none'
+        // imageZoomAction: 'none' // скрыть кнопку-лупу, оставив зум жестами
+    });
+});
+					`);
+				</script>
+			</div>
+		</div>

@@ -1,0 +1,12 @@
+<div id="multi-content-5b" style="display:none;">
+		<div>
+			<p>Это окно с <code>canBeParent: false</code>.</p>
+			<p>Окно, открытое отсюда, <strong>не будет</strong> иметь кнопки «Назад».</p>
+			<button class="btn btn-primary" onclick="XPopup.open({
+					type:'inline',
+					headerCaption:'Окно без родителя',
+					backBtn:true,
+					content:'#multi-content-5-orphan'
+				}, this)">Открыть окно</button>
+		</div>
+	</div>

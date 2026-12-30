@@ -1,0 +1,27 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Показать простой AJAX <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Задача: при клике по кнопке показать в xpopup-окне контент, доступный по адресу <code>href="/data/ajax-content-1.php"</code>.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-1" data-xpopup-type="ajax" href="/data/ajax-content-1.php" title="Пример 1: Заголовок для окна с AJAX">Показать xpopup-окно</a>
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example1_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+						<a class="btn btn-xs btn-primary b-xpopup-trigger-1" data-xpopup-type="ajax" href="/data/ajax-content-1.php" title="Пример 1: Заголовок для окна с AJAX">Показать xpopup-окно</a>
+					`);
+
+					printCodeSnippet('javascript', 'Активация триггера', `
+						$(document).ready(function () {
+							$(".b-xpopup-trigger-1").xpopup();
+						});
+					`);
+				</script>
+			</div>
+
+		</div>

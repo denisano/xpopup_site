@@ -1,0 +1,52 @@
+<table class="table table-striped table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>Событие</th>
+                    <th>Момент</th>
+                    <th>data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>xpopup_box_open_before</code></td>
+                    <td>Перед открытием бокса (до создания DOM-элементов)</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_open_after</code></td>
+                    <td>После открытия бокса: контент вставлен в DOM, анимация открытия запущена
+                        (сразу перед <code>xpopup_window_ready</code>)</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_close_before</code></td>
+                    <td>Перед закрытием бокса</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_closing</code></td>
+                    <td>В процессе закрытия (анимация запущена)</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_close_after</code></td>
+                    <td>После завершения анимации закрытия</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_closed</code></td>
+                    <td>Бокс полностью закрыт и удалён из DOM</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_box_new_status</code></td>
+                    <td>Изменение статуса бокса (opening/opened/closing/closed)</td>
+                    <td><code>{ newStatus, oldStatus }</code></td>
+                </tr>
+                <tr>
+                    <td><code>xpopup_popup_closed</code></td>
+                    <td>Все боксы закрыты (полное завершение работы)</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>

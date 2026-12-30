@@ -1,0 +1,43 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">Полный жизненный цикл попапа <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Подписка на все ключевые события. Нажмите кнопку, чтобы увидеть
+                    полную последовательность событий при открытии и закрытии попапа.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-events-4">Показать полный цикл</button>
+                </div>
+                <div class="alert alert-info mt-2" id="events-log-4" style="display:none;">
+                    <strong>Полный лог:</strong>
+                    <pre id="events-log-4-content" style="margin:5px 0; font-size:12px; max-height:300px; overflow-y:auto;"></pre>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Подписка на все события', `
+const events = [
+    'xpopup_box_open_before',
+    'xpopup_box_open_after',
+    'xpopup_box_close_before',
+    'xpopup_box_closing',
+    'xpopup_box_close_after',
+    'xpopup_box_closed',
+    'xpopup_popup_closed',
+    'xpopup_window_new_status',
+    'xpopup_window_loading',
+    'xpopup_window_render_content_before',
+    'xpopup_window_ready',
+    'xpopup_window_change_before',
+    'xpopup_window_change_after'
+];
+
+events.forEach(function (eventName) {
+    $(document).on(eventName, function (e, api, data) {
+        console.log(eventName, data || '');
+    });
+});
+                    `);
+                </script>
+            </div>
+        </div>

@@ -1,0 +1,82 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="format" class="card-title">Формат пункта меню <a class="anchor-link" href="#format">#</a></h3>
+				<p class="card-text">
+					Каждый элемент массива <code>headerActions</code> — объект. Служебные элементы
+					<code>{ type: 'separator' }</code> и <code>{ type: 'header', title: '...' }</code>
+					рисуют разделитель и подпись группы. Остальные элементы — пункты-ссылки.
+				</p>
+				<div class="table-responsive">
+					<table class="table table-sm table-bordered">
+						<thead>
+							<tr>
+								<th>Поле</th>
+								<th>Описание</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><code>id</code></td>
+								<td>Стабильный идентификатор пункта. По нему работают
+									<code>updateHeaderAction(id, ...)</code> и <code>ctx.updateAction(...)</code>.
+									Если не задан, используется индекс.</td>
+							</tr>
+							<tr>
+								<td><code>title</code></td>
+								<td>Текст пункта. Выводится как текст, а не HTML.</td>
+							</tr>
+							<tr>
+								<td><code>url</code> / <code>href</code></td>
+								<td>Адрес перехода для обычной ссылки. Для AJAX-пункта — URL запроса, если он не
+									указан внутри <code>ajax.url</code>.</td>
+							</tr>
+							<tr>
+								<td><code>iconClass</code> / <code>icon</code></td>
+								<td>CSS-класс иконки, например <code>b-xpopup-ico b-xpopup-ico_check</code>.
+									Встроенный набор иконок — на странице <a href="/examples/icons">«Система
+									иконок»</a>; можно использовать и свои классы/Font Awesome.</td>
+							</tr>
+							<tr>
+								<td><code>hint</code></td>
+								<td>Подсказка (атрибут <code>title</code>) у значка справки.</td>
+							</tr>
+							<tr>
+								<td><code>attributes</code>, <code>classes</code></td>
+								<td>Дополнительные HTML-атрибуты и CSS-классы ссылки.</td>
+							</tr>
+							<tr>
+								<td><code>disabled</code></td>
+								<td><code>true</code> — пункт неактивен: получает класс <code>_disabled</code>,
+									<code>aria-disabled="true"</code>, клик не запускает <code>action</code> и AJAX.</td>
+							</tr>
+							<tr>
+								<td><code>action(ctx, event)</code></td>
+								<td>Обработчик клика (аналог <code>onclick</code>). <code>this</code> — DOM-элемент
+									ссылки. Возврат <code>false</code> отменяет переход и AJAX-запрос.</td>
+							</tr>
+							<tr>
+								<td><code>ajax</code></td>
+								<td><code>true</code> или объект настроек <code>$.ajax()</code>
+									(<code>url</code>, <code>method</code>/<code>type</code>, <code>data</code>,
+									<code>dataType</code>, <code>headers</code> и т.д.). На время запроса пункт
+									получает класс <code>_loading</code> и <code>aria-busy="true"</code>, повторные
+									клики блокируются.</td>
+							</tr>
+							<tr>
+								<td><code>onSuccess</code>, <code>onError</code>, <code>onComplete</code></td>
+								<td>Колбэки AJAX-запроса: <code>onSuccess(response, status, xhr, ctx)</code>,
+									<code>onError(xhr, status, error, ctx)</code>,
+									<code>onComplete(xhr, status, ctx)</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="card-text">
+					Обычный переход по <code>url</code> работает как у обычной ссылки. Если задан
+					<code>action</code>, он вызывается первым; чтобы отменить переход (или AJAX), верните
+					<code>false</code> или вызовите <code>event.preventDefault()</code>. Если у пункта есть
+					<code>ajax</code> и обработчик не вернул <code>false</code>, переход по ссылке отменяется
+					и отправляется запрос.
+				</p>
+			</div>
+		</div>

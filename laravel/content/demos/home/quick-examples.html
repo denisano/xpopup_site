@@ -1,0 +1,57 @@
+<div class="quick-examples">
+            <h4>🎬 Быстрые примеры</h4>
+            <p class="text-muted" style="font-size: 13px;">Нажмите на любой пример — окно откроется сразу</p>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Простой inline', content:'#quick-inline-content' })">
+                    📄 Простой inline
+                </button>
+                <span class="quick-example-desc">Текстовый контент со страницы</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'image', content:'/assets/images/example1/1.jpg', headerCaption:'Пример изображения' })">
+                    🖼️ Просмотр изображения
+                </button>
+                <span class="quick-example-desc">С затемнением фона и кнопкой закрытия</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'ajax', content:'/data/ajax-content-1.php', headerCaption:'AJAX-контент' })">
+                    🔄 AJAX-загрузка
+                </button>
+                <span class="quick-example-desc">Контент подгружается с сервера</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Форма обратной связи', content:'#quick-form-content', width:450 })">
+                    📝 Форма входа
+                </button>
+                <span class="quick-example-desc">С полями ввода и кнопкой отправки</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'iframe', content:'https://www.youtube.com/embed/DMoloSUjDkk', headerCaption:'Видео YouTube', width:800, height:450 })">
+                    🎥 YouTube видео
+                </button>
+                <span class="quick-example-desc">Встраивание видео через iframe</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="openQuickGallery()">
+                    🖼️ Галерея изображений
+                </button>
+                <span class="quick-example-desc">Несколько фото с навигацией</span>
+            </div>
+
+            <hr class="my-3">
+            <div class="text-center">
+                <a href="/examples/inline-content" class="btn btn-link btn-sm">📖 Все примеры →</a>
+            </div>
+        </div>

@@ -1,0 +1,37 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-4" class="card-title">Прямая ссылка на попап <a class="anchor-link" href="#example-4">#</a></h3>
+                <p class="card-text">
+                    Вы можете создать прямую ссылку на попап, просто указав правильный хэш в URL.
+                    При загрузке страницы XPopup автоматически откроет попап.
+                </p>
+                <p class="card-text">
+                    <strong>Пример прямой ссылки:</strong>
+                </p>
+                <div class="alert alert-secondary">
+                    <code id="direct-link-example">#xpopup=type:inline,content:%23direct-link-content,headerCaption:Прямая ссылка,skin:default</code>
+                </div>
+                <p>
+                    <a class="btn btn-xs btn-primary" id="direct-link-btn" href="#">Открыть по прямой ссылке</a>
+                </p>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('html', 'Прямая ссылка', `
+<a href="#xpopup=type:inline,content:%23direct-link-content,headerCaption:Прямая ссылка">
+    Открыть попап
+</a>
+                    `);
+                    printCodeSnippet('text', 'Формат хэша', `
+#xpopup=опция1:значение1,опция2:значение2,опция3:значение3
+                    `);
+                    printCodeSnippet('javascript', 'Программная установка хэша', `
+// Открыть попап через хэш
+window.location.hash = 'xpopup=type:inline,content:%23my-content,headerCaption:Привет';
+
+// Закрыть попап — убрать хэш
+window.location.hash = '';
+                    `);
+                </script>
+            </div>
+        </div>

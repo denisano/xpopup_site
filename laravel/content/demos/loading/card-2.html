@@ -1,0 +1,23 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-circle" class="card-title">circle (вращающийся круг) <a class="anchor-link" href="#loader-circle">#</a></h3>
+                <p class="card-text">
+                    Вращающийся круг на чистом CSS. Цвет наследуется через <code>currentColor</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-circle">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'circle', `
+XPopup.open({
+    type: 'inline',
+    loader: 'circle',
+    minLoadingTimeout: 2000,
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

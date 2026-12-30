@@ -1,0 +1,28 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-6" class="card-title">Комбинация настроек <a class="anchor-link" href="#example-6">#</a></h3>
+                <p class="card-text">
+                    Все опции кастомизации можно комбинировать для создания оптимального UX.
+                    Ниже пример с залипающей шапкой, адаптивным режимом и ограничением размера.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-6">Все вместе</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Комбинация', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Полная кастомизация',
+    headerSticked: true,     // залипающая шапка
+    responsive: true,        // адаптивность на мобильных
+    maxSize: 'screen',       // не больше экрана
+    maxHeight: '90%',
+    height: 400,
+    content: '#custom-content-3'
+});
+                    `);
+                </script>
+            </div>
+        </div>

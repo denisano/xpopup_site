@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-sticky-actions" class="card-title">Залипающая шапка + меню действий <a class="anchor-link" href="#example-sticky-actions">#</a></h3>
+                <p class="card-text">
+                    Меню действий в шапке (<code>headerActions</code>) остаётся доступным и в прилипшем
+                    состоянии. У скина <code>vk</code> скругления равны <code>12px</code> — до прилипания
+                    они видны, после — верхние углы становятся прямыми.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> прокрутите окно вниз и откройте меню действий в шапке.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-sticky-actions">VK скин + действия</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'headerSticked + headerActions', `
+XPopup.open({
+    type: 'inline',
+    skin: 'vk',
+    headerCaption: 'Список документов',
+    headerSubcaption: 'Действия доступны при прокрутке',
+    headerSticked: true,
+    width: 600,
+    headerActions: [
+        { url: 'javascript:void(0);', title: 'Справка', iconClass: 'b-xpopup-ico b-xpopup-ico_question' },
+        { type: 'separator' },
+        { url: 'javascript:void(0);', title: 'Второе действие' }
+    ],
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>

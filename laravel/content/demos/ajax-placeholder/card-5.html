@@ -1,0 +1,43 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-compare" class="card-title">Сравнение: спиннер vs скелетон <a class="anchor-link" href="#example-compare">#</a></h3>
+                <p class="card-text">
+                    Нажмите на кнопки и сравните восприятие.
+                    Оба окна загружают один и тот же контент с искусственной задержкой 1.5 секунды.
+                </p>
+                <div class="btn-group" role="group">
+                    <button class="btn btn-secondary b-xpopup-trigger-compare-spinner">
+                        ⏳ Обычный AJAX (спиннер)
+                    </button>
+                    <button class="btn btn-primary b-xpopup-trigger-compare-skeleton">
+                        🚀 AJAX + скелетон
+                    </button>
+                </div>
+                <div class="alert alert-light mt-3 small">
+                    <strong>Результат:</strong> скелетон создаёт ощущение
+                    <strong>мгновенной загрузки</strong> — пользователь видит структуру окна сразу,
+                    а контент появляется плавно.
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Обычный AJAX (спиннер)', `
+XPopup.open({
+    type: 'ajax',
+    content: '/data/ajax-slow-content.php?delay=1500',
+    headerCaption: 'Загрузка...',
+    // без placeholder — показывается спиннер
+});
+                    `);
+                    printCodeSnippet('javascript', 'AJAX со скелетоном', `
+XPopup.open({
+    type: 'ajax',
+    content: '/data/ajax-slow-content.php?delay=1500',
+    placeholder: '#dialog-skeleton',
+    headerCaption: 'Диалог',
+    replaceAnimation: true
+});
+                    `);
+                </script>
+            </div>
+        </div>

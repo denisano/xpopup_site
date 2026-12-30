@@ -1,0 +1,23 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-pulse" class="card-title">pulse (пульсирующая точка) <a class="anchor-link" href="#loader-pulse">#</a></h3>
+                <p class="card-text">
+                    Минималистичная пульсирующая точка. Занимает минимум места.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-pulse">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'pulse', `
+XPopup.open({
+    type: 'inline',
+    loader: 'pulse',
+    minLoadingTimeout: 2000,
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

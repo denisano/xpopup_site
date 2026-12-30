@@ -1,0 +1,34 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-responsive-sticky" class="card-title">Адаптивность + залипающая шапка <a class="anchor-link" href="#example-responsive-sticky">#</a></h3>
+                <p class="card-text">
+                    Длинное окно со скином <code>ios</code>, адаптивным режимом и залипающей шапкой.
+                    На десктопе окно остаётся обычным, со скруглениями и отступами. На смартфоне
+                    оно разворачивается на весь экран без скруглений, а шапка остаётся у верхнего края
+                    при прокрутке длинного контента.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> на смартфоне прокрутите окно вниз — шапка прилипнет к верху,
+                    а окно останется прокручиваемым на всю доступную высоту.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-sticky">Длинный контент</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + headerSticked', `
+XPopup.open({
+    type: 'inline',
+    skin: 'ios',
+    headerCaption: 'Инструкция',
+    headerSubcaption: 'Шапка залипает при прокрутке',
+    responsive: true,
+    headerSticked: true,
+    width: 600,
+    content: '#custom-content-sticky-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>

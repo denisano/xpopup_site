@@ -1,0 +1,58 @@
+<div class="card">
+			<div class="card-body">
+				<h3 class="card-title" id="skinmod-darkmode"><code>darkMode: 'dark'</code> <a class="anchor-link" href="#skinmod-darkmode">#</a></h3>
+				<p class="card-text">
+					Один и тот же скин в светлом и тёмном варианте, а также явное указание тёмного скина.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary js-skins-light-default">default (светлый)</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-default">default + darkMode: 'dark'</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-vk">vk + darkMode: 'dark'</button>
+					<button class="btn btn-xs btn-primary js-skins-darkmode-auto">darkMode: 'auto' (по системной теме)</button>
+					<button class="btn btn-xs btn-primary js-skins-explicit-vk-dark">skin: 'vk-dark'</button>
+				</div>
+				<p class="card-text mt-2 mb-0">Все тёмные скины явно:</p>
+				<div>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="default-dark">default-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="strong-dark">strong-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="vk-dark">vk-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="lite-dark">lite-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="ios-dark">ios-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="material3-dark">material3-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="ya-dark">ya-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="gos-dark">gos-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="windows-dark">windows-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="linux-gnome-dark">linux-gnome-dark</button>
+					<button class="btn btn-xs btn-outline-secondary js-skins-dark" data-skin="macos-dark">macos-dark</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Тёмная тема: явно, флагом и по системе', `
+// Явно тёмный скин
+XPopup.open({
+    skin: 'vk-dark',
+    headerCaption: 'VK Dark',
+    content: '#skins-content'
+});
+
+// Значение darkMode: 'dark' добавляет -dark к имени скина
+XPopup.open({
+    skin: 'vk',
+    darkMode: 'dark',        // -> vk-dark
+    headerCaption: 'VK Dark',
+    content: '#skins-content'
+});
+
+// Авторежим: тема следует системной prefers-color-scheme: dark
+// (уже открытые окна переключаются в реальном времени)
+XPopup.open({
+    skin: 'vk',
+    darkMode: 'auto',        // 'light' | 'dark' | 'auto'
+    headerCaption: 'VK Auto',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

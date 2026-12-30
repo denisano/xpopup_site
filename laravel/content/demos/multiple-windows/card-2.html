@@ -1,0 +1,58 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-0a" class="card-title">
+					Несколько независимых боксов
+					<a class="anchor-link" href="#example-0a">#</a>
+				</h3>
+				<p class="card-text">
+					Три бокса с разными <code>boxId</code> и разными скинами.
+					Откройте все три — они существуют параллельно.
+					Закрытие одного не влияет на остальные.
+				</p>
+				<div style="display:flex;flex-wrap:wrap;gap:8px;">
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-multi-box1">
+						Бокс 1 (default)
+					</button>
+					<button class="btn btn-xs btn-success b-xpopup-trigger-multi-box2">
+						Бокс 2 (vk)
+					</button>
+					<button class="btn btn-xs btn-dark b-xpopup-trigger-multi-box3">
+						Бокс 3 (ios dark)
+					</button>
+				</div>
+			</div>
+
+
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Три независимых бокса', `
+// Бокс 1 — стандартный
+XPopup.open({
+    type: 'inline',
+    boxId: 1,
+    headerCaption: 'Бокс 1 — Default',
+    content: '#content-box1'
+});
+
+// Бокс 2 — скин VK
+XPopup.open({
+    type: 'inline',
+    boxId: 2,
+    skin: 'vk',
+    headerCaption: 'Бокс 2 — VK',
+    content: '#content-box2'
+});
+
+// Бокс 3 — тёмный iOS
+XPopup.open({
+    type: 'inline',
+    boxId: 3,
+    skin: 'ios',
+    darkMode: 'dark',
+    headerCaption: 'Бокс 3 — iOS Dark',
+    content: '#content-box3'
+});
+					`);
+				</script>
+			</div>
+		</div>

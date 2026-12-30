@@ -1,0 +1,17 @@
+<script>
+		printCodeSnippet('javascript', 'Шаблон и подстановка значений', `
+const utils = XPopup.getUtils();
+
+const markup = '<div style="padding:20px;">' +
+    '<h5>{title}</h5>' +
+    '<p>{text}</p>' +
+'</div>';
+
+const html = utils.renderTemplate(markup, {
+    title: XPopup.escapeHtml('Заголовок'),
+    text: XPopup.escapeHtml('Текст с <b>тегами</b>')
+});
+
+// renderTemplate не экранирует сам — экранируйте значения заранее
+	`);
+	</script>

@@ -1,0 +1,58 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Анимация фона (затемнение) <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Плавное затемнение фона при открытии и закрытии. Управляется опцией <code>bgAnimation</code>.
+					По умолчанию включено (<code>true</code>).
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-1a">С анимацией фона, с размытием фона</button>
+					<button class="btn btn-xs btn-secondary b-xpopup-trigger-anim-1b">Без анимации фона, с размытием фона</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-1c">С анимацией фона, без размытия фона</button>
+					<button class="btn btn-xs btn-secondary b-xpopup-trigger-anim-1d">Без анимации фона, без размытия фона</button>
+				</div>
+				<div class="alert alert-info mt-2">
+					<strong>Сравните:</strong> первая кнопка — плавное затемнение, вторая — мгновенное появление фона.
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона включено', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'С анимацией фона, с размытием фона',
+    bgAnimation: true,
+	bgBlur: true,
+    content: '#anim-content-1'
+});
+					`);
+					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона включено', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Без анимации фона, с размытием фона',
+    bgAnimation: false,
+	bgBlur: true,
+    content: '#anim-content-1'
+});
+					`);
+					printCodeSnippet('javascript', 'Анимация фона включена, размытие фона отключено', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'С анимацией фона, без размытия фона',
+    bgAnimation: true,
+    bgBlur: false,
+    content: '#anim-content-1'
+});
+					`);
+					printCodeSnippet('javascript', 'Анимация фона отключена, размытие фона отключено', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Без анимации фона, без размытия фона',
+    bgAnimation: false,
+    bgBlur: false,
+    content: '#anim-content-1'
+});
+					`);					
+				</script>
+			</div>
+		</div>

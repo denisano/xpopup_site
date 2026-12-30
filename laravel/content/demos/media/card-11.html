@@ -1,0 +1,84 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-11" class="card-title">Бокс 30 → галерея 20 → закрытие галереи <a class="anchor-link" href="#example-11">#</a></h3>
+				<p class="card-text">
+					<strong>Суть сценария — синхронизация z-index между независимыми боксами.</strong>
+					Когда тип контента не указан явно, изображение определяется автоматически по
+					расширению и открывается в зарезервированном боксе <code>boxId: 20</code>
+					(константа <code>IMAGE_BOX_ID</code>), чтобы полноэкранная галерея была поверх
+					обычных окон. При этом пользовательские окна могут занимать любые другие боксы —
+					например, <code>boxId: 30</code>, который больше 20.
+				</p>
+				<p class="card-text">
+					Z-index бокса вычисляется по формуле <code>1000 + 10 * boxId</code>, а активный бокс
+					дополнительно получает <code>+1000</code>. Раньше z-index задавался один раз при
+					создании бокса и не пересчитывался: если сначала открыть бокс 30 (он активен и
+					получает <code>2300</code>), а затем открыть галерею в боксе 20
+					(<code>1200 + 1000 = 2200</code>), галерея оказывалась <strong>под</strong>
+					боксом 30. Теперь <code>XpopupStorage.syncBoxZIndexes()</code> пересчитывает
+					z-index всех боксов при каждой смене активного бокса — активный бокс всегда сверху,
+					независимо от его номера.
+				</p>
+				<ol>
+					<li><strong>Бокс 30</strong> активен: <code>z-index = 1000 + 10×30 + 1000 = 2300</code>.</li>
+					<li><strong>Галерея 20</strong> открывается из него автоопределением типа (ссылка на
+						<code>.jpg</code> без явного <code>type: 'image'</code>): она становится активной,
+						получает <code>1000 + 10×20 + 1000 = 2200</code>, а бокс 30 теряет бонус
+						активности и опускается до <code>1300</code>. Галерея видна поверх бокса 30.</li>
+					<li><strong>Закрытие галереи</strong> (<kbd>Esc</kbd>, крестик или
+						<code>XPopup.close('box')</code>): бокс 20 удаляется, активным снова становится
+						бокс 30 с <code>z-index = 2300</code>; его окно и состояние сохраняются.</li>
+				</ol>
+				<p>
+					<button class="btn btn-sm btn-primary js-open-box30">Открыть бокс 30</button>
+				</p>
+				<p class="card-text">
+					Группа изображений для галереи в боксе 20 (клик по превью открывает галерею напрямую;
+					кнопка внутри бокса 30 открывает её же из окна):
+				</p>
+				<p>
+					<a class="b-xpopup-trigger-box20-gallery b-xpopup-gallery" data-xpopup-gallery-id="box20-demo" href="/assets/images/example1/1.jpg" title="Кадр 1"><img src="/assets/images/example1/1_thumb.jpg" alt="image 1"></a>
+					<a class="b-xpopup-trigger-box20-gallery b-xpopup-gallery" data-xpopup-gallery-id="box20-demo" href="/assets/images/example1/2.jpg" title="Кадр 2"><img src="/assets/images/example1/2_thumb.jpg" alt="image 2"></a>
+					<a class="b-xpopup-trigger-box20-gallery b-xpopup-gallery" data-xpopup-gallery-id="box20-demo" href="/assets/images/example1/3.jpg" title="Кадр 3"><img src="/assets/images/example1/3_thumb.jpg" alt="image 3"></a>
+				</p>
+				<div class="alert alert-info mb-0">
+					<strong>Как проверить:</strong> нажмите «Открыть бокс 30», затем внутри него —
+					«Открыть галерею (бокс 20)». Галерея откроется поверх окна. Закройте её любым
+					способом — окно «Бокс 30» останется на месте и снова станет активным (его z-index
+					снова 2300). Значения z-index можно посмотреть в DevTools или во втором сниппете.
+				</div>
+			</div>
+
+			<div class="card-code" id="example11_code">
+				<script>
+					printCodeSnippet('javascript', 'Бокс 30 → галерея 20 → закрытие', `
+// 1. Обычное окно в боксе 30
+XPopup.open({
+    type: 'inline',
+    boxId: 30,
+    headerCaption: 'Бокс 30',
+    html: '<div>...кнопка открытия галереи...</div>'
+});
+
+// 2. Из него открываем галерею без явного type:
+//    тип станет 'image' по расширению .jpg, а boxId = 20 (IMAGE_BOX_ID).
+XPopup.open({}, galleryTriggerEl); // href="photo.jpg"
+
+// При открытии box 20 становится активным:
+//   box 20: 1000 + 10*20 + 1000 = 2200 (сверху)
+//   box 30: 1000 + 10*30        = 1300 (без бонуса активности)
+// Поэтому галерея рисуется поверх окна с boxId: 30.
+
+// 3. Закрытие галереи — активным снова становится box 30
+XPopup.close('box'); // или Esc / крестик
+// box 20 удалён, box 30 получает z-index 2300 и возвращается наверх
+					`);
+					printCodeSnippet('javascript', 'Проверка z-index при открытой галерее', `
+const box20 = document.querySelector('.b-xpopup__box_box-id_20');
+const box30 = document.querySelector('.b-xpopup__box_box-id_30');
+console.log('box 20 (активный):', box20 && box20.style.zIndex); // 2200
+console.log('box 30 (фоновый): ', box30 && box30.style.zIndex); // 1300
+					`);
+				</script>
+			</div>
+		</div>

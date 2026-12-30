@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-2" class="card-title">bodyScrollable — прокрутка страницы <a class="anchor-link" href="#example-2">#</a></h3>
+                <p class="card-text">
+                    По умолчанию при открытии попапа прокрутка страницы блокируется.
+                    Опция <code>bodyScrollable: true</code> разрешает скроллить страницу
+                    при открытом попапе. Полезно для небольших уведомлений.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте попап и попробуйте прокрутить страницу.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-custom-2a">С прокруткой (true)</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-custom-2b">Без прокрутки (false)</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'bodyScrollable', `
+// Разрешить прокрутку страницы
+XPopup.open({
+    type: 'inline',
+    bodyScrollable: true,
+    content: '#custom-content-2'
+});
+
+// Запретить прокрутку (по умолчанию)
+XPopup.open({
+    type: 'inline',
+    bodyScrollable: false,
+    content: '#custom-content-2'
+});
+                    `);
+                </script>
+            </div>
+        </div>

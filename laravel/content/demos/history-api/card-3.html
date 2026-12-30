@@ -1,0 +1,40 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-3" class="card-title">Цепочка попапов с историей <a class="anchor-link" href="#example-3">#</a></h3>
+                <p class="card-text">
+                    При совместном использовании <code>changeUrlHistory</code> и <code>backBtn</code>
+                    работает как кнопка «Назад» в шапке, так и кнопка браузера.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте цепочку из 3 окон. Возвращайтесь как через
+                    кнопку «Назад» в шапке, так и через кнопку браузера. История сохраняется для каждого окна.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-history-3">Начать цепочку</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Цепочка с историей', `
+// Шаг 1
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Шаг 1: Начало',
+    changeUrl: true,
+    changeUrlHistory: true,
+    content: '#history-content-3-step1'
+});
+
+// Шаг 2 (из контента шага 1)
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Шаг 2: Продолжение',
+    changeUrl: true,
+    changeUrlHistory: true,
+    backBtn: true,
+    content: '#history-content-3-step2'
+});
+                    `);
+                </script>
+            </div>
+        </div>

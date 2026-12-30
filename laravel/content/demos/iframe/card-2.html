@@ -1,0 +1,43 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Показать iframe с доп. настройками отображения <a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Задача: при клике по кнопке показать в модальном xpopup-окне iframe с <code>src="/data/iframe-content.php"</code>.
+					При этом необходимо использовать <code>skin="vk"</code> и установить размеры <code>width=500px, height=80%</code>.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-2" data-xpopup-type="iframe" data-xpopup-skin="vk" data-xpopup-modal="true" data-xpopup-width="500" data-xpopup-height="80%" href="/data/iframe-content.php">Показать xpopup-окно</a>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-2" data-xpopup-type="iframe" data-xpopup-skin="vk" data-xpopup-modal="true" data-xpopup-width="500" data-xpopup-height="80%" href="/data/iframe-content.php" title="Iframe с заголовком">Показать xpopup-окно (с заголовком)</a>
+				</div>
+			</div>
+
+
+			<div class="card-code" id="example2_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-2" 
+							data-xpopup-type="iframe" 
+							data-xpopup-skin="vk" 
+							data-xpopup-modal="true"
+							data-xpopup-width="500"
+							data-xpopup-height="80%"
+							href="/data/iframe-content.php" >Показать xpopup-окно</a>
+						<a class="btn btn-xs btn-primary b-xpopup-trigger-2" 
+							data-xpopup-type="iframe" 
+							data-xpopup-skin="vk" 
+							data-xpopup-modal="true"
+							data-xpopup-width="500"
+							data-xpopup-height="80%"
+							href="/data/iframe-content.php" title="Iframe с заголовком" >Показать xpopup-окно (с заголовком)</a>
+
+					`);
+
+					printCodeSnippet('javascript', 'Активация триггера', `
+						$(document).ready(function () {
+							$(".b-xpopup-trigger-2").xpopup();
+						});
+					`);
+				</script>
+			</div>
+
+		</div>

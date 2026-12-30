@@ -1,0 +1,45 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Кнопка «Назад» и цепочка окон <a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Задача: открыть первое окно, из которого можно открыть второе. Во втором окне появится
+					кнопка «Назад» для возврата к предыдущему.
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary b-xpopup-trigger-header-2" data-xpopup-type="inline" data-xpopup-header-caption="Первое окно" data-xpopup-content="#example2-level1-content" href="javascript:void(0);">Открыть первое окно</a>
+				</div>
+			</div>
+			<div class="card-code" id="example2_code">
+				<script>
+					printCodeSnippet('html', 'Код триггера', `
+<a class="btn btn-xs btn-primary b-xpopup-trigger-header-2" 
+   data-xpopup-type="inline" 
+   data-xpopup-header-caption="Первое окно"
+   href="#example2-level1-content" >Открыть первое окно</a>
+					`);
+					printCodeSnippet('html', 'Содержимое для первого окна (скрыто)', `
+<div id="example2-level1-content" style="display:none;">
+	<div>
+		<p>Вы в первом окне. Нажмите кнопку ниже, чтобы открыть второе окно с включенной опцией <code>backBtn: true</code>.</p>
+		<a class="btn btn-primary b-xpopup-trigger-header-2-level2"
+		   data-xpopup-type="inline" 
+		   data-xpopup-header-caption="Второе окно"
+		   data-xpopup-back-btn="true"
+		   href="#example2-level2-content" >Открыть второе окно</a>
+	</div>
+</div>
+<div id="example2-level2-content" style="display:none;">
+	<div>
+		<p>Это второе окно. В его шапке автоматически появилась кнопка «Назад», так как установлена опция <code>data-xpopup-back-btn="true"</code> и у окна есть родитель.</p>
+	</div>
+</div>
+					`);
+					printCodeSnippet('javascript', 'Активация триггеров', `
+$(document).ready(function () {
+	$(".b-xpopup-trigger-header-2").xpopup();
+	// Для кнопок внутри контента активация произойдёт автоматически после открытия окна
+});
+					`);
+				</script>
+			</div>
+		</div>

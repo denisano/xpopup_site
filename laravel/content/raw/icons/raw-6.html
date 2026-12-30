@@ -1,0 +1,24 @@
+<script>
+        printCodeSnippet('javascript', 'Пример headerActions с иконками', `
+XPopup.open({
+    headerActions: [
+        {
+            url: '/share',
+            title: 'Поделиться',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_share'    // встроенная иконка XPopup
+        },
+        {
+            url: '/settings',
+            title: 'Настройки',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_settings' // встроенная иконка XPopup
+        },
+        { type: 'separator' },
+        {
+            url: '/help',
+            title: 'Помощь',
+            hint: 'Открыть справку'                        // иконка подсказки (b-xpopup-ico_question)
+        }
+    ]
+});
+            `);
+    </script>

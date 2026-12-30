@@ -1,0 +1,58 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-1" class="card-title">Пример 1. Обработчик action вместо перехода <a class="anchor-link" href="#example-1">#</a></h3>
+				<p class="card-text">
+					Задача: пункт «Нажать» не переходит по ссылке, а считает клики и обновляет собственный
+					заголовок через <code>ctx.updateAction()</code>. Рядом — обычная ссылка на Wikipedia,
+					разделитель и недоступный пункт с <code>disabled: true</code>. Обратите внимание: после
+					обновления пункта меню остаётся открытым.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-1">Открыть окно с действиями</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'Действия с action и disabled', `
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-1',
+    headerCaption: 'Действия с обработчиком',
+    headerActions: [
+        {
+            id: 'counter',
+            title: 'Нажать (0)',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_star',
+            url: '#counter',
+            // this — элемент ссылки, ctx — контекст действия
+            action(ctx, event) {
+                clicks++;
+                // Патч только этого пункта: заголовок меняется без перерисовки контента.
+                // Меню остаётся открытым, фокус — на обновлённом пункте.
+                ctx.updateAction({ title: 'Нажать (' + clicks + ')' });
+                ctx.$box.find('.ha1-clicks').text(clicks);
+                return false; // отменяем переход по href
+            }
+        },
+        { type: 'separator' },
+        {
+            id: 'wiki',
+            title: 'Перейти на Wikipedia',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_share',
+            url: 'https://ru.wikipedia.org/'
+        },
+        {
+            id: 'disabled',
+            title: 'Недоступный пункт',
+            hint: 'disabled: true',
+            iconClass: 'b-xpopup-ico b-xpopup-ico_lock',
+            url: '#disabled',
+            disabled: true,
+            action() { return false; } // не вызывается
+        }
+    ]
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

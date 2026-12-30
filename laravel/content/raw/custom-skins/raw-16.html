@@ -1,0 +1,30 @@
+<script>
+        printCodeSnippet('javascript', 'Использование skinMod', `
+// Один модификатор
+XPopup.open({
+    skin: 'mybrand',
+    skinMod: 'brand-compact',
+    headerCaption: 'Компактное окно',
+    content: '#my-content'
+});
+
+// Несколько модификаторов через точку
+XPopup.open({
+    skin: 'mybrand',
+    skinMod: 'brand-compact.brand-accent',
+    headerCaption: 'Компактное акцентное окно',
+    content: '#my-content'
+});
+
+// Или массивом
+XPopup.open({
+    skin: 'mybrand',
+    skinMod: ['brand-compact', 'brand-accent'],
+    headerCaption: 'То же самое массивом',
+    content: '#my-content'
+});
+
+// Смена модификаторов у открытого окна (старые классы снимутся)
+XPopup.update({ skinMod: 'brand-accent' });
+        `);
+    </script>

@@ -1,0 +1,30 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-1" class="card-title">С адаптивным режимом и без <a class="anchor-link" href="#example-1">#</a></h3>
+                <p class="card-text">
+                    Два одинаковых окна с длинным контентом. Первое — с <code>responsive: true</code>,
+                    второе — с <code>responsive: false</code>. На смартфоне разница очевидна:
+                    адаптивное окно занимает весь экран, а обычное остаётся компактным
+                    (а если не выше экрана — сохраняет минимальные боковые отступы).
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте на узком экране (или в эмуляции смартфона).
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-resp-1a">Responsive: true</button>
+                    <button class="btn btn-xs btn-secondary b-xpopup-trigger-resp-1b">Responsive: false</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive: true', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Адаптивное окно',
+    responsive: true,
+    content: '#resp-content-long'
+});
+                    `);
+                </script>
+            </div>
+        </div>

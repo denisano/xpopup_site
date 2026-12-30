@@ -1,0 +1,24 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="loader-none" class="card-title">none (без индикации) <a class="anchor-link" href="#loader-none">#</a></h3>
+                <p class="card-text">
+                    Полное отключение индикатора загрузки. Пользователь не видит
+                    ничего, пока контент не загрузится.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-loading-none">Показать</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'none', `
+XPopup.open({
+    type: 'inline',
+    loader: 'none',
+    minLoadingTimeout: 2000,
+    content: '<div>Контент</div>'
+});
+                            `);
+                </script>
+            </div>
+        </div>

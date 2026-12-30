@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-responsive-form" class="card-title">Адаптивная форма с футером <a class="anchor-link" href="#example-responsive-form">#</a></h3>
+                <p class="card-text">
+                    Форма обратной связи в скине <code>material3</code> с кнопками в футере.
+                    На смартфоне окно занимает весь экран, контент растягивается на доступную высоту,
+                    а кнопки футера остаются внизу экрана. На десктопе — обычное компактное окно.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте форму в эмуляции смартфона — поля не прижаты к кнопкам,
+                    а футер аккуратно закреплён в нижней части экрана.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-form">Открыть форму</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + форма + footerActions', `
+XPopup.open({
+    type: 'inline',
+    skin: 'material3',
+    headerCaption: 'Обратная связь',
+    headerSubcaption: 'Адаптивная форма',
+    responsive: true,
+    width: 460,
+    footerActions: [
+        { xtype: 'close', text: 'Отмена', classes: 'btn btn-secondary', position: 'right' },
+        { xtype: 'close', text: 'Отправить', classes: 'btn btn-primary', position: 'right' }
+    ],
+    content: '#custom-content-responsive-form'
+});
+                    `);
+                </script>
+            </div>
+        </div>

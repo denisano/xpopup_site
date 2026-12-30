@@ -1,0 +1,36 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-jquery" class="card-title">jQuery плагин: $.fn.xpopup(options) <a class="anchor-link" href="#api-jquery">#</a></h3>
+                <p class="card-text">
+                    Активирует элементы как триггеры попапов. При клике открывается окно
+                    с настройками из data-атрибутов и переданных опций.
+                </p>
+                <div>
+                    <a class="btn btn-xs btn-primary js-api-jquery" data-xpopup-header-caption="jQuery плагин" href="#api-content-jquery">Кликни меня</a>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'jQuery плагин', `
+// Активация триггеров
+$('.my-triggers').xpopup();
+
+// С дополнительными опциями
+$('.my-triggers').xpopup({
+    skin: 'vk',
+    boxAnimation: true
+});
+
+// Сокращение для изображений
+$('.photos').xbox();
+// эквивалентно: $('.photos').xpopup();
+                    `);
+                    printCodeSnippet('html', 'Разметка триггера', `
+<a class="my-trigger"
+   data-xpopup-type="ajax"
+   data-xpopup-header-caption="Заголовок"
+   href="/content.html">Открыть</a>
+                    `);
+                </script>
+            </div>
+        </div>

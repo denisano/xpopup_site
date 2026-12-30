@@ -1,0 +1,57 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-dialog" class="card-title">Диалог в мессенджере <a class="anchor-link" href="#example-dialog">#</a>
+                </h3>
+                <p class="card-text">
+                    Демонстрация загрузки диалога с пользователем.
+                    Сначала показывается скелетон — заглушка диалогового окна,
+                    затем подгружаются реальные сообщения.
+                </p>
+                <div>
+                    <button class="btn btn-primary b-xpopup-trigger-dialog">
+                        📱 Открыть диалог с Алексеем
+                    </button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Код примера с диалогом', `
+$(".b-xpopup-trigger-dialog").click(function() {
+    XPopup.open({
+        type: 'ajax',
+        content: '/data/ajax-dialog-content.php',
+        placeholder: '#dialog-skeleton',
+        headerCaption: 'Алексей Иванов',
+        headerSubcaption: 'Был(а) 5 мин назад',
+        replaceAnimation: true,
+        width: 480,
+        minHeight: 500,
+        skin: 'default',
+        skinMod: 'no-border'
+    }, this);
+});
+                    `);
+                    printCodeSnippet('html', 'Скелетон-заглушка (#dialog-skeleton)', `
+<div id="dialog-skeleton" style="display:none;">
+    <div class="dialog-skeleton">
+        <div class="dialog-header-skeleton">
+            <div class="avatar-skeleton"></div>
+            <div class="info-skeleton">
+                <div class="name-skeleton"></div>
+                <div class="status-skeleton"></div>
+            </div>
+        </div>
+        <div class="messages-skeleton">
+            <div class="message-skeleton left medium"></div>
+            <div class="message-skeleton right short"></div>
+            <div class="message-skeleton left long"></div>
+            <div class="message-skeleton right medium"></div>
+            <div class="message-skeleton left short"></div>
+        </div>
+        <div class="input-skeleton"></div>
+    </div>
+</div>
+                    `);
+                </script>
+            </div>
+        </div>

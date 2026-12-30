@@ -1,0 +1,80 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Пример 2. AJAX-окно, внутри которого работают data-xpopup-действия
+					<a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Ключевой пример: попап загружается по AJAX, а внутри загруженного фрагмента
+					есть ссылки и кнопки с <code>data-xpopup-open</code>,
+					<code>data-xpopup-back</code> и <code>data-xpopup-close</code>. Они работают
+					сразу, без повторной инициализации и без JavaScript-кода на странице.
+				</p>
+				<p class="card-text">
+					В AJAX-фрагменте также есть <code>.b-xpopup-data-container</code> с
+					<code>data-xpopup-header-actions</code> — меню действий в шапке
+					(⋮) строится из JSON. Попробуйте открыть вложенное inline-окно или второе
+					AJAX-окно, а затем вернуться кнопкой «Назад».
+				</p>
+				<div>
+					<a class="btn btn-xs btn-primary" href="/data/nojs-ajax-content.php" data-xpopup-open data-xpopup-type="ajax" data-xpopup-header-caption="AJAX-окно без JavaScript" data-xpopup-width="600">
+						Открыть AJAX-окно
+					</a>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('html', 'Ссылка-триггер (AJAX)', `
+<a href="/data/nojs-ajax-content.php"
+   data-xpopup-open
+   data-xpopup-type="ajax"
+   data-xpopup-header-caption="AJAX-окно без JavaScript"
+   data-xpopup-width="600">
+   Открыть AJAX-окно
+</a>
+					`);
+					printCodeSnippet('html', '/data/nojs-ajax-content.php — контент и вложенные действия', `
+<div class="b-xpopup-data-container"
+     data-xpopup-header-subcaption="Загружено по AJAX · HTML без JavaScript"
+     data-xpopup-header-actions='[
+       {"title":"Wikipedia","url":"https://ru.wikipedia.org/","iconClass":"b-xpopup-ico b-xpopup-ico_share"},
+       {"type":"separator"},
+       {"title":"Google","url":"https://google.com/","iconClass":"b-xpopup-ico b-xpopup-ico_search"}
+     ]'>
+
+   <!-- Ссылка открывает вложенное inline-окно -->
+   <a href="#nojs-inline-nested"
+      data-xpopup-open
+      data-xpopup-header-caption="Вложенное inline-окно"
+      data-xpopup-width="460">
+      Открыть вложенное inline-окно
+   </a>
+
+   <!-- Кнопка открывает ещё одно AJAX-окно -->
+   <a href="/data/nojs-ajax-content-2.php"
+      data-xpopup-open
+      data-xpopup-type="ajax"
+      data-xpopup-header-caption="Второе AJAX-окно">
+      Открыть вложенное AJAX-окно
+   </a>
+
+   <!-- Закрывает открытые окна -->
+   <button type="button" data-xpopup-close>Закрыть попап</button>
+</div>
+					`);
+					printCodeSnippet('html', 'Вложенное inline-окно — возврат и закрытие', `
+<div id="nojs-inline-nested" style="display:none;">
+   <p>Это окно открыто ссылкой из AJAX-контента.</p>
+   <button type="button" data-xpopup-back>← Назад к AJAX-окну</button>
+   <button type="button" data-xpopup-close>Закрыть все окна</button>
+</div>
+					`);
+					printCodeSnippet('html', '/data/nojs-ajax-content-2.php — второе AJAX-окно', `
+<div class="b-xpopup-data-container"
+     data-xpopup-header-subcaption="Вложенный AJAX-ответ">
+   <p>Это второе AJAX-окно, открытое кнопкой из первого AJAX-окна.</p>
+   <button type="button" data-xpopup-back>← Назад к первому окну</button>
+   <button type="button" data-xpopup-close>Закрыть все окна</button>
+</div>
+					`);
+				</script>
+			</div>
+		</div>

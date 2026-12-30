@@ -1,0 +1,35 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-responsive-actions" class="card-title">Адаптивное окно с меню действий <a class="anchor-link" href="#example-responsive-actions">#</a></h3>
+                <p class="card-text">
+                    Скин <code>vk</code> и меню действий в шапке в адаптивном режиме.
+                    На смартфоне окно разворачивается на весь экран, шапка сохраняет синий фон,
+                    а меню действий остаётся доступным и корректно позиционируется.
+                </p>
+                <p class="card-text">
+                    <strong>Попробуйте:</strong> откройте меню действий в шапке на смартфоне.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-responsive-actions">Меню действий</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'responsive + headerActions', `
+XPopup.open({
+    type: 'inline',
+    skin: 'vk',
+    headerCaption: 'Настройки',
+    headerSubcaption: 'Действия в шапке',
+    responsive: true,
+    headerActions: [
+        { url: 'javascript:void(0);', title: 'Справка', iconClass: 'b-xpopup-ico b-xpopup-ico_question' },
+        { type: 'separator' },
+        { url: 'javascript:void(0);', title: 'Обновить' }
+    ],
+    content: '#custom-content-4'
+});
+                    `);
+                </script>
+            </div>
+        </div>

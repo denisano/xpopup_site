@@ -1,0 +1,27 @@
+<div id="multi-content-6" style="display:none;">
+			<div>
+				<p>Демонстрация программного управления окнами.</p>
+				<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+					<button class="btn btn-sm btn-primary" onclick="XPopup.open({
+						type:'inline',
+						headerCaption:'Вложенное окно',
+						backBtn:true,
+						content:'#multi-content-6-inner'
+					}, this)">Открыть вложенное окно</button>
+				</div>
+				<div style="display:flex;flex-wrap:wrap;gap:8px;">
+					<button class="btn btn-sm btn-warning" onclick="XPopup.close('win')">
+						Закрыть окно (close('win'))
+					</button>
+					<button class="btn btn-sm btn-danger" onclick="XPopup.close('box')">
+						Закрыть бокс (close('box'))
+					</button>
+					<button class="btn btn-sm btn-dark" onclick="XPopup.close()">
+						Закрыть всё (close())
+					</button>
+				</div>
+				<p style="margin-top:12px;font-size:small;color:#666;">
+					Статус: <span id="xpopup-status">закрыт</span>
+				</p>
+			</div>
+	</div>

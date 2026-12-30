@@ -1,0 +1,28 @@
+<script>
+		printCodeSnippet('html', 'Итоговая разметка окна с заголовком', `
+<div class="b-xpopup b-xpopup__bg ..." aria-hidden="true"></div>
+<div class="b-xpopup b-xpopup__box ..."
+     role="dialog"
+     aria-modal="true"
+     tabindex="-1"
+     aria-labelledby="b-xpopup-dialog-title-1">
+    <div class="b-xpopup__header">
+        <div class="b-xpopup__header-caption" id="b-xpopup-dialog-title-1">
+            Доступное окно
+        </div>
+        <span role="button" tabindex="0" aria-label="Закрыть"
+              class="b-xpopup__close ..."></span>
+    </div>
+    ...
+</div>
+		`);
+		printCodeSnippet('html', 'Окно без видимого заголовка', `
+<div class="b-xpopup b-xpopup__box ..."
+     role="dialog"
+     aria-modal="true"
+     tabindex="-1"
+     aria-label="Заголовок из атрибута title триггера">
+    ...
+</div>
+		`);
+	</script>

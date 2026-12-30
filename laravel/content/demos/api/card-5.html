@@ -1,0 +1,45 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="api-ajax-update" class="card-title">Обновление AJAX-контента <a class="anchor-link" href="#api-ajax-update">#</a></h3>
+                <p class="card-text">
+                    <code>update({ content: url })</code> перезагружает AJAX-окно по новому адресу.
+                    Предыдущий запрос отменяется, а запоздавшие ответы игнорируются.
+                    Можно также сменить тип окна на <code>ajax</code> из inline-контента.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary js-api-ajax-auto">Открыть AJAX и обновить через 2 сек</button>
+                    <button class="btn btn-xs btn-primary js-api-ajax-switch">Заменить inline на AJAX</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'Обновление AJAX-окна', `
+const id = XPopup.open({
+    id: 'products-window',
+    type: 'ajax',
+    headerCaption: 'Товары',
+    content: '/data/ajax-products.php?page=1'
+});
+
+// Обновить содержимое окна по id при смене фильтра/страницы
+XPopup.update({
+    headerCaption: 'Товары — страница 2',
+    content: '/data/ajax-products.php?page=2',
+    reqParams: { filter: 'sale' }
+}, 'products-window');
+
+// События загрузки/обновления
+$(document).on('xpopup_window_loading', function () {
+    console.log('Загрузка нового контента...');
+});
+$(document).on('xpopup_window_ready', function () {
+    console.log('Новый контент готов');
+});
+
+// Можно заменить inline-контент на AJAX и наоборот
+XPopup.update({ type: 'ajax', content: '/data/ajax-content-1.php' });
+XPopup.update({ type: 'inline', content: '#another-block' });
+                    `);
+                </script>
+            </div>
+        </div>

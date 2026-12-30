@@ -1,0 +1,62 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-2" class="card-title">Пример 2. AJAX-запрос: «Заблокировать» → «Разблокировать» <a class="anchor-link" href="#example-2">#</a></h3>
+				<p class="card-text">
+					Задача: по клику отправить POST-запрос на <code>data/header-action.php</code>, показать
+					состояние загрузки и после успеха заменить пункт на противоположное действие. В примере
+					есть небольшая задержка ответа (350 мс), чтобы было видно спиннер и атрибут
+					<code>aria-busy="true"</code>. Повторный клик во время запроса игнорируется.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-ha-2">Открыть окно модерации</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'AJAX-пункт с переключением состояния', `
+function createModerationHeaderAction(blocked) {
+    return {
+        id: 'moderation',
+        title: blocked ? 'Разблокировать' : 'Заблокировать',
+        iconClass: blocked ? 'b-xpopup-ico b-xpopup-ico_unlock' : 'b-xpopup-ico b-xpopup-ico_lock',
+        url: '/data/header-action.php',
+        ajax: {
+            method: 'POST',
+            dataType: 'json',
+            data: {
+                user: 'demo',
+                action: blocked ? 'unblock' : 'block'
+            }
+        },
+        onSuccess(response, status, xhr, ctx) {
+            // Новый объект пункта полностью заменяет старый (title, iconClass, ajax, onSuccess).
+            ctx.updateAction(createModerationHeaderAction(!!response.blocked));
+            ctx.$box.find('.ha2-status').text(response.message);
+        },
+        onError(xhr, status, error, ctx) {
+            let message = error || status || 'Ошибка запроса';
+            if (xhr && xhr.responseText) {
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (data.error) message = data.error;
+                } catch (e) {}
+            }
+            ctx.$box.find('.ha2-status').text('Ошибка: ' + message);
+        }
+    };
+}
+
+XPopup.open({
+    type: 'inline',
+    content: '#ha-content-2',
+    headerCaption: 'Модерация пользователя',
+    headerActions: [
+        createModerationHeaderAction(false),
+        { type: 'separator' },
+        { id: 'profile', title: 'Открыть профиль', url: 'https://example.com/' }
+    ]
+}, this);
+					`);
+				</script>
+			</div>
+		</div>

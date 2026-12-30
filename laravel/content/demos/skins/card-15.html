@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-no-border" class="card-title">no-border <a class="anchor-link" href="#skinmod-no-border">#</a></h3>
+				<p class="card-text">
+					Убирает внутренние отступы у контента. Полезно для изображений или кастомной вёрстки.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skinmod-no-border">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'no-border', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'no-border',
+    headerCaption: 'Без отступов',
+    content: '#skins-content-no-padding'
+});
+					`);
+				</script>
+			</div>
+		</div>

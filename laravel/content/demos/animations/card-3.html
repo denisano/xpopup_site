@@ -1,0 +1,51 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="example-3" class="card-title">Анимации закрытия бокса <a class="anchor-link" href="#example-3">#</a></h3>
+				<p class="card-text">
+					Эффекты при закрытии окна: <code>fade-out</code>, <code>slide-up</code>,
+					<code>zoom-out</code>, <code>none</code>. Обратите внимание на разницу при нажатии на крестик.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-3a">fade-out</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-3b">slide-up</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-3c">zoom-out</button>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-anim-3d">none</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'fade-out', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationClose: 'fade-out',
+    content: '#anim-content-3'
+});
+					`);
+					printCodeSnippet('javascript', 'slide-up', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationClose: 'slide-up',
+    content: '#anim-content-3'
+});
+					`);
+					printCodeSnippet('javascript', 'zoom-out', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationClose: 'zoom-out',
+    content: '#anim-content-3'
+});
+					`);
+					printCodeSnippet('javascript', 'none', `
+XPopup.open({
+    type: 'inline',
+    boxAnimation: true,
+    boxAnimationClose: 'none',
+    content: '#anim-content-3'
+});
+					`);
+				</script>
+			</div>
+		</div>

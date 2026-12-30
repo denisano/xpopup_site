@@ -1,0 +1,23 @@
+<div class="card">
+			<div class="card-body">
+				<h3 id="skinmod-header-uppercase" class="card-title">header-uppercase <a class="anchor-link" href="#skinmod-header-uppercase">#</a></h3>
+				<p class="card-text">
+					Делает заголовок заглавными буквами.
+				</p>
+				<div>
+					<button class="btn btn-xs btn-primary b-xpopup-trigger-skinmod-header-uppercase">Показать</button>
+				</div>
+			</div>
+			<div class="card-code">
+				<script>
+					printCodeSnippet('javascript', 'header-uppercase', `
+XPopup.open({
+    skin: 'default',
+    skinMod: 'header-uppercase',
+    headerCaption: 'Uppercase',
+    content: '#skins-content'
+});
+					`);
+				</script>
+			</div>
+		</div>

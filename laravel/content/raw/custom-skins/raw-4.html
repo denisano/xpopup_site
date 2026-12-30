@@ -1,0 +1,8 @@
+<div class="alert alert-secondary">
+        <strong>Совет:</strong> чтобы не дублировать геометрию, общий каркас можно сгруппировать через
+        <code>:is(.b-xpopup_skin_mybrand, .b-xpopup_skin_mybrand-dark) .b-xpopup__content { ... }</code>,
+        оставив в отдельных блоках только переменные цветов и отступов. Главное — не забудьте
+        указать <code>background</code> у <code>.b-xpopup__content</code> для тёмного класса:
+        общие правила <code>b-xpopup_dark-mode_true</code> из <code>xpopup.css</code> тоже задают фон
+        контента, и ваш файл, подключённый позже, должен их перекрывать.
+    </div>

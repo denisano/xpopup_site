@@ -1,0 +1,26 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="mode-screen" class="card-title">screen — фиксированная в углу экрана <a class="anchor-link" href="#mode-screen">#</a></h3>
+                <p class="card-text">
+                    Кнопка фиксирована в правом верхнем углу экрана. Идеально для полноэкранных
+                    окон и просмотра изображений. Режим <code>sizeMode: 'screen'</code> заполняет
+                    весь экран: без скруглений и без отступов сверху и снизу.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-close-screen">screen (sizeMode='screen')</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'screen', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Полноэкранное окно',
+    closeBtnType: 'screen',
+    sizeMode: 'screen',
+    content: '#close-content-screen'
+});
+                    `);
+                </script>
+            </div>
+        </div>

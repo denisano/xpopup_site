@@ -1,0 +1,29 @@
+<script>
+		printCodeSnippet('css', 'Градиентная шапка', `
+/* Подключайте после xpopup-skins.css */
+.b-xpopup.xpopup-gradient-header {
+    --xpopup__header_background: linear-gradient(
+        90deg,
+        #ed2a8a 0%,
+        #a12a9d 52%,
+        #4c2b98 100%
+    );
+    --xpopup__header_color: #fff;
+    --xpopup__header_icon_color: #fff;
+    --xpopup__header_subcaption_color: rgba(255, 255, 255, 0.8);
+    --xpopup__header_border-bottom: none;
+    --xpopup__header_text_shadow: none;
+}
+		`);
+		printCodeSnippet('javascript', 'Применение к окну', `
+XPopup.open({
+    type: 'inline',
+    skin: 'default',          // работает и с другими скинами
+    darkMode: 'auto',
+    extraClass: 'xpopup-gradient-header',
+    headerCaption: 'Градиентная шапка',
+    headerSubcaption: 'Linear-gradient в CSS-переменной',
+    content: '#skins-content'
+});
+		`);
+	</script>

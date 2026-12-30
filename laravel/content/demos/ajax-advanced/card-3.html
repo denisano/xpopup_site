@@ -1,0 +1,28 @@
+<div class="card">
+            <div class="card-body">
+                <h3 id="example-3" class="card-title">POST-параметры через reqParams <a class="anchor-link" href="#example-3">#</a></h3>
+                <p class="card-text">
+                    Опция <code>reqParams</code> позволяет передать объект с параметрами запроса.
+                    Удобно при программном вызове <code>XPopup.open()</code>.
+                </p>
+                <div>
+                    <button class="btn btn-xs btn-primary b-xpopup-trigger-ajax-3">Отправить с reqParams</button>
+                </div>
+            </div>
+            <div class="card-code">
+                <script>
+                    printCodeSnippet('javascript', 'reqParams', `
+XPopup.open({
+    type: 'ajax',
+    headerCaption: 'reqParams',
+    content: '/data/ajax-content-1.php',
+    reqParams: {
+        action: 'search',
+        query: 'астрономия',
+        page: 1
+    }
+});
+                    `);
+                </script>
+            </div>
+        </div>
