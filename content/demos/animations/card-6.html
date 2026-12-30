@@ -13,7 +13,9 @@
 				<div class="alert alert-info mt-2 mb-0">
 					<strong>Примечания:</strong> анимация не запускается при первом открытии и закрытии окна,
 					для типа <code>image</code>, при <code>resizeAnimation: false</code>, при системной настройке
-					<code>prefers-reduced-motion: reduce</code> и в браузерах без <code>Element.animate</code>.
+					<code>prefers-reduced-motion: reduce</code>, в браузерах без <code>Element.animate</code>,
+					а также если высота меняется больше чем на 10% высоты viewport или старое/новое окно
+					не помещается в viewport — в этих случаях новый размер применяется сразу.
 					Также см. <a href="/examples/api">update()</a> в API.
 				</div>
 			</div>
