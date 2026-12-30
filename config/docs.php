@@ -8,6 +8,7 @@ return [
         'examples/custom-skins' => ['/assets/css/pages/custom-skins.css'],
         'examples/loading' => ['/assets/css/pages/loading.css'],
         'examples/ajax-placeholder' => ['/assets/css/pages/ajax-placeholder.css'],
+        'examples/drawer' => ['/assets/css/pages/drawer.css'],
     ],
 
     'sidebar' => [
@@ -31,6 +32,7 @@ return [
                 ['label' => 'Действия в шапке: action, AJAX', 'slug' => 'examples/header-actions'],
                 ['label' => 'Система иконок', 'slug' => 'examples/icons'],
                 ['label' => 'Кнопка закрытия', 'slug' => 'examples/close-button'],
+                ['label' => 'Drawer и bottom-sheet', 'slug' => 'examples/drawer'],
             ],
         ],
         [
@@ -58,6 +60,8 @@ return [
         [
             'title' => '🔌 API и события',
             'items' => [
+                ['label' => 'Promise API и handle', 'slug' => 'examples/promise-api'],
+                ['label' => 'Confirm и alert', 'slug' => 'examples/dialogs'],
                 ['label' => 'API справочник', 'slug' => 'examples/api'],
                 ['label' => 'События', 'slug' => 'examples/events'],
                 ['label' => 'Плагины и свой контент', 'slug' => 'examples/plugins'],

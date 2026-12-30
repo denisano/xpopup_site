@@ -1,0 +1,43 @@
+<div class="card">
+	<div class="card-body">
+		<h3 id="example-4" class="card-title">RTL-окно <a class="anchor-link" href="#example-4">#</a></h3>
+		<p class="card-text">
+			Откройте окно с <code>dir: 'rtl'</code>: кнопка закрытия, «Назад» и меню действий
+			в шапке зеркалируются.
+		</p>
+		<div>
+			<button type="button" class="btn btn-sm btn-primary js-i18n-rtl-demo">Открыть RTL-окно</button>
+		</div>
+	</div>
+	<div class="card-code">
+		<script>
+			printCodeSnippet('html', 'RTL-окно', `
+<button class="btn btn-primary js-i18n-rtl-demo">Открыть RTL-окно</button>
+			`);
+			printCodeSnippet('javascript', 'Опция dir', `
+XPopup.open({
+    type: 'inline',
+    html: '<div style="padding:20px">مرحبا! Это RTL-окно.</div>',
+    headerCaption: 'RTL-окно',
+    dir: 'rtl',
+    backBtn: true,
+    headerActions: [{ title: 'إجراء', url: 'javascript:void(0);' }],
+    footerActions: [{ xtype: 'close', text: 'إغلاق' }],
+    width: 420
+}, this);
+			`);
+			$(document).off('click.i18nRtlDemo').on('click.i18nRtlDemo', '.js-i18n-rtl-demo', function () {
+				XPopup.open({
+					type: 'inline',
+					html: '<div style="padding:20px;">مرحبا! Это RTL-окно. Кнопка закрытия находится слева, а меню действий — в зеркальном положении.</div>',
+					headerCaption: 'RTL-окно',
+					dir: 'rtl',
+					backBtn: true,
+					headerActions: [{ title: 'إجراء', url: 'javascript:void(0);' }],
+					footerActions: [{ xtype: 'close', text: 'إغلاق' }],
+					width: 420
+				}, this);
+			});
+		</script>
+	</div>
+</div>

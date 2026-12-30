@@ -116,7 +116,7 @@ class DocsTest extends TestCase
         $xml->registerXPathNamespace('s', 'http://www.sitemaps.org/schemas/sitemap/0.9');
         $locs = array_map('strval', $xml->xpath('//s:url/s:loc') ?: []);
 
-        $this->assertCount(28, $locs);
+        $this->assertCount(31, $locs);
         $this->assertContains(url('/'), $locs);
         $this->assertContains(url('/examples/media'), $locs);
     }
@@ -138,7 +138,7 @@ class DocsTest extends TestCase
         $data = json_decode($response->getContent(), true);
         $this->assertIsArray($data);
         $this->assertSame(1, $data['version']);
-        $this->assertCount(28, $data['pages']);
+        $this->assertCount(31, $data['pages']);
 
         $media = collect($data['pages'])->firstWhere('url', '/examples/media');
         $this->assertNotNull($media);
@@ -159,7 +159,7 @@ class DocsTest extends TestCase
         $this->assertFileExists($file);
         $data = json_decode((string) file_get_contents($file), true);
         $this->assertIsArray($data);
-        $this->assertCount(28, $data['pages']);
+        $this->assertCount(31, $data['pages']);
     }
 
     public function test_all_documentation_pages_pass_full_audit(): void
@@ -171,6 +171,7 @@ class DocsTest extends TestCase
             'examples/custom-skins' => ['custom-skins.css'],
             'examples/loading' => ['loading.css'],
             'examples/ajax-placeholder' => ['ajax-placeholder.css'],
+            'examples/drawer' => ['drawer.css'],
         ];
         $expectedPageJs = [
             'home' => ['home.js'],

@@ -1,0 +1,46 @@
+<div class="card">
+	<div class="card-body">
+		<h3 id="example-1" class="card-title">Панели у всех четырёх краёв <a class="anchor-link" href="#example-1">#</a></h3>
+		<p class="card-text">
+			Нажмите на кнопку — откроется панель с соответствующей стороны. Фокус остаётся внутри
+			панели, фон становится недоступен, а закрыть её можно кнопкой закрытия, <code>Esc</code>
+			или кликом по подложке.
+		</p>
+		<div class="drawer-demo-buttons">
+			<button type="button" class="btn btn-sm btn-primary js-drawer-demo"
+				data-position="left" data-content="#drawer-demo-menu"
+				data-caption="Меню раздела" data-width="340">← Слева</button>
+			<button type="button" class="btn btn-sm btn-primary js-drawer-demo"
+				data-position="right" data-content="#drawer-demo-profile"
+				data-caption="Профиль" data-width="340">Справа →</button>
+			<button type="button" class="btn btn-sm btn-primary js-drawer-demo"
+				data-position="top" data-content="#drawer-demo-notice"
+				data-caption="Уведомление">↑ Сверху</button>
+			<button type="button" class="btn btn-sm btn-primary js-drawer-demo"
+				data-position="bottom" data-content="#drawer-demo-sheet"
+				data-caption="Быстрая форма">↓ Bottom-sheet</button>
+		</div>
+	</div>
+	<div class="card-code">
+		<script>
+			printCodeSnippet('javascript', 'Боковая панель слева', `
+XPopup.open({
+    type: 'inline',
+    content: '#drawer-demo-menu',
+    headerCaption: 'Меню раздела',
+    position: 'left',
+    width: 340
+}, this);
+			`);
+			printCodeSnippet('javascript', 'Bottom-sheet', `
+XPopup.open({
+    type: 'inline',
+    content: '#drawer-demo-sheet',
+    headerCaption: 'Быстрая форма',
+    position: 'bottom',
+    maxHeight: '80vh'
+}, this);
+			`);
+		</script>
+	</div>
+</div>

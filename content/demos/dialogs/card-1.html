@@ -1,0 +1,33 @@
+<div class="card">
+	<div class="card-body">
+		<h3 id="example-1" class="card-title">Живые примеры confirm и alert <a class="anchor-link" href="#example-1">#</a></h3>
+		<p class="card-text">
+			Кнопки ниже вызывают встроенные Promise-диалоги. Результат появится под кнопками:
+			для <code>confirm()</code> это <code>true</code> или <code>false</code>.
+		</p>
+		<div class="d-flex flex-wrap gap-2" style="gap:8px;">
+			<button type="button" class="btn btn-sm btn-primary js-dialog-confirm">Подтвердить</button>
+			<button type="button" class="btn btn-sm btn-danger js-dialog-danger">Удалить (danger)</button>
+			<button type="button" class="btn btn-sm btn-secondary js-dialog-alert">Alert</button>
+			<button type="button" class="btn btn-sm btn-outline-primary js-dialog-en">Confirm (EN)</button>
+		</div>
+		<div id="dialogs-demo-result" class="alert alert-info mt-3 mb-0" role="status" aria-live="polite" hidden></div>
+	</div>
+	<div class="card-code">
+		<script>
+			printCodeSnippet('javascript', 'Confirm и alert на Promise', `
+const ok = await XPopup.confirm({
+    title: 'Удалить файл?',
+    message: 'Файл будет удалён без возможности восстановления.',
+    confirmText: 'Удалить',
+    cancelText: 'Отмена',
+    danger: true
+});
+
+if (ok) {
+    await XPopup.alert({ message: 'Файл удалён' });
+}
+			`);
+		</script>
+	</div>
+</div>

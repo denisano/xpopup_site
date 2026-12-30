@@ -1,0 +1,41 @@
+/* Стили демо-страницы Drawer и bottom-sheet */
+.drawer-demo-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.drawer-demo-content {
+    padding: 20px;
+}
+
+.drawer-demo-link {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #343a40;
+    text-decoration: none !important;
+}
+
+.drawer-demo-link:hover,
+.drawer-demo-link:focus-visible {
+    background: #f1f5ff;
+    color: #0056b3;
+}
+
+.drawer-demo-avatar {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: #eef2ff;
+    font-size: 32px;
+}
+
+.drawer-demo-content h4 {
+    margin-bottom: 8px;
+}

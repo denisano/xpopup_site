@@ -267,3 +267,18 @@
         padding: 12px 14px;
     }
 }
+
+/* Демо Promise API */
+.promise-demo-log {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    min-height: 56px;
+    max-height: 170px;
+    overflow: auto;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}

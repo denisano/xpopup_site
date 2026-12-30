@@ -50,6 +50,11 @@ XPopup предоставляет API для программного управ
 
 @demo('api/card-15')
 
+Promise API, confirm и alert
+----------------------------
+
+ Помимо `XPopup.open()`, возвращающего `id`, доступны `XPopup.openHandle()`/`XPopup.openAsync()` с Promise `ready`/`closed`, а также готовые диалоги `XPopup.confirm()` и `XPopup.alert()`. Подробные примеры и описание — в разделах [«Promise API и handle»](/examples/promise-api) и [«Confirm и alert»](/examples/dialogs).
+
 Сводка API
 ----------
 

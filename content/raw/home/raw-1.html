@@ -19,7 +19,8 @@
             <li>📄 Управление через <code>data-</code> атрибуты внутри контента (<code>.b-xpopup-data-container</code>)</li>
             <li>🎨 22 готовых скина (11 светлых + 11 тёмных): default, vk, ios, material3, ya, gos, strong, lite, windows, linux-gnome, macos</li>
             <li>🔧 Модификаторы скинов: <code>no-border</code>, <code>header-center</code>, <code>header-bold</code> и другие</li>
-            <li>🌍 Интернационализация (i18n): русский и английский; свой словарь и <code>t()</code> для своих строк</li>
+            <li>🌍 Интернационализация (i18n): русский и английский, <code>lang: 'auto'</code>, <code>XPopup.addLocale()</code>; RTL через <code>dir: 'auto' | 'ltr' | 'rtl'</code></li>
+            <li>🧭 Drawer и bottom-sheet: <code>position: 'left' | 'right' | 'top' | 'bottom'</code> для любого типа контента</li>
             <li>🌙 Тёмная тема (Dark Mode): <code>darkMode: 'dark'</code> переключает скин на тёмную версию, <code>darkMode: 'light'</code> — светлая, <code>darkMode: 'auto'</code> следует системной теме и переключает открытые окна на лету</li>
             <li>🖥️ Системный скин под платформу: <code>skin: 'auto'</code> выбирает iOS, Material 3 (Android), Windows, Linux GNOME или macOS</li>
         </ul>
@@ -28,7 +29,7 @@
         <h4 style="margin-top: 15px;">✨ Внешний вид и анимации</h4>
         <ul>
             <li>📐 Автоматический подбор оптимальных размеров и позиции окна</li>
-            <li>🎬 Web Animations API: плавные анимации открытия/закрытия (fade, slide, zoom)</li>
+            <li>🎬 Web Animations API: плавные анимации открытия/закрытия (fade, slide, zoom, выезд drawer)</li>
             <li>📏 Плавное изменение размеров окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад» (<code>resizeAnimation</code>)</li>
             <li>🎭 Раздельная анимация окна и фона</li>
             <li>📱 Адаптивный дизайн (responsive режим для мобильных устройств и боковые отступы компактных окон)</li>
@@ -48,6 +49,8 @@
         <h4 style="margin-top: 15px;">🔌 API и расширение</h4>
         <ul>
             <li>💻 Полноценный API для программного управления (<code>XPopup.open()</code>, <code>XPopup.close()</code>)</li>
+            <li>🧩 Promise API: <code>openHandle()</code> / <code>openAsync()</code> с <code>ready</code>/<code>closed</code> и методами handle</li>
+            <li>💬 Встроенные диалоги <code>XPopup.confirm()</code> и <code>XPopup.alert()</code> на Promise</li>
             <li>📡 Система событий жизненного цикла (открытие, закрытие, загрузка контента)</li>
             <li>🔌 Плагинная архитектура для расширения функциональности</li>
             <li>🔄 Поддержка History API и уникальных URL для каждого окна</li>
@@ -64,9 +67,11 @@
             <li>⏳ Два режима загрузчика: спиннер (на весь экран) и оверлей (внутри окна)</li>
             <li>🎭 Placeholder (skeleton screen) для имитации мгновенной загрузки</li>
             <li>🔒 Модальный режим (запрет закрытия по клику на фон)</li>
-            <li>♿ Доступность: <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>/<code>aria-label</code> и <code>aria-hidden</code> на фоне</li>
-            <li>⌨️ Управление с клавиатуры: <code>Esc</code>, <code>Tab</code>, <code>Enter</code>/<code>Space</code> для кнопок, стрелки ←/→ для галереи</li>
-            <li>🎯 Управление фокусом: перенос в диалог при открытии и возврат на триггер при закрытии (без прокрутки)</li>
+            <li>♿ Доступность: <code>role="dialog"</code>, <code>aria-modal</code>, <code>aria-labelledby</code>/<code>aria-label</code>, focus-trap по <code>Tab</code>, <code>inert</code> + <code>aria-hidden</code> на фоне</li>
+            <li>⌨️ Управление с клавиатуры: <code>Esc</code>, <code>Tab</code>/<code>Shift+Tab</code>, <code>Enter</code>/<code>Space</code> для кнопок, стрелки ←/→ для галереи</li>
+            <li>🎯 Опции фокуса: <code>initialFocus</code>, <code>restoreFocus</code>, <code>focusTrap</code>; возврат фокуса на триггер без прокрутки</li>
+            <li>📱 iOS scroll-lock через фиксированную позицию <code>body</code> и пересчёт по <code>visualViewport</code> при клавиатуре</li>
+            <li>🎨 Поддержка <code>prefers-contrast</code> и <code>forced-colors</code> для доступных элементов управления</li>
             <li>📥 Скачивание изображений и кнопка "Поделиться" (Web Share API)</li>
         </ul>
     </div>

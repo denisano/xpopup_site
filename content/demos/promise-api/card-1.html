@@ -1,0 +1,32 @@
+<div class="card">
+	<div class="card-body">
+		<h3 id="example-1" class="card-title">handle и Promise в действии <a class="anchor-link" href="#example-1">#</a></h3>
+		<p class="card-text">
+			Откройте окно через <code>openHandle()</code> или <code>openAsync()</code> и посмотрите,
+			как последовательно срабатывают <code>ready</code> и <code>closed</code>. Заголовок
+			обновляется через <code>handle.update()</code> через 1,5 секунды после открытия.
+		</p>
+		<div class="d-flex flex-wrap" style="gap:8px;">
+			<button type="button" class="btn btn-sm btn-primary js-promise-open">Открыть с openHandle()</button>
+			<button type="button" class="btn btn-sm btn-secondary js-promise-async">Открыть с openAsync()</button>
+			<button type="button" class="btn btn-sm btn-outline-secondary js-promise-reset">Очистить лог</button>
+		</div>
+		<pre id="promise-demo-log" class="promise-demo-log" aria-live="polite" aria-label="Лог handle"></pre>
+	</div>
+	<div class="card-code">
+		<script>
+			printCodeSnippet('javascript', 'openHandle и Promise', `
+const win = XPopup.openHandle({
+    type: 'inline',
+    content: '#promise-demo-content',
+    headerCaption: 'Окно с handle'
+});
+
+win.closed.then((info) => console.log('closed', info.reason));
+await win.ready;
+win.update({ headerCaption: 'Обновлено из handle' });
+win.close();
+			`);
+		</script>
+	</div>
+</div>
