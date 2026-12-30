@@ -36,6 +36,7 @@ class Docs
 
         [$meta, $markdown] = $this->parseFile($file);
         $html = $this->renderMarkdown($markdown);
+        $html = str_replace('{{xpopup_version}}', e($this->version()), $html);
 
         if (!$isHome) {
             $html = '<h1>' . e($meta['title']) . '</h1>' . "\n" . $html;

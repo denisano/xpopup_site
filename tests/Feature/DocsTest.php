@@ -12,6 +12,8 @@ class DocsTest extends TestCase
             ->assertOk()
             ->assertSee('xpopup-hero', false)
             ->assertSee('xpopup-hero__title', false)
+            ->assertSee('xpopup-hero__version', false)
+            ->assertDontSee('{{xpopup_version}}', false)
             ->assertSee('Лёгкие')
             ->assertSee('всплывающие окна')
             // Блок «Особенности» и «Быстрые примеры» остаются в одной строке-колонке.
