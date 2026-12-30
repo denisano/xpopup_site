@@ -99,6 +99,12 @@
     background: transparent;
 }
 
+.site-search-close:focus-visible,
+.site-search-item:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
 .site-search-close {
     border: 1px solid #dee2e6;
     background: #f8f9fa;
@@ -117,7 +123,7 @@
 
 .site-search-status {
     padding: 18px 12px;
-    color: #6c757d;
+    color: #5f6770;
     font-size: 14px;
     text-align: center;
 }
@@ -143,7 +149,7 @@
 
 .site-search-item__crumbs {
     font-size: 11px;
-    color: #6c757d;
+    color: #5a6268;
     margin-bottom: 2px;
 }
 
@@ -170,13 +176,14 @@
     border-top: 1px solid #e9ecef;
     padding: 8px 14px;
     font-size: 11px;
-    color: #6c757d;
+    color: #5f6770;
     background: #f8f9fa;
 }
 
 @media (max-width: 575px) {
     .site-search-trigger {
-        right: 136px;
+        top: 20px;
+        right: 164px;
         padding: 0 11px;
     }
     .site-search-trigger__label,

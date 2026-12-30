@@ -60,8 +60,7 @@
     display: none;
     width: 100%;
     padding: 12px 15px;
-    background: #007bff;
-    opacity: .7;
+    background: #0062cc;
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -73,8 +72,13 @@
 }
 
 .xpopup-sidebar-toggle:hover {
-    opacity: 1;
+    background: #0056b3;
     transform: translateY(-1px);
+}
+
+.xpopup-sidebar-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
 }
 
 /* ===== СОДЕРЖИМОЕ САЙДБАРА ===== */
@@ -148,16 +152,22 @@
 }
 
 .xpopup-sidebar-section a:hover {
-    color: #667eea;
-    border-left-color: #667eea;
+    color: #4a56c9;
+    border-left-color: #4a56c9;
     background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, rgba(102, 126, 234, 0) 100%);
 }
 
 .xpopup-sidebar-section a.active {
-    color: #667eea;
-    border-left-color: #667eea;
+    color: #4a56c9;
+    border-left-color: #4a56c9;
     background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0) 100%);
-    font-weight: 500;
+    font-weight: 600;
+}
+
+.xpopup-sidebar-section a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 3px;
 }
 
 /* ===== АДАПТИВНОСТЬ ===== */
@@ -184,13 +194,17 @@
         z-index: 1050;
         background: #fff;
         box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
-        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        visibility: hidden;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
         border-radius: 0;
         padding-top: 0;
+        overflow-y: auto;
     }
 
     .xpopup-sidebar-content.open {
         left: 0;
+        visibility: visible;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
     }
 
     .xpopup-sidebar-overlay {

@@ -289,6 +289,61 @@ class DocsTest extends TestCase
         }
     }
 
+    public function test_auto_toc_is_generated_for_long_pages_and_manual_toc_is_kept(): void
+    {
+        $this->get('/examples/media')
+            ->assertOk()
+            ->assertSee('<details class="docs-toc" open>', false)
+            ->assertSee('<summary class="docs-toc__title">Содержание</summary>', false)
+            ->assertSee('href="#example-2"', false);
+
+        $this->get('/examples/animations')
+            ->assertOk()
+            ->assertSee('<details class="docs-toc" open>', false)
+            ->assertSee('href="#example-1"', false);
+
+        // На custom-skins уже есть ручное содержание — автоматическое не дублируем.
+        $this->get('/examples/custom-skins')
+            ->assertOk()
+            ->assertDontSee('<details class="docs-toc"', false)
+            ->assertSee('href="#how-skins-work"', false);
+    }
+
+    public function test_pager_links_follow_sidebar_order(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('class="docs-pager"', false)
+            ->assertSee('href="'.url('/examples/inline-content').'" rel="next"', false)
+            ->assertDontSee('docs-pager__link--prev', false);
+
+        $this->get('/examples/media')
+            ->assertOk()
+            ->assertSee('href="'.url('/examples/iframe').'" rel="prev"', false)
+            ->assertSee('href="'.url('/examples/skins').'" rel="next"', false);
+
+        $this->get('/examples/plugins')
+            ->assertOk()
+            ->assertSee('rel="prev"', false)
+            ->assertDontSee('rel="next"', false);
+    }
+
+    public function test_accessibility_and_ux_markup_is_present(): void
+    {
+        $html = $this->get('/examples/media')->assertOk()->getContent();
+
+        $this->assertStringContainsString('class="skip-link" href="#main-content"', $html);
+        $this->assertStringContainsString('id="main-content"', $html);
+        $this->assertStringContainsString('id="docs-back-to-top"', $html);
+        $this->assertStringContainsString('/assets/js/site-ui.js', $html);
+        $this->assertStringContainsString('aria-controls="xpopup-sidebar-content"', $html);
+        $this->assertStringContainsString('aria-expanded="false"', $html);
+        $this->assertStringContainsString('<button type="button" class="xpopup-settings-trigger"', $html);
+        $this->assertStringContainsString('id="xpopup-lang-notice"', $html);
+        $this->assertStringContainsString('aria-live="polite"', $html);
+        $this->assertStringContainsString('aria-haspopup="dialog"', $html);
+    }
+
     private function domXPath(string $html): DOMXPath
     {
         // Убираем тела <script>, чтобы шаблоны кода внутри JS не парсились как HTML.

@@ -18,6 +18,7 @@
     var loadingPromise = null;
     var selectedIndex = -1;
     var currentResults = [];
+    var lastFocused = null;
 
     var ENDINGS = [
         'иями', 'ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими',
@@ -266,7 +267,11 @@
     }
 
     function open() {
+        lastFocused = document.activeElement && document.activeElement !== document.body
+            ? document.activeElement
+            : null;
         overlay.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         input.value = '';
         input.focus();
@@ -282,8 +287,22 @@
 
     function close() {
         overlay.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
-        if (trigger && typeof trigger.focus === 'function') trigger.focus();
+        var target = lastFocused && document.contains(lastFocused) ? lastFocused : trigger;
+        if (target && typeof target.focus === 'function') target.focus();
+        lastFocused = null;
+    }
+
+    function getDialogFocusable() {
+        var nodes = overlay.querySelectorAll(
+            'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        var list = [];
+        for (var i = 0; i < nodes.length; i++) {
+            if (nodes[i].getClientRects().length > 0) list.push(nodes[i]);
+        }
+        return list;
     }
 
     function isOpen() {
@@ -353,6 +372,22 @@
             e.preventDefault();
             if (isOpen()) close();
             else open();
+            return;
+        }
+        if (e.key === 'Tab' && isOpen()) {
+            var focusable = getDialogFocusable();
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first || !overlay.contains(document.activeElement)) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else if (document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
             return;
         }
         if (e.key === 'Escape' && isOpen()) {

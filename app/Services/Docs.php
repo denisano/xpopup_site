@@ -41,7 +41,11 @@ class Docs
         $html = Assets::versionHtml($html);
 
         if (! $isHome) {
-            $html = '<h1>'.e($meta['title']).'</h1>'."\n".$html;
+            $tocHtml = '';
+            if (! str_contains($markdown, '**Содержание:**')) {
+                $tocHtml = $this->buildTocHtml($html);
+            }
+            $html = '<h1>'.e($meta['title']).'</h1>'."\n".$tocHtml.$html;
         }
 
         $description = trim((string) ($meta['description'] ?? ''));
@@ -211,6 +215,10 @@ class Docs
                         if (in_array($tag, ['script', 'style', 'pre', 'noscript', 'template'], true)) {
                             continue;
                         }
+                        $class = ' '.$child->getAttribute('class').' ';
+                        if (str_contains($class, ' docs-toc ') || str_contains($class, ' docs-pager ') || str_contains($class, ' skip-link ')) {
+                            continue;
+                        }
                         $style = strtolower(str_replace(' ', '', $child->getAttribute('style')));
                         if (strpos($style, 'display:none') !== false) {
                             continue;
@@ -266,6 +274,76 @@ class Docs
         }
 
         return ['version' => 1, 'pages' => $pages];
+    }
+
+    /**
+     * Строит автоматическое оглавление страницы по заголовкам h2/h3 с id.
+     * Если у страницы есть несколько h2 с id — берём только их, иначе h2+h3.
+     */
+    private function buildTocHtml(string $html): string
+    {
+        $clean = preg_replace('#(<script\b[^>]*>).*?</script>#is', '$1</script>', $html) ?? $html;
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $previous = libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="UTF-8">'.$clean);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $xpath = new \DOMXPath($dom);
+        $headings = [];
+        $seen = [];
+
+        foreach ($xpath->query('//h2[@id] | //h3[@id]') as $node) {
+            if (! $node instanceof \DOMElement) {
+                continue;
+            }
+            $id = trim($node->getAttribute('id'));
+            if ($id === '' || isset($seen[$id]) || $this->isHiddenNode($node)) {
+                continue;
+            }
+            $text = trim((string) preg_replace('/\s+/u', ' ', $node->textContent));
+            $text = trim((string) preg_replace('/\s*#$/u', '', $text));
+            if ($text === '') {
+                continue;
+            }
+            $seen[$id] = true;
+            $headings[] = [
+                'level' => strtolower($node->tagName) === 'h2' ? 2 : 3,
+                'id' => $id,
+                'text' => $text,
+            ];
+        }
+
+        $h2 = array_values(array_filter($headings, static fn (array $h): bool => $h['level'] === 2));
+        $items = count($h2) >= 3 ? $h2 : $headings;
+
+        if (count($items) < 3) {
+            return '';
+        }
+
+        $links = '';
+        foreach ($items as $item) {
+            $links .= '<li class="docs-toc__item docs-toc__item--h'.$item['level'].'">'
+                .'<a href="#'.e($item['id']).'">'.e($item['text']).'</a>'
+                .'</li>';
+        }
+
+        return '<details class="docs-toc" open>'
+            .'<summary class="docs-toc__title">Содержание</summary>'
+            .'<ol class="docs-toc__list">'.$links.'</ol>'
+            .'</details>'."\n";
+    }
+
+    private function isHiddenNode(\DOMNode $node): bool
+    {
+        for ($current = $node; $current instanceof \DOMElement; $current = $current->parentNode) {
+            $style = strtolower(str_replace(' ', '', $current->getAttribute('style')));
+            if (str_contains($style, 'display:none') || $current->hasAttribute('hidden')) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

@@ -17,6 +17,9 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     transition: all 0.3s ease;
     border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 0;
+    font: inherit;
+    color: inherit;
 }
 
 .xpopup-settings-trigger:hover {
@@ -54,7 +57,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #888;
+    color: #5f6770;
     margin-bottom: 12px;
     padding-left: 2px;
 }
@@ -94,7 +97,7 @@
 .xpopup-setting-select:focus {
     outline: none;
     border-color: #667eea;
-    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.35);
 }
 
 /* Разделитель */
@@ -164,5 +167,14 @@
     .xpopup-setting-row label {
         min-width: 85px;
         font-size: 12px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .xpopup-settings-trigger {
+        top: 20px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
     }
 }

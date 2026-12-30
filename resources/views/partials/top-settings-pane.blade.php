@@ -2,9 +2,11 @@
 <!-- ============================================================ -->
 <!-- ПЛАВАЮЩАЯ ИКОНКА НАСТРОЕК -->
 <!-- ============================================================ -->
-<div class="xpopup-settings-trigger" id="xpopup-settings-trigger" title="Глобальные настройки XPopup">
-    <div class="xpopup-settings-icon">⚙️</div>
-</div>
+<button type="button" class="xpopup-settings-trigger" id="xpopup-settings-trigger"
+    title="Глобальные настройки XPopup" aria-label="Глобальные настройки XPopup"
+    aria-haspopup="dialog">
+    <span class="xpopup-settings-icon" aria-hidden="true">⚙️</span>
+</button>
 
 <!-- ============================================================ -->
 <!-- СКРЫТЫЙ КОНТЕНТ ДЛЯ ПОПАПА НАСТРОЕК -->

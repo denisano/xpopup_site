@@ -1,5 +1,6 @@
 <div class="xpopup-sidebar">
-    <button class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle">Меню</button>
+    <button type="button" class="xpopup-sidebar-toggle" id="xpopup-sidebar-toggle"
+        aria-controls="xpopup-sidebar-content" aria-expanded="false">Меню</button>
 
     <div class="xpopup-sidebar-content" id="xpopup-sidebar-content">
         <div class="xpopup-sidebar-inner" @if($isHome) style="margin-top: 290px;" @endif>

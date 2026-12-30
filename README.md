@@ -11,6 +11,9 @@
 - **Bootstrap 4 / Prism / XPopup** для оформления и живых примеров
 - **PHP-only**: без Node.js/Vite и без базы данных; клиентский поиск с индексом на PHP
 - **SEO**: meta description, canonical, Open Graph, `sitemap.xml`, `robots.txt`, оформленная 404
+- **UX и доступность**: авто-оглавление страниц, ссылки «Предыдущая/Следующая», кнопка «Наверх»,
+  skip-link, focus-trap в поиске и мобильном меню, scrollable-таблицы на мобильных
+- EN-перевод — через Google Translate с аккуратным fallback-уведомлением при недоступности сервиса
 - Плагин XPopup подключён как git submodule в `public/assets/xpopup` и подключается из dist-сборки
 
 ## Структура

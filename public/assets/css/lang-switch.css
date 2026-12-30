@@ -34,12 +34,17 @@
 }
 
 .xpopup-lang-btn:hover {
-    color: #007bff;
+    color: #0056b3;
 }
 
 .xpopup-lang-btn.is-active {
-    background: #007bff;
+    background: #0062cc;
     color: #fff;
+}
+
+.xpopup-lang-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
 
 .xpopup-lang-btn.is-active:hover {
@@ -78,4 +83,60 @@ iframe.skiptranslate {
 /* Google поднимает body, когда показывает баннер — возвращаем на место. */
 body {
     top: 0 !important;
+}
+
+
+/* Уведомление о недоступности Google Translate / подсказка */
+.xpopup-lang-notice {
+    position: fixed;
+    top: 76px;
+    right: 80px;
+    z-index: 1110;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 320px;
+    padding: 10px 12px;
+    background: #fff;
+    color: #343a40;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.xpopup-lang-notice[hidden] {
+    display: none;
+}
+
+.xpopup-lang-notice__close {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f3f5;
+    color: #495057;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.xpopup-lang-notice__close:hover {
+    background: #e9ecef;
+}
+
+@media (max-width: 575.98px) {
+    #xpopup-lang-switch {
+        right: 68px;
+    }
+
+    .xpopup-lang-notice {
+        top: 76px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
 }

@@ -1,6 +1,7 @@
 {{-- Поиск по документации: триггер + модальное окно --}}
 <div class="site-search-trigger notranslate" id="site-search-trigger" role="button" tabindex="0"
-    translate="no" aria-label="Поиск по документации">
+    translate="no" aria-label="Поиск по документации" aria-haspopup="dialog"
+    aria-controls="site-search-overlay" aria-expanded="false">
     <span class="site-search-trigger__icon" aria-hidden="true">🔍</span>
     <span class="site-search-trigger__label">Поиск</span>
     <kbd class="site-search-trigger__kbd">Ctrl K</kbd>

@@ -66,12 +66,14 @@
 
 <body style="padding-top: 0;">
 
+    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
     @include('partials.top-settings-pane')
     @include('partials.lang-switch')
     @include('partials.search')
 
     <br />
-    <main class="container-fluid">
+    <main class="container-fluid" id="main-content" tabindex="-1">
         <div class="row">
             <div class="col-lg-3 col-xl-2 d-lg-block">
                 @include('partials.sidebar')
@@ -82,7 +84,12 @@
         </div>
     </main>
 
+    <button type="button" class="docs-back-to-top" id="docs-back-to-top" aria-label="Наверх" title="Наверх" hidden>
+        <span aria-hidden="true">↑</span>
+    </button>
+
     <script src="{{ \App\Support\Assets::url('/assets/js/top-settings-pane.js') }}"></script>
+    <script src="{{ \App\Support\Assets::url('/assets/js/site-ui.js') }}"></script>
     <script src="{{ \App\Support\Assets::url('/js/site-search.js') }}"></script>
 </body>
 
