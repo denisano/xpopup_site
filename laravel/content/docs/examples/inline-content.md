@@ -18,3 +18,5 @@ metaTitle: "XPopup \/ Примеры \/ Inlines, Forms"
 @partial('inline-content/raw-3')
 
 @partial('inline-content/raw-4')
+
+@partial('inline-content/raw-5')

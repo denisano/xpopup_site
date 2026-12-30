@@ -1,12 +1,12 @@
 <script>
-        printCodeSnippet('bash', 'Клонирование через Git', `
-# Перейдите в папку assets вашего проекта
-cd your-project/assets
+        printCodeSnippet('javascript', 'Примеры задания размеров', `
+// Фиксированный размер
+XPopup.open({ width: 400, height: 300, ... });
 
-# Клонируйте репозиторий
-git clone https://github.com/denisano/xpopup.git
+// Относительный размер
+XPopup.open({ width: '80%', height: '80%', ... });
 
-# Или добавьте как submodule (рекомендуется)
-git submodule add https://github.com/denisano/xpopup.git assets/xpopup
+// Авторазмер (по содержимому)
+XPopup.open({ width: 'auto', ... });
             `);
     </script>

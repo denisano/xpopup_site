@@ -1,0 +1,23 @@
+/* Общие стили документации Laravel-версии */
+
+/* Обёртка .cards из старой вёрстки в Markdown не используется, поэтому
+   отступ между карточками задаём явно (раньше его давал grid-gap). */
+.docs-content .card {
+    margin-bottom: 20px;
+}
+
+.docs-content .row > [class*="col"] > .card {
+    margin-bottom: 0;
+}
+
+.docs-content > .card:last-child,
+.docs-content > .row:last-child {
+    margin-bottom: 0;
+}
+
+/* Якорные ссылки на заголовки: учитываем отступ при скролле. */
+.docs-content h2[id],
+.docs-content h3[id],
+.docs-content h4[id] {
+    scroll-margin-top: 16px;
+}

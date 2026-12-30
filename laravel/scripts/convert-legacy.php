@@ -102,12 +102,27 @@ function add_anchor_ids(string $html): string
 function restore_scripts(string $html, array $scripts): string
 {
     return preg_replace_callback(
-        '/<xp-script[^>]*data-id=["\']?(\d+)["\']?[^>]*>\s*<\/xp-script>/i',
+        '/<span[^>]*data-xp-script=["\']?(\d+)["\']?[^>]*>\s*<\/span>/i',
         static function ($m) use ($scripts) {
             return $scripts[(int) $m[1]] ?? '';
         },
         $html
     );
+}
+
+function has_ancestor_class(DOMNode $node, string $class, DOMNode $root): bool
+{
+    $parent = $node->parentNode;
+    while ($parent && $parent !== $root) {
+        if ($parent instanceof DOMElement) {
+            $classes = ' ' . preg_replace('/\s+/', ' ', trim($parent->getAttribute('class'))) . ' ';
+            if (strpos($classes, ' ' . $class . ' ') !== false) {
+                return true;
+            }
+        }
+        $parent = $parent->parentNode;
+    }
+    return false;
 }
 
 function unwrap_node(DOMNode $node): void
@@ -136,7 +151,7 @@ foreach ($pages as $slug => $file) {
     $body = preg_replace_callback('/<script\b[^>]*>[\s\S]*?<\/script>/i', static function ($m) use (&$scripts) {
         $id = count($scripts);
         $scripts[] = $m[0];
-        return '<xp-script data-id="' . $id . '"></xp-script>';
+        return '<span data-xp-script="' . $id . '"></span>';
     }, $body);
 
     $dom = new DOMDocument('1.0', 'UTF-8');
@@ -199,10 +214,57 @@ foreach ($pages as $slug => $file) {
         $node->parentNode->replaceChild($p, $node);
     };
 
-    // 2. Главная: hero, блок быстрых примеров и демо-кнопки выносим в partials.
+    // 2. Строки-колонки (.row) с карточками/быстрыми примерами сохраняем как
+    // raw partial: так сохраняется двухколоночный layout (главная, сравнение AJAX).
+    foreach (iterator_to_array($xp->query('//div[contains(concat(" ", normalize-space(@class), " "), " row ")]', $dom)) as $row) {
+        if (!($row instanceof DOMElement) || !$row->parentNode) {
+            continue;
+        }
+        if (has_ancestor_class($row, 'card', $root)) {
+            continue;
+        }
+        if ($slug === 'ajax-placeholder') {
+            // Убираем border-primary у карточки «AJAX с Placeholder'ом»
+            // и добавляем кнопки запуска сравнения в обе карточки.
+            foreach ($xp->query('.//*[contains(concat(" ", normalize-space(@class), " "), " border-primary ")]', $row) as $el) {
+                if ($el instanceof DOMElement) {
+                    $classes = preg_split('/\s+/', trim($el->getAttribute('class')));
+                    $classes = array_values(array_filter($classes, static fn ($c) => $c !== 'border-primary'));
+                    $el->setAttribute('class', implode(' ', $classes));
+                }
+            }
+            $rowCards = iterator_to_array($xp->query('.//div[contains(concat(" ", normalize-space(@class), " "), " card ")]', $row));
+            $compareButtons = [
+                ['class' => 'btn btn-secondary b-xpopup-trigger-compare-spinner', 'text' => '⏳ Обычный AJAX (спиннер)'],
+                ['class' => 'btn btn-primary b-xpopup-trigger-compare-skeleton', 'text' => '🚀 AJAX + скелетон'],
+            ];
+            foreach ($rowCards as $i => $rowCard) {
+                if (!isset($compareButtons[$i])) {
+                    continue;
+                }
+                $bodyNode = $xp->query('.//div[contains(concat(" ", normalize-space(@class), " "), " card-body ")]', $rowCard)->item(0);
+                if (!$bodyNode) {
+                    continue;
+                }
+                $wrap = $dom->createElement('div');
+                $wrap->setAttribute('class', 'mt-3');
+                $btn = $dom->createElement('button');
+                $btn->setAttribute('type', 'button');
+                $btn->setAttribute('class', $compareButtons[$i]['class']);
+                $btn->appendChild($dom->createTextNode($compareButtons[$i]['text']));
+                $wrap->appendChild($btn);
+                $bodyNode->appendChild($wrap);
+            }
+        }
+        $html = restore_scripts($dom->saveHTML($row), $scripts);
+        $token = $saveRaw($html);
+        $replaceNodeWithToken($row, $token);
+    }
+
+    // 3. Главная: hero и демо-кнопки выносим в partials.
     if ($isHome) {
-        foreach (['hero' => 'xpopup-hero', 'quick-examples' => 'quick-examples'] as $id => $class) {
-            $nodes = iterator_to_array($xp->query('.//*[contains(concat(" ", normalize-space(@class), " "), " ' . $class . ' ")]', $root));
+        foreach (['hero' => 'xpopup-hero'] as $id => $class) {
+            $nodes = iterator_to_array($xp->query('//*[contains(concat(" ", normalize-space(@class), " "), " ' . $class . ' ")]', $dom));
             foreach ($nodes as $node) {
                 if (!($node instanceof DOMElement)) {
                     continue;
@@ -211,7 +273,7 @@ foreach ($pages as $slug => $file) {
                 $replaceNodeWithToken($node, $token);
             }
         }
-        $demoSections = iterator_to_array($xp->query('.//*[contains(concat(" ", normalize-space(@class), " "), " doc-demo ")]', $root));
+        $demoSections = iterator_to_array($xp->query('//*[contains(concat(" ", normalize-space(@class), " "), " doc-demo ")]', $dom));
         foreach ($demoSections as $i => $node) {
             if (!($node instanceof DOMElement)) {
                 continue;
@@ -221,8 +283,8 @@ foreach ($pages as $slug => $file) {
         }
     }
 
-    // 3. Карточки демо (.card) -> @demo(...)
-    $cards = iterator_to_array($xp->query('.//div[contains(concat(" ", normalize-space(@class), " "), " card ")]', $root));
+    // 4. Карточки демо (.card) -> @demo(...)
+    $cards = iterator_to_array($xp->query('//div[contains(concat(" ", normalize-space(@class), " "), " card ")]', $dom));
     foreach ($cards as $i => $card) {
         if (!($card instanceof DOMElement)) {
             continue;
@@ -233,8 +295,8 @@ foreach ($pages as $slug => $file) {
 
     // 4. Алерты и готовые <pre class="code"> сохраняем как raw partials.
     $rawSelectors = [
-        './/div[contains(concat(" ", normalize-space(@class), " "), " alert ")]',
-        './/pre[contains(concat(" ", normalize-space(@class), " "), " code ")]',
+        '//div[contains(concat(" ", normalize-space(@class), " "), " alert ")]',
+        '//pre[contains(concat(" ", normalize-space(@class), " "), " code ")]',
     ];
     foreach ($rawSelectors as $query) {
         foreach (iterator_to_array($xp->query($query, $root)) as $node) {
@@ -249,8 +311,7 @@ foreach ($pages as $slug => $file) {
 
     // 5. Скрытые inline-блоки (display:none) — raw partial (их открывают демо).
     $hiddenCandidates = iterator_to_array($xp->query(
-        './/*[@style and contains(translate(@style, "ABCDEFGHIJKLMNOPQRSTUVWXYZ ", "abcdefghijklmnopqrstuvwxyz"), "display:none")]',
-        $root
+        '//*[@style and contains(translate(@style, "ABCDEFGHIJKLMNOPQRSTUVWXYZ ", "abcdefghijklmnopqrstuvwxyz"), "display:none")]'
     ));
     foreach ($hiddenCandidates as $node) {
         if (!($node instanceof DOMElement) || !$node->parentNode) {
@@ -277,7 +338,7 @@ foreach ($pages as $slug => $file) {
     }
 
     // 6. Таблицы сохраняем как raw partials (Bootstrap-разметка, colspan и т.п.).
-    foreach (iterator_to_array($xp->query('.//table', $root)) as $table) {
+    foreach (iterator_to_array($xp->query('//table')) as $table) {
         if (!($table instanceof DOMElement) || !$table->parentNode) {
             continue;
         }
@@ -287,14 +348,34 @@ foreach ($pages as $slug => $file) {
     }
 
     // 7. Оставшиеся вне карточек скрипты — raw partial на своём месте.
-    foreach (iterator_to_array($xp->query('.//xp-script', $root)) as $scriptNode) {
+    foreach (iterator_to_array($xp->query('//*[@data-xp-script]')) as $scriptNode) {
         if (!($scriptNode instanceof DOMElement)) {
             continue;
         }
-        $id = (int) $scriptNode->getAttribute('data-id');
+        $id = (int) $scriptNode->getAttribute('data-xp-script');
         $html = $scripts[$id] ?? '';
         $token = $saveRaw($html);
         $replaceNodeWithToken($scriptNode, $token);
+    }
+
+    // 7.1. Заголовки с id (например, оглавление custom-skins) превращаем в
+    // Markdown-заголовки с атрибутом {#id}, чтобы ссылки-якоря работали.
+    $headingTokens = [];
+    foreach (iterator_to_array($xp->query('//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6][@id]')) as $heading) {
+        if (!($heading instanceof DOMElement) || !$heading->parentNode) {
+            continue;
+        }
+        $text = trim((string) preg_replace('/\s+/u', ' ', $heading->textContent));
+        if ($text === '') {
+            continue;
+        }
+        $token = 'XPHEADING' . count($headingTokens) . 'X';
+        $headingTokens[$token] = [
+            'level' => (int) substr(strtolower($heading->tagName), 1),
+            'text' => $text,
+            'id' => $heading->getAttribute('id'),
+        ];
+        $replaceNodeWithToken($heading, $token);
     }
 
     // 8. Разворачиваем служебные обёртки, чтобы Markdown был чистым.
@@ -307,7 +388,7 @@ foreach ($pages as $slug => $file) {
     foreach (iterator_to_array($xp->query('.//div[contains(concat(" ", normalize-space(@class), " "), " doc-section ")]', $root)) as $wrapper) {
         unwrap_node($wrapper);
     }
-    foreach (iterator_to_array($xp->query('.//div[contains(concat(" ", normalize-space(@class), " "), " row ")]', $root)) as $wrapper) {
+    foreach (iterator_to_array($xp->query('//div[contains(concat(" ", normalize-space(@class), " "), " row ")]', $dom)) as $wrapper) {
         unwrap_node($wrapper);
     }
     foreach (iterator_to_array($xp->query('.//div[starts-with(normalize-space(@class), "col")]', $root)) as $wrapper) {
@@ -316,14 +397,25 @@ foreach ($pages as $slug => $file) {
     // Корневые обёртки <div> (страницы обычно обёрнуты в <div>...</div>).
     foreach (iterator_to_array($root->childNodes) as $child) {
         if ($child instanceof DOMElement && $child->tagName === 'div') {
-            $inner = trim($dom->saveHTML($child));
-            // разворачиваем только если внутри есть контент
             unwrap_node($child);
         }
     }
+    // Разворачиваем и сам служебный __root__, чтобы забрать и узлы,
+    // которые libxml вынес за его пределы из-за несбалансированных тегов.
+    $docParent = $root->parentNode;
+    while ($root->firstChild) {
+        $docParent->insertBefore($root->firstChild, $root);
+    }
+    $docParent->removeChild($root);
 
     $html = '';
-    foreach ($root->childNodes as $child) {
+    foreach ($dom->childNodes as $child) {
+        if ($child->nodeType === XML_PI_NODE) {
+            continue;
+        }
+        if ($child->nodeType === XML_TEXT_NODE && trim($child->textContent) === '') {
+            continue;
+        }
         $html .= $dom->saveHTML($child);
     }
 
@@ -340,6 +432,10 @@ foreach ($pages as $slug => $file) {
     }
     foreach ($rawTokens as $token => $directive) {
         $markdown = str_replace($token, $directive, $markdown);
+    }
+    foreach ($headingTokens as $token => $heading) {
+        $line = str_repeat('#', max(2, min(6, $heading['level']))) . ' ' . $heading['text'] . ' {#' . $heading['id'] . '}';
+        $markdown = str_replace($token, $line, $markdown);
     }
 
     $markdown = preg_replace("/[ \t]+\n/u", "\n", $markdown);

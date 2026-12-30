@@ -1,34 +1,26 @@
-<script>
-        printCodeSnippet('javascript', 'Кнопка «Назад»', `
-XPopup.open({
-    type: 'inline',
-    headerCaption: 'Окно 1',
-    content: '#content1'
-});
-
-// В контенте открываем второе окно с кнопкой «Назад»
-XPopup.open({
-    type: 'inline',
-    headerCaption: 'Окно 2',
-    backBtn: true,
-    content: '#content2'
-});
-            `);
-
-        function openFirstWindow() {
-            XPopup.open({
-                type: 'inline',
-                headerCaption: 'Шаг 1: Главное окно',
-                content: '<div style="padding:20px"><p>Нажмите кнопку, чтобы открыть второе окно</p><button class="btn btn-primary" onclick="openSecondWindow()">Открыть окно 2</button></div>'
-            });
-        }
-
-        function openSecondWindow() {
-            XPopup.open({
-                type: 'inline',
-                headerCaption: 'Шаг 2: Второе окно',
-                backBtn: true,
-                content: '<div style="padding:20px"><p>Вы во втором окне. Нажмите «Назад» в шапке для возврата.</p></div>'
-            });
-        }
-    </script>
+<table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Атрибут</th>
+                <th>Действие</th>
+                <th>Пример</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>data-xpopup-open</code></td>
+                <td>Открыть попап</td>
+                <td><code>&lt;a href="photo.jpg" data-xpopup-open&gt;</code></td>
+            </tr>
+            <tr>
+                <td><code>data-xpopup-close</code></td>
+                <td>Закрыть текущий попап</td>
+                <td><code>&lt;button data-xpopup-close&gt;Закрыть&lt;/button&gt;</code></td>
+            </tr>
+            <tr>
+                <td><code>data-xpopup-back</code></td>
+                <td>Вернуться к родительскому окну</td>
+                <td><code>&lt;button data-xpopup-back&gt;Назад&lt;/button&gt;</code></td>
+            </tr>
+        </tbody>
+    </table>

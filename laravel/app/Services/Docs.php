@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Str;
+use League\CommonMark\Extension\Attributes\AttributesExtension;
 
 /**
  * Рендер Markdown-документации с поддержкой директив @demo('page/id')
@@ -261,10 +262,14 @@ class Docs
             $markdown
         );
 
-        $html = Str::markdown($markdown, [
-            'html_input' => 'allow',
-            'allow_unsafe_links' => false,
-        ]);
+        $html = Str::markdown(
+            $markdown,
+            [
+                'html_input' => 'allow',
+                'allow_unsafe_links' => false,
+            ],
+            [new AttributesExtension()]
+        );
 
         // Токены, обёрнутые Markdown в <p>...</p>, заменяем на блок целиком.
         foreach ($partials as $index => $partialHtml) {

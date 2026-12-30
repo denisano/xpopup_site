@@ -1,26 +1,7 @@
-<table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Атрибут</th>
-                <th>Действие</th>
-                <th>Пример</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>data-xpopup-open</code></td>
-                <td>Открыть попап</td>
-                <td><code>&lt;a href="photo.jpg" data-xpopup-open&gt;</code></td>
-            </tr>
-            <tr>
-                <td><code>data-xpopup-close</code></td>
-                <td>Закрыть текущий попап</td>
-                <td><code>&lt;button data-xpopup-close&gt;Закрыть&lt;/button&gt;</code></td>
-            </tr>
-            <tr>
-                <td><code>data-xpopup-back</code></td>
-                <td>Вернуться к родительскому окну</td>
-                <td><code>&lt;button data-xpopup-back&gt;Назад&lt;/button&gt;</code></td>
-            </tr>
-        </tbody>
-    </table>
+<div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
+        <strong>⚠️ Порядок скриптов важен!</strong><br>
+        <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>XPopup</code>.<br>
+        <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
+        <code>xpopup_window_image.js</code>, <code>xpopup_window_ui.js</code>, <code>xpopup_window_size.js</code> и <code>xpopup_window_anim.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений, построение шапки/подвала, размеры окна и resize-анимации, анимации открытия/закрытия бокса и фона).<br>
+        <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений и стрелки навигации.
+    </div>

@@ -1,0 +1,22 @@
+<script>
+        printCodeSnippet('html', 'Примеры с data-атрибутами', `
+<!-- Простое открытие изображения -->
+<a href="photo.jpg" data-xpopup-open>Открыть фото</a>
+
+<!-- С указанием типа и скина -->
+<a href="#my-content"
+   data-xpopup-open
+   data-xpopup-type="inline"
+   data-xpopup-skin="ios"
+   data-xpopup-dark-mode="dark"
+   data-xpopup-header-caption="Тёмное окно iOS">
+   Открыть окно iOS
+</a>
+
+<!-- Кнопка закрытия в любом месте -->
+<button data-xpopup-close>Закрыть окно</button>
+
+<!-- Кнопка «Назад» в любом месте -->
+<button data-xpopup-back>← Назад</button>
+            `);
+    </script>

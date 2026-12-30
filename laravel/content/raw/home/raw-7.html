@@ -1,9 +1,20 @@
-<script>
-        printCodeSnippet('javascript', 'Итог для вспомогательных технологий', `
-<!-- Внутри .b-xpopup__box -->
-role="dialog"
-aria-modal="true"
-tabindex="-1"
-aria-labelledby="b-xpopup-dialog-title-1"  // или aria-label="..."
-            `);
-    </script>
+<div id="quick-form-content" style="display:none;">
+    <div style="padding: 20px;">
+        <form onsubmit="alert('Форма отправлена!'); XPopup.close(); return false;">
+            <div class="form-group">
+                <label>Имя</label>
+                <input type="text" class="form-control" placeholder="Ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" placeholder="example@mail.ru" required>
+            </div>
+            <div class="form-group">
+                <label>Сообщение</label>
+                <textarea class="form-control" rows="3" placeholder="Ваше сообщение"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+            <button type="button" class="btn btn-secondary" onclick="XPopup.close('win')">Отмена</button>
+        </form>
+    </div>
+</div>

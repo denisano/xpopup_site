@@ -1,4 +1,40 @@
-<div class="alert alert-info">
-        <strong>📌 Что это?</strong> Пользователь видит структуру окна мгновенно,
-        а реальный контент подгружается в фоне. Создаётся ощущение быстрой работы.
+<div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Обычный AJAX</h4>
+                    <ul>
+                        <li>Пользователь видит спиннер</li>
+                        <li>Контент загружается</li>
+                        <li>Появляется окно с контентом</li>
+                    </ul>
+                    <pre style="font-size:12px; background:#f5f5f5; padding:10px; border-radius:5px;">
+XPopup.open({
+    type: 'ajax',
+    content: '/api/data'
+});
+                        </pre>
+                <div class="mt-3"><button type="button" class="btn btn-secondary b-xpopup-trigger-compare-spinner">⏳ Обычный AJAX (спиннер)</button></div></div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h4>AJAX с Placeholder'ом</h4>
+                    <ul>
+                        <li>Окно открывается <strong>мгновенно</strong> с заглушкой</li>
+                        <li>AJAX-контент загружается в фоне</li>
+                        <li>После загрузки — <strong>плавная замена</strong></li>
+                    </ul>
+                    <pre style="font-size:12px; background:#f5f5f5; padding:10px; border-radius:5px;">
+XPopup.open({
+    type: 'ajax',
+    content: '/api/data',
+    placeholder: '#mySkeleton',   // ← главное отличие
+    replaceAnimation: true
+});
+                        </pre>
+                <div class="mt-3"><button type="button" class="btn btn-primary b-xpopup-trigger-compare-skeleton">🚀 AJAX + скелетон</button></div></div>
+            </div>
+        </div>
     </div>

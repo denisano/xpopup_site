@@ -14,6 +14,11 @@ class DocsTest extends TestCase
             ->assertSee('xpopup-hero__title', false)
             ->assertSee('Лёгкие')
             ->assertSee('всплывающие окна')
+            // Блок «Особенности» и «Быстрые примеры» остаются в одной строке-колонке.
+            ->assertSee('col-md-8', false)
+            ->assertSee('col-md-4', false)
+            ->assertSee('quick-examples', false)
+            ->assertSee('/assets/js/pages/home.js', false)
             ->assertDontSee('@demo(', false)
             ->assertDontSee('@partial(', false);
     }
@@ -28,6 +33,34 @@ class DocsTest extends TestCase
             ->assertSee('/assets/js/pages/media.js', false)
             ->assertDontSee('@demo(', false)
             ->assertDontSee('@partial(', false);
+    }
+
+    public function test_inline_content_page_loads_inline_scripts(): void
+    {
+        $this->get('/examples/inline-content')
+            ->assertOk()
+            ->assertSee('b-xpopup-trigger-example1', false)
+            ->assertSee('/assets/js/pages/inline-content.js', false)
+            ->assertSee('example1_example-text', false);
+    }
+
+    public function test_custom_skins_toc_links_have_target_ids(): void
+    {
+        $this->get('/examples/custom-skins')
+            ->assertOk()
+            ->assertSee('href="#how-skins-work"', false)
+            ->assertSee('id="how-skins-work"', false)
+            ->assertSee('id="faq"', false);
+    }
+
+    public function test_ajax_placeholder_comparison_row_has_buttons_and_no_border_class(): void
+    {
+        $response = $this->get('/examples/ajax-placeholder')->assertOk();
+        $html = $response->getContent();
+        $this->assertStringContainsString('b-xpopup-trigger-compare-spinner', $html);
+        $this->assertStringContainsString('b-xpopup-trigger-compare-skeleton', $html);
+        $this->assertStringNotContainsString('border-primary', $html);
+        $this->assertStringContainsString('/assets/js/pages/ajax-placeholder.js', $html);
     }
 
     public function test_unknown_example_returns_404(): void

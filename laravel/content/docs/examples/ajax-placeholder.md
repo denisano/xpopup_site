@@ -3,17 +3,19 @@ title: "AJAX с Placeholder'ом (скелетон-загрузка)"
 metaTitle: "XPopup \/ Примеры \/ AJAX с Placeholder'ом (скелетон)"
 ---
 
-@partial('ajax-placeholder/raw-1')
+@partial('ajax-placeholder/raw-2')
 
 Как это работает
 ----------------
 
-@demo('ajax-placeholder/card-1')
-
-@demo('ajax-placeholder/card-2')
+@partial('ajax-placeholder/raw-1')
 
 Примеры использования
 ---------------------
+
+@demo('ajax-placeholder/card-1')
+
+@demo('ajax-placeholder/card-2')
 
 @demo('ajax-placeholder/card-3')
 
@@ -21,14 +23,10 @@ metaTitle: "XPopup \/ Примеры \/ AJAX с Placeholder'ом (скелето
 
 @demo('ajax-placeholder/card-5')
 
-@demo('ajax-placeholder/card-6')
-
-@demo('ajax-placeholder/card-7')
-
 Доступные опции для AJAX с placeholder'ом
 -----------------------------------------
 
-@partial('ajax-placeholder/raw-5')
+@partial('ajax-placeholder/raw-6')
 
 Рекомендации по созданию скелетонов
 -----------------------------------
@@ -39,10 +37,10 @@ metaTitle: "XPopup \/ Примеры \/ AJAX с Placeholder'ом (скелето
 - **Прячьте оригинал** — элемент-заглушка должен быть скрыт (`style="display:none;"`)
 - **Тестируйте на медленных соединениях** — эффект наиболее заметен при задержках 300-1500 мс
 
-@partial('ajax-placeholder/raw-2')
-
 @partial('ajax-placeholder/raw-3')
 
 @partial('ajax-placeholder/raw-4')
 
-@partial('ajax-placeholder/raw-6')
+@partial('ajax-placeholder/raw-5')
+
+@partial('ajax-placeholder/raw-7')

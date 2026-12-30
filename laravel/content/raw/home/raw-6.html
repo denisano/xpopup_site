@@ -1,11 +1,8 @@
-<script>
-        printCodeSnippet('javascript', 'Настройка анимаций', `
-XPopup.open({
-    boxAnimation: true,
-    boxAnimationOpen: 'zoom-in',
-    boxAnimationClose: 'zoom-out',
-    bgAnimation: true,
-    ...
-});
-            `);
-    </script>
+<div id="quick-inline-content" style="display:none;">
+    <div style="padding: 20px;">
+        <h4>Пример контента</h4>
+        <p>Этот контент взят со страницы и показан во всплывающем окне.</p>
+        <p>Вы можете размещать здесь любую информацию: текст, изображения, формы.</p>
+        <button class="btn btn-sm btn-secondary" onclick="XPopup.close('win')">Закрыть</button>
+    </div>
+</div>

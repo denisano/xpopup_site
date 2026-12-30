@@ -28,6 +28,7 @@
 
     <!-- Стили сайта -->
     <link rel="stylesheet" href="/assets/css/common.css">
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/assets/css/top-settings-pane.css">
     <link rel="stylesheet" href="/assets/css/sidebar-nav.css">
     <link rel="stylesheet" href="/assets/css/lang-switch.css">

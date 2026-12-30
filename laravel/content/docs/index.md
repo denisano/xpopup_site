@@ -5,63 +5,7 @@ metaTitle: "Xpopup — лёгкие всплывающие окна для лю�
 
 @demo('home/hero')
 
-Особенности
------------
-
-#### 🚀 Основные возможности
-
-- ⚡ Быстрый, лёгкий (~40 KB gzip JS + ~16 KB gzip CSS), простой в использовании
-- 📦 Не требует внешних зависимостей (кроме jQuery)
-- 🔄 Поддержка типов контента: inline, iframe, image, ajax, а также галерея изображений
-- 🎯 Автоопределение типа контента по URL
-
-#### 🎛️ Гибкая настройка
-
-- 🏷️ Полная конфигурация через `data-` атрибуты элемента-триггера
-- 📄 Управление через `data-` атрибуты внутри контента (`.b-xpopup-data-container`)
-- 🎨 22 готовых скина (11 светлых + 11 тёмных): default, vk, ios, material3, ya, gos, strong, lite, windows, linux-gnome, macos
-- 🔧 Модификаторы скинов: `no-border`, `header-center`, `header-bold` и другие
-- 🌍 Интернационализация (i18n): русский и английский; свой словарь и `t()` для своих строк
-- 🌙 Тёмная тема (Dark Mode): `darkMode: 'dark'` переключает скин на тёмную версию, `darkMode: 'light'` — светлая, `darkMode: 'auto'` следует системной теме и переключает открытые окна на лету
-- 🖥️ Системный скин под платформу: `skin: 'auto'` выбирает iOS, Material 3 (Android), Windows, Linux GNOME или macOS
-
-#### ✨ Внешний вид и анимации
-
-- 📐 Автоматический подбор оптимальных размеров и позиции окна
-- 🎬 Web Animations API: плавные анимации открытия/закрытия (fade, slide, zoom)
-- 📏 Плавное изменение размеров окна при `update()`, смене опций, переходах по цепочке и «Назад» (`resizeAnimation`)
-- 🎭 Раздельная анимация окна и фона
-- 📱 Адаптивный дизайн (responsive режим для мобильных устройств и боковые отступы компактных окон)
-- 🖼️ Настройка заголовка, иконки, подвала с кнопками
-
-#### 🖼️ Галерея и изображения
-
-- 🔢 Галерея изображений в одном окне: счётчик, стрелки, клавиатура и свайпы
-- 👆 Плавное листание с drag-свайпом, доводкой и возвратом на краях
-- 📦 Предзагрузка соседних изображений (5 вперёд, 2 назад)
-- 💾 Кэширование загруженных изображений
-
-#### 🔌 API и расширение
-
-- 💻 Полноценный API для программного управления (`XPopup.open()`, `XPopup.close()`)
-- 📡 Система событий жизненного цикла (открытие, закрытие, загрузка контента)
-- 🔌 Плагинная архитектура для расширения функциональности
-- 🔄 Поддержка History API и уникальных URL для каждого окна
-- 📜 Навигация по стеку открытых окон, кнопка «Назад»
-
- API публикуется как глобальный объект `XPopup` (`window.XPopup`). Старый алиас `$.xpopup` оставлен как deprecated.
-
-#### ⚙️ Дополнительные возможности
-
-- ⏳ Два режима загрузчика: спиннер (на весь экран) и оверлей (внутри окна)
-- 🎭 Placeholder (skeleton screen) для имитации мгновенной загрузки
-- 🔒 Модальный режим (запрет закрытия по клику на фон)
-- ♿ Доступность: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`/`aria-label` и `aria-hidden` на фоне
-- ⌨️ Управление с клавиатуры: `Esc`, `Tab`, `Enter`/`Space` для кнопок, стрелки ←/→ для галереи
-- 🎯 Управление фокусом: перенос в диалог при открытии и возврат на триггер при закрытии (без прокрутки)
-- 📥 Скачивание изображений и кнопка "Поделиться" (Web Share API)
-
-@demo('home/quick-examples')
+@partial('home/raw-1')
 
 ---
 
@@ -76,7 +20,7 @@ metaTitle: "Xpopup — лёгкие всплывающие окна для лю�
 
 @demo('home/doc-demo-1')
 
-@partial('home/raw-5')
+@partial('home/raw-11')
 
 ### 🎭 Анимации открытия и закрытия
 
@@ -84,7 +28,7 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-2')
 
-@partial('home/raw-6')
+@partial('home/raw-12')
 
 ### ♿ Доступность и управление фокусом
 
@@ -92,7 +36,7 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-3')
 
-@partial('home/raw-7')
+@partial('home/raw-13')
 
 ### 🎨 Скины и тёмный режим
 
@@ -100,7 +44,7 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-4')
 
-@partial('home/raw-8')
+@partial('home/raw-14')
 
 ### ❌ Кнопка закрытия
 
@@ -108,7 +52,7 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-5')
 
-@partial('home/raw-9')
+@partial('home/raw-15')
 
 ### 🔙 Кнопка «Назад» и цепочки окон
 
@@ -116,40 +60,18 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-6')
 
-@partial('home/raw-10')
+@partial('home/raw-16')
 
 ---
 
 📖 Полная документация
 ---------------------
 
-##### 🔧 Основные опции
+@partial('home/raw-2')
 
-- [Таблица всех опций](#options-table) (ниже на странице)
-- [Конструктор опций](/examples/options) — интерактивная настройка
-- [Скины и тёмный режим](/examples/skins)
-- [Свои скины и модификаторы](/examples/custom-skins) — руководство
-- [Управление из контента](/examples/data-container)
-- [Без JavaScript: data-атрибуты](/examples/data-attributes)
-- [Действия в шапке: action, AJAX](/examples/header-actions)
-- [Интернационализация (i18n)](/examples/i18n)
-- [Доступность: ARIA и фокус](/examples/accessibility)
+### 📋 Основные опции XPopup {#options-table}
 
-##### 🎯 API и события
-
-- [API справочник](/examples/api)
-- [События жизненного цикла](/examples/events)
-- [Плагины и свой тип контента](/examples/plugins)
-
-##### 📦 Примеры использования
-
-- [Inline и формы](/examples/inline-content)
-- [AJAX-загрузка](/examples/ajax)
-- [Фото, галереи и действия](/examples/media)
-
-### 📋 Основные опции XPopup
-
-@partial('home/raw-3')
+@partial('home/raw-9')
 
 Любые опции можно передать через `data-xpopup-*` атрибуты на элементе-триггере или внутри контента через `.b-xpopup-data-container`.
 
@@ -162,7 +84,7 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 ##### Git-репозиторий
 
-@partial('home/raw-11')
+@partial('home/raw-17')
 
 ##### Скачать ZIP
 
@@ -174,22 +96,22 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 Добавьте следующие строки в секцию `<head>` вашей HTML-страницы:
 
-@partial('home/raw-2')
+@partial('home/raw-5')
 
-@partial('home/raw-1')
+@partial('home/raw-4')
 
 #### 3. Используйте
 
-@partial('home/raw-12')
+@partial('home/raw-18')
 
-@partial('home/raw-13')
+@partial('home/raw-19')
 
 🏷️ Декларативное управление через data-атрибуты
 -----------------------------------------------
 
  XPopup автоматически находит элементы с атрибутами `data-xpopup-open`, `data-xpopup-close` и `data-xpopup-back` — вам не нужно писать JavaScript для открытия и закрытия окон.
 
-@partial('home/raw-4')
+@partial('home/raw-10')
 
 #### Дополнительные опции через data-атрибуты
 
@@ -199,17 +121,16 @@ XPopup поддерживает плавные CSS-анимации: fade, slide
 
 @demo('home/doc-demo-7')
 
-@partial('home/raw-14')
+@partial('home/raw-20')
 
 ---
 
-👨‍💻 Авторы
-----------
+@partial('home/raw-3')
 
-- Разработка: [Денис Анохин](mailto:denis.anokhin@gmail.com) и [Максим Анохин](mailto:maxim.anokhin@gmail.com)
-- [XMM Group](https://xmmgroup.ru)
+@partial('home/raw-6')
 
-📄 Лицензия
-----------
+@partial('home/raw-7')
 
-XPopup — открытое ПО под лицензией [MIT](http://opensource.org/licenses/MIT).
+@partial('home/raw-8')
+
+@partial('home/raw-21')

@@ -1,45 +1,26 @@
 <div class="card">
             <div class="card-body">
-                <h3 id="example-product" class="card-title">Карточка товара <a class="anchor-link" href="#example-product">#</a></h3>
+                <h3 id="example-no-animation" class="card-title">Без анимации замены <a class="anchor-link" href="#example-no-animation">#</a></h3>
                 <p class="card-text">
-                    Загрузка подробной информации о товаре.
-                    Скелетон повторяет структуру конечного контента.
+                    Если не нужна плавная замена, можно отключить анимацию опцией
+                    <code>replaceAnimation: false</code>. Контент заменится мгновенно.
                 </p>
                 <div>
-                    <button class="btn btn-primary b-xpopup-trigger-product">
-                        🛍️ Посмотреть товар
+                    <button class="btn btn-primary b-xpopup-trigger-no-animation">
+                        🔄 Без анимации замены
                     </button>
                 </div>
             </div>
             <div class="card-code">
                 <script>
-                    printCodeSnippet('javascript', 'Код примера с товаром', `
-$(".b-xpopup-trigger-product").click(function() {
-    XPopup.open({
-        type: 'ajax',
-        content: '/data/ajax-product-content.php',
-        placeholder: '#product-skeleton',
-        headerCaption: 'Информация о товаре',
-        replaceAnimation: true,
-        replaceDelay: 0,
-        width: 600,
-        skin: 'default'
-    }, this);
+                    printCodeSnippet('javascript', 'replaceAnimation: false', `
+XPopup.open({
+    type: 'ajax',
+    content: '/data/ajax-dialog-content.php',
+    placeholder: '#dialog-skeleton',
+    replaceAnimation: false,   // мгновенная замена
+    headerCaption: 'Диалог'
 });
-                    `);
-                    printCodeSnippet('html', 'Скелетон-заглушка (#product-skeleton)', `
-<div id="product-skeleton" style="display:none;">
-    <div class="product-skeleton">
-        <div class="product-image-skeleton"></div>
-        <div class="product-details-skeleton">
-            <div class="product-title-skeleton"></div>
-            <div class="product-price-skeleton"></div>
-            <div class="product-desc-skeleton"></div>
-            <div class="product-desc-skeleton"></div>
-            <div class="product-desc-skeleton"></div>
-        </div>
-    </div>
-</div>
                     `);
                 </script>
             </div>

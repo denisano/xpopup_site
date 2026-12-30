@@ -1,0 +1,34 @@
+<script>
+        printCodeSnippet('javascript', 'Кнопка «Назад»', `
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Окно 1',
+    content: '#content1'
+});
+
+// В контенте открываем второе окно с кнопкой «Назад»
+XPopup.open({
+    type: 'inline',
+    headerCaption: 'Окно 2',
+    backBtn: true,
+    content: '#content2'
+});
+            `);
+
+        function openFirstWindow() {
+            XPopup.open({
+                type: 'inline',
+                headerCaption: 'Шаг 1: Главное окно',
+                content: '<div style="padding:20px"><p>Нажмите кнопку, чтобы открыть второе окно</p><button class="btn btn-primary" onclick="openSecondWindow()">Открыть окно 2</button></div>'
+            });
+        }
+
+        function openSecondWindow() {
+            XPopup.open({
+                type: 'inline',
+                headerCaption: 'Шаг 2: Второе окно',
+                backBtn: true,
+                content: '<div style="padding:20px"><p>Вы во втором окне. Нажмите «Назад» в шапке для возврата.</p></div>'
+            });
+        }
+    </script>

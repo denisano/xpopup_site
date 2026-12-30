@@ -1,7 +1,137 @@
-<div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
-        <strong>⚠️ Порядок скриптов важен!</strong><br>
-        <code>jquery.xpopup.js</code> должен подключаться первым — он определяет <code>XPopup</code>.<br>
-        <code>xpopup_utils.js</code> и <code>xpopup_storage.js</code> — после него, но до <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code>.<br>
-        <code>xpopup_window_image.js</code>, <code>xpopup_window_ui.js</code>, <code>xpopup_window_size.js</code> и <code>xpopup_window_anim.js</code> подключаются до <code>xpopup_window_ctrl.js</code> — это mixin-модули контроллера окна (зум изображений, построение шапки/подвала, размеры окна и resize-анимации, анимации открытия/закрытия бокса и фона).<br>
-        <code>xpopup_gallery.js</code> подключается между <code>xpopup_window_ctrl.js</code> и <code>xpopup_types.js</code> — он отвечает за карусель галереи изображений и стрелки навигации.
+<div class="row">
+    <div class="col-md-8">
+        <h2>Особенности</h2>
+
+
+        
+        <h4 style="margin-top: 20px;">🚀 Основные возможности</h4>
+        <ul>
+            <li>⚡ Быстрый, лёгкий (~40 KB gzip JS + ~16 KB gzip CSS), простой в использовании</li>
+            <li>📦 Не требует внешних зависимостей (кроме jQuery)</li>
+            <li>🔄 Поддержка типов контента: inline, iframe, image, ajax, а также галерея изображений</li>
+            <li>🎯 Автоопределение типа контента по URL</li>
+        </ul>
+
+        
+        <h4 style="margin-top: 15px;">🎛️ Гибкая настройка</h4>
+        <ul>
+            <li>🏷️ Полная конфигурация через <code>data-</code> атрибуты элемента-триггера</li>
+            <li>📄 Управление через <code>data-</code> атрибуты внутри контента (<code>.b-xpopup-data-container</code>)</li>
+            <li>🎨 22 готовых скина (11 светлых + 11 тёмных): default, vk, ios, material3, ya, gos, strong, lite, windows, linux-gnome, macos</li>
+            <li>🔧 Модификаторы скинов: <code>no-border</code>, <code>header-center</code>, <code>header-bold</code> и другие</li>
+            <li>🌍 Интернационализация (i18n): русский и английский; свой словарь и <code>t()</code> для своих строк</li>
+            <li>🌙 Тёмная тема (Dark Mode): <code>darkMode: 'dark'</code> переключает скин на тёмную версию, <code>darkMode: 'light'</code> — светлая, <code>darkMode: 'auto'</code> следует системной теме и переключает открытые окна на лету</li>
+            <li>🖥️ Системный скин под платформу: <code>skin: 'auto'</code> выбирает iOS, Material 3 (Android), Windows, Linux GNOME или macOS</li>
+        </ul>
+
+        
+        <h4 style="margin-top: 15px;">✨ Внешний вид и анимации</h4>
+        <ul>
+            <li>📐 Автоматический подбор оптимальных размеров и позиции окна</li>
+            <li>🎬 Web Animations API: плавные анимации открытия/закрытия (fade, slide, zoom)</li>
+            <li>📏 Плавное изменение размеров окна при <code>update()</code>, смене опций, переходах по цепочке и «Назад» (<code>resizeAnimation</code>)</li>
+            <li>🎭 Раздельная анимация окна и фона</li>
+            <li>📱 Адаптивный дизайн (responsive режим для мобильных устройств и боковые отступы компактных окон)</li>
+            <li>🖼️ Настройка заголовка, иконки, подвала с кнопками</li>
+        </ul>
+
+        
+        <h4 style="margin-top: 15px;">🖼️ Галерея и изображения</h4>
+        <ul>
+            <li>🔢 Галерея изображений в одном окне: счётчик, стрелки, клавиатура и свайпы</li>
+            <li>👆 Плавное листание с drag-свайпом, доводкой и возвратом на краях</li>
+            <li>📦 Предзагрузка соседних изображений (5 вперёд, 2 назад)</li>
+            <li>💾 Кэширование загруженных изображений</li>
+        </ul>
+
+        
+        <h4 style="margin-top: 15px;">🔌 API и расширение</h4>
+        <ul>
+            <li>💻 Полноценный API для программного управления (<code>XPopup.open()</code>, <code>XPopup.close()</code>)</li>
+            <li>📡 Система событий жизненного цикла (открытие, закрытие, загрузка контента)</li>
+            <li>🔌 Плагинная архитектура для расширения функциональности</li>
+            <li>🔄 Поддержка History API и уникальных URL для каждого окна</li>
+            <li>📜 Навигация по стеку открытых окон, кнопка «Назад»</li>
+        </ul>
+        <p class="text-muted small mb-0">
+            API публикуется как глобальный объект <code>XPopup</code> (<code>window.XPopup</code>).
+            Старый алиас <code>$.xpopup</code> оставлен как deprecated.
+        </p>
+
+        
+        <h4 style="margin-top: 15px;">⚙️ Дополнительные возможности</h4>
+        <ul>
+            <li>⏳ Два режима загрузчика: спиннер (на весь экран) и оверлей (внутри окна)</li>
+            <li>🎭 Placeholder (skeleton screen) для имитации мгновенной загрузки</li>
+            <li>🔒 Модальный режим (запрет закрытия по клику на фон)</li>
+            <li>♿ Доступность: <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>/<code>aria-label</code> и <code>aria-hidden</code> на фоне</li>
+            <li>⌨️ Управление с клавиатуры: <code>Esc</code>, <code>Tab</code>, <code>Enter</code>/<code>Space</code> для кнопок, стрелки ←/→ для галереи</li>
+            <li>🎯 Управление фокусом: перенос в диалог при открытии и возврат на триггер при закрытии (без прокрутки)</li>
+            <li>📥 Скачивание изображений и кнопка "Поделиться" (Web Share API)</li>
+        </ul>
     </div>
+
+    
+    
+    
+
+    <div class="col-md-4">
+        <div class="quick-examples">
+            <h4>🎬 Быстрые примеры</h4>
+            <p class="text-muted" style="font-size: 13px;">Нажмите на любой пример — окно откроется сразу</p>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Простой inline', content:'#quick-inline-content' })">
+                    📄 Простой inline
+                </button>
+                <span class="quick-example-desc">Текстовый контент со страницы</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'image', content:'/assets/images/example1/1.jpg', headerCaption:'Пример изображения' })">
+                    🖼️ Просмотр изображения
+                </button>
+                <span class="quick-example-desc">С затемнением фона и кнопкой закрытия</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'ajax', content:'/data/ajax-content-1.php', headerCaption:'AJAX-контент' })">
+                    🔄 AJAX-загрузка
+                </button>
+                <span class="quick-example-desc">Контент подгружается с сервера</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'inline', headerCaption:'Форма обратной связи', content:'#quick-form-content', width:450 })">
+                    📝 Форма входа
+                </button>
+                <span class="quick-example-desc">С полями ввода и кнопкой отправки</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="XPopup.open({ type:'iframe', content:'https://www.youtube.com/embed/DMoloSUjDkk', headerCaption:'Видео YouTube', width:800, height:450 })">
+                    🎥 YouTube видео
+                </button>
+                <span class="quick-example-desc">Встраивание видео через iframe</span>
+            </div>
+
+            
+            <div class="quick-example-item">
+                <button class="btn btn-sm btn-outline-primary quick-example-btn" onclick="openQuickGallery()">
+                    🖼️ Галерея изображений
+                </button>
+                <span class="quick-example-desc">Несколько фото с навигацией</span>
+            </div>
+
+            <hr class="my-3">
+            <div class="text-center">
+                <a href="/examples/inline-content" class="btn btn-link btn-sm">📖 Все примеры →</a>
+            </div>
+        </div>
+    </div>
+</div>
